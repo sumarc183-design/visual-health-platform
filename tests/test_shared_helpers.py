@@ -35,3 +35,16 @@ def test_head_scores_is_reproducible_with_the_same_seed():
     y = (X[:, :2] > 0).astype(np.float32)
     a, b = head_scores(X, y, X[:5]), head_scores(X, y, X[:5])
     assert a.shape == (5, 2) and np.array_equal(a, b)
+
+
+def test_quiet_scores_is_the_first_class_of_head_scores(capsys):
+    from src.models.classifier_head import quiet_scores
+
+    rng = np.random.default_rng(1)
+    X = rng.normal(size=(30, 4))
+    y = (X[:, :1] > 0).astype(float)
+    s = quiet_scores(X, y, X[:6])
+    assert np.array_equal(s, head_scores(X.astype(np.float32), y.astype(np.float32), X[:6].astype(np.float32))[:, 0])
+    capsys.readouterr()
+    quiet_scores(X, y, X[:6])
+    assert capsys.readouterr().out == ""

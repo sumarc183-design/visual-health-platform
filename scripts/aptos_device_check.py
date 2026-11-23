@@ -30,8 +30,6 @@ Exemple :
 from __future__ import annotations
 
 import argparse
-import contextlib
-import io
 import json
 import sys
 from pathlib import Path
@@ -47,15 +45,10 @@ from scripts.site_adaptation import split_site_report  # noqa: E402
 from src.eval.duplicates import independent_groups  # noqa: E402
 from src.eval.metrics import stratification_gap  # noqa: E402
 from src.eval.provenance import run_info  # noqa: E402
-from src.models.classifier_head import head_scores  # noqa: E402
+from src.models.classifier_head import quiet_scores  # noqa: E402
 from src.models.embedding_cache import load_embeddings  # noqa: E402
 
 MIN_FORMAT_IMAGES = 30
-
-
-def quiet_scores(X_train, y_train, X_eval) -> np.ndarray:
-    with contextlib.redirect_stdout(io.StringIO()):
-        return head_scores(X_train.astype(np.float32), y_train.astype(np.float32), X_eval.astype(np.float32))[:, 0]
 
 
 def main() -> None:

@@ -30,8 +30,6 @@ Exemple :
 from __future__ import annotations
 
 import argparse
-import contextlib
-import io
 import json
 import sys
 from pathlib import Path
@@ -52,15 +50,10 @@ from src.eval.duplicates import (  # noqa: E402
     merge_groups,
 )
 from src.eval.provenance import run_info  # noqa: E402
-from src.models.classifier_head import head_scores  # noqa: E402
+from src.models.classifier_head import quiet_scores  # noqa: E402
 from src.models.embedding_cache import load_embeddings  # noqa: E402
 
 SHOTS = (25, 50, 100, 200, 400)
-
-
-def quiet_scores(X_train, y_train, X_eval) -> np.ndarray:
-    with contextlib.redirect_stdout(io.StringIO()):
-        return head_scores(X_train.astype(np.float32), y_train.astype(np.float32), X_eval.astype(np.float32))[:, 0]
 
 
 def coral(source: np.ndarray, target: np.ndarray, eps: float = 1.0) -> np.ndarray:

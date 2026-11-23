@@ -143,3 +143,16 @@ def sigmoid_scores(head: nn.Module, X: np.ndarray) -> np.ndarray:
 
     with torch.no_grad():
         return require_finite(torch.sigmoid(head(torch.from_numpy(X))).numpy(), "scores")
+
+
+def quiet_scores(X_train: np.ndarray, y_train: np.ndarray, X_eval: np.ndarray) -> np.ndarray:
+    """Scores de la première classe de la sonde standard, en float32 et sans l'affichage de la
+    perte à chaque epoch.
+
+    Réunit les copies identiques de `aptos_device_check.py` et `site_adaptation.py`
+    (23 nov. 2026), sans changement de calcul."""
+    import contextlib
+    import io
+
+    with contextlib.redirect_stdout(io.StringIO()):
+        return head_scores(X_train.astype(np.float32), y_train.astype(np.float32), X_eval.astype(np.float32))[:, 0]
