@@ -5,6 +5,13 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Ajouté
+- Qualité DDR, compléments Kaggle (23 nov.) : le contrôle servi par `predict.py` repère 13 %
+  des images non gradables avec 0,3 % de fausses alertes (VPP 0,82), le détecteur proposé
+  67 % avec 17 % (AUROC +0,115 [+0,090 ; +0,140]) ; relecture de 24 planches sur 105
+  (fausses alertes au stade 4 souvent avec un vrai défaut, une image manquée qui n'est pas
+  un fond d'œil, cartes d'occlusion pour moitié hors de la rétine). `docs/QUALITE_EXPOSITION.md`.
+
 ### Corrigé
 - Audit indépendant du 20 nov., constat F7 : README et aide de `predict.py` ne parlent plus
   d'« égalité » sur IDRiD (« pas de gain démontré ») ni de « personnes saines » (taux par

@@ -452,12 +452,50 @@ sensibilité 0,94 dans les deux cas, spécificité 0,59 contre 0,47. Pas mesuré
 l'a vu au pré-entraînement). Conséquence : l'avertissement dit que **l'image** est
 douteuse, pas que **le résultat** l'est ; il ne doit pas suggérer d'ignorer le dépistage.
 
-**À compléter lundi 23 novembre** (calcul Kaggle `notebooks/kaggle_quality_ddr_extras.ipynb`,
-après le push) : le contrôle déjà servi par `predict.py` (flou, résolution) sur les mêmes
-images DDR, et la relecture à l'œil de 105 images tirées au sort
-(`results/quality_ddr_review_sample.csv` : 30 fausses alertes au stade 4, 15 au stade 0,
-30 non gradables manquées, 30 alertes justes) avec les cartes d'occlusion du détecteur
-(`scripts/quality_ddr_review.py`, planches locales non versionnées).
+### Compléments du 23 novembre 2026 (calcul Kaggle, commit f35d75c)
+
+Calcul `notebooks/kaggle_quality_ddr_extras.ipynb` (processeur, run sur f35d75c sans
+modification), résultats dans `results/quality_ddr_second_reading.json`
+(`ddr_vs_current_check`).
+
+**Contrôle déjà servi par `predict.py` (flou, résolution) sur les 13 673 images DDR** :
+
+| | Contrôle actuel | Détecteur proposé (0,989) |
+|---|---|---|
+| AUROC (non gradables) | 0,689 [0,663 ; 0,715] | 0,803 [0,787 ; 0,820] |
+| Non gradables signalées | 0,13 [0,11 ; 0,15] | 0,67 [0,64 ; 0,69] |
+| Fausses alertes | 0,003 [0,002 ; 0,004] | 0,17 [0,16 ; 0,18] |
+| VPP | 0,82 [0,76 ; 0,87] | 0,26 [0,25 ; 0,28] |
+
+Écart d'AUROC +0,115 [+0,090 ; +0,140] en faveur du détecteur. Les deux ne font pas le même
+travail : le contrôle actuel refuse peu d'images (184) mais presque toujours à raison ; le
+détecteur en repère cinq fois plus, avec beaucoup de fausses alertes. Ils sont
+complémentaires : garder le contrôle actuel tel quel, le détecteur seulement en
+avertissement.
+
+**Relecture des 105 images** (`results/quality_ddr_review_sample.csv`, planches locales
+`reports/ddr_quality_review/`, non versionnées). Le score recalculé en local redonne celui du
+cache (cosinus ≥ 0,9999999, écart de score ≤ 10⁻⁵). Lecture non clinique de 24 planches
+(6 tirées au sort par catégorie, graine 0), à faire confirmer par un ophtalmologiste :
+
+- **Alertes justes** : défauts nets (surexposition, image sombre, voile, ombre de paupière).
+- **Fausses alertes au stade 4** : plusieurs images ont aussi un défaut visible (voile,
+  ombre, éclairage inégal, reflet), en plus des lésions sévères (cicatrices de laser,
+  hémorragies, prolifération). Une partie de ces « fausses » alertes relève donc plutôt
+  d'une note DDR discutable ou d'une pathologie qui ressemble à un défaut ; ce n'est pas
+  mesurable sans nouvelle annotation.
+- **Fausses alertes au stade 0** : la plupart des images semblent correctes, avec parfois un
+  éclairage inégal ; ce sont de vraies erreurs, souvent avec un score saturé à 1,000 (scores
+  non calibrés, déjà noté).
+- **Non gradables manquées** : surtout des images uniformément voilées ou jaunâtres, peu
+  contrastées, à score bas ; une image n'est **pas un fond d'œil** (peau ou paupière, score
+  0,973, juste sous le seuil). Le routeur de modalité de `predict.py` n'a pas été testé sur
+  ce cas.
+- **Cartes d'occlusion** : environ la moitié de l'effet positif tombe hors du disque
+  rétinien (médiane 0,47 à 0,59 selon la catégorie, sans différence nette entre elles).
+  Le détecteur s'appuie sur les bords et le fond noir autant que sur la rétine. Les cartes
+  n'expliquent donc pas les erreurs et ne doivent pas être montrées comme justification de
+  l'avertissement.
 
 ### Proposition d'intégration à `predict.py` (pour le Point du 25-11, rien de branché)
 
