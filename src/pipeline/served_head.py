@@ -33,9 +33,10 @@ class ServedHead:
 def load_served_head(head_path: Path, checkpoint_fingerprint: str, thresholds_path: Path | None = None) -> ServedHead:
     """`checkpoint_fingerprint` : empreinte (`file_fingerprint`) du modèle figé qui a produit
     les embeddings ; acceptée si elle est celle de la tête (ou de ses embeddings d'origine)."""
-    from src.pipeline.inference import load_thresholds  # import local : inference importe les backbones
+    from src.pipeline.inference import check_head_pipeline, load_thresholds  # import local : backbones
 
     artifact = torch.load(head_path, map_location="cpu", weights_only=True)
+    check_head_pipeline(artifact)  # constat F3 : modalité et transformation contre le code
     check_finite_state_dict(artifact["state_dict"], str(head_path))
     known = {artifact.get("checkpoint_sha256"), artifact.get("embeddings_checkpoint_sha256")} - {None}
     if checkpoint_fingerprint not in known:

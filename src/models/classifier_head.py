@@ -97,4 +97,21 @@ def head_contract(head: dict) -> dict:
         "preprocess_version": head.get("preprocess_version"),
         "image_size": head["image_size"],
         "class_names": list(head["class_names"]),
+        # Constat F3 (audit du 20 nov. 2026) : type d'image et transformation peau.
+        "modality": head.get("modality") or "fundus",
+        "transform": head.get("transform"),
     }
+
+
+# Champs ajoutés au contrat le 23 nov. 2026 : absents des fichiers de seuils antérieurs.
+LATER_CONTRACT_FIELDS = ("modality", "transform")
+
+
+def contracts_match(stored: dict | None, current: dict) -> bool:
+    """Contrat enregistré avec des seuils == contrat de la tête chargée. Un fichier antérieur
+    au 23 nov. 2026 n'a ni `modality` ni `transform` : ces deux champs ne sont alors pas
+    comparés, et la tête doit avoir passé `check_head_pipeline` (contrôle contre le code)."""
+    if stored is None:
+        return False
+    compared = {k: v for k, v in current.items() if k not in LATER_CONTRACT_FIELDS or k in stored}
+    return stored == compared

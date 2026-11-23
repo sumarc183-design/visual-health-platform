@@ -36,9 +36,15 @@ import torch
 import torch.nn as nn
 
 from src.data.fundus_preprocess import PREPROCESS_VERSION, load_fundus_image
-from src.data.isic_dataset import load_skin_image
+from src.data.isic_dataset import SKIN_TRANSFORM, load_skin_image
 from src.explainability.occlusion import fundus_mask, occlusion_map, outside_share
-from src.models.classifier_head import MultiLabelHead, check_finite_state_dict, head_contract, head_sha256
+from src.models.classifier_head import (
+    MultiLabelHead,
+    check_finite_state_dict,
+    contracts_match,
+    head_contract,
+    head_sha256,
+)
 from src.models.embedding_cache import file_fingerprint
 from src.models.retfound_backbone import IMAGENET_MEAN, IMAGENET_STD, RETFoundBackbone
 from src.models.retfound_green import RETFoundGreenBackbone
@@ -94,6 +100,34 @@ class _Logits(nn.Module):
         return self.head(self.backbone((images - self.mean) / self.std))
 
 
+MODALITIES = ("fundus", "dermoscopy")
+
+
+def check_head_pipeline(head: dict) -> list[str]:
+    """Contrôle la tête contre le prétraitement réellement exécuté, avant toute prédiction
+    et avant les seuils (constat F3 de l'audit du 20 nov. 2026). Lève une erreur en cas
+    d'incohérence ; renvoie les avertissements (tête historique sans transformation)."""
+    modality = head.get("modality") or "fundus"
+    preprocess = head.get("preprocess", "none")
+    transform = head.get("transform")
+    if modality not in MODALITIES:
+        raise ValueError(f"Type d'image {modality!r} inconnu, attendu parmi {MODALITIES}")
+    if (modality == "dermoscopy") != (preprocess == "skin"):
+        raise ValueError(f"Tête incohérente : type d'image {modality!r} avec le prétraitement {preprocess!r}.")
+    if modality == "fundus":
+        if transform is not None:
+            raise ValueError(f"Tête fond d'œil avec une transformation peau déclarée ({transform!r}).")
+        return []
+    if transform is None:
+        return ["Tête peau sans identité de transformation (historique) : transformation actuelle supposée."]
+    if transform != SKIN_TRANSFORM:
+        raise ValueError(
+            f"La tête a été apprise avec la transformation peau {transform!r}, le code applique "
+            f"{SKIN_TRANSFORM!r} : les images ne seraient pas préparées de la même façon."
+        )
+    return []
+
+
 def load_thresholds(
     path: str | Path,
     class_names: list[str],
@@ -130,7 +164,7 @@ def load_thresholds(
         verified = False
     elif stored != head_sha256(head["state_dict"]):
         raise ValueError(f"Les seuils ({path}) ont été calculés pour une autre tête que celle chargée.")
-    elif report.get("head_contract") != head_contract(head):
+    elif not contracts_match(report.get("head_contract"), head_contract(head)):
         raise ValueError(
             f"Les seuils ({path}) supposent une autre chaîne : {report.get('head_contract')} "
             f"contre {head_contract(head)}."
@@ -163,15 +197,16 @@ class Predictor:
         self.backbone_name = head_ckpt.get("backbone", "retfound")  # têtes historiques : RETFound
         if self.backbone_name not in BACKBONES:
             raise ValueError(f"Modèle {self.backbone_name!r} inconnu, attendu parmi {BACKBONES}")
+        pipeline_warnings = check_head_pipeline(head_ckpt)
         self.class_names = list(head_ckpt["class_names"])
         self.image_size = head_ckpt["image_size"]
         self.preprocess = head_ckpt.get("preprocess", "none")
-        self.modality = head_ckpt.get("modality", "fundus")
+        self.modality = head_ckpt.get("modality") or "fundus"
         if blur_threshold is None:  # seuil calibré pour le type d'image de la tête
             blur_threshold = DEFAULT_SKIN_BLUR_THRESHOLD if self.modality == "dermoscopy" else DEFAULT_BLUR_THRESHOLD
         self.blur_threshold = blur_threshold
         self.device = device
-        self.warnings: list[str] = []
+        self.warnings: list[str] = list(pipeline_warnings)
 
         expected_version = head_ckpt.get("preprocess_version")
         if expected_version is None:
