@@ -77,3 +77,29 @@ def test_overlay_highlights_only_the_top_positive_zone():
     assert right[2, 3, 1] > right[2, 3, 0]  # zone forte en cyan
     assert (right[5, 5] == right[0, 0]).all()  # partie négative : assombrie comme le reste
     assert (overlay(image, np.zeros((10, 10)))[:, 14:] == right[0, 0]).all()  # carte nulle : rien en cyan
+
+
+def test_top_pixels_respects_the_budget_on_ties():
+    """Constat F6 (audit du 20 nov. 2026) : jamais plus que la part annoncée."""
+    from src.explainability.occlusion import top_pixels
+
+    constant = np.ones((20, 20))
+    assert top_pixels(constant, 0.05).sum() == 20  # 5 % de 400, pas 100 %
+    plateau = np.zeros((20, 20))
+    plateau[:10] = 1.0  # 200 pixels ex aequo
+    plateau[15, 15] = 2.0
+    mask = top_pixels(plateau, 0.05)
+    assert mask.sum() == 20 and mask[15, 15]
+    assert np.array_equal(mask, top_pixels(plateau.copy(), 0.05))  # départage stable
+    few = np.zeros((20, 20))
+    few[0, :3] = 1.0  # moins de positifs que le budget : seuls eux
+    assert top_pixels(few, 0.05).sum() == 3
+    assert not top_pixels(-constant, 0.05).any()  # aucun effet positif : rien
+    assert not top_pixels(np.zeros((20, 20)), 0.05).any()
+
+
+def test_overlay_colours_at_most_the_budget():
+    image = torch.full((3, 20, 20), 0.5)
+    right = overlay(image, np.ones((20, 20)), fraction=0.05)[:, 24:]
+    cyan = right[..., 1] > right[..., 0]
+    assert cyan.sum() == 20

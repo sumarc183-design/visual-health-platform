@@ -98,17 +98,29 @@ def outside_share(heat: np.ndarray, mask: np.ndarray) -> float:
 TOP_FRACTION = 0.05  # même part de pixels que la mesure IDRiD (enrichissement à 5 %)
 
 
+def top_pixels(heat: np.ndarray, fraction: float = TOP_FRACTION) -> np.ndarray:
+    """Masque d'au plus floor(fraction × nombre de pixels) pixels, parmi les scores
+    strictement positifs, du plus fort au plus faible (constat F6 de l'audit du 20 nov.
+    2026). Les ex aequo sont départagés par l'ordre de lecture (ligne puis colonne) :
+    une carte constante ou un plateau ne colore jamais plus que le budget annoncé."""
+    if not 0.0 <= fraction <= 1.0:
+        raise ValueError(f"fraction {fraction} hors de [0, 1]")
+    flat = np.asarray(heat).ravel()
+    top = np.zeros(flat.size, dtype=bool)
+    budget = int(np.floor(fraction * flat.size))
+    positive = np.flatnonzero(flat > 0)
+    if budget and positive.size:
+        top[positive[np.argsort(-flat[positive], kind="stable")][:budget]] = True
+    return top.reshape(np.shape(heat))
+
+
 def overlay(image_t: torch.Tensor, heat: np.ndarray, fraction: float = TOP_FRACTION) -> np.ndarray:
     """Planche (H, 2W + 4, 3) en uint8 : à gauche l'image, à droite la même image assombrie
     où ressortent en cyan les `fraction` de pixels au plus fort score d'occlusion (zones
     dont le masquage fait le plus baisser le score). Seuls les scores positifs comptent :
     une carte sans score positif laisse l'image de droite entièrement assombrie."""
     image = image_t.permute(1, 2, 0).numpy().astype(np.float64)
-    positive = heat > 0
-    top = np.zeros(heat.shape, dtype=bool)
-    if positive.any():
-        cut = np.quantile(heat, 1 - fraction)
-        top = positive & (heat >= cut)
+    top = top_pixels(heat, fraction)
     cyan = np.array([0.0, 1.0, 1.0])
     right = np.where(top[..., None], 0.5 * image + 0.5 * cyan, 0.35 * image)
     gap = np.ones((image.shape[0], 4, 3))
