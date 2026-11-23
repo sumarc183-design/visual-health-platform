@@ -1,4 +1,4 @@
-# Bornes = versions majeures validées (Mac Intel, Colab). Mettre à jour après test.
+# Bornes = versions majeures validées (Windows 11, Kaggle, Colab ; Mac Intel jusqu'au 16 nov. 2026). Mettre à jour après test.
 torch>=2.2,<3
 torchvision>=0.17,<1
 timm>=0.9,<2

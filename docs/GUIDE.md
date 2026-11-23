@@ -11,11 +11,12 @@ pip install -r requirements-dev.txt   # dépendances + pytest + ruff
 pre-commit install                    # optionnel : lint et format à chaque commit
 ```
 
-Commandes pour macOS/Linux (Bash). Sous Windows : voir
-[Installation sous Windows 11](#installation-sous-windows-11-sans-gpu-nvidia).
+Poste de travail actuel : Windows 11 sans GPU NVIDIA, voir
+[Installation sous Windows 11](#installation-sous-windows-11-sans-gpu-nvidia) ; les
+commandes de ce guide sont écrites pour Bash (Git Bash sous Windows, Linux, macOS).
 
 Python 3.10 ou plus. `requirements.txt` borne chaque dépendance à la version
-majeure validée (Mac Intel et Colab).
+majeure validée (Windows 11, Kaggle et Colab ; Mac Intel jusqu'au 16 novembre 2026).
 
 ## Poids RETFound
 
@@ -502,7 +503,7 @@ restent hors de Git (taille ou licence). État au 11 novembre 2026, environ 33 G
 
 Les têtes `heads/*.pt` sont dans Git depuis le 11 novembre : `predict.py` marche dès le
 clone, avec les poids de base. **Le plus simple** : copier le dossier du projet entier (disque externe, ou Assistant
-de migration si le nouvel ordinateur est un Mac), puis vérifier avec `pytest`. À défaut,
+de migration entre deux Mac), puis vérifier avec `pytest`. À défaut,
 copier au moins ce qui coûte cher à refaire :
 
 | Élément local | Taille | Si on ne le copie pas |
@@ -523,7 +524,7 @@ Sources pour retélécharger :
 | ISIC 2019 (CSV, images du routeur) | `scripts/download_isic.py` |
 | Imagenette (routeur) | `imagenette2-320` de fast.ai, dans `data/raw/modality/imagenette/` |
 | SLICE-3D Permissive | [ISIC Challenge Datasets](https://challenge.isic-archive.com/data/), trois fichiers `ISIC_2024_Permissive_Training_*` |
-| IDRiD (localisation) | Kaggle `aaryapatel98/indian-diabetic-retinopathy-image-dataset` via `kagglehub` ; sur le Mac actuel, dans `~/.cache/kagglehub` (hors du dossier du projet : à copier aussi, ou retélécharger) |
+| IDRiD (localisation) | Kaggle `aaryapatel98/indian-diabetic-retinopathy-image-dataset` via `kagglehub`, rangé dans `~/.cache/kagglehub` (hors du dossier du projet : à copier aussi, ou retélécharger) |
 | DDR (gradation, confirmation) | [Google Drive des auteurs](https://github.com/nkicsl/DDR-dataset), 10 morceaux réunis en `DDR-dataset.zip`, SHA-256 attendu `a50cf62cf68031e7ebde6312e17a3c65ce5f7aa2294f7f4c3484bf1ac54e9178` ; extraire `DDR-dataset/DR_grading/` dans `data/raw/ddr/`. Copie vérifiée : dataset Kaggle privé `marco865/ddr-grading-officiels` (empreinte d'inventaire `b05f6d17…`, contrôlée par le notebook). Images locales supprimées le 12 nov. après l'analyse ; les embeddings restent dans `embeddings/` |
 | IDRiD (gradation, confirmation) | [IEEE DataPort](https://ieee-dataport.org/open-access/indian-diabetic-retinopathy-image-dataset-idrid), partie « B. Disease Grading » ; extraire dans `data/raw/idrid_grading/` |
 | Messidor-2 (confirmation principale) | Images : formulaire [ADCIS](https://www.adcis.net/en/third-party/messidor2/), archive en 4 morceaux `IMAGES.zip.001`–`.004` (réunis par `cat`) et liste des examens `messidor-2.csv` ; notes : Kaggle `google-brain/messidor2-dr-grades` (`messidor_data.csv`) ; le tout dans `data/raw/messidor2/` |
