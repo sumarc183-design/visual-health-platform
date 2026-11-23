@@ -58,11 +58,13 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from scripts.dr_screening_sensitivity import rate_ci  # noqa: E402
-from scripts.pad_ufes20_skin import auroc_ci  # noqa: E402
 from scripts.quality_ddr_embeddings import EXPECTED_TENSOR_DIGEST  # noqa: E402
 from scripts.quality_learned_detector import TRANSFORM  # noqa: E402
 from src.data.deepdrid import load_split  # noqa: E402
+from src.eval.metrics import (
+    auroc_ci,  # noqa: E402
+    rate_ci,  # noqa: E402
+)
 from src.eval.predictions import check_gap  # noqa: E402
 from src.eval.provenance import run_info  # noqa: E402
 from src.models.embedding_cache import file_fingerprint, load_checked  # noqa: E402

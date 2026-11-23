@@ -65,14 +65,16 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from scripts.dr_screening_sensitivity import rate_ci  # noqa: E402
 from scripts.external_validation import quiet_scores  # noqa: E402
 from scripts.green_analysis import cached  # noqa: E402
-from scripts.pad_ufes20_skin import auroc_ci  # noqa: E402
 from scripts.robustness_checks import load  # noqa: E402
 from src.data.fundus_preprocess import PREPROCESS_VERSION, load_fundus_image  # noqa: E402
 from src.eval.decision import choose_threshold, decision_metrics  # noqa: E402
-from src.eval.metrics import paired_bootstrap_diff  # noqa: E402
+from src.eval.metrics import (
+    auroc_ci,  # noqa: E402
+    paired_bootstrap_diff,  # noqa: E402
+    rate_ci,  # noqa: E402
+)
 from src.eval.provenance import run_info  # noqa: E402
 from src.models.embedding_cache import EmbeddingCache, file_fingerprint  # noqa: E402
 from src.models.retfound_backbone import IMAGENET_MEAN, IMAGENET_STD, RETFoundBackbone  # noqa: E402

@@ -30,8 +30,8 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from scripts.dr_screening_sensitivity import rate_ci  # noqa: E402
 from src.data.deepdrid import load_split  # noqa: E402
+from src.eval.metrics import rate_ci  # noqa: E402
 from src.eval.provenance import run_info  # noqa: E402
 
 PRINCIPAL_THRESHOLD = 0.5

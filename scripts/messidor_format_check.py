@@ -43,9 +43,11 @@ from scripts.confirmation_external import (  # noqa: E402
 )
 from scripts.external_validation import quiet_scores  # noqa: E402
 from scripts.green_analysis import cached  # noqa: E402
-from scripts.pad_ufes20_skin import auroc_ci  # noqa: E402
 from scripts.robustness_checks import load  # noqa: E402
-from src.eval.metrics import stratification_gap  # noqa: E402
+from src.eval.metrics import (
+    auroc_ci,  # noqa: E402
+    stratification_gap,  # noqa: E402
+)
 from src.eval.provenance import run_info  # noqa: E402
 from src.models.embedding_cache import file_fingerprint  # noqa: E402
 from src.pipeline.served_head import load_served_head  # noqa: E402

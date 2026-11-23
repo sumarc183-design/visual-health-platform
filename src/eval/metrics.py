@@ -46,6 +46,27 @@ def _group_resamples(groups: list[str], n_boot: int, seed: int):
         yield np.concatenate([members[g] for g in rng.integers(0, len(labels), len(labels))])
 
 
+def auroc_ci(y: np.ndarray, p: np.ndarray, groups: list[str], seed: int = 0) -> dict:
+    """AUROC et IC 95 % par bootstrap des groupes (1 000 tirages ; tirages à une seule classe ignorés).
+
+    Déplacée de `scripts/pad_ufes20_skin.py` le 23 nov. 2026, sans changement de calcul."""
+    draws = [roc_auc_score(y[i], p[i]) for i in _group_resamples(groups, 1000, seed) if 0 < y[i].sum() < len(i)]
+    return {"auroc": float(roc_auc_score(y, p)), "ci": np.percentile(draws, [2.5, 97.5]).tolist()}
+
+
+def rate_ci(y: np.ndarray, decided: np.ndarray, groups: list[str], positive: bool, seed: int = 0) -> list[float]:
+    """IC bootstrap (groupes) de la sensibilité (positive=True) ou de la spécificité.
+
+    Déplacée de `scripts/dr_screening_sensitivity.py` le 23 nov. 2026, sans changement de calcul."""
+    keep = y == (1 if positive else 0)
+    draws = []
+    for idx in _group_resamples(groups, 1000, seed):
+        k = idx[keep[idx]]
+        if len(k):
+            draws.append(float((decided[k] == positive).mean()))
+    return np.percentile(draws, [2.5, 97.5]).tolist()
+
+
 def _per_class(y_true: np.ndarray, y_prob: np.ndarray, idx: np.ndarray, columns: list[int]) -> np.ndarray:
     return np.array([_auroc(y_true[idx, c], y_prob[idx, c]) for c in columns])
 

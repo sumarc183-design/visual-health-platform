@@ -47,9 +47,12 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from scripts.pad_ufes20_skin import auroc_ci  # noqa: E402
 from src.data.isic_dataset import CLASS_NAMES, ISIC2019Dataset, skin_tensor  # noqa: E402
-from src.eval.metrics import bootstrap_auroc_ci, paired_bootstrap_diff  # noqa: E402
+from src.eval.metrics import (  # noqa: E402
+    auroc_ci,  # noqa: E402
+    bootstrap_auroc_ci,
+    paired_bootstrap_diff,
+)
 from src.eval.provenance import run_info  # noqa: E402
 from src.models.embedding_cache import file_fingerprint  # noqa: E402
 from src.models.retfound_backbone import IMAGENET_MEAN, IMAGENET_STD  # noqa: E402

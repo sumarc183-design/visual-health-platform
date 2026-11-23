@@ -1,6 +1,6 @@
 import numpy as np
 
-from scripts.dr_screening_sensitivity import rate_ci
+from src.eval.metrics import rate_ci
 
 
 def test_rate_ci_brackets_sensitivity_and_specificity():

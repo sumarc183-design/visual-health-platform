@@ -55,13 +55,15 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts.dermatology_analysis import ImageList  # noqa: E402
-from scripts.dr_screening_sensitivity import rate_ci  # noqa: E402
 from scripts.modality_router_pathology_stress import HEADS, rates  # noqa: E402
 from scripts.modality_router_skin_photo_stress import to_fundus  # noqa: E402
-from scripts.pad_ufes20_skin import auroc_ci  # noqa: E402
 from scripts.train_modality_router_v2 import Item, embed  # noqa: E402
 from src.data.isic_dataset import CLASS_NAMES, SKIN_TRANSFORM  # noqa: E402
 from src.eval.decision import decision_metrics  # noqa: E402
+from src.eval.metrics import (
+    auroc_ci,  # noqa: E402
+    rate_ci,  # noqa: E402
+)
 from src.eval.provenance import run_info  # noqa: E402
 from src.models.embedding_cache import EmbeddingCache, file_fingerprint, load_embeddings  # noqa: E402
 from src.models.timm_backbones import DINOV2_IMAGE_SIZE, DINOv2Backbone  # noqa: E402

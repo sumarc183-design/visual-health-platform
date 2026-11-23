@@ -66,11 +66,14 @@ from scripts.dermatology_analysis import ImageList  # noqa: E402
 from scripts.isic2020_external import near_duplicates  # noqa: E402
 from scripts.modality_router_pathology_stress import HEADS, rates  # noqa: E402
 from scripts.modality_router_skin_photo_stress import to_fundus  # noqa: E402
-from scripts.pad_ufes20_skin import auroc_ci  # noqa: E402
 from scripts.robustness_checks import fit_head  # noqa: E402
 from scripts.train_modality_router_v2 import Item, embed  # noqa: E402
 from src.data.isic_dataset import CLASS_NAMES, SKIN_TRANSFORM  # noqa: E402
-from src.eval.metrics import bootstrap_auroc_ci, paired_bootstrap_diff  # noqa: E402
+from src.eval.metrics import (  # noqa: E402
+    auroc_ci,  # noqa: E402
+    bootstrap_auroc_ci,
+    paired_bootstrap_diff,
+)
 from src.eval.provenance import run_info  # noqa: E402
 from src.models.classifier_head import MultiLabelHead  # noqa: E402
 from src.models.embedding_cache import EmbeddingCache, file_fingerprint, load_embeddings  # noqa: E402

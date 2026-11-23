@@ -77,9 +77,7 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts.dermatology_analysis import ImageList  # noqa: E402
-from scripts.dr_screening_sensitivity import rate_ci  # noqa: E402
 from scripts.isic2020_external import near_duplicates  # noqa: E402
-from scripts.pad_ufes20_skin import auroc_ci  # noqa: E402
 from scripts.panderm_external import preflight  # noqa: E402
 from scripts.robustness_checks import fit_head  # noqa: E402
 from scripts.skin_decision_thresholds import TARGET  # noqa: E402
@@ -87,7 +85,12 @@ from scripts.skin_transfer_milk10k import isic2020_targets, milk_targets  # noqa
 from scripts.train_modality_router_v2 import Item, embed  # noqa: E402
 from src.data.isic_dataset import CLASS_NAMES, SKIN_TRANSFORM  # noqa: E402
 from src.eval.decision import choose_threshold, decision_metrics  # noqa: E402
-from src.eval.metrics import bootstrap_auroc_ci, paired_bootstrap_diff  # noqa: E402
+from src.eval.metrics import (  # noqa: E402
+    auroc_ci,  # noqa: E402
+    bootstrap_auroc_ci,
+    paired_bootstrap_diff,
+    rate_ci,  # noqa: E402
+)
 from src.eval.predictions import check_gap, require_finite  # noqa: E402
 from src.eval.provenance import run_info  # noqa: E402
 from src.models.classifier_head import head_sha256  # noqa: E402

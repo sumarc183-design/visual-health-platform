@@ -63,23 +63,12 @@ from scripts.green_analysis import cached, external_labels  # noqa: E402
 from scripts.robustness_checks import load  # noqa: E402
 from src.data.ddr_dataset import time_groups  # noqa: E402
 from src.eval.decision import choose_threshold, decision_metrics  # noqa: E402
-from src.eval.metrics import _group_resamples  # noqa: E402
+from src.eval.metrics import rate_ci  # noqa: E402
 from src.eval.provenance import run_info  # noqa: E402
 
 MODEL = "RETFound-Green"
 TARGET = 0.90
 CRITERION = 0.80
-
-
-def rate_ci(y: np.ndarray, decided: np.ndarray, groups: list[str], positive: bool, seed: int = 0) -> list[float]:
-    """IC bootstrap (groupes) de la sensibilité (positive=True) ou de la spécificité."""
-    keep = y == (1 if positive else 0)
-    draws = []
-    for idx in _group_resamples(groups, 1000, seed):
-        k = idx[keep[idx]]
-        if len(k):
-            draws.append(float((decided[k] == positive).mean()))
-    return np.percentile(draws, [2.5, 97.5]).tolist()
 
 
 def screening(y: np.ndarray, p: np.ndarray, threshold: float, groups: list[str], grade: np.ndarray) -> dict:
