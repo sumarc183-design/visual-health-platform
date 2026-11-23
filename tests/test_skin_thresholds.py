@@ -34,3 +34,21 @@ def test_predict_skin_preset_points_to_the_served_head():
     assert predict.SKIN["head"] == Path("heads/isic2019_panderm_head.pt")
     assert predict.SKIN["thresholds"] == Path("results/decision_isic2019_panderm.json")
     assert predict.SKIN["policy"] == "sensitivity"
+
+
+def test_finding_line_shows_threshold_and_decision():
+    from predict import finding_line
+
+    line = finding_line("DF", {"probability": 0.00505, "threshold": 0.000987, "decision": "positif"}, "x")
+    assert "0.005" in line and "seuil 0.000987" in line and line.endswith("positif")
+    bare = finding_line("MEL", {"probability": 0.2, "decision": None}, "probabilité seule (pas de seuil)")
+    assert "seuil" not in bare.split(":")[1].split("probabilité")[0] and bare.endswith(
+        "probabilité seule (pas de seuil)"
+    )
+
+
+def test_skin_output_explains_sensitivity_policy_and_scope():
+    import predict
+
+    assert "dermoscopie" in predict.SKIN_WARNING
+    assert "plusieurs classes" in predict.POLICY_NOTES[predict.SKIN["policy"]]

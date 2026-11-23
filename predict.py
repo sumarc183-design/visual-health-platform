@@ -30,9 +30,9 @@ compromis acceptable. Poids PanDerm sous CC BY-NC-ND 4.0 : non commercial. L'anc
 tête DINOv2-B (`heads/isic2019_dinov2b_head.pt`, `results/decision_isic2019_dinov2b.json`)
 reste utilisable avec `--head`.
 Contrôle qualité propre à la peau (flou au centre de l'image, seuil calibré sur ISIC
-2019 ; `--reject-unusable` refuse les images floues). Dermoscopie uniquement : sur des
-photos de smartphone, elle perd 0,21 d'AUROC (PAD-UFES-20, docs/DERMATOLOGIE.md) ; le
-routeur ne sait pas faire ce tri.
+2019 ; `--reject-unusable` refuse les images floues). Dermoscopie uniquement : PanDerm
+n'a pas été mesurée sur photos de smartphone ; l'ancienne tête DINOv2-B y perdait 0,21
+d'AUROC (PAD-UFES-20, docs/DERMATOLOGIE.md). Le routeur ne sait pas faire ce tri.
 
 Contrôle du type d'image (actif par défaut depuis le 12 novembre, décision du tuteur) :
 le routeur de modalité vérifie que l'image ressemble au type de la tête (fond d'œil ou
@@ -76,6 +76,7 @@ segmentation des lésions. Durée : voir docs/GUIDE.md.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import sys
@@ -106,6 +107,35 @@ SKIN = {
     "thresholds": Path("results/decision_isic2019_panderm.json"),
     "policy": "sensitivity",
 }
+SKIN_WARNING = (
+    "Aide en dermoscopie seulement : tête apprise sur des images de dermoscopie (ISIC 2019), "
+    "non validée sur des photos de téléphone ni cliniquement."
+)
+POLICY_NOTES = {
+    "sensitivity": (
+        "Seuils « sensibilité » : réglés bas pour ne pas manquer de cas. Positif = à examiner, "
+        "pas un diagnostic ; plusieurs classes peuvent être positives pour une même image."
+    ),
+}
+
+
+def finding_line(name: str, finding: dict, missing: str) -> str:
+    """Ligne affichée pour une classe : score, seuil appliqué (s'il existe) et décision."""
+    threshold = finding.get("threshold")
+    seuil = "" if threshold is None else f"  (seuil {threshold:.3g})"
+    return f"  {name:>6s} : {finding['probability']:.3f}{seuil}  {finding['decision'] or missing}"
+
+
+def map_name(image: Path, name: str) -> str:
+    """Nom de carte propre à chaque image (constat F2 de l'audit du 20 nov. 2026).
+
+    Le nom lisible est suivi de l'extension et d'une empreinte du chemin absolu : deux
+    images de même nom (dossiers ou extensions différents) ne s'écrasent plus. Relancer
+    sur la même image remplace ses propres cartes.
+    """
+    tag = hashlib.sha256(str(image.resolve()).encode("utf-8")).hexdigest()[:8]
+    ext = image.suffix.lstrip(".").lower() or "noext"
+    return f"{image.stem}_{ext}_{tag}_{name}.png"
 
 
 def explain(predictor: Predictor, prediction: Prediction, image: Path, out_dir: Path, limit: int) -> list[dict]:
@@ -119,7 +149,7 @@ def explain(predictor: Predictor, prediction: Prediction, image: Path, out_dir: 
     items = []
     for name, why in chosen:
         result = predictor.explain(image, name)
-        path = out_dir / f"{image.stem}_{name}.png"
+        path = out_dir / map_name(image, name)
         Image.fromarray(overlay(result["image"], result["heat"])).save(path)
         share = result.get("outside_retina_share")
         items.append(
@@ -218,6 +248,8 @@ def main() -> None:
     for image in args.images:
         prediction = predictor.predict(image, reject_unusable=args.reject_unusable)
         prediction.warnings.extend(extra)
+        if args.skin:
+            prediction.warnings.append(SKIN_WARNING)
         if check is not None:
             seen = check(image, declared=predictor.modality)
             prediction.modality = seen.to_dict()
@@ -237,14 +269,13 @@ def main() -> None:
             share = item["outside_retina_share"]
             outside = "" if share is None else f", {share:.0%} de l'effet hors de la rétine"
             print(f"  Carte {item['class']} ({item['why']}{outside}) : {item['file']}")
+        if args.thresholds is not None and args.policy in POLICY_NOTES:
+            print(f"  {POLICY_NOTES[args.policy]}")
+        missing = (
+            "probabilité seule (pas de seuil)" if args.thresholds is None else "pas de décision (preuve insuffisante)"
+        )
         for name, finding in sorted(prediction.findings.items(), key=lambda kv: -kv[1]["probability"]):
-            missing = (
-                "probabilité seule (pas de seuil)"
-                if args.thresholds is None
-                else "pas de décision (preuve insuffisante)"
-            )
-            decision = finding["decision"] or missing
-            print(f"  {name:>6s} : {finding['probability']:.3f}  {decision}")
+            print(finding_line(name, finding, missing))
     print(f"\n{DISCLAIMER}")
     if args.out is not None:
         args.out.parent.mkdir(parents=True, exist_ok=True)

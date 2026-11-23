@@ -22,6 +22,8 @@ trancher. Une licence peut changer : vérifier à nouveau avant tout usage comme
 |---|---|---|---|
 | RETFound | CC BY-NC 4.0 | Exclu sans licence des auteurs | [dépôt](https://github.com/rmaphoh/RETFound_MAE), [THIRD_PARTY_NOTICES](../THIRD_PARTY_NOTICES.md) |
 | RETFound-Green | Licence propre (CNCRL) | Exclu, y compris pour un projet où une entreprise apporte moyens ou personnel, sauf accord écrit préalable | [LICENSE](https://github.com/justinengelmann/RETFound_Green/blob/main/LICENSE) |
+| DINOv2 (ViT-B/14, ViT-L/14) | Apache 2.0 | Possible avec attribution (le modèle seul ; les têtes publiées restent non commerciales, voir plus bas) | [dépôt](https://github.com/facebookresearch/dinov2), [THIRD_PARTY_NOTICES](../THIRD_PARTY_NOTICES.md) |
+| PanDerm-Large (tête peau servie par `--skin`) | CC BY-NC-ND 4.0, « non-commercial academic research purposes » | Exclu ; pas de redistribution de poids modifiés | [dépôt](https://github.com/SiyuanYan1/PanDerm), [THIRD_PARTY_NOTICES](../THIRD_PARTY_NOTICES.md) |
 
 ## Jeux de données du fond d'œil
 
@@ -91,6 +93,8 @@ chaque jeu d'origine garde ses propres conditions, non relues une à une.
 | 2020 (SIIM-ISIC) | 33 126 entraînement | Mélanome contre bénin | CC BY-NC | Oui |
 | 2024 SLICE-3D | 401 059 entraînement | Cancer cutané confirmé, binaire | CC BY-NC | Oui |
 | **2024 SLICE-3D Permissive** | 217 477 entraînement | Idem | **CC BY** | Oui |
+| MILK10k (confirmation PanDerm) | 10 480 images | Diagnostics de lésions (dermoscopie et photo clinique) | Non relue : à lire sur la page du challenge avant toute diffusion | À vérifier |
+| DERM12345 (validation externe de la tête servie) | 12 345 images, 1 627 patients | 8 diagnostics utilisés | CC BY (archive ISIC, collection 399, d'après le GUIDE) | Oui |
 
 Source : [ISIC Challenge Datasets](https://challenge.isic-archive.com/data/) et
 [conditions d'utilisation de l'archive](https://www.isic-archive.com/terms-conditions).
@@ -107,6 +111,21 @@ Les têtes `heads/*.pt` (couches linéaires et routeur, 0,5 Mo) sont suivies par
 depuis le 11 novembre, à la demande de Marc, pour qu'un clone soit utilisable. Elles
 sont entraînées sur RFMiD et ODIR (licence d'ODIR non vérifiée) au-dessus de RETFound,
 RETFound-Green et DINOv2 : usage non commercial seulement, comme les modèles de base.
+
+Depuis le 20 novembre, `heads/isic2019_panderm_head.pt` (tête peau servie) est apprise sur
+ISIC 2019 au-dessus de PanDerm-Large. Ce n'est pas une modification des poids PanDerm, qui
+ne sont ni copiés ni redistribués ; mais elle n'a de sens qu'avec eux, sous CC BY-NC-ND.
+Lecture retenue, **à faire confirmer par le tuteur** (ce n'est pas un avis juridique) : la
+tête est publiée pour la recherche non commerciale seulement, avec attribution à PanDerm
+et à ISIC, comme les autres têtes.
+
+## Fichiers dérivés de DDR (20 novembre 2026)
+
+`results/quality_ddr_review_sample.csv` (105 noms d'images DDR et une catégorie déduite
+des étiquettes DDR et des scores du détecteur de qualité) est dérivé de DDR et relève donc
+de sa licence, **CC BY-NC-SA 4.0** (attribution à Li et al., partage à l'identique), et non
+de la licence du dépôt. Les résultats agrégés (`results/quality_ddr_*.json`) ne contiennent
+aucune donnée par image. Les scores et étiquettes DDR par image restent en local.
 
 ## Cohorte de confirmation : candidates (11 novembre 2026)
 

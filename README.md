@@ -6,31 +6,47 @@
 [![Licence : CC BY-NC 4.0](https://img.shields.io/badge/licence-CC%20BY--NC%204.0-lightgrey)](LICENSE)
 [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sumarc183-design/visual-health-platform/blob/main/notebooks/colab_baseline_retfound.ipynb)
 
-Pipeline de recherche pour analyser les photos de fond d'œil avec
-[RETFound](https://github.com/rmaphoh/RETFound_MAE) et
-[RETFound-Green](https://github.com/justinengelmann/RETFound_Green) : contrôle
-qualité, classification multi-pathologies et analyse des zones utilisées par
-les modèles. Les têtes sont entraînées sur RFMiD et ODIR, puis évaluées en
-transfert sur APTOS et EyePACS.
+Pipeline de recherche sur deux types d'images médicales : les **photos de fond d'œil**
+([RETFound](https://github.com/rmaphoh/RETFound_MAE),
+[RETFound-Green](https://github.com/justinengelmann/RETFound_Green)) et les **images de
+dermoscopie** ([PanDerm](https://github.com/SiyuanYan1/PanDerm)). Les modèles de fondation
+restent figés, avec des têtes linéaires par-dessus. Le pipeline comprend un contrôle
+qualité, des seuils par maladie et des cartes des zones utilisées par le modèle. Chaque
+confirmation suit un plan fixé avant calcul, avec des intervalles de confiance par patient.
+**Pas un dispositif médical, sans validation clinique ; usage non commercial**
+([CC BY-NC 4.0](LICENSE)).
 
-> *In English:* a research pipeline for retinal fundus photographs, built on the
-> RETFound and RETFound-Green foundation models: quality control, multi-label
-> disease classification, external validation on APTOS and EyePACS, and lesion
-> localisation measured against expert masks (IDRiD). Not a medical device; the
-> documentation is in French.
+> *In English:* a research pipeline for retinal fundus photographs (RETFound,
+> RETFound-Green) and dermoscopy images (PanDerm), built on frozen foundation models with
+> linear heads: quality control, per-disease thresholds, diabetic retinopathy screening,
+> occlusion maps, and external confirmations on datasets unseen by the models, with
+> analysis plans fixed before computation. Not a medical device; non-commercial use only;
+> the documentation is in French.
 
 ## En bref
 
-- **Baseline multi-pathologies** : AUROC macro de **0,846 sur RFMiD** et
-  **0,848 sur ODIR**, avec une tête linéaire sur RETFound figé.
-- **Fine-tuning partiel** : AUROC macro de **0,873 sur le test RFMiD**, contre
-  0,846 pour la tête figée ; le gain ne se retrouve pas sur EyePACS.
-- **Transfert de rétinopathie diabétique** : Green atteint une AUROC de
-  **0,726 sur EyePACS**, contre 0,661 pour RETFound, avec les têtes RFMiD
-  comparées dans l'expérience.
-- **Confirmation sur DDR** (12 nov., plan fixé avant calcul ; **DDR fait partie du
-  pré-entraînement de Green**, voir la correction du 13 nov. plus bas) : Green **0,794** contre 0,654 pour RETFound, **+0,139 [+0,130 ; +0,149]** ;
-  critère pré-enregistré **confirmé** ; encore +0,104 à résolution égale (exploratoire).
+État au 20 novembre 2026.
+
+- **Dépistage de la rétinopathie diabétique** (`--dr-screening`, Green). Sur trois bases
+  jamais vues par les modèles, il repère 83 % (Messidor-2), 96 % (IDRiD) et 95 % (DeepDRiD)
+  des rétinopathies. En contrepartie, environ **une image sans rétinopathie sur deux
+  déclenche une fausse alerte** (spécificité par image 0,41 à 0,48).
+- **Green ou RETFound** : Green est meilleur sur deux bases indépendantes sur trois
+  (Messidor-2 **+0,080 [+0,048 ; +0,111]**, DeepDRiD **+0,035 [+0,017 ; +0,056]** d'AUROC)
+  et sans gain démontré sur IDRiD (intervalle incluant zéro, ce qui ne prouve pas une
+  égalité). DDR n'est pas retenu comme preuve, car il fait partie du pré-entraînement de
+  Green.
+- **Peau, aide en dermoscopie** (`--skin`, PanDerm). AUROC du mélanome :
+  - **0,947 [0,930 ; 0,962]** sur DERM12345 (Turquie, base externe) ;
+  - 0,811 sur ISIC 2020, sous le critère fixé (≥ 0,80 pour la borne basse).
+
+  La tête ne se transpose pas aux photos de téléphone.
+- **Multi-pathologies** : AUROC macro de **0,846 sur RFMiD** (28 maladies) et **0,848 sur
+  ODIR**, avec une tête linéaire sur RETFound figé.
+- **Qualité d'image** : un détecteur appris (DINOv2-B) est validé sur DDR pour les images
+  non gradables (AUROC **0,803 [0,787 ; 0,820]**). Une alerte sur quatre seulement est une
+  vraie image inexploitable. Il n'est pas branché dans `predict.py` : la décision revient au
+  tuteur ([détails](docs/QUALITE_EXPOSITION.md)).
 
 [![Occlusion de RETFound et de RETFound-Green comparée aux masques d'experts, sur quatre images tirées au hasard](results/localization_examples.png)](#localisation-des-lésions)
 
@@ -68,7 +84,7 @@ python predict.py mon_fond_d_oeil.jpg --dr-screening
 
 Sur des bases vues par aucun des modèles : 83 % des rétinopathies repérées sur Messidor-2,
 96 % sur IDRiD, 95 % sur DeepDRiD, au prix d'environ une fausse alerte pour deux
-personnes saines (spécificité 0,41 à 0,48).
+images sans rétinopathie (spécificité par image 0,41 à 0,48).
 
 Green est le modèle par défaut depuis le 12 novembre (décision du tuteur), confirmé sur
 deux bases indépendantes sur trois (Messidor-2, DeepDRiD) ; RETFound reste disponible
@@ -102,8 +118,9 @@ flowchart LR
 ```
 
 `predict.py` choisit le backbone et le prétraitement enregistrés dans la tête.
-Le contrôle qualité peut signaler ou refuser une image ; l'occlusion et la
-localisation sont exécutées par des scripts distincts. Le fine-tuning est
+Le contrôle qualité peut signaler ou refuser une image. `--explain` enregistre la carte
+d'occlusion des maladies positives ; la mesure de localisation sur IDRiD reste un script
+séparé. La peau suit le même parcours avec PanDerm (`--skin`). Le fine-tuning est
 un parcours expérimental séparé. Grad-CAM reste disponible pour comparaison.
 
 ## Résultats
@@ -273,7 +290,7 @@ pré-entraînements, jamais utilisée pour la rétinopathie dans le projet) :
 | Dépistage `--dr-screening` : sensibilité | | **0,946 [0,928 ; 0,961]** | spécificité 0,47 [0,43 ; 0,52], VPP 0,68 ; à adresser 0,981 |
 
 Les deux critères sont atteints : **Green est confirmé sur deux bases indépendantes sur
-trois** (Messidor-2, DeepDRiD ; pas d'écart sur IDRiD). Secondaire, sans critère : sur les
+trois** (Messidor-2, DeepDRiD ; pas de gain démontré sur IDRiD). Secondaire, sans critère : sur les
 938 images jugées de qualité suffisante (327 patients), l'écart se réduit à +0,014
 [−0,008 ; +0,039] ; l'avance de Green tient donc surtout aux images de mauvaise qualité
 (53 % de la base). Le dépistage garde sa sensibilité (0,950) avec la même spécificité
@@ -320,7 +337,7 @@ choisi sur les 20 % restants d'EyePACS pour 90 % de sensibilité, mesure unique 
 
 **Critère atteint** (borne basse ≥ 0,80, aussi avec les groupes horaires). Sensibilité
 « à adresser » (stade ≥ 2) 0,89 ; stade 1 : 0,64. AUROC +0,039 [+0,033 ; +0,045] par
-rapport à la tête RFMiD. Le prix : environ une fausse alerte sur deux personnes saines,
+rapport à la tête RFMiD. Le prix : environ une fausse alerte sur deux images sans rétinopathie,
 acceptable en dépistage large (choix du tuteur), à réduire ensuite. Le seuil choisi sur
 EyePACS se transpose à DDR (0,90 visé, 0,87 obtenu), contrairement à celui de RFMiD.
 Réserve : la licence d'EyePACS limite son usage à la compétition (gardé en complément par
@@ -808,7 +825,7 @@ leurs étiquettes ; choix sur la validation, mesure sur le test
 | ISIC 2020 | Validation externe de la tête peau : AUROC mélanome 0,788 [0,765 ; 0,808] (DINOv2-B), 0,811 [0,788 ; 0,829] (PanDerm), critère (≥ 0,80) non atteint |
 | MILK10k | Confirmation externe : PanDerm − tête DINOv2-B, mélanome +0,044 [+0,029 ; +0,058] |
 | DERM12345 | Validation externe de la tête servie P : AUROC mélanome 0,947 [0,930 ; 0,962], critère J90 atteint |
-| PAD-UFES-20 | Photos de smartphone : la tête peau ne s'y transpose pas (AUROC macro −0,21) |
+| PAD-UFES-20 | Photos de smartphone : l'ancienne tête DINOv2-B ne s'y transpose pas (AUROC macro −0,21) ; PanDerm non mesurée sur cette base |
 | AI-Hub | Dépistage TSA depuis la rétine (à venir, accès à négocier) |
 
 Arbitrage des cas d'usage : [docs/USE_CASES.md](docs/USE_CASES.md).
