@@ -28,7 +28,7 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from src.eval.decision import per_class_report  # noqa: E402
+from src.eval.decision import check_target_sensitivity, per_class_report  # noqa: E402
 from src.eval.predictions import validate_predictions  # noqa: E402
 from src.eval.provenance import run_info  # noqa: E402
 from src.models.classifier_head import head_contract, head_probe, head_sha256  # noqa: E402
@@ -78,12 +78,20 @@ def link_head(report: dict, head_path: Path, cache_dir: Path, dataset: str, spli
     print(f"Tête vérifiée : redonne les prédictions (écart max {max(gaps.values()):.1e})")
 
 
+def target_sensitivity(text: str) -> float:
+    """Argument CLI : cible finie dans ]0, 1], sinon erreur explicite (constat F10)."""
+    try:
+        return check_target_sensitivity(float(text))
+    except ValueError as error:
+        raise argparse.ArgumentTypeError(str(error)) from None
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--dataset", choices=["rfmid", "odir"], required=True)
     parser.add_argument("--results", type=Path, default=Path("results"))
     parser.add_argument("--variant", default="crop-mask", help="pred_<dataset>_<variante>_val.npz (ex. green)")
-    parser.add_argument("--target-sensitivity", type=float, default=0.9)
+    parser.add_argument("--target-sensitivity", type=target_sensitivity, default=0.9)
     parser.add_argument(
         "--head",
         type=Path,

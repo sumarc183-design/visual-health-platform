@@ -16,6 +16,8 @@ Politiques de seuil :
 
 from __future__ import annotations
 
+import math
+
 import numpy as np
 from scipy.optimize import minimize_scalar
 from sklearn.metrics import average_precision_score
@@ -23,8 +25,22 @@ from sklearn.metrics import average_precision_score
 MIN_POSITIVES_FOR_THRESHOLD = 10  # en dessous, un seuil choisi sur la validation n'est pas fiable
 
 
+def check_target_sensitivity(target: float) -> float:
+    """Cible de sensibilité finie dans ]0, 1], sinon erreur (constat F10)."""
+    if not (isinstance(target, (int, float, np.floating)) and math.isfinite(target) and 0.0 < target <= 1.0):
+        raise ValueError(f"cible de sensibilité {target!r} invalide : attendu un nombre fini dans ]0, 1]")
+    return float(target)
+
+
 def choose_threshold(y: np.ndarray, p: np.ndarray, policy: str = "f1", target: float = 0.9) -> float:
-    """Seuil de décision (score >= seuil -> positif) choisi sur (y, p)."""
+    """Seuil de décision (score >= seuil -> positif) choisi sur (y, p).
+
+    Politique et cible vérifiées avant tout calcul (constat F10 de l'audit du 20 nov.
+    2026) : avec « sensitivity », la cible doit être finie et dans ]0, 1]."""
+    if policy not in ("f1", "sensitivity"):
+        raise ValueError(f"politique inconnue : {policy!r}")
+    if policy == "sensitivity":
+        check_target_sensitivity(target)
     if y.sum() == 0:
         return float("nan")
     candidates = np.unique(p)[::-1]  # du plus strict au plus permissif
@@ -81,30 +97,44 @@ def brier_score(y: np.ndarray, p: np.ndarray) -> float:
     return float(np.mean((p - y) ** 2))
 
 
+def _equal_count_bins(p: np.ndarray, n_bins: int) -> list[np.ndarray]:
+    """Classes d'égal effectif sur les scores triés, sans jamais séparer des scores
+    identiques (constat F8 de l'audit du 20 nov. 2026) : chaque valeur va entière dans la
+    classe de sa première position triée. Le résultat ne dépend donc pas de l'ordre des
+    observations ; sans ex aequo, ce sont exactement les classes d'avant."""
+    p = np.asarray(p)
+    order = np.argsort(p, kind="stable")
+    position_bin = np.empty(len(p), dtype=int)
+    for b, chunk in enumerate(np.array_split(np.arange(len(p)), n_bins)):
+        position_bin[chunk] = b
+    sorted_p = p[order]
+    bins = np.empty(len(p), dtype=int)
+    bins[order] = position_bin[np.searchsorted(sorted_p, sorted_p, side="left")]
+    return [np.flatnonzero(bins == b) for b in np.unique(bins)]
+
+
 def expected_calibration_error(y: np.ndarray, p: np.ndarray, n_bins: int = 10) -> float:
     """ECE à classes d'égal effectif : écart moyen |fréquence observée −
     probabilité moyenne| pondéré par la taille des classes. Des classes
     d'égal effectif évitent des cases vides quand les probabilités sont
     toutes proches de 0 (maladies rares)."""
-    order = np.argsort(p)
     error = 0.0
-    for chunk in np.array_split(order, n_bins):
-        if len(chunk):
-            error += len(chunk) * abs(y[chunk].mean() - p[chunk].mean())
+    for chunk in _equal_count_bins(p, n_bins):
+        error += len(chunk) * abs(y[chunk].mean() - p[chunk].mean())
     return float(error / len(p))
 
 
 def reliability_curve(y: np.ndarray, p: np.ndarray, n_bins: int = 10) -> list[dict]:
-    order = np.argsort(p)
     return [
         {"mean_probability": float(p[c].mean()), "observed_rate": float(y[c].mean()), "n": int(len(c))}
-        for c in np.array_split(order, n_bins)
-        if len(c)
+        for c in _equal_count_bins(p, n_bins)
     ]
 
 
 def _logit(p: np.ndarray) -> np.ndarray:
-    p = np.clip(p, 1e-12, 1 - 1e-12)  # écrêtage minimal : préserve l'ordre des scores extrêmes
+    # float64 avant l'écrêtage (constat F9) : en float32, 1 - 1e-12 vaut 1 et le logit
+    # d'un score saturé resterait infini. Politique : 0 et 1 sont ramenés à 1e-12 près.
+    p = np.clip(np.asarray(p, dtype=np.float64), 1e-12, 1 - 1e-12)
     return np.log(p / (1 - p))
 
 

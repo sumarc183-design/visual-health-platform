@@ -6,6 +6,36 @@ selon [SemVer](https://semver.org/lang/fr/).
 ## [Non publié]
 
 ### Corrigé
+- Audit indépendant du 20 nov., constat F7 : README et aide de `predict.py` ne parlent plus
+  d'« égalité » sur IDRiD (« pas de gain démontré ») ni de « personnes saines » (taux par
+  image) ; la perte de 0,21 d'AUROC sur PAD-UFES-20 est attribuée à l'ancienne tête
+  DINOv2-B, PanDerm n'ayant pas été mesurée sur cette base.
+- Constat F1 : `panderm_snapshot.py` s'arrête avant toute écriture si une reproduction sort
+  de la tolérance ; sinon archives et manifeste sont écrits à part puis remplacés ensemble,
+  avec retour à la version précédente en cas d'erreur.
+- Constat F2 : `predict.py --explain` nomme chaque planche avec l'image, son extension et une
+  empreinte de son chemin ; deux images de même nom ne s'écrasent plus.
+- Constat F3 : le contrat tête/seuils inclut la modalité et la transformation peau ; avant
+  toute prédiction et avant les seuils, `Predictor` et `load_served_head` refusent une tête
+  dont la modalité, le prétraitement ou la transformation ne correspondent pas au code. Les
+  fichiers de seuils antérieurs (sans ces champs) restent acceptés après ce contrôle ;
+  l'ancienne tête DINOv2-B, sans transformation enregistrée, donne un avertissement.
+- Constat F5 : les analyses qualité chargent leurs caches avec `load_checked` (clés uniques,
+  valeurs finies, provenance attendue par backbone), sans réécriture.
+- Constat F6 : la planche d'occlusion colore au plus 5 % des pixels, même avec des ex aequo
+  (départage stable) ; rien quand aucun effet n'est positif.
+- Constats F8 à F10 : l'ECE et la courbe de fiabilité ne séparent plus les scores identiques
+  (invariance à l'ordre ; écart ≤ 1,3×10⁻⁸ sur les archives, aucune mesure à recalculer) ;
+  le recalibrage par température travaille en float64 (scores saturés finis) ; une cible de
+  sensibilité hors de ]0, 1], NaN ou infinie est refusée (fonction et CLI).
+- Audit du 20 nov. (soir), constat J : `predict.py` affiche le seuil appliqué à côté de chaque
+  décision et, avec une politique « sensibilité », explique que « positif » veut dire « à
+  examiner » et que plusieurs classes peuvent l'être. `--skin` ajoute aux avertissements
+  (terminal et JSON) « aide en dermoscopie seulement ». Seuils et décisions inchangés.
+- Audit du 20 nov. (soir), constats I, L, M : haut du README réécrit (rétine et peau, résultats
+  actuels avec leurs réserves, résumé anglais) ; `DROITS_DONNEES.md` complété (DINOv2,
+  PanDerm, MILK10k, DERM12345, tête PanDerm publiée, fichier dérivé de DDR sous
+  CC BY-NC-SA 4.0).
 - Audit du 19 nov., constat D : le chargeur commun (`load_embeddings`) exige pour les
   modèles peau (DINOv2-B/L, PanDerm) la transformation `SKIN_TRANSFORM`, sans adoption
   implicite, et ne demande plus la version du prétraitement du fond d'œil. Les caches
@@ -53,6 +83,20 @@ selon [SemVer](https://semver.org/lang/fr/).
   validation (Green +0,040 [−0,020 ; +0,096], RETFound +0,021 [−0,031 ; +0,077] d'AUROC) ;
   seconde lecture de l'évaluation favorable à Green (+0,101). Proposition inchangée
   (DINOv2-B, seuil 0,989). `results/quality_backbone_comparison.json`.
+- `scripts/quality_ddr_embeddings.py` et `scripts/quality_ddr_validation.py` (plan `6eb7245`
+  avant calcul) : validation du détecteur de qualité DeepDRiD sur DDR, base indépendante
+  (1 151 images non gradables sur 13 673, embeddings calculés sur Kaggle). AUROC 0,803
+  [0,787 ; 0,820], 17 % de fausses alertes au seuil 0,989, 67 % des non gradables signalées :
+  les deux critères sont atteints. Limite : 44 % de fausses alertes au stade 4.
+  `results/quality_ddr_validation.json`.
+- `scripts/quality_ddr_second_reading.py` (seconde lecture, après les critères) : sensibilité,
+  spécificité, VPP (0,26 à 0,989), VPN (0,96), F1, AUPRC, Brier et calibration avec IC ;
+  fausses alertes par stade avec IC ; seuil réglé par site ; robustesse des groupes ; sur
+  DeepDRiD, le dépistage n'est pas moins bon sur les images signalées.
+  `results/quality_ddr_second_reading.json`. Préparés pour Kaggle : contrôle actuel sur DDR
+  et relecture de 105 images (`scripts/quality_ddr_review_sample.py`,
+  `scripts/quality_ddr_kaggle_extras.py`, `scripts/quality_ddr_review.py`,
+  `notebooks/kaggle_quality_ddr_extras.ipynb`).
 - Localisation dans `predict.py` (J60) : `--explain DOSSIER` enregistre, pour chaque maladie
   positive (3 au plus, `--explain-max`), une planche PNG (image | 5 % de pixels au plus fort
   score d'occlusion en cyan) et ajoute au JSON le logit, la taille du carré et la part de
