@@ -345,6 +345,13 @@ python predict.py image1.jpg image2.png --head heads/odir_crop-mask_head.pt \
     --thresholds results/decision_odir.json --policy f1 --out predictions.json
 ```
 
+`--out` écrit `{"schema", "provenance", "predictions"}` (schéma
+`visual-health/predictions-v2`, 23 nov.) : la provenance donne la tête, le checkpoint et le
+fichier de seuils avec leurs empreintes, la politique, la préparation des images, le routeur
+et le commit ; chaque prédiction porte l'empreinte du contenu de son image (`image_sha256`).
+Deux runs sur des chaînes différentes, ou une image remplacée au même chemin, se
+distinguent ainsi sur l'export seul.
+
 **Choisir le modèle** : la tête indique le sien. RETFound est l'exemple
 ci-dessus ; pour RETFound-Green (tête RFMiD uniquement) :
 
@@ -547,8 +554,9 @@ python scripts/verify_cache_sources.py --only <bases utilisées> --out results/c
 python scripts/panderm_snapshot.py --check ...   # études PanDerm : mêmes arguments que l'instantané
 ```
 
-Le premier échoue (code 1) si une image a changé, si une clé n'a pas pu être contrôlée ou
-si un dossier manque ; le second, si une annotation, une liste de patients ou un embedding
+Le premier échoue (code 1) si une image a changé, si une clé n'a pas pu être contrôlée,
+si un dossier manque ou si aucun cache n'a été contrôlé (dossier vide, filtre sans
+correspondance) ; il affiche le nombre de caches contrôlés et non couverts ; le second, si une annotation, une liste de patients ou un embedding
 des études PanDerm a changé. Garder le bilan avec les résultats de l'analyse. Non couverts
 (images absentes de ce PC ou fabriquées à la volée) : APTOS, EyePACS, DDR, routeur, qualité.
 

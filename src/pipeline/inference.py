@@ -70,10 +70,12 @@ class Prediction:
     rejected: bool = False
     modality: dict | None = None  # avis du routeur (predict.py --modality-check)
     explanations: list[dict] | None = None  # cartes d'occlusion (predict.py --explain)
+    image_sha256: str | None = None  # empreinte du contenu (predict.py), pas seulement le chemin
 
     def to_dict(self) -> dict:
         out = {
             "image": self.image,
+            "image_sha256": self.image_sha256,
             "rejected": self.rejected,
             "quality": self.quality,
             "findings": self.findings,
@@ -217,9 +219,10 @@ class Predictor:
                 f"v{PREPROCESS_VERSION} : les images ne seraient pas préparées de la même façon."
             )
         expected_checkpoint = head_ckpt.get("checkpoint_sha256")
+        checkpoint_sha256 = file_fingerprint(checkpoint_path)
         if expected_checkpoint is None:
             self.warnings.append("Tête sauvegardée sans empreinte du checkpoint : compatibilité non vérifiée.")
-        elif expected_checkpoint != file_fingerprint(checkpoint_path):
+        elif expected_checkpoint != checkpoint_sha256:
             raise ValueError(
                 f"Le checkpoint ({self.backbone_name}) n'est pas celui avec lequel la tête a été entraînée."
             )
@@ -255,6 +258,23 @@ class Predictor:
         check_finite_state_dict(head_ckpt["state_dict"], str(head_path))
         self.head.load_state_dict(head_ckpt["state_dict"])
         self.head.to(device).eval()
+        # Constat N3 (audit du 23 nov.) : de quoi attribuer un export à la chaîne qui l'a produit.
+        self.provenance = {
+            "head": str(head_path),
+            "head_sha256": file_fingerprint(head_path),
+            "backbone": self.backbone_name,
+            "checkpoint": str(checkpoint_path),
+            "checkpoint_sha256": checkpoint_sha256,
+            "thresholds": None if thresholds_path is None else str(thresholds_path),
+            "thresholds_sha256": None if thresholds_path is None else file_fingerprint(thresholds_path),
+            "policy": policy if thresholds_path is not None else None,
+            "modality": self.modality,
+            "preprocess": self.preprocess,
+            "preprocess_version": PREPROCESS_VERSION,
+            "transform": head_ckpt.get("transform"),
+            "image_size": self.image_size,
+            "blur_threshold": self.blur_threshold,
+        }
 
     def image_tensor(self, image_path: str | Path) -> torch.Tensor:
         """Image préparée comme pour la tête, (3, H, W) dans [0, 1], avant normalisation."""

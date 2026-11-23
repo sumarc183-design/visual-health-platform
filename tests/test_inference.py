@@ -223,9 +223,21 @@ def test_cli_rejects_unusable_images_on_request(setup, monkeypatch, capsys):
         ],
     )
     predict.main()
-    results = json.loads(out.read_text(encoding="utf-8"))
+    export = json.loads(out.read_text(encoding="utf-8"))
+    results = export["predictions"]
     assert "findings" in results[0] and results[1]["rejected"]
     assert "résolution" in " ".join(results[1]["quality"]["reasons"])
+    # Constat N3 (audit du 23 nov.) : l'export seul identifie la chaîne et le contenu des images.
+    from src.models.embedding_cache import file_fingerprint
+
+    assert export["schema"] == predict.OUTPUT_SCHEMA
+    prov = export["provenance"]
+    assert prov["head_sha256"] == file_fingerprint(setup["head_path"])
+    assert prov["checkpoint_sha256"] == file_fingerprint(setup["checkpoint"])
+    assert prov["thresholds_sha256"] == file_fingerprint(setup["thresholds"]) and prov["policy"] == "f1"
+    assert prov["reject_unusable"] and "git_commit" in prov["run"]
+    assert results[0]["image_sha256"] == file_fingerprint(setup["image"])
+    assert results[0]["image_sha256"] != results[1]["image_sha256"]
 
 
 @pytest.fixture
@@ -304,7 +316,7 @@ def test_cli_explain_writes_one_map_per_positive_finding(setup, green_head, monk
     argv += ["--no-modality-check", "--device", "cpu", "--out", str(out), "--explain", str(maps), "--explain-max", "1"]
     monkeypatch.setattr(sys, "argv", argv)
     predict.main()
-    explanations = json.loads(out.read_text(encoding="utf-8"))[0]["explanations"]
+    explanations = json.loads(out.read_text(encoding="utf-8"))["predictions"][0]["explanations"]
     assert len(explanations) == 1 and explanations[0]["why"] == "positif"
     image = Image.open(explanations[0]["file"])
     assert image.size == (2 * GREEN_SIZE + 4, GREEN_SIZE)  # image | zones fortes

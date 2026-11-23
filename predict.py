@@ -87,8 +87,14 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from src.eval.provenance import run_info  # noqa: E402
 from src.explainability.occlusion import overlay  # noqa: E402
+from src.models.embedding_cache import file_fingerprint  # noqa: E402
 from src.pipeline.inference import DISCLAIMER, THRESHOLD_POLICIES, Prediction, Predictor  # noqa: E402
+
+# Format de --out (constat N3, audit du 23 nov.) : {"schema", "provenance" du run (tête, checkpoint,
+# seuils et leurs empreintes, préparation, commit), "predictions" : une entrée par image}.
+OUTPUT_SCHEMA = "visual-health/predictions-v2"
 
 # Réglage « dépistage » de la rétinopathie diabétique (scripts/dr_screening_sensitivity.py,
 # critère atteint le 12 novembre 2026 sur DDR, base du pré-entraînement de Green ; reconfirmé
@@ -237,16 +243,26 @@ def main() -> None:
         allow_unverified_thresholds=args.allow_unverified_thresholds,
     )
     check, extra = None, []
+    provenance = {
+        **predictor.provenance,
+        "router_head": None,
+        "router_head_sha256": None,
+        "reject_unusable": args.reject_unusable,
+        "run": run_info(),
+    }
     if args.modality_check:
         from src.pipeline.modality_check import ModalityCheck
 
         if args.router_checkpoint.exists() and args.router_head.exists():
             check = ModalityCheck(args.router_head, args.router_checkpoint)
+            provenance["router_head"] = str(args.router_head)
+            provenance["router_head_sha256"] = file_fingerprint(args.router_head)
         else:
             extra.append(f"Type d'image non vérifié : poids du routeur absents ({args.router_checkpoint}).")
     results = []
     for image in args.images:
         prediction = predictor.predict(image, reject_unusable=args.reject_unusable)
+        prediction.image_sha256 = file_fingerprint(image)
         prediction.warnings.extend(extra)
         if args.skin:
             prediction.warnings.append(SKIN_WARNING)
@@ -279,7 +295,8 @@ def main() -> None:
     print(f"\n{DISCLAIMER}")
     if args.out is not None:
         args.out.parent.mkdir(parents=True, exist_ok=True)
-        args.out.write_text(json.dumps(results, indent=2, ensure_ascii=False, allow_nan=False), encoding="utf-8")
+        export = {"schema": OUTPUT_SCHEMA, "provenance": provenance, "predictions": results}
+        args.out.write_text(json.dumps(export, indent=2, ensure_ascii=False, allow_nan=False), encoding="utf-8")
         print(f"Résultats : {args.out}")
 
 

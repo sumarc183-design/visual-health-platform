@@ -40,7 +40,8 @@ confirmation suit un plan fixé avant calcul, avec des intervalles de confiance 
   - **0,947 [0,930 ; 0,962]** sur DERM12345 (Turquie, base externe) ;
   - 0,811 sur ISIC 2020, sous le critère fixé (≥ 0,80 pour la borne basse).
 
-  La tête ne se transpose pas aux photos de téléphone.
+  PanDerm n'a pas été validée sur des photos de téléphone : usage limité à la dermoscopie
+  (l'ancienne tête DINOv2-B y perdait 0,21 d'AUROC sur PAD-UFES-20).
 - **Multi-pathologies** : AUROC macro de **0,846 sur RFMiD** (28 maladies) et **0,848 sur
   ODIR**, avec une tête linéaire sur RETFound figé.
 - **Qualité d'image** : un détecteur appris (DINOv2-B) est validé sur DDR pour les images

@@ -5,6 +5,20 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Corrigé
+- Audit indépendant du 23 nov., constat N2 : `verify_cache_sources.py` échoue si aucun cache
+  n'a été contrôlé (dossier vide, filtre sans correspondance) et affiche un bilan de
+  couverture.
+- Constat N3 : `predict.py --out` écrit `{"schema", "provenance", "predictions"}` : tête,
+  checkpoint et seuils avec leurs empreintes, politique, préparation, routeur et commit ;
+  chaque prédiction porte l'empreinte de son image. **Format changé** : la liste des
+  prédictions est sous `predictions`.
+- Constat N4 : `quality_ddr_second_reading.py` écrit les métriques indéfinies en `null`
+  (JSON strict, `allow_nan=False`) ; fonction commune `json_safe`.
+- Constat N5 : le README ne dit plus que la tête PanDerm « ne se transpose pas » aux photos
+  de téléphone : elle n'y a pas été mesurée ; la perte de 0,21 concerne l'ancienne tête
+  DINOv2-B.
+
 ## [1.2.0] — 2026-11-23
 
 ### Ajouté
