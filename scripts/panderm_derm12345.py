@@ -71,7 +71,6 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-import torch
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -95,6 +94,7 @@ from src.eval.provenance import run_info  # noqa: E402
 from src.models.classifier_head import (
     fit_head,  # noqa: E402
     head_sha256,  # noqa: E402
+    sigmoid_scores,  # noqa: E402
 )
 from src.models.embedding_cache import KNOWN_CHECKPOINTS, EmbeddingCache, file_fingerprint, load_embeddings  # noqa: E402
 from src.models.timm_backbones import PANDERM_IMAGE_SIZE, PanDermBackbone  # noqa: E402
@@ -120,11 +120,6 @@ DERM_TO_ISIC = {
     "Angiokeratoma": "VASC",
     "Pyogenic granuloma": "VASC",
 }
-
-
-def scores(head, X: np.ndarray) -> np.ndarray:
-    with torch.no_grad():
-        return require_finite(torch.sigmoid(head(torch.from_numpy(X))).numpy(), "scores")
 
 
 def derm_targets(diagnosis: pd.Series) -> np.ndarray:
@@ -210,12 +205,12 @@ def main() -> None:
             if list(ref[f"{split}_keys"]) != lists[split].keys:
                 raise ValueError(f"clés {split} différentes de l'archive")
             archived = require_finite(ref[f"PanDerm_{split}"], f"scores PanDerm archivés {split}")
-            gaps[split] = float(np.abs(scores(head_p, P19[split]) - archived).max())
+            gaps[split] = float(np.abs(sigmoid_scores(head_p, P19[split]) - archived).max())
             check_gap(gaps[split], 1e-5, f"P ne redonne pas les scores PanDerm archivés ({split})")
 
     # Seuils de Q : validation ISIC 2020 (option C) et validation ISIC 2019 (comparaison)
-    v20_y, v20_s = m20["target"].to_numpy()[held], scores(head_q, P20[held])[:, MEL]
-    v19_y, v19_s = lists["val"].targets[:, MEL], scores(head_q, P19["val"])[:, MEL]
+    v20_y, v20_s = m20["target"].to_numpy()[held], sigmoid_scores(head_q, P20[held])[:, MEL]
+    v19_y, v19_s = lists["val"].targets[:, MEL], sigmoid_scores(head_q, P19["val"])[:, MEL]
     thresholds = {
         source: {pol: choose_threshold(y, s, pol, TARGET) for pol in ("f1", "sensitivity")}
         for source, (y, s) in {"isic2020_val": (v20_y, v20_s), "isic2019_val": (v19_y, v19_s)}.items()
@@ -237,7 +232,7 @@ def main() -> None:
     duplicate = near_duplicates(Pd, np.vstack([P19["train"], P20]))
     keep = ~duplicate
     y_d, g_d = derm_targets(md["diagnosis_3"])[keep], list(md["patient_id"].to_numpy()[keep])
-    sd_p, sd_q = scores(head_p, Pd[keep]), scores(head_q, Pd[keep])
+    sd_p, sd_q = sigmoid_scores(head_p, Pd[keep]), sigmoid_scores(head_q, Pd[keep])
 
     derm = {
         "images": {
@@ -268,11 +263,11 @@ def main() -> None:
     if cache_m.missing(keys_m):
         raise FileNotFoundError("embeddings PanDerm MILK10k incomplets")
     Pm = cache_m.get(keys_m)
-    milk = compare(milk_targets(gt), scores(head_p, Pm), scores(head_q, Pm), list(gt["lesion_id"]))
+    milk = compare(milk_targets(gt), sigmoid_scores(head_p, Pm), sigmoid_scores(head_q, Pm), list(gt["lesion_id"]))
     test19 = paired_bootstrap_diff(
         lists["test"].targets,
-        scores(head_p, P19["test"]),
-        scores(head_q, P19["test"]),
+        sigmoid_scores(head_p, P19["test"]),
+        sigmoid_scores(head_q, P19["test"]),
         list(CLASS_NAMES),
         list(lists["test"].lesions),
     )

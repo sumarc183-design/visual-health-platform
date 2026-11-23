@@ -249,3 +249,14 @@ def load_checked(path: str | Path, keys: list[str], expected: dict) -> tuple[np.
     if missing:
         raise CacheMismatchError(f"{path.name} : {len(missing)} image(s) absente(s), dont {missing[:3]}")
     return cache.get(keys).astype(np.float32), stored
+
+
+def load_complete(path: str | Path, keys: list[str], meta: dict) -> np.ndarray:
+    """Embeddings déjà calculés : aucun recalcul, toutes les clés exigées, contrat `meta` vérifié.
+
+    Réunit les trois copies de `cached` des scripts PanDerm (23 nov. 2026), sans changement de calcul."""
+    cache = EmbeddingCache(path, meta=meta)
+    missing = cache.missing(keys)
+    if missing:
+        raise FileNotFoundError(f"{path} : {len(missing)} embedding(s) absent(s), dont {missing[:3]}")
+    return cache.get(keys)

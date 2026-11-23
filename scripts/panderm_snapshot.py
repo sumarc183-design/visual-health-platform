@@ -47,7 +47,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts.dermatology_analysis import ImageList  # noqa: E402
 from scripts.isic2020_external import near_duplicates  # noqa: E402
-from scripts.panderm_derm12345 import MEL, derm_targets, held_out_patients, scores  # noqa: E402
+from scripts.panderm_derm12345 import MEL, derm_targets, held_out_patients  # noqa: E402
 from scripts.skin_decision_thresholds import TARGET  # noqa: E402
 from scripts.skin_transfer_milk10k import isic2020_targets, milk_targets  # noqa: E402
 from src.data.isic_dataset import SKIN_TRANSFORM  # noqa: E402
@@ -56,8 +56,14 @@ from src.eval.provenance import run_info  # noqa: E402
 from src.models.classifier_head import (
     fit_head,  # noqa: E402
     head_sha256,  # noqa: E402
+    sigmoid_scores,  # noqa: E402
 )
-from src.models.embedding_cache import KNOWN_CHECKPOINTS, EmbeddingCache, file_fingerprint, load_embeddings  # noqa: E402
+from src.models.embedding_cache import (  # noqa: E402
+    KNOWN_CHECKPOINTS,
+    file_fingerprint,
+    load_complete,  # noqa: E402
+    load_embeddings,
+)
 from src.models.timm_backbones import DINOV2_IMAGE_SIZE, PANDERM_IMAGE_SIZE  # noqa: E402
 from src.pipeline.served_head import load_served_head  # noqa: E402
 
@@ -110,13 +116,6 @@ def check_unique_stems(paths: list[Path], base: str) -> None:
     stems = [p.stem for p in paths]
     if len(set(stems)) != len(stems):
         raise ValueError(f"{base} : {len(stems) - len(set(stems))} nom(s) d'image en double")
-
-
-def cached(path: Path, keys: list[str], meta: dict) -> np.ndarray:
-    cache = EmbeddingCache(path, meta=meta)
-    if cache.missing(keys):
-        raise FileNotFoundError(f"embeddings incomplets dans {path}")
-    return cache.get(keys)
 
 
 def load_inputs(args) -> dict:
@@ -174,11 +173,11 @@ def load_inputs(args) -> dict:
                 )
                 for s in ("train", "test")
             },
-            "P_isic2020": cached(Path("embeddings/isic2020_panderm_large.npz"), keys20, p_meta),
-            "A_isic2020": cached(Path("embeddings/isic2020_dinov2_vitb14.npz"), keys20, a_meta),
-            "P_milk10k": cached(Path("embeddings/milk10k_panderm_large.npz"), keys_m, p_meta),
-            "A_milk10k": cached(Path("embeddings/milk10k_dinov2_vitb14.npz"), keys_m, a_meta),
-            "P_derm12345": cached(Path("embeddings/derm12345_panderm_large.npz"), keys_d, p_meta),
+            "P_isic2020": load_complete(Path("embeddings/isic2020_panderm_large.npz"), keys20, p_meta),
+            "A_isic2020": load_complete(Path("embeddings/isic2020_dinov2_vitb14.npz"), keys20, a_meta),
+            "P_milk10k": load_complete(Path("embeddings/milk10k_panderm_large.npz"), keys_m, p_meta),
+            "A_milk10k": load_complete(Path("embeddings/milk10k_dinov2_vitb14.npz"), keys_m, a_meta),
+            "P_derm12345": load_complete(Path("embeddings/derm12345_panderm_large.npz"), keys_d, p_meta),
         },
     }
 
@@ -300,15 +299,21 @@ def main() -> None:
     current["exclusions"] = {k: {"count": int(m.sum()), "mask": digest(m)} for k, m in excluded.items()}
 
     s = {
-        "isic2020": {"P": scores(head_p, E["P_isic2020"]), "Q": scores(head_q, E["P_isic2020"])},
-        "milk10k": {"P": scores(head_p, E["P_milk10k"]), "Q": scores(head_q, E["P_milk10k"])},
-        "derm12345": {"P": scores(head_p, E["P_derm12345"]), "Q": scores(head_q, E["P_derm12345"])},
-        "isic2019_val": {"P": scores(head_p, E["P_isic2019_val"]), "Q": scores(head_q, E["P_isic2019_val"])},
-        "isic2019_test": {"P": scores(head_p, E["P_isic2019_test"]), "Q": scores(head_q, E["P_isic2019_test"])},
+        "isic2020": {"P": sigmoid_scores(head_p, E["P_isic2020"]), "Q": sigmoid_scores(head_q, E["P_isic2020"])},
+        "milk10k": {"P": sigmoid_scores(head_p, E["P_milk10k"]), "Q": sigmoid_scores(head_q, E["P_milk10k"])},
+        "derm12345": {"P": sigmoid_scores(head_p, E["P_derm12345"]), "Q": sigmoid_scores(head_q, E["P_derm12345"])},
+        "isic2019_val": {
+            "P": sigmoid_scores(head_p, E["P_isic2019_val"]),
+            "Q": sigmoid_scores(head_q, E["P_isic2019_val"]),
+        },
+        "isic2019_test": {
+            "P": sigmoid_scores(head_p, E["P_isic2019_test"]),
+            "Q": sigmoid_scores(head_q, E["P_isic2019_test"]),
+        },
     }
-    s["isic2020"]["A"] = scores(head_a, E["A_isic2020"])
-    s["milk10k"]["A"] = scores(head_a, E["A_milk10k"])
-    s["isic2019_test"]["A"] = scores(head_a, E["A_isic2019_test"])
+    s["isic2020"]["A"] = sigmoid_scores(head_a, E["A_isic2020"])
+    s["milk10k"]["A"] = sigmoid_scores(head_a, E["A_milk10k"])
+    s["isic2019_test"]["A"] = sigmoid_scores(head_a, E["A_isic2019_test"])
 
     def auroc(base: str, head: str, y: np.ndarray) -> float:
         keep = ~excluded.get(base, np.zeros(len(y), bool))

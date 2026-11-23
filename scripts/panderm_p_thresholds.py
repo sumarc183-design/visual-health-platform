@@ -50,7 +50,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts.dermatology_analysis import ImageList  # noqa: E402
-from scripts.panderm_derm12345 import MEL, REFERENCE, at_threshold, derm_targets, held_out_patients, scores  # noqa: E402
+from scripts.panderm_derm12345 import MEL, REFERENCE, at_threshold, derm_targets, held_out_patients  # noqa: E402
 from scripts.skin_decision_thresholds import TARGET  # noqa: E402
 from src.data.isic_dataset import SKIN_TRANSFORM  # noqa: E402
 from src.eval.decision import choose_threshold  # noqa: E402
@@ -59,16 +59,15 @@ from src.eval.provenance import run_info  # noqa: E402
 from src.models.classifier_head import (
     fit_head,  # noqa: E402
     head_sha256,  # noqa: E402
+    sigmoid_scores,  # noqa: E402
 )
-from src.models.embedding_cache import KNOWN_CHECKPOINTS, EmbeddingCache, file_fingerprint, load_embeddings  # noqa: E402
+from src.models.embedding_cache import (  # noqa: E402
+    KNOWN_CHECKPOINTS,
+    file_fingerprint,
+    load_complete,  # noqa: E402
+    load_embeddings,
+)
 from src.models.timm_backbones import PANDERM_IMAGE_SIZE  # noqa: E402
-
-
-def cached(path: Path, keys: list[str], meta: dict) -> np.ndarray:
-    cache = EmbeddingCache(path, meta=meta)
-    if cache.missing(keys):
-        raise FileNotFoundError(f"embeddings incomplets dans {path}")
-    return cache.get(keys)
 
 
 def main() -> None:
@@ -99,22 +98,24 @@ def main() -> None:
             if list(ref[f"{split}_keys"]) != lists[split].keys:
                 raise ValueError(f"clés {split} différentes de l'archive")
             archived = require_finite(ref[f"PanDerm_{split}"], f"scores PanDerm archivés {split}")
-            gaps[split] = float(np.abs(scores(head_p, P19[split]) - archived).max())
+            gaps[split] = float(np.abs(sigmoid_scores(head_p, P19[split]) - archived).max())
             check_gap(gaps[split], 1e-5, f"P ne redonne pas les scores PanDerm archivés ({split})")
 
     m20 = pd.read_csv(args.isic2020_root / "train.csv")
-    P20 = cached(Path("embeddings/isic2020_panderm_large.npz"), [f"isic2020/{n}" for n in m20["image_name"]], meta)
+    P20 = load_complete(
+        Path("embeddings/isic2020_panderm_large.npz"), [f"isic2020/{n}" for n in m20["image_name"]], meta
+    )
     held = held_out_patients(m20["patient_id"])
-    y20, s20, g20 = m20["target"].to_numpy(), scores(head_p, P20)[:, MEL], list(m20["patient_id"])
+    y20, s20, g20 = m20["target"].to_numpy(), sigmoid_scores(head_p, P20)[:, MEL], list(m20["patient_id"])
 
     md = pd.read_csv(args.derm_root / "metadata.csv")
     md = md[md["image_type"] == "dermoscopic"].reset_index(drop=True)
-    Pd = cached(Path("embeddings/derm12345_panderm_large.npz"), [f"derm12345/{i}" for i in md["isic_id"]], meta)
-    y_d, s_d, g_d = derm_targets(md["diagnosis_3"])[:, MEL], scores(head_p, Pd)[:, MEL], list(md["patient_id"])
+    Pd = load_complete(Path("embeddings/derm12345_panderm_large.npz"), [f"derm12345/{i}" for i in md["isic_id"]], meta)
+    y_d, s_d, g_d = derm_targets(md["diagnosis_3"])[:, MEL], sigmoid_scores(head_p, Pd)[:, MEL], list(md["patient_id"])
 
     sources = {
         "isic2020_val": (y20[held], s20[held]),
-        "isic2019_val": (lists["val"].targets[:, MEL], scores(head_p, P19["val"])[:, MEL]),
+        "isic2019_val": (lists["val"].targets[:, MEL], sigmoid_scores(head_p, P19["val"])[:, MEL]),
     }
     thresholds = {
         src: {pol: choose_threshold(y, s, pol, TARGET) for pol in ("f1", "sensitivity")}

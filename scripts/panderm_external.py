@@ -71,7 +71,6 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-import torch
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -94,8 +93,15 @@ from src.eval.provenance import run_info  # noqa: E402
 from src.models.classifier_head import (
     fit_head,  # noqa: E402
     head_sha256,  # noqa: E402
+    sigmoid_scores,  # noqa: E402
 )
-from src.models.embedding_cache import KNOWN_CHECKPOINTS, EmbeddingCache, file_fingerprint, load_embeddings  # noqa: E402
+from src.models.embedding_cache import (  # noqa: E402
+    KNOWN_CHECKPOINTS,
+    EmbeddingCache,
+    file_fingerprint,
+    load_complete,  # noqa: E402
+    load_embeddings,
+)
 from src.models.timm_backbones import DINOV2_IMAGE_SIZE, PANDERM_IMAGE_SIZE, PanDermBackbone  # noqa: E402
 from src.pipeline.served_head import load_served_head  # noqa: E402
 
@@ -104,20 +110,6 @@ REFERENCE = Path("results/dermatology_isic2019.npz")
 CRITERION = 0.80
 MEL = CLASS_NAMES.index("MEL")
 PREFLIGHT_IMAGES, PREFLIGHT_COSINE = 16, 0.9999
-
-
-def scores(head, X: np.ndarray) -> np.ndarray:
-    with torch.no_grad():
-        return require_finite(torch.sigmoid(head(torch.from_numpy(X))).numpy(), "scores")
-
-
-def cached(path: Path, keys: list[str], meta: dict) -> np.ndarray:
-    """Embeddings déjà calculés (DINOv2-B de la tête A) : aucun recalcul, toutes les clés exigées."""
-    cache = EmbeddingCache(path, meta=meta)
-    missing = cache.missing(keys)
-    if missing:
-        raise FileNotFoundError(f"{path} : {len(missing)} embedding(s) absent(s), dont {missing[:3]}")
-    return cache.get(keys)
 
 
 def preflight(backbone, isic2019_root: Path, reference: np.ndarray, keys: list[str]) -> dict:
@@ -185,7 +177,7 @@ def main() -> None:
     ]
     print("Embeddings PanDerm ISIC 2020...", flush=True)
     P20 = embed(items20, backbone, EmbeddingCache(Path("embeddings/isic2020_panderm_large.npz"), meta=p_meta))
-    A20 = cached(Path("embeddings/isic2020_dinov2_vitb14.npz"), keys20, a_meta)
+    A20 = load_complete(Path("embeddings/isic2020_dinov2_vitb14.npz"), keys20, a_meta)
 
     # MILK10k : une dermoscopie par lésion
     images = pd.read_csv(args.milk_root / "metadata.csv")
@@ -204,7 +196,7 @@ def main() -> None:
     ]
     print("Embeddings PanDerm MILK10k...", flush=True)
     Pm = embed(items_m, backbone, EmbeddingCache(Path("embeddings/milk10k_panderm_large.npz"), meta=p_meta))
-    Am = cached(Path("embeddings/milk10k_dinov2_vitb14.npz"), keys_m, a_meta)
+    Am = load_complete(Path("embeddings/milk10k_dinov2_vitb14.npz"), keys_m, a_meta)
 
     # Quasi-doublons d'apprentissage ISIC 2019, dans l'un ou l'autre espace
     def duplicates(P: np.ndarray, A: np.ndarray) -> dict:
@@ -222,12 +214,12 @@ def main() -> None:
             if list(ref[f"{split}_keys"]) != lists[split].keys:
                 raise ValueError(f"clés {split} différentes de l'archive")
             archived = require_finite(ref[f"PanDerm_{split}"], f"scores PanDerm archivés {split}")
-            gaps[split] = float(np.abs(scores(head_p, P19[split]) - archived).max())
+            gaps[split] = float(np.abs(sigmoid_scores(head_p, P19[split]) - archived).max())
             check_gap(gaps[split], 1e-5, f"P ne redonne pas les scores PanDerm archivés ({split})")
     served = load_served_head(SKIN_HEAD, dinov2_fp)
     head_a = served.head
 
-    p_val, p_test19 = scores(head_p, P19["val"]), scores(head_p, P19["test"])
+    p_val, p_test19 = sigmoid_scores(head_p, P19["val"]), sigmoid_scores(head_p, P19["test"])
     thresholds = per_class_report(
         lists["val"].targets, p_val, lists["test"].targets, p_test19, list(CLASS_NAMES), TARGET
     )["classes"]["MEL"]
@@ -236,7 +228,7 @@ def main() -> None:
     keep = ~dup20["mask"]
     y20 = m20["target"].to_numpy()[keep]
     g20 = list(m20["patient_id"].to_numpy()[keep])
-    s20_p, s20_a = scores(head_p, P20[keep])[:, MEL], scores(head_a, A20[keep])[:, MEL]
+    s20_p, s20_a = sigmoid_scores(head_p, P20[keep])[:, MEL], sigmoid_scores(head_a, A20[keep])[:, MEL]
     isic2020 = {
         "images": {
             "total": len(m20),
@@ -268,7 +260,7 @@ def main() -> None:
     keep_m = ~dup_m["mask"]
     y_m = milk_targets(gt)[keep_m]
     g_m = list(gt["lesion_id"].to_numpy()[keep_m])
-    sm_p, sm_a = scores(head_p, Pm[keep_m]), scores(head_a, Am[keep_m])
+    sm_p, sm_a = sigmoid_scores(head_p, Pm[keep_m]), sigmoid_scores(head_a, Am[keep_m])
     present = [c for i, c in enumerate(CLASS_NAMES) if y_m[:, i].sum() > 0]
     cols = [CLASS_NAMES.index(c) for c in present]
     diff_m = paired_bootstrap_diff(y_m[:, cols], sm_a[:, cols], sm_p[:, cols], present, g_m)
@@ -290,7 +282,11 @@ def main() -> None:
     confirmation = {"melanoma_diff": diff_m["MEL"], "met": bool(diff_m["MEL"]["ci"][0] > 0)}
 
     test19 = paired_bootstrap_diff(
-        lists["test"].targets, scores(head_a, A19["test"]), p_test19, list(CLASS_NAMES), list(lists["test"].lesions)
+        lists["test"].targets,
+        sigmoid_scores(head_a, A19["test"]),
+        p_test19,
+        list(CLASS_NAMES),
+        list(lists["test"].lesions),
     )
     report = {
         "run": run_info(),

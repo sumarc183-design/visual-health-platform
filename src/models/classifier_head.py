@@ -133,3 +133,13 @@ def head_scores(X_train: np.ndarray, y_train: np.ndarray, X_eval: np.ndarray, se
     head = fit_head(X_train, y_train, seed)
     with torch.no_grad():
         return torch.sigmoid(head(torch.from_numpy(X_eval))).numpy()
+
+
+def sigmoid_scores(head: nn.Module, X: np.ndarray) -> np.ndarray:
+    """Probabilités d'une tête sur des embeddings, refusées si une valeur n'est pas finie.
+
+    Réunit les copies de `scores` des scripts PanDerm (23 nov. 2026), sans changement de calcul."""
+    from src.eval.predictions import require_finite
+
+    with torch.no_grad():
+        return require_finite(torch.sigmoid(head(torch.from_numpy(X))).numpy(), "scores")
