@@ -46,7 +46,7 @@ from scripts.quality_ddr_validation import DDR_CACHE, DEEPDRID_CACHE, DETECTOR, 
 from src.data.ddr_dataset import time_groups  # noqa: E402
 from src.eval.metrics import _group_resamples  # noqa: E402
 from src.eval.predictions import check_gap  # noqa: E402
-from src.eval.provenance import run_info  # noqa: E402
+from src.eval.provenance import json_safe, run_info  # noqa: E402
 from src.models.embedding_cache import file_fingerprint  # noqa: E402
 
 THRESHOLDS = (0.5, 0.9, WARNING_THRESHOLD, 0.995)
@@ -289,7 +289,8 @@ def main() -> None:
     }
     if args.current_check:
         report["ddr_vs_current_check"] = current_check(labels, y, p, groups, args.current_check)
-    args.out.write_text(json.dumps(report, indent=1, ensure_ascii=False), encoding="utf-8")
+    report = json_safe(report)  # null = métrique indéfinie (constat N4 du 23 nov.)
+    args.out.write_text(json.dumps(report, indent=1, ensure_ascii=False, allow_nan=False), encoding="utf-8")
     print(json.dumps({k: v for k, v in report.items() if k not in ("run", "inputs")}, indent=1, ensure_ascii=False))
     print(f"-> {args.out}")
 

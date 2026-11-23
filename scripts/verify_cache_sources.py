@@ -131,7 +131,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     fingerprints: dict[str, dict[str, str]] = {}
-    report, failed = {}, False
+    report, failed, checked = {}, False, 0
     for d in args.caches:
         if not d.is_dir():
             report[str(d)] = {"status": "incomplet", "error": "dossier de caches absent"}
@@ -153,10 +153,12 @@ def main(argv: list[str] | None = None) -> int:
                     fingerprints[name] = slice3d_fingerprints(root, list(cache.embeddings))
                 else:
                     fingerprints[name] = {k: file_fingerprint(p) for k, p in dataset_paths(name, root).items()}
+            checked += 1
             counts = cache.check_sources(fingerprints[name], adopt=args.adopt)
             report[path.name] = {"status": status(counts, args.allow_partial), **counts}
             failed |= report[path.name]["status"] == "incomplet"
         except CacheMismatchError as error:
+            checked += 1
             report[path.name] = {"status": "IMAGES MODIFIÉES", "error": str(error)}
             failed = True
         print(f"  {path.name} : {report[path.name]}", flush=True)
@@ -165,8 +167,10 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  {name} : non couvert")
     if args.out:
         args.out.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    if args.only and not any(e["status"] != "non couvert" for e in report.values()):
-        print("Aucun cache contrôlé pour", args.only)
+    uncovered = sum(e["status"] == "non couvert" for e in report.values())
+    print(f"Bilan : {checked} cache(s) contrôlé(s), {uncovered} non couvert(s)")
+    if not checked:  # constat N2 (audit du 23 nov.) : un périmètre vide n'est jamais un succès
+        print("Aucun cache contrôlé" + (f" pour {args.only}" if args.only else ""))
         failed = True
     return 1 if failed else 0
 

@@ -77,3 +77,20 @@ def test_review_name_is_flat_png():
     from scripts.quality_ddr_kaggle_extras import review_name
 
     assert review_name("ddr/test/007-1.jpg") == "ddr__test__007-1.png"
+
+
+def test_undefined_metrics_export_as_strict_json():
+    """Constat N4 (audit du 23 nov.) : sans positif, sans alerte ni tirage valide, JSON strict avec null."""
+    import json
+
+    from scripts.quality_ddr_second_reading import ci, confusion, with_ci
+    from src.eval.provenance import json_safe
+
+    y, flags = np.zeros(4, int), np.zeros(4, bool)
+    point = confusion(y, flags)
+    report = json_safe({"m": with_ci(point, [confusion(y, flags)] * 3), "empty": ci([])})
+    text = json.dumps(report, allow_nan=False)
+    back = json.loads(text, parse_constant=lambda c: (_ for _ in ()).throw(ValueError(c)))
+    assert back["m"]["sensitivity"] == {"value": None, "ci": [None, None]}
+    assert back["m"]["specificity"]["value"] == 1.0 and back["m"]["flagged_share"]["value"] == 0.0
+    assert back["empty"] == [None, None]

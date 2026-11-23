@@ -49,3 +49,19 @@ def test_missing_images_or_cache_folder_fail(tmp_path):
     assert code == 1 and report["derm12345_panderm_large.npz"]["status"] == "incomplet"
     code, report = _run(tmp_path, data, tmp_path / "absent")
     assert code == 1 and report[str(tmp_path / "absent")]["status"] == "incomplet"
+
+
+def test_empty_scope_never_succeeds(tmp_path):
+    """Constat N2 (audit du 23 nov.) : aucun cache contrôlé, donc jamais un succès."""
+    empty = tmp_path / "vide"
+    empty.mkdir()
+    code, report = _run(tmp_path, tmp_path / "raw", empty)
+    assert code == 1 and report == {}
+    code, _ = _run(tmp_path, tmp_path / "raw", empty, "--allow-partial")
+    assert code == 1
+    (empty / "inconnu_x.npz").write_bytes(b"")  # seulement des caches non couverts
+    code, report = _run(tmp_path, tmp_path / "raw", empty)
+    assert code == 1 and report == {"inconnu_x.npz": {"status": "non couvert"}}
+    data, caches, _ = _setup(tmp_path)
+    code, _ = _run(tmp_path, data, caches, "--only", "messidor2")  # filtre sans correspondance
+    assert code == 1
