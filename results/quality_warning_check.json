@@ -1,0 +1,23 @@
+{
+ "run": {
+  "git_commit": "ab12bf5-dirty",
+  "python": "3.12.10",
+  "versions": {
+   "numpy": "2.5.5",
+   "scikit-learn": "1.9.1",
+   "torch": "2.15.0+cpu",
+   "timm": "1.0.31"
+  }
+ },
+ "images": 400,
+ "max_score_gap": 1.2477692312384825e-05,
+ "tolerance": 0.0001,
+ "decisions_changed": 0,
+ "flagged": 98,
+ "ok": true,
+ "detector": "results\\quality_deepdrid_detector.npz",
+ "detector_sha256": "950776ad28b4342c",
+ "checkpoint_sha256": "ba7954cb2db99604",
+ "threshold": 0.989,
+ "transform": "crop-mask-512/area-224/imagenet"
+}

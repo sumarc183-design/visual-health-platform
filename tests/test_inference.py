@@ -320,3 +320,33 @@ def test_cli_explain_writes_one_map_per_positive_finding(setup, green_head, monk
     assert len(explanations) == 1 and explanations[0]["why"] == "positif"
     image = Image.open(explanations[0]["file"])
     assert image.size == (2 * GREEN_SIZE + 4, GREEN_SIZE)  # image | zones fortes
+
+
+def test_cli_quality_warning_only_warns(setup, monkeypatch):
+    """--quality-warning ajoute un avertissement et le score, sans bloquer ni changer les résultats."""
+    import predict
+    import src.pipeline.quality_warning as qw
+
+    class Flagging:
+        provenance = {"detector_sha256": "test"}
+
+        def __init__(self, checkpoint, backbone=None):
+            pass
+
+        def __call__(self, image):
+            return qw.QualityOpinion(0.999, True)
+
+    monkeypatch.setattr(qw, "QualityWarning", Flagging)
+    monkeypatch.setattr(predict, "Predictor", lambda *args, **kwargs: setup["predictor"])
+    out = setup["root"] / "predictions_quality.json"
+    argv = ["predict.py", str(setup["image"]), "--head", str(setup["head_path"]), "--checkpoint"]
+    argv += [str(setup["checkpoint"]), "--thresholds", str(setup["thresholds"]), "--no-modality-check"]
+    argv += ["--device", "cpu", "--quality-warning", "--out", str(out)]
+    monkeypatch.setattr(sys, "argv", argv)
+    predict.main()
+    export = json.loads(out.read_text(encoding="utf-8"))
+    result = export["predictions"][0]
+    assert not result["rejected"] and result["findings"]
+    assert result["quality"]["learned_warning"]["flagged"]
+    assert predict.QUALITY_MESSAGE in result["warnings"]
+    assert export["provenance"]["quality_warning"] == {"detector_sha256": "test"}

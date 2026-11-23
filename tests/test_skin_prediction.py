@@ -125,3 +125,14 @@ def test_head_with_non_finite_weights_is_refused(skin, tmp_path):
     torch.save(artifact, corrupt)
     with pytest.raises(ValueError, match="non finis"):
         inference.Predictor(corrupt, skin["checkpoint"])
+
+
+def test_quality_warning_is_refused_for_skin(skin, monkeypatch, tmp_path):
+    """Le détecteur qualité est appris sur des fonds d'œil : jamais appliqué à la peau."""
+    import predict
+
+    argv = ["predict.py", str(skin["image"]), "--head", str(skin["head_path"]), "--checkpoint"]
+    argv += [str(skin["checkpoint"]), "--no-modality-check", "--quality-warning"]
+    monkeypatch.setattr(sys, "argv", argv)
+    with pytest.raises(SystemExit):
+        predict.main()

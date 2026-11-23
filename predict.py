@@ -40,6 +40,12 @@ peau) et avertit sinon, sans jamais bloquer (`src/pipeline/modality_check.py`). 
 poids DINOv2-B du routeur, la prédiction se fait avec un avertissement ;
 `--no-modality-check` le désactive.
 
+Avertissement qualité (`--quality-warning`, fonds d'œil, désactivé par défaut) : détecteur
+appris sur les notes d'experts de DeepDRiD (DINOv2-B + régression logistique, seuil 0,989),
+validé sur DDR pour les images non gradables (AUROC 0,80, 67 % signalées, 17 % de fausses
+alertes, 44 % sur les rétinopathies proliférantes). N'avertit que ; ne bloque jamais et ne
+change pas le résultat (`src/pipeline/quality_warning.py`, docs/QUALITE_EXPOSITION.md).
+
 Dépistage de la rétinopathie diabétique : `--dr-screening` charge la tête Green
 apprise sur RFMiD + EyePACS (`heads/dr_screening_green_head.pt`) et son seuil choisi sur
 la validation EyePACS (politique `sensitivity`). Sur Messidor-2 (France, vue par aucun
@@ -91,6 +97,7 @@ from src.eval.provenance import run_info  # noqa: E402
 from src.explainability.occlusion import overlay  # noqa: E402
 from src.models.embedding_cache import file_fingerprint  # noqa: E402
 from src.pipeline.inference import DISCLAIMER, THRESHOLD_POLICIES, Prediction, Predictor  # noqa: E402
+from src.pipeline.quality_warning import MESSAGE as QUALITY_MESSAGE  # noqa: E402
 from src.pipeline.registry import REGISTRY, SKIN_WARNING  # noqa: E402
 
 # Format de --out (constat N3, audit du 23 nov.) : {"schema", "provenance" du run (tête, checkpoint,
@@ -191,6 +198,12 @@ def main() -> None:
     )
     parser.add_argument("--router-head", type=Path, default=Path("heads/modality_router_v2.pt"))
     parser.add_argument("--router-checkpoint", type=Path, default=Path("third_party/dinov2/dinov2_vitb14_timm.pth"))
+    parser.add_argument(
+        "--quality-warning",
+        action="store_true",
+        help="Fonds d'œil : avertit si la qualité semble douteuse (détecteur DeepDRiD validé sur DDR)",
+    )
+    parser.add_argument("--quality-checkpoint", type=Path, default=Path("third_party/dinov2/dinov2_vitb14_timm.pth"))
     parser.add_argument("--out", type=Path, default=None, help="Résultats JSON")
     parser.add_argument(
         "--explain",
@@ -231,6 +244,7 @@ def main() -> None:
         **predictor.provenance,
         "router_head": None,
         "router_head_sha256": None,
+        "quality_warning": None,
         "reject_unusable": args.reject_unusable,
         "run": run_info(),
     }
@@ -243,6 +257,15 @@ def main() -> None:
             provenance["router_head_sha256"] = file_fingerprint(args.router_head)
         else:
             extra.append(f"Type d'image non vérifié : poids du routeur absents ({args.router_checkpoint}).")
+    quality = None
+    if args.quality_warning:
+        if predictor.modality != "fundus":
+            parser.error("--quality-warning : fonds d'œil seulement (détecteur appris sur DeepDRiD)")
+        from src.pipeline.quality_warning import QualityWarning
+
+        same = check is not None and args.router_checkpoint.resolve() == args.quality_checkpoint.resolve()
+        quality = QualityWarning(args.quality_checkpoint, backbone=check.backbone if same else None)
+        provenance["quality_warning"] = quality.provenance
     results = []
     for image in args.images:
         prediction = predictor.predict(image, reject_unusable=args.reject_unusable)
@@ -255,6 +278,11 @@ def main() -> None:
             prediction.modality = seen.to_dict()
             if seen.warning:
                 prediction.warnings.append(seen.warning)
+        if quality is not None and not prediction.rejected:
+            opinion = quality(image)
+            prediction.quality["learned_warning"] = opinion.to_dict()
+            if opinion.flagged:
+                prediction.warnings.append(QUALITY_MESSAGE)
         if prediction.rejected:  # contrôle qualité échoué : pas passée dans le modèle
             print(f"\n{image} : refusée par le contrôle qualité ({' ; '.join(prediction.quality['reasons'])})")
             results.append(prediction.to_dict())
