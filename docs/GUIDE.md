@@ -9,6 +9,7 @@ exécution, explicabilité, tests et points d'attention techniques.
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements-dev.txt   # dépendances + pytest + ruff
 pre-commit install                    # optionnel : lint et format à chaque commit
+pip install -e . --no-deps            # optionnel : commandes vh-predict et vh-baseline, import de src/ partout
 ```
 
 Poste de travail actuel : Windows 11 sans GPU NVIDIA, voir

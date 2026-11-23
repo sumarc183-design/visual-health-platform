@@ -5,7 +5,27 @@ description = "Socle modulaire d'analyse d'images médicales (recherche, non cli
 readme = "README.md"
 requires-python = ">=3.10"
 authors = [{ name = "Marc Su" }]
-license = { text = "CC-BY-NC-4.0" }
+license = "CC-BY-NC-4.0"
+license-files = ["LICENSE"]
+dynamic = ["dependencies"]
+
+[project.scripts]
+# Après `pip install -e .` : mêmes commandes que `python predict.py` et `python run_baseline.py`.
+vh-predict = "predict:main"
+vh-baseline = "run_baseline:main"
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["predict", "run_baseline"]
+
+[tool.setuptools.packages.find]
+include = ["src*"]
+
+[tool.setuptools.dynamic]
+dependencies = { file = ["requirements.txt"] }
 
 [tool.ruff]
 line-length = 120
