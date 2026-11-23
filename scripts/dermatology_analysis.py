@@ -43,7 +43,6 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from scripts.robustness_checks import head_scores  # noqa: E402
 from src.data.isic_dataset import CLASS_NAMES, ISIC2019Dataset  # noqa: E402
 from src.eval.duplicates import independent_groups  # noqa: E402
 from src.eval.metrics import (  # noqa: E402
@@ -53,6 +52,7 @@ from src.eval.metrics import (  # noqa: E402
     paired_bootstrap_diff,
 )
 from src.eval.provenance import run_info  # noqa: E402
+from src.models.classifier_head import head_scores  # noqa: E402
 from src.models.embedding_cache import load_embeddings  # noqa: E402
 
 MODELS = {"PanDerm": "panderm", "DINOv2-L": "dinov2-large", "DINOv2-B": "dinov2"}

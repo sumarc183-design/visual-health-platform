@@ -63,11 +63,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts.external_validation import auroc_with_ci, quiet_scores  # noqa: E402
 from scripts.finetune_analysis import paired_external_diff  # noqa: E402
-from scripts.robustness_checks import CHECKPOINT_STEM, head_scores, load  # noqa: E402
+from scripts.robustness_checks import CHECKPOINT_STEM, load  # noqa: E402
 from src.eval.decision import choose_threshold, decision_metrics  # noqa: E402
 from src.eval.duplicates import independent_groups  # noqa: E402
 from src.eval.metrics import evaluate_multilabel, paired_bootstrap_diff, stratification_gap  # noqa: E402
 from src.eval.provenance import run_info  # noqa: E402
+from src.models.classifier_head import head_scores  # noqa: E402
 from src.models.embedding_cache import load_embeddings  # noqa: E402
 from src.models.retfound_green import GREEN_IMAGE_SIZE  # noqa: E402
 

@@ -31,11 +31,11 @@ import torch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts.dermatology_analysis import ImageList  # noqa: E402
-from scripts.robustness_checks import fit_head  # noqa: E402
 from src.data.fundus_preprocess import PREPROCESS_VERSION  # noqa: E402
 from src.data.isic_dataset import CLASS_NAMES  # noqa: E402
 from src.eval.predictions import check_gap, require_finite  # noqa: E402
 from src.eval.provenance import run_info  # noqa: E402
+from src.models.classifier_head import fit_head  # noqa: E402
 from src.models.embedding_cache import file_fingerprint, load_embeddings  # noqa: E402
 
 KAGGLE_FINGERPRINT = "388c468b37acb34e"  # poids du run Kaggle des embeddings ISIC

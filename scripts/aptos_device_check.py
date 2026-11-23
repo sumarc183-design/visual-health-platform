@@ -42,11 +42,12 @@ from sklearn.metrics import adjusted_mutual_info_score
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from scripts.robustness_checks import embeddings, head_scores, load  # noqa: E402
+from scripts.robustness_checks import embeddings, load  # noqa: E402
 from scripts.site_adaptation import split_site_report  # noqa: E402
 from src.eval.duplicates import independent_groups  # noqa: E402
 from src.eval.metrics import stratification_gap  # noqa: E402
 from src.eval.provenance import run_info  # noqa: E402
+from src.models.classifier_head import head_scores  # noqa: E402
 from src.models.embedding_cache import load_embeddings  # noqa: E402
 
 MIN_FORMAT_IMAGES = 30

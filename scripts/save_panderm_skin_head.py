@@ -42,14 +42,18 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts.decision_metrics import summarize  # noqa: E402
 from scripts.dermatology_analysis import ImageList  # noqa: E402
-from scripts.robustness_checks import fit_head  # noqa: E402
 from scripts.skin_decision_thresholds import MAX_GAP, TARGET  # noqa: E402
 from src.data.fundus_preprocess import PREPROCESS_VERSION  # noqa: E402
 from src.data.isic_dataset import CLASS_NAMES, SKIN_TRANSFORM  # noqa: E402
 from src.eval.decision import per_class_report  # noqa: E402
 from src.eval.predictions import check_gap, require_finite  # noqa: E402
 from src.eval.provenance import run_info  # noqa: E402
-from src.models.classifier_head import head_contract, head_probe, head_sha256  # noqa: E402
+from src.models.classifier_head import (  # noqa: E402
+    fit_head,  # noqa: E402
+    head_contract,
+    head_probe,
+    head_sha256,
+)
 from src.models.embedding_cache import KNOWN_CHECKPOINTS, file_fingerprint, load_embeddings  # noqa: E402
 from src.models.timm_backbones import PANDERM_IMAGE_SIZE  # noqa: E402
 

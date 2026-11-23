@@ -52,12 +52,12 @@ from scripts.robustness_checks import (  # noqa: E402
     MIN_DEVICE_IMAGES,
     SHARED_CLASSES,
     embeddings,
-    head_scores,
     image_formats,
     load,
 )
 from src.eval.metrics import bootstrap_auroc_ci, evaluate_multilabel, paired_bootstrap_diff  # noqa: E402
 from src.eval.provenance import run_info  # noqa: E402
+from src.models.classifier_head import head_scores  # noqa: E402
 
 DATASETS = ("rfmid", "odir")
 SHARED = {"rfmid": list(SHARED_CLASSES), "odir": list(SHARED_CLASSES.values())}

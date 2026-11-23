@@ -45,7 +45,6 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts.dermatology_analysis import ImageList  # noqa: E402
-from scripts.robustness_checks import fit_head  # noqa: E402
 from scripts.skin_transfer_milk10k import ISIC2020_TO_ISIC, SKIN_HEAD, isic2020_targets, milk_targets, scores  # noqa: E402
 from scripts.train_modality_router_v2 import Item, embed  # noqa: E402
 from src.data.isic_dataset import CLASS_NAMES, SKIN_TRANSFORM  # noqa: E402
@@ -54,6 +53,7 @@ from src.eval.metrics import (
     paired_bootstrap_diff,  # noqa: E402
 )
 from src.eval.provenance import run_info  # noqa: E402
+from src.models.classifier_head import fit_head  # noqa: E402
 from src.models.embedding_cache import EmbeddingCache, file_fingerprint, load_embeddings  # noqa: E402
 from src.models.timm_backbones import DINOV2_IMAGE_SIZE, DINOv2Backbone  # noqa: E402
 from src.pipeline.served_head import load_served_head  # noqa: E402

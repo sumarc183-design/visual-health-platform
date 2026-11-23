@@ -115,3 +115,21 @@ def contracts_match(stored: dict | None, current: dict) -> bool:
         return False
     compared = {k: v for k, v in current.items() if k not in LATER_CONTRACT_FIELDS or k in stored}
     return stored == compared
+
+
+def fit_head(X_train: np.ndarray, y_train: np.ndarray, seed: int = 42) -> MultiLabelHead:
+    """Sonde linéaire standard du projet : 30 epochs, lr 1e-3, lots de 16, graine 42, CPU.
+
+    Déplacée de `scripts/robustness_checks.py` le 23 nov. 2026, sans changement de calcul."""
+    torch.manual_seed(seed)
+    loader = DataLoader(
+        list(zip(torch.from_numpy(X_train), torch.from_numpy(y_train), strict=True)), batch_size=16, shuffle=True
+    )
+    return train_head(MultiLabelHead(X_train.shape[1], y_train.shape[1]), loader, epochs=30, lr=1e-3, device="cpu")
+
+
+def head_scores(X_train: np.ndarray, y_train: np.ndarray, X_eval: np.ndarray, seed: int = 42) -> np.ndarray:
+    """Probabilités de la sonde standard (`fit_head`) apprise sur (X_train, y_train), sur X_eval."""
+    head = fit_head(X_train, y_train, seed)
+    with torch.no_grad():
+        return torch.sigmoid(head(torch.from_numpy(X_eval))).numpy()

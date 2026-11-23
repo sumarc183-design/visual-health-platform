@@ -30,9 +30,10 @@ import torch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts.green_analysis import cached  # noqa: E402
-from scripts.robustness_checks import fit_head, load  # noqa: E402
+from scripts.robustness_checks import load  # noqa: E402
 from src.data.fundus_preprocess import PREPROCESS_VERSION  # noqa: E402
 from src.eval.metrics import evaluate_multilabel  # noqa: E402
+from src.models.classifier_head import fit_head  # noqa: E402
 from src.models.embedding_cache import file_fingerprint  # noqa: E402
 from src.models.retfound_green import GREEN_IMAGE_SIZE  # noqa: E402
 

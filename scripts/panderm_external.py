@@ -78,7 +78,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts.dermatology_analysis import ImageList  # noqa: E402
 from scripts.isic2020_external import near_duplicates  # noqa: E402
-from scripts.robustness_checks import fit_head  # noqa: E402
 from scripts.skin_decision_thresholds import TARGET  # noqa: E402
 from scripts.skin_transfer_milk10k import milk_targets  # noqa: E402
 from scripts.train_modality_router_v2 import Item, embed  # noqa: E402
@@ -92,7 +91,10 @@ from src.eval.metrics import (  # noqa: E402
 )
 from src.eval.predictions import check_gap, require_finite  # noqa: E402
 from src.eval.provenance import run_info  # noqa: E402
-from src.models.classifier_head import head_sha256  # noqa: E402
+from src.models.classifier_head import (
+    fit_head,  # noqa: E402
+    head_sha256,  # noqa: E402
+)
 from src.models.embedding_cache import KNOWN_CHECKPOINTS, EmbeddingCache, file_fingerprint, load_embeddings  # noqa: E402
 from src.models.timm_backbones import DINOV2_IMAGE_SIZE, PANDERM_IMAGE_SIZE, PanDermBackbone  # noqa: E402
 from src.pipeline.served_head import load_served_head  # noqa: E402

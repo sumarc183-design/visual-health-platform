@@ -35,11 +35,9 @@ from collections import Counter
 from pathlib import Path
 
 import numpy as np
-import torch
 from PIL import Image
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import balanced_accuracy_score
-from torch.utils.data import DataLoader
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -48,7 +46,7 @@ from src.data.odir_dataset import ODIRDataset  # noqa: E402
 from src.data.rfmid_dataset import RFMiDDataset  # noqa: E402
 from src.eval.metrics import bootstrap_auroc_ci, evaluate_multilabel, stratification_gap  # noqa: E402
 from src.eval.provenance import run_info  # noqa: E402
-from src.models.classifier_head import MultiLabelHead, train_head  # noqa: E402
+from src.models.classifier_head import head_scores  # noqa: E402
 from src.models.embedding_cache import load_embeddings  # noqa: E402
 
 CHECKPOINT_STEM = "RETFound_mae_natureCFP"
@@ -128,20 +126,6 @@ def device_gap(name: str, root: Path, results_dir: Path) -> dict:
             )
             out[f"{split}_{preprocess}"] = gap
     return out
-
-
-def fit_head(X_train, y_train, seed: int = 42) -> MultiLabelHead:
-    torch.manual_seed(seed)
-    loader = DataLoader(
-        list(zip(torch.from_numpy(X_train), torch.from_numpy(y_train), strict=True)), batch_size=16, shuffle=True
-    )
-    return train_head(MultiLabelHead(X_train.shape[1], y_train.shape[1]), loader, epochs=30, lr=1e-3, device="cpu")
-
-
-def head_scores(X_train, y_train, X_eval, seed: int = 42) -> np.ndarray:
-    head = fit_head(X_train, y_train, seed)
-    with torch.no_grad():
-        return torch.sigmoid(head(torch.from_numpy(X_eval))).numpy()
 
 
 def transfer(rfmid_root: Path, odir_root: Path, cache_dir: Path) -> dict:

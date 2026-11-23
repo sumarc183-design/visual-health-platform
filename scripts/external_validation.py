@@ -59,7 +59,7 @@ from sklearn.model_selection import StratifiedGroupKFold
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from scripts.robustness_checks import embeddings, head_scores, load  # noqa: E402
+from scripts.robustness_checks import embeddings, load  # noqa: E402
 from src.eval.decision import choose_threshold, decision_metrics  # noqa: E402
 from src.eval.duplicates import (  # noqa: E402
     NEAR_DUPLICATE_COSINE,
@@ -70,6 +70,7 @@ from src.eval.duplicates import (  # noqa: E402
 )
 from src.eval.metrics import bootstrap_auroc_ci, evaluate_multilabel, stratification_gap  # noqa: E402
 from src.eval.provenance import run_info  # noqa: E402
+from src.models.classifier_head import head_scores  # noqa: E402
 from src.models.embedding_cache import load_embeddings  # noqa: E402
 
 DR_COLUMN = {"rfmid": "DR", "odir": "D"}
