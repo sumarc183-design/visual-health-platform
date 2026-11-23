@@ -1,0 +1,150 @@
+{
+ "run": {
+  "git_commit": "6eb7245",
+  "python": "3.12.10",
+  "versions": {
+   "numpy": "2.5.5",
+   "scikit-learn": "1.9.1",
+   "torch": "2.15.0+cpu",
+   "timm": "1.0.31"
+  }
+ },
+ "plan": "fixé le 20 novembre 2026 avant tout calcul d'embedding qualité sur DDR (docstring du script)",
+ "detector": {
+  "file": "quality_deepdrid_detector.npz",
+  "sha256": "950776ad28b4342c",
+  "deepdrid_val_gap": 1.5560092194721875e-06
+ },
+ "inputs": {
+  "labels_sha256": "307967db3bc6cffe",
+  "embeddings_sha256": "82e00230ac47d4ea",
+  "meta": {
+   "checkpoint_tensor_sha256": "df4a90fee93f84ed",
+   "image_size": 224,
+   "transform": "crop-mask-512/area-224/imagenet"
+  }
+ },
+ "images": 13673,
+ "ungradable": 1151,
+ "groups": 10471,
+ "auroc": {
+  "auroc": 0.8032164693354292,
+  "ci": [
+   0.7869477862273329,
+   0.8198349184793997
+  ]
+ },
+ "at_warning_threshold": {
+  "threshold": 0.989,
+  "ungradable_flagged": 0.6663770634231103,
+  "ungradable_flagged_ci": [
+   0.6401728763709433,
+   0.6917616675111186
+  ],
+  "false_alert_rate": 0.17233668743012298,
+  "false_alert_rate_ci": [
+   0.1581495357612157,
+   0.1843425414251546
+  ]
+ },
+ "at_0_5": {
+  "threshold": 0.5,
+  "ungradable_flagged": 0.8236316246741964,
+  "ungradable_flagged_ci": [
+   0.8022198816628238,
+   0.844113280607006
+  ],
+  "false_alert_rate": 0.38620028749401053,
+  "false_alert_rate_ci": [
+   0.36454119067253565,
+   0.4040847751029517
+  ]
+ },
+ "false_alerts_by_dr_grade": {
+  "0": 0.11761889562719438,
+  "1": 0.13333333333333333,
+  "2": 0.2048246593701139,
+  "3": 0.09322033898305085,
+  "4": 0.4359255202628697
+ },
+ "by_split": {
+  "train": {
+   "images": 6835,
+   "ungradable": 575,
+   "auroc": {
+    "auroc": 0.813434088067787,
+    "ci": [
+     0.7937785282043878,
+     0.8326539327046736
+    ]
+   },
+   "at_warning_threshold": {
+    "threshold": 0.989,
+    "ungradable_flagged": 0.7095652173913043,
+    "ungradable_flagged_ci": [
+     0.6722532296500691,
+     0.7447672128564676
+    ],
+    "false_alert_rate": 0.20511182108626197,
+    "false_alert_rate_ci": [
+     0.19452795986377125,
+     0.21552495567202745
+    ]
+   }
+  },
+  "valid": {
+   "images": 2733,
+   "ungradable": 230,
+   "auroc": {
+    "auroc": 0.7980423491809828,
+    "ci": [
+     0.762840760071369,
+     0.8308572779517404
+    ]
+   },
+   "at_warning_threshold": {
+    "threshold": 0.989,
+    "ungradable_flagged": 0.6521739130434783,
+    "ungradable_flagged_ci": [
+     0.5919136986892032,
+     0.7131103074141049
+    ],
+    "false_alert_rate": 0.16939672393128247,
+    "false_alert_rate_ci": [
+     0.1535974620169147,
+     0.18558170660331885
+    ]
+   }
+  },
+  "test": {
+   "images": 4105,
+   "ungradable": 346,
+   "auroc": {
+    "auroc": 0.7930508206124185,
+    "ci": [
+     0.7562349781909913,
+     0.8232383036203792
+    ]
+   },
+   "at_warning_threshold": {
+    "threshold": 0.989,
+    "ungradable_flagged": 0.6040462427745664,
+    "ungradable_flagged_ci": [
+     0.5492903741467209,
+     0.6536935763888889
+    ],
+    "false_alert_rate": 0.11971268954509177,
+    "false_alert_rate_ci": [
+     0.09852595152563781,
+     0.14658432899817386
+    ]
+   }
+  }
+ },
+ "criteria": {
+  "auroc_lower_bound": 0.7869477862273329,
+  "auroc_met": true,
+  "false_alert_rate": 0.17233668743012298,
+  "false_alerts_met": true
+ }
+}

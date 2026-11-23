@@ -39,6 +39,12 @@ J60 le 31 décembre 2026 et J90 le 30 janvier 2027.
   insuffisantes signalées) ? Rien de branché d'ici là.
   Comparaison exploratoire des modèles (20 nov.) : Green et RETFound ne font pas mieux que
   DINOv2-B sur la validation (critère non atteint), signal favorable à Green en seconde lecture.
+  Validation sur DDR, base indépendante (20 nov.) : critères atteints. AUROC « non gradable »
+  0,80 [0,79 ; 0,82], 17 % de fausses alertes au seuil 0,989, mais 44 % sur les rétinopathies
+  proliférantes : un avertissement seulement, jamais un blocage.
+  Seconde lecture : 1 alerte sur 4 est une vraie image ingradable (VPP 0,26), scores non
+  calibrés, dépistage pas moins bon sur les images signalées (DeepDRiD). Restent (Kaggle,
+  après le push du 23 nov.) : comparaison au contrôle actuel et relecture de 105 images.
 - [x] Identification de modalité : routeur entraîné et évalué le 9 novembre
   (DINOv2-B figé, plan fixé avant le run) : 499/500 fonds d'œil, 499/500 dermoscopies
   et 500/500 photos ordinaires bien routés sur d'autres sources. Critère « aucune

@@ -39,3 +39,6 @@ results/green_predictions_*.npz
 # Instantanés locaux des confirmations externes (Messidor-2 : usage recherche)
 /results/confirmation_*.npz
 /results/panderm_snapshot_*.npz
+
+# Planches de relecture DDR (images CC BY-NC-SA) : locales, jamais versionnées
+/reports/ddr_quality_review/

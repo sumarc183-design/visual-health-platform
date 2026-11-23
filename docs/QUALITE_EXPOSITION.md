@@ -369,3 +369,108 @@ sont nets en seconde lecture de l'évaluation, déjà lue le 10 novembre pour DI
 n'est pas une preuve. Le départager demanderait une base annotée en qualité jamais
 utilisée (BRSET, ci-dessus). Pas de transfert mesuré : ODIR a déjà servi et fait partie du
 pré-entraînement de Green.
+
+## Détecteur DeepDRiD validé sur DDR, base indépendante (20 novembre 2026)
+
+Plan fixé avant tout calcul d'embedding qualité sur DDR (`scripts/quality_ddr_validation.py`,
+`6eb7245`). Détecteur du 10 novembre appliqué tel quel (coefficients archivés, scores de
+validation DeepDRiD redonnés à 1,6×10⁻⁶ près), aucun réapprentissage. Embeddings DINOv2-B
+calculés sur Kaggle (`scripts/quality_ddr_embeddings.py`, mêmes poids vérifiés par empreinte
+des tenseurs `df4a90fee93f84ed`, même préparation). Cible : les 1 151 images que les lecteurs
+de DDR n'ont pas pu grader (stade 5), parmi 13 673. IC par bootstrap sur 10 471 groupes
+horaires approchant le patient. DDR n'a jamais servi à ce détecteur ni à DINOv2-B.
+[Résultats](../results/quality_ddr_validation.json).
+
+| DDR, toutes images | Valeur [IC 95 %] | Critère |
+|---|---|---|
+| AUROC « non gradable » | 0,803 [0,787 ; 0,820] | borne basse ≥ 0,70 : **atteint** |
+| Fausses alertes au seuil 0,989 (images gradables) | 17 % [16 ; 18] | ≤ 20 % : **atteint** |
+| Non gradables signalées au seuil 0,989 | 67 % [64 ; 69] | rapporté |
+| Au seuil 0,5 : signalées / fausses alertes | 82 % / 39 % | rapporté |
+
+Par découpage DDR, AUROC 0,81 (entraînement), 0,80 (validation), 0,79 (test), bornes basses
+≥ 0,756 ; fausses alertes 21 %, 17 %, 12 %.
+
+**Les deux critères sont atteints** : comme prévu au plan, la proposition du 25-11 peut être
+présentée comme validée sur une base indépendante pour les défauts graves. Le seuil 0,989
+se transfère : 17 % de fausses alertes sur DDR (10 % sur DeepDRiD, 21 % au transfert ODIR).
+Ce n'est pas une validation des défauts légers : DDR ne marque que les images ingradables.
+
+**Limite à présenter au tuteur** : les fausses alertes dépendent du stade de rétinopathie.
+11,8 % au stade 0, 13 % au stade 1, 20 % au stade 2, 9 % au stade 3, mais **44 % au stade 4**
+(rétinopathie proliférante, 913 images). Le détecteur confond une partie des fonds très
+pathologiques (hémorragies, proliférations) avec une mauvaise image. Un avertissement
+« qualité douteuse » ne doit donc jamais bloquer ni remplacer le dépistage : sur ces images,
+c'est justement la maladie qui déclenche l'alerte. Valeurs par stade sans IC (rapportées,
+hors critère).
+
+### Seconde lecture : une vue plus complète que l'AUROC (20 novembre 2026, au soir)
+
+Ajoutée **après** la lecture des critères, à la demande de Marc ; elle décrit, elle ne
+valide rien et ne change pas la conclusion ci-dessus (`scripts/quality_ddr_second_reading.py`,
+[résultats](../results/quality_ddr_second_reading.json)). IC par bootstrap sur les groupes
+horaires.
+
+| DDR, seuil | Sensibilité | Spécificité | VPP | VPN | F1 | Images signalées |
+|---|---|---|---|---|---|---|
+| 0,5 | 0,82 [0,80 ; 0,84] | 0,61 [0,60 ; 0,64] | 0,16 | 0,97 | 0,27 | 42 % |
+| 0,9 | 0,75 [0,73 ; 0,78] | 0,73 [0,72 ; 0,75] | 0,21 | 0,97 | 0,32 | 31 % |
+| **0,989** | **0,67 [0,64 ; 0,69]** | **0,83 [0,82 ; 0,84]** | **0,26 [0,25 ; 0,28]** | **0,96 [0,96 ; 0,97]** | **0,38** | **21 %** |
+| 0,995 | 0,63 [0,60 ; 0,66] | 0,85 [0,84 ; 0,87] | 0,29 | 0,96 | 0,39 | 19 % |
+
+- **Ce que vit l'utilisateur** : au seuil 0,989, une alerte sur quatre seulement est une
+  vraie image ingradable (VPP 0,26), parce que ces images sont rares (8 % de DDR) ; en
+  revanche une image non signalée est lisible dans 96 % des cas. Monter le seuil n'y change
+  presque rien.
+- **AUPRC** 0,37 [0,34 ; 0,40] (hasard : 0,08). **Brier** 0,32 [0,30 ; 0,33] : les scores ne
+  sont pas des probabilités. Par déciles de score, la part d'images ingradables reste entre
+  1 et 4 % sous 0,6 et ne monte qu'en haut (8 %, 16 %, puis 38 % au-dessus de 0,999). Le
+  score ne s'affiche donc pas comme un risque ; seul le dépassement du seuil a un sens.
+  Le décile le plus bas contient encore 3,8 % d'images ingradables : des défauts que le
+  détecteur ne voit pas du tout (à identifier à la relecture, ci-dessous).
+- **Fausses alertes par stade**, avec IC : 0 : 12 % [10 ; 13] ; 1 : 13 % [11 ; 16] ;
+  2 : 20 % [19 ; 22] ; 3 : 9 % [6 ; 14] ; **4 : 44 % [40 ; 47]**. L'excès au stade 4 n'est pas
+  un effet du hasard.
+- **Seuil réglé par site** : un site qui viserait 10 % de fausses alertes sur ses propres
+  images (entraînement DDR) obtient le seuil 0,999 ; appliqué au test DDR, il donne 5,5 % de
+  fausses alertes mais ne signale plus que 45 % [40 ; 50] des images ingradables (VPP 0,43).
+  Même au sein de DDR, le seuil 0,989 donne 21 % de fausses alertes sur l'entraînement et
+  12 % sur le test : le taux varie d'un lot d'images à l'autre. Un seuil fixe, présenté comme
+  un avertissement, est plus honnête qu'un réglage fin par site.
+- **Robustesse des IC au regroupement** : groupes horaires à 2, 5 et 10 minutes (10 471,
+  9 791 et 9 371 groupes) : IC de l'AUROC et des fausses alertes inchangés à 0,004 près. Le
+  plus grand groupe (488 images, toutes au stade 0, prises en continu pendant 2 h 30) est un
+  lot d'archive plutôt qu'un patient : le regroupement est prudent.
+
+**L'alerte signale-t-elle un dépistage moins fiable ?** (DeepDRiD, exploratoire.)
+Sur les 800 images de validation et d'évaluation de DeepDRiD (200 patients ; le détecteur
+n'a appris que sur l'entraînement), 204 sont signalées à 0,989, dont 82 % jugées de qualité
+insuffisante par les experts (45 % parmi les non signalées). Le dépistage servi
+(`--dr-screening`) n'y est **pas moins bon** : AUROC 0,917 [0,876 ; 0,953] sur les images
+signalées contre 0,898 [0,864 ; 0,929] sur les autres (écart −0,019 [−0,063 ; +0,023]),
+sensibilité 0,94 dans les deux cas, spécificité 0,59 contre 0,47. Pas mesuré sur DDR (Green
+l'a vu au pré-entraînement). Conséquence : l'avertissement dit que **l'image** est
+douteuse, pas que **le résultat** l'est ; il ne doit pas suggérer d'ignorer le dépistage.
+
+**À compléter lundi 23 novembre** (calcul Kaggle `notebooks/kaggle_quality_ddr_extras.ipynb`,
+après le push) : le contrôle déjà servi par `predict.py` (flou, résolution) sur les mêmes
+images DDR, et la relecture à l'œil de 105 images tirées au sort
+(`results/quality_ddr_review_sample.csv` : 30 fausses alertes au stade 4, 15 au stade 0,
+30 non gradables manquées, 30 alertes justes) avec les cartes d'occlusion du détecteur
+(`scripts/quality_ddr_review.py`, planches locales non versionnées).
+
+### Proposition d'intégration à `predict.py` (pour le Point du 25-11, rien de branché)
+
+Si le tuteur accepte, une option `--quality-warning` calculerait le score DINOv2-B en plus de
+la prédiction, sans jamais bloquer ni modifier le résultat. Message proposé :
+
+> Qualité d'image douteuse (détecteur appris sur DeepDRiD). Environ une image signalée sur
+> quatre est réellement inexploitable : vérifiez l'image ou reprenez la photo si possible.
+> Le résultat ci-dessous reste affiché ; il n'est pas démontré moins fiable sur ces images.
+> Les rétinopathies sévères déclenchent souvent cet avertissement à tort.
+
+Pour la fiche du modèle : « Avertissement qualité : DINOv2-B figé + régression logistique
+(DeepDRiD, notes d'experts), seuil 0,989. Validé sur DDR (base indépendante) pour les images
+non gradables : AUROC 0,80 [0,79 ; 0,82], sensibilité 0,67, 17 % de fausses alertes (44 % sur
+les rétinopathies proliférantes). Non validé pour les défauts légers. Coût : un passage
+DINOv2-B en plus par image. »
