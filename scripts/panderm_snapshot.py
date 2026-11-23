@@ -33,8 +33,10 @@ import contextlib
 import hashlib
 import io
 import json
+import os
 import subprocess
 import sys
+from collections.abc import Callable
 from pathlib import Path
 
 import numpy as np
@@ -207,6 +209,47 @@ def pip_freeze() -> list[str]:
     return sorted(run.stdout.split())
 
 
+def publish_atomically(writers: dict[Path, Callable[[Path], None]]) -> dict[str, str]:
+    """Écrit tous les fichiers ou aucun (constat F1 de l'audit du 20 nov. 2026).
+
+    Chaque fichier est d'abord écrit à côté de sa cible sous un nom temporaire. Si une
+    écriture échoue, les temporaires sont supprimés et les fichiers existants restent
+    intacts. Les anciennes versions sont ensuite mises de côté, puis remplacées ; une
+    erreur pendant le remplacement les restaure. Retourne l'empreinte de chaque fichier.
+    """
+    staged: dict[Path, Path] = {}
+    try:
+        for path, write in writers.items():
+            tmp = path.with_name(f"{path.stem}.partial{path.suffix}")
+            staged[path] = tmp
+            write(tmp)
+        prints = {path.name: file_fingerprint(tmp) for path, tmp in staged.items()}
+    except BaseException:
+        for tmp in staged.values():
+            tmp.unlink(missing_ok=True)
+        raise
+    backups: dict[Path, Path] = {}
+    done: list[Path] = []
+    try:
+        for path, tmp in staged.items():
+            if path.exists():
+                backups[path] = path.with_name(f"{path.stem}.previous{path.suffix}")
+                os.replace(path, backups[path])
+            os.replace(tmp, path)
+            done.append(path)
+    except BaseException:
+        for path in done:
+            path.unlink(missing_ok=True)
+        for path, old in backups.items():
+            os.replace(old, path)
+        for tmp in staged.values():
+            tmp.unlink(missing_ok=True)
+        raise
+    for old in backups.values():
+        old.unlink(missing_ok=True)
+    return prints
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--isic2019-root", type=Path, required=True)
@@ -295,18 +338,27 @@ def main() -> None:
             )
     reproduction = {k: {"recomputed": a, "archived": b, "gap": abs(a - b)} for k, (a, b) in checks.items()}
     failed = [k for k, r in reproduction.items() if not r["gap"] <= TOLERANCE]
+    for k, r in reproduction.items():
+        print(f"{k:38s} recalculé {r['recomputed']:.6f}  archivé {r['archived']:.6f}  écart {r['gap']:.1e}")
+    if failed:
+        # Aucun fichier de référence n'est touché quand la reproduction échoue.
+        raise SystemExit(f"reproduction hors tolérance, instantanés conservés : {failed}")
 
-    snapshots = {}
-    for base in ("isic2020", "milk10k", "derm12345", "isic2019_val", "isic2019_test"):
-        path = Path(f"results/panderm_snapshot_{base}.npz")
+    def snapshot_writer(base: str) -> Callable[[Path], None]:
         b = B[base]
         extra = {f"scores_{h}": v for h, v in s[base].items()}
         if base in excluded:
             extra["excluded"] = excluded[base]
         if base == "isic2020":
             extra["melanoma"], extra["threshold_split_held_out"] = b["melanoma"], held
-        np.savez(path, keys=np.array(b["keys"]), groups=np.array(b["groups"], str), targets=b["targets"], **extra)
-        snapshots[path.name] = file_fingerprint(path)
+        return lambda p: np.savez(
+            p, keys=np.array(b["keys"]), groups=np.array(b["groups"], str), targets=b["targets"], **extra
+        )
+
+    writers = {
+        Path(f"results/panderm_snapshot_{base}.npz"): snapshot_writer(base)
+        for base in ("isic2020", "milk10k", "derm12345", "isic2019_val", "isic2019_test")
+    }
 
     freeze = pip_freeze()
     report = {
@@ -323,16 +375,28 @@ def main() -> None:
             "Q_matches_archive": head_sha256(head_q.state_dict()) == d12["head_q"]["head_sha256"],
         },
         "reproduction": {"tolerance": TOLERANCE, "failed": failed, "checks": reproduction},
-        "local_snapshots": snapshots,
+        "local_snapshots": {},  # rempli à la publication
     }
-    MANIFEST.write_text(json.dumps(report, indent=1, ensure_ascii=False, allow_nan=False), encoding="utf-8")
-    for k, r in reproduction.items():
-        print(f"{k:38s} recalculé {r['recomputed']:.6f}  archivé {r['archived']:.6f}  écart {r['gap']:.1e}")
+    # Empreintes calculées sur les temporaires (contenu identique), manifeste publié avec eux.
+    staged_prints: dict[str, str] = {}
+
+    def staged_writer(write: Callable[[Path], None], name: str) -> Callable[[Path], None]:
+        def run(tmp: Path) -> None:
+            write(tmp)
+            staged_prints[name] = file_fingerprint(tmp)
+
+        return run
+
+    def write_manifest(tmp: Path) -> None:
+        report["local_snapshots"] = dict(staged_prints)
+        tmp.write_text(json.dumps(report, indent=1, ensure_ascii=False, allow_nan=False), encoding="utf-8")
+
+    all_writers = {path: staged_writer(w, path.name) for path, w in writers.items()}
+    all_writers[MANIFEST] = write_manifest  # en dernier : empreintes des archives connues
+    publish_atomically(all_writers)
     print("Exclusions :", {k: v["count"] for k, v in current["exclusions"].items()})
     print("Têtes identiques à l'archive :", report["heads"]["P_matches_archive"], report["heads"]["Q_matches_archive"])
     print(f"-> {MANIFEST}")
-    if failed:
-        raise SystemExit(f"reproduction hors tolérance : {failed}")
 
 
 if __name__ == "__main__":
