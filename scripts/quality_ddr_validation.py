@@ -65,7 +65,7 @@ from scripts.quality_learned_detector import TRANSFORM  # noqa: E402
 from src.data.deepdrid import load_split  # noqa: E402
 from src.eval.predictions import check_gap  # noqa: E402
 from src.eval.provenance import run_info  # noqa: E402
-from src.models.embedding_cache import file_fingerprint  # noqa: E402
+from src.models.embedding_cache import file_fingerprint, load_checked  # noqa: E402
 
 PLAN = "fixé le 20 novembre 2026 avant tout calcul d'embedding qualité sur DDR (docstring du script)"
 DETECTOR = Path("results/quality_deepdrid_detector.npz")
@@ -90,13 +90,15 @@ class Detector:
         return 1 / (1 + np.exp(-z))
 
 
-def load_cache(path: Path, keys: list[str]) -> tuple[np.ndarray, dict]:
-    with np.load(path, allow_pickle=False) as z:
-        index = {k: i for i, k in enumerate(z["keys"])}
-        missing = [k for k in keys if k not in index]
-        if missing:
-            raise KeyError(f"{path} : {len(missing)} clés absentes, ex. {missing[:3]}")
-        return z["X"][[index[k] for k in keys]], json.loads(str(z["meta"]))
+# Contrats des deux caches du détecteur (constat F5) : DINOv2-B, transformation du détecteur.
+DEEPDRID_CACHE = {"checkpoint_sha256": "ba7954cb2db99604", "transform": TRANSFORM}
+DDR_CACHE = {"checkpoint_tensor_sha256": EXPECTED_TENSOR_DIGEST, "transform": TRANSFORM}
+
+
+def load_cache(path: Path, keys: list[str], expected: dict) -> tuple[np.ndarray, dict]:
+    """Cache qualité validé : structure (clés uniques, valeurs finies) et provenance
+    (`DEEPDRID_CACHE` ou `DDR_CACHE`)."""
+    return load_checked(path, keys, expected)
 
 
 def flags_report(y: np.ndarray, p: np.ndarray, threshold: float, groups: list[str]) -> dict:
@@ -119,14 +121,16 @@ def main() -> None:
 
     detector = Detector(DETECTOR)
     val = load_split(args.deepdrid_root, "val")
-    X_val, _ = load_cache(args.embeddings / "quality_dinov2_vitb14.npz", [f"deepdrid/val/{i}" for i in val["image_id"]])
+    X_val, _ = load_cache(
+        args.embeddings / "quality_dinov2_vitb14.npz", [f"deepdrid/val/{i}" for i in val["image_id"]], DEEPDRID_CACHE
+    )
     gap = float(np.abs(detector(X_val) - detector.val_scores).max())
     check_gap(gap, 1e-5, "le détecteur archivé ne redonne pas ses scores de validation DeepDRiD")
 
     labels = pd.read_csv(args.embeddings / "quality_ddr_labels.csv")
     if labels["key"].duplicated().any() or len(labels) != 13673:
         raise ValueError(f"étiquettes DDR inattendues ({len(labels)} lignes)")
-    X, meta = load_cache(args.embeddings / "quality_ddr_dinov2_vitb14.npz", list(labels["key"]))
+    X, meta = load_cache(args.embeddings / "quality_ddr_dinov2_vitb14.npz", list(labels["key"]), DDR_CACHE)
     if meta.get("checkpoint_tensor_sha256") != EXPECTED_TENSOR_DIGEST or meta.get("transform") != TRANSFORM:
         raise ValueError(f"cache DDR incompatible avec le détecteur : {meta}")
     if not np.isfinite(X).all():

@@ -226,3 +226,26 @@ def load_embeddings(
     if missing:
         raise CacheMismatchError(f"{path.name} : {len(missing)} image(s) absente(s), dont {missing[:3]}")
     return cache.get(keys).astype(np.float32)
+
+
+def load_checked(path: str | Path, keys: list[str], expected: dict) -> tuple[np.ndarray, dict]:
+    """Lecture seule d'un cache hors chargeur commun (constat F5 de l'audit du 20 nov. 2026).
+
+    Mêmes contrôles de structure qu'`EmbeddingCache` (forme, clés uniques, valeurs finies),
+    puis chaque champ de `expected` doit figurer à l'identique dans les métadonnées : pas
+    d'adoption implicite, rien n'est réécrit. Renvoie (embeddings dans l'ordre de `keys`,
+    métadonnées enregistrées)."""
+    path = Path(path)
+    if not path.exists():
+        raise FileNotFoundError(path)
+    if not expected:
+        raise ValueError("contrat attendu vide : provenance invérifiable")
+    cache = EmbeddingCache(path)
+    stored = cache.meta or {}
+    wrong = {k: (stored.get(k), v) for k, v in expected.items() if stored.get(k) != v}
+    if wrong:
+        raise CacheMismatchError(f"Cache {path} : provenance incompatible {wrong} (en cache, attendu)")
+    missing = cache.missing(keys)
+    if missing:
+        raise CacheMismatchError(f"{path.name} : {len(missing)} image(s) absente(s), dont {missing[:3]}")
+    return cache.get(keys).astype(np.float32), stored

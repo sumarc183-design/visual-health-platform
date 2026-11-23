@@ -65,11 +65,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.dr_screening_sensitivity import rate_ci  # noqa: E402
 from scripts.pad_ufes20_skin import auroc_ci  # noqa: E402
 from scripts.quality_deepdrid_threshold import threshold_for_specificity  # noqa: E402
+from scripts.quality_learned_detector import TRANSFORM  # noqa: E402
 from src.data.deepdrid import load_split  # noqa: E402
+from src.data.fundus_preprocess import PREPROCESS_VERSION  # noqa: E402
 from src.eval.metrics import paired_bootstrap_diff  # noqa: E402
 from src.eval.predictions import check_gap  # noqa: E402
 from src.eval.provenance import run_info  # noqa: E402
-from src.models.embedding_cache import file_fingerprint  # noqa: E402
+from src.models.embedding_cache import KNOWN_CHECKPOINTS, file_fingerprint, load_checked  # noqa: E402
 
 PLAN = "fixé le 20 novembre 2026 avant tout calcul de détecteur sur Green ou RETFound (docstring du script)"
 CACHES = {
@@ -83,17 +85,27 @@ MAX_GAP = 1e-2  # probabilités : écart d'optimisation entre machines (voir doc
 MAX_AUROC_GAP = 1e-3
 
 
-def embeddings(path: Path, keys: list[str]) -> tuple[np.ndarray, dict]:
-    with np.load(path, allow_pickle=False) as z:
-        index = {k: i for i, k in enumerate(z["keys"])}
-        missing = [k for k in keys if k not in index]
-        if missing:
-            raise KeyError(f"{path} : {len(missing)} clés absentes, ex. {missing[:3]}")
-        X = z["X"][[index[k] for k in keys]].astype(np.float32)
-        meta = json.loads(str(z["meta"]))
-    if not np.isfinite(X).all():
-        raise ValueError(f"{path} : embeddings non finis")
-    return X, meta
+# Contrat attendu de chaque cache (constat F5 de l'audit du 20 nov. 2026) : un cache
+# dupliqué ou attribué au mauvais backbone est refusé avant tout apprentissage.
+CONTRACTS = {
+    "dinov2": {"checkpoint_sha256": "ba7954cb2db99604", "transform": TRANSFORM, "image_size": 224},
+    "green": {
+        "checkpoint_sha256": KNOWN_CHECKPOINTS["green"],
+        "preprocess": "crop-mask",
+        "preprocess_version": PREPROCESS_VERSION,
+        "image_size": 392,
+    },
+    "retfound": {
+        "checkpoint_sha256": "e1e4f66a1b792eeb",
+        "preprocess": "crop-mask",
+        "preprocess_version": PREPROCESS_VERSION,
+        "image_size": 224,
+    },
+}
+
+
+def embeddings(path: Path, keys: list[str], name: str) -> tuple[np.ndarray, dict]:
+    return load_checked(path, keys, CONTRACTS[name])
 
 
 def main() -> None:
@@ -115,7 +127,7 @@ def main() -> None:
     for name, path in CACHES.items():
         X = {}
         for s in splits:
-            X[s], metas[name] = embeddings(path, keys[s])
+            X[s], metas[name] = embeddings(path, keys[s], name)
         scaler = StandardScaler().fit(X["train"])
         model = LogisticRegression(C=1.0, max_iter=5000).fit(scaler.transform(X["train"]), y["train"])
         scores[name] = {s: model.predict_proba(scaler.transform(X[s]))[:, 1] for s in ("val", "eval")}
