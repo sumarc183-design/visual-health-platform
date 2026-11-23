@@ -18,6 +18,9 @@ commandes de ce guide sont écrites pour Bash (Git Bash sous Windows, Linux, mac
 Python 3.10 ou plus. `requirements.txt` borne chaque dépendance à la version
 majeure validée (Windows 11, Kaggle et Colab ; Mac Intel jusqu'au 16 novembre 2026).
 
+Index des scripts par thème (données, rétine, peau, qualité, routeur, localisation) :
+[scripts/README.md](../scripts/README.md).
+
 ## Poids RETFound
 
 Dépôt HuggingFace protégé (« gated ») : créer un compte, accepter les
