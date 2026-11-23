@@ -1,7 +1,7 @@
 [project]
 name = "visual-health-platform"
 version = "1.2.0"
-description = "Socle modulaire d'analyse d'images médicales : RETFound sur fond d'œil (RFMiD, ODIR), contrôle qualité, classification multi-label, Grad-CAM."
+description = "Socle modulaire d'analyse d'images médicales (recherche, non clinique) : fond d'œil (RETFound-Green, RETFound ; multi-pathologies et dépistage de la rétinopathie diabétique), dermoscopie (PanDerm), routeur de modalité, contrôle qualité, localisation par occlusion."
 readme = "README.md"
 requires-python = ">=3.10"
 authors = [{ name = "Marc Su" }]

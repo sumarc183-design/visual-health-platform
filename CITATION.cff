@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Si vous utilisez ce travail, merci de le citer ainsi que RETFound."
-title: "Visual Health Platform : socle d'analyse d'images médicales (RETFound, fond d'œil)"
+title: "Visual Health Platform : socle modulaire d'analyse d'images médicales (fond d'œil, dermoscopie)"
 authors:
   - family-names: Su
     given-names: Marc
@@ -15,6 +15,8 @@ keywords:
   - RETFound
   - RETFound-Green
   - explainability
+  - dermoscopy
+  - PanDerm
 references:
   - type: software
     title: "RETFound-Green"
