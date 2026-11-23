@@ -5,6 +5,8 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+## [1.2.0] — 2026-11-23
+
 ### Ajouté
 - Qualité DDR, compléments Kaggle (23 nov.) : le contrôle servi par `predict.py` repère 13 %
   des images non gradables avec 0,3 % de fausses alertes (VPP 0,82), le détecteur proposé
