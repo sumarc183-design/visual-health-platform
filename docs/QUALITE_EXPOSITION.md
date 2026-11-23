@@ -489,8 +489,12 @@ cache (cosinus ≥ 0,9999999, écart de score ≤ 10⁻⁵). Lecture non cliniqu
   non calibrés, déjà noté).
 - **Non gradables manquées** : surtout des images uniformément voilées ou jaunâtres, peu
   contrastées, à score bas ; une image n'est **pas un fond d'œil** (peau ou paupière, score
-  0,973, juste sous le seuil). Le routeur de modalité de `predict.py` n'a pas été testé sur
-  ce cas.
+  0,973, juste sous le seuil, `test/007-8888-605`). Le routeur de modalité de `predict.py`,
+  passé sur l'image 224 px des 105 planches (l'original n'est pas sur ce poste), la classe
+  « inconnue » (fond d'œil 0,74, dermoscopie 0,22 ; seuil 0,9) : `predict.py` afficherait
+  son avertissement de type d'image. Une seule autre planche est classée « inconnue », une
+  vraie alerte (`train/007-7733-601`, fond d'œil 0,45) ; les 103 autres sont reconnues
+  comme fonds d'œil. Contrôle indicatif, sur une image déjà recadrée et réduite.
 - **Cartes d'occlusion** : environ la moitié de l'effet positif tombe hors du disque
   rétinien (médiane 0,47 à 0,59 selon la catégorie, sans différence nette entre elles).
   Le détecteur s'appuie sur les bords et le fond noir autant que sur la rétine. Les cartes
