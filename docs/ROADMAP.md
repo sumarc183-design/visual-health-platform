@@ -1,6 +1,6 @@
 # Roadmap Visual Health
 
-État au 20 novembre 2026. Échéances fixes : J30 le 1er décembre 2026,
+État au 23 novembre 2026. Échéances fixes : J30 le 1er décembre 2026,
 J60 le 31 décembre 2026 et J90 le 30 janvier 2027.
 
 ## J30 — Socle (1er décembre 2026)
@@ -43,8 +43,12 @@ J60 le 31 décembre 2026 et J90 le 30 janvier 2027.
   0,80 [0,79 ; 0,82], 17 % de fausses alertes au seuil 0,989, mais 44 % sur les rétinopathies
   proliférantes : un avertissement seulement, jamais un blocage.
   Seconde lecture : 1 alerte sur 4 est une vraie image ingradable (VPP 0,26), scores non
-  calibrés, dépistage pas moins bon sur les images signalées (DeepDRiD). Restent (Kaggle,
-  après le push du 23 nov.) : comparaison au contrôle actuel et relecture de 105 images.
+  calibrés, dépistage pas moins bon sur les images signalées (DeepDRiD).
+  23 nov. (Kaggle) : le contrôle actuel repère 13 % des images non gradables de DDR avec
+  0,3 % de fausses alertes, le détecteur 67 % avec 17 % (AUROC +0,115 [+0,090 ; +0,140]) :
+  complémentaires. Relecture de 24 planches sur 105 : une partie des fausses alertes au
+  stade 4 montre un vrai défaut ; cartes d'occlusion pour moitié hors de la rétine.
+  Décision attendue au Point du 25-11.
 - [x] Identification de modalité : routeur entraîné et évalué le 9 novembre
   (DINOv2-B figé, plan fixé avant le run) : 499/500 fonds d'œil, 499/500 dermoscopies
   et 500/500 photos ordinaires bien routés sur d'autres sources. Critère « aucune
@@ -74,6 +78,6 @@ J60 le 31 décembre 2026 et J90 le 30 janvier 2027.
 ## J90 — Modularité démontrée (30 janvier 2027)
 - [ ] Socle modulaire validé sur 2 modalités (rétine + dermato)
   Amorcé le 12 nov. : `predict.py` accepte une tête peau (DINOv2-B, ISIC 2019, même modèle que le routeur) ; type d'image déclaré par la tête, routeur en avertissement. Seuils peau (13 nov.) et contrôle qualité peau (13 nov.) faits. Validation externe : ISIC 2020, AUROC mélanome 0,788 [0,765 ; 0,808], critère (≥ 0,80) non atteint ; MILK10k : l'ajout d'ISIC 2020 gagne sur le mélanome mais perd sur BCC et nævus, tête servie gardée (décision au tuteur). 18 nov. : tête PanDerm, ISIC 2020 mélanome 0,811 [0,788 ; 0,829], critère encore non atteint (borne basse sous 0,80) ; MILK10k, PanDerm − tête servie +0,044 [+0,029 ; +0,058], confirmé ([DERMATOLOGIE](DERMATOLOGIE.md#tête-panderm-en-validation-externe-18-novembre-2026)). 19 nov. : tête PanDerm apprise sur ISIC 2019 + ISIC 2020, base externe DERM12345, mélanome 0,953 [0,937 ; 0,967], **critère atteint** ; ISIC 2020 n'apporte rien au mélanome et dégrade le nævus ([DERMATOLOGIE](DERMATOLOGIE.md#tête-panderm--isic-2020-sur-derm12345-19-novembre-2026)). **20 nov. : décision du tuteur, P servie** (PanDerm, ISIC 2019 seul, seuil « sensibilité », aide en dermoscopie) : `predict.py --skin`.
-  PAD-UFES-20 (photos de smartphone) : la tête peau ne transfère pas (−0,214 d'AUROC macro face à une tête apprise sur place) ; réservée à la dermoscopie.
+  PAD-UFES-20 (photos de smartphone) : l'ancienne tête DINOv2-B ne transfère pas (−0,214 d'AUROC macro face à une tête apprise sur place) ; PanDerm non mesurée sur cette base ; usage réservé à la dermoscopie.
 - [ ] Dossier d'accès AI-Hub (étude TSA/rétine) avancé
 - [ ] Note de synthèse pour arbitrage de la 3e indication

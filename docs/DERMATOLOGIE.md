@@ -468,12 +468,13 @@ dépend de la population servie. La VPP est donnée sans IC.
 
 Plan fixé avant tout calcul (`scripts/pad_ufes20_skin.py`, commit `0eee4a0`). PAD-UFES-20
 (Brésil, CC BY 4.0) : 2 298 photos cliniques prises au smartphone, 1 373 patients, six
-diagnostics (BCC, SCC, MEL confirmés par biopsie). La tête peau du socle, apprise sur des
-dermoscopies, est appliquée telle quelle ; référence : même tête entraînée dans
+diagnostics (BCC, SCC, MEL confirmés par biopsie). La tête peau servie à cette date
+(DINOv2-B, `heads/isic2019_dinov2b_head.pt`), apprise sur des dermoscopies, est appliquée
+telle quelle (PanDerm, servie depuis le 20 novembre, n'a pas été mesurée sur cette base) ; référence : même tête entraînée dans
 PAD-UFES-20 (5 plis groupés par patient). IC par bootstrap sur les patients.
 [Résultats](../results/pad_ufes20_skin.json).
 
-| PAD-UFES-20 | Tête ISIC 2019 (transfert) | Tête apprise dans la base (référence) |
+| PAD-UFES-20 | Tête DINOv2-B ISIC 2019 (transfert) | Tête apprise dans la base (référence) |
 |---|---|---|
 | AUROC macro, 6 classes | 0,667 [0,648 ; 0,684] | 0,881 [0,866 ; 0,895] |
 | AUROC « cancer » (BCC, SCC, MEL) | 0,666 [0,641 ; 0,689] | 0,877 [0,861 ; 0,892] |
