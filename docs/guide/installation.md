@@ -17,6 +17,9 @@ commandes de ce guide sont écrites pour Bash (Git Bash sous Windows, Linux, mac
 
 Python 3.10 ou plus. `requirements.txt` borne chaque dépendance à la version
 majeure validée (Windows 11, Kaggle et Colab ; Mac Intel jusqu'au 16 novembre 2026).
+Pour reproduire exactement l'environnement validé sur ce poste (Windows 11, Python 3.12,
+CPU), `requirements-lock.txt` fige chaque version :
+`pip install -r requirements-lock.txt --extra-index-url https://download.pytorch.org/whl/cpu`.
 
 Index des scripts par thème (données, rétine, peau, qualité, routeur, localisation) :
 [scripts/README.md](../../scripts/README.md).

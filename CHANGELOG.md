@@ -10,6 +10,10 @@ selon [SemVer](https://semver.org/lang/fr/).
   dans `docs/guide/` (installation, données, entraînement, validations, prédiction). Liens
   du README et de `predict.py` mis à jour.
 
+### Ajouté
+- `requirements-lock.txt` : versions exactes de l'environnement validé (Windows 11,
+  Python 3.12.10, CPU) ; `requirements.txt` garde les bornes pour Kaggle et Colab.
+
 ### Corrigé
 - Audit indépendant du 23 nov., constat N2 : `verify_cache_sources.py` échoue si aucun cache
   n'a été contrôlé (dossier vide, filtre sans correspondance) et affiche un bilan de
