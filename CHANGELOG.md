@@ -13,6 +13,8 @@ selon [SemVer](https://semver.org/lang/fr/).
 ### Ajouté
 - `requirements-lock.txt` : versions exactes de l'environnement validé (Windows 11,
   Python 3.12.10, CPU) ; `requirements.txt` garde les bornes pour Kaggle et Colab.
+- `results/README.md` : index des fichiers de `results/` et `heads/` (servi, actuel,
+  historique), sans déplacement ni suppression.
 
 ### Corrigé
 - Audit indépendant du 23 nov., constat N2 : `verify_cache_sources.py` échoue si aucun cache

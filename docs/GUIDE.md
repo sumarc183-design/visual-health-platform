@@ -13,4 +13,5 @@ Le guide est réparti en pages courtes :
 | [Validations externes et confirmations](guide/validations.md) | APTOS 2019, fine-tuning de RETFound, RETFound-Green et EyePACS, DDR, localisation IDRiD |
 | [Prédiction et explicabilité](guide/prediction.md) | `predict.py`, format de sortie, Grad-CAM, contrôle par occlusion |
 
-Index des scripts par thème : [scripts/README.md](../scripts/README.md).
+Index des scripts par thème : [scripts/README.md](../scripts/README.md). Index des
+résultats et des têtes (servi, actuel, historique) : [results/README.md](../results/README.md).
