@@ -10,16 +10,17 @@ license-files = ["LICENSE"]
 dynamic = ["dependencies"]
 
 [project.scripts]
-# Après `pip install -e .` : mêmes commandes que `python predict.py` et `python run_baseline.py`.
+# Après `pip install -e .` : mêmes commandes que `python predict.py`, `python run_baseline.py` et `python demo.py`.
 vh-predict = "predict:main"
 vh-baseline = "run_baseline:main"
+vh-demo = "demo:main"
 
 [build-system]
 requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
-py-modules = ["predict", "run_baseline"]
+py-modules = ["predict", "run_baseline", "demo"]
 
 [tool.setuptools.packages.find]
 include = ["src*"]

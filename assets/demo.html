@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual Health, démo</title>
+<style>
+:root{--bg:#f7f7f5;--fg:#1d1d1b;--muted:#66665f;--card:#fff;--line:#deded8;--pos:#b3261e;--neg:#2e6b3a;--warn:#8a5a00}
+@media (prefers-color-scheme:dark){:root{--bg:#161615;--fg:#ececea;--muted:#a3a39c;--card:#20201e;--line:#3a3a36;--pos:#ff8a80;--neg:#8fd19e;--warn:#e8b45a}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px}
+h1{font-size:1.4rem;margin:0 0 4px}.muted{color:var(--muted);font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:16px 0}
+label{display:block;margin:6px 0}button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--line);
+background:var(--fg);color:var(--bg);cursor:pointer}button:disabled{opacity:.5}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}
+td.num{text-align:right;font-variant-numeric:tabular-nums}.pos{color:var(--pos);font-weight:600}.neg{color:var(--neg)}
+.warn{color:var(--warn)}img{max-width:100%;max-height:280px;border-radius:8px}
+</style></head><body><main>
+<h1>Visual Health, démo locale</h1>
+<p class="muted">Outil de recherche, non validé cliniquement. L'image reste sur cet ordinateur et est effacée après l'analyse.</p>
+<div class="card"><form id="f">{{OPTIONS}}
+<p><input type="file" id="file" accept="image/*" required></p><button id="go">Analyser</button></form></div>
+<div id="out"></div>
+<script>
+const f=document.getElementById('f'),out=document.getElementById('out'),go=document.getElementById('go');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+f.onsubmit=async e=>{e.preventDefault();const file=document.getElementById('file').files[0];if(!file)return;
+const usage=new FormData(f).get('usage');go.disabled=true;out.innerHTML='<div class="card">Analyse en cours… (premier passage : chargement des poids)</div>';
+try{const r=await fetch('/analyse?usage='+encodeURIComponent(usage),{method:'POST',body:file});const d=await r.json();
+if(!r.ok)throw new Error(d.error||r.status);out.innerHTML=render(d,URL.createObjectURL(file));}
+catch(err){out.innerHTML='<div class="card warn">'+esc(err.message)+'</div>';}finally{go.disabled=false;}};
+function render(d,src){let h='<div class="card"><img src="'+src+'" alt="image analysée"><p><b>'+esc(d.summary)+'</b></p>';
+const q=d.quality||{};h+='<p>Qualité : '+(q.usable?'utilisable':'<span class="warn">insuffisante</span>')+(q.reasons&&q.reasons.length?' ('+esc(q.reasons.join(' ; '))+')':'')+'</p>';
+for(const w of d.warnings||[])h+='<p class="warn">⚠ '+esc(w)+'</p>';
+if(d.rejected){h+='<p>Image refusée par le contrôle qualité : pas de prédiction.</p>';}
+else{if(d.policy_note)h+='<p class="muted">'+esc(d.policy_note)+'</p>';
+const rows=Object.entries(d.findings||{}).sort((a,b)=>b[1].probability-a[1].probability);
+h+='<table><tr><th>Classe</th><th class="num">Probabilité</th><th class="num">Seuil</th><th>Décision</th></tr>';
+for(const [n,x] of rows){const dec=x.decision==='positif'?'<span class="pos">positif, à examiner</span>':x.decision==='négatif'?'<span class="neg">négatif</span>':'pas de décision';
+h+='<tr><td>'+esc(n)+'</td><td class="num">'+x.probability.toFixed(3)+'</td><td class="num">'+(x.threshold==null?'—':x.threshold.toFixed(3))+'</td><td>'+dec+'</td></tr>';}
+h+='</table>';}
+return h+'<p class="muted">'+esc(d.disclaimer)+'</p></div>';}
+</script></main></body></html>
