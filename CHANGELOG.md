@@ -19,6 +19,8 @@ selon [SemVer](https://semver.org/lang/fr/).
   préréglages de `--dr-screening` et `--skin` (inchangés) ; `tests/test_registry.py` vérifie
   chaque tête et le lien de ses seuils. Guide `docs/MODULARITE.md` (ajouter une tête ou une
   modalité).
+- Démo locale dans le navigateur (`demo.py`, commande `vh-demo`) : dépistage RD ou peau,
+  même calcul que `predict.py`, écoute sur 127.0.0.1 seulement, image temporaire supprimée.
 
 ### Corrigé
 - Audit indépendant du 23 nov., constat N2 : `verify_cache_sources.py` échoue si aucun cache

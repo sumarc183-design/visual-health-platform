@@ -11,7 +11,7 @@ Le guide est réparti en pages courtes :
 | [Données](guide/donnees.md) | RFMiD, ODIR-5K et préparation |
 | [Entraînement et notebooks](guide/entrainement.md) | Baseline, diagnostic d'exposition, comparaison de variantes, Colab, prétraitement `crop-mask`, notebooks et dépôt privé |
 | [Validations externes et confirmations](guide/validations.md) | APTOS 2019, fine-tuning de RETFound, RETFound-Green et EyePACS, DDR, localisation IDRiD |
-| [Prédiction et explicabilité](guide/prediction.md) | `predict.py`, format de sortie, Grad-CAM, contrôle par occlusion |
+| [Prédiction et explicabilité](guide/prediction.md) | `predict.py`, format de sortie, démo locale (`demo.py`), Grad-CAM, contrôle par occlusion |
 
 Index des scripts par thème : [scripts/README.md](../scripts/README.md). Index des
 résultats et des têtes (servi, actuel, historique) : [results/README.md](../results/README.md).

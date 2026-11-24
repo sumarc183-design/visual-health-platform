@@ -102,6 +102,21 @@ figé, tête, puis décision par maladie.
 Outil de recherche, non validé cliniquement : les décisions ne sont pas un
 diagnostic.
 
+## Démo locale dans le navigateur
+
+```bash
+python demo.py            # puis ouvrir http://127.0.0.1:8765
+```
+
+Une page pour déposer une image et choisir l'usage : dépistage de la rétinopathie
+diabétique ou peau en dermoscopie (les entrées du registre `src/pipeline/registry.py` qui
+ont une option dans `predict.py`). Même calcul que `predict.py --dr-screening` ou `--skin` :
+contrôle qualité, routeur de modalité, seuils « sensibilité » et avertissements ; contrôlé
+le 24 nov. sur une image ISIC 2019 (probabilités identiques à `predict.py`). La page n'écoute
+que sur la machine locale ; l'image est écrite dans un fichier temporaire puis supprimée
+après l'analyse. Premier passage plus lent (chargement des poids), puis quelques secondes
+par image sur ce PC. Pas de carte d'occlusion dans la démo (`predict.py --explain`).
+
 ## Explicabilité (Grad-CAM)
 
 ```bash
