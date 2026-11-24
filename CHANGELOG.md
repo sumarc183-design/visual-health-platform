@@ -23,6 +23,13 @@ selon [SemVer](https://semver.org/lang/fr/).
   même calcul que `predict.py`, écoute sur 127.0.0.1 seulement, image temporaire supprimée.
 
 ### Corrigé
+- Audit indépendant du 24 nov., constat 2 : la page de la démo est livrée avec le paquet
+  (`src/pipeline/demo_page.html`, au lieu de `assets/demo.html`) ; têtes, seuils et poids
+  sont lus sous `--root` (dossier courant par défaut) et la démo refuse de démarrer en
+  listant les fichiers absents. Vérifié depuis une wheel installée hors du dépôt : page 200
+  et prédiction identique avec les artefacts du dépôt.
+- Constat 3 : la CI construit la wheel, l'installe dans un environnement neuf et teste la
+  page servie ; le job Windows installe les versions figées (`requirements-lock.txt`).
 - Audit indépendant du 23 nov., constat N2 : `verify_cache_sources.py` échoue si aucun cache
   n'a été contrôlé (dossier vide, filtre sans correspondance) et affiche un bilan de
   couverture.

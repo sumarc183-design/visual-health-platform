@@ -105,7 +105,8 @@ diagnostic.
 ## Démo locale dans le navigateur
 
 ```bash
-python demo.py            # puis ouvrir http://127.0.0.1:8765
+python demo.py                 # depuis la racine du dépôt, puis ouvrir http://127.0.0.1:8765
+vh-demo --root <dépôt>         # après pip install -e . (ou une wheel), depuis n'importe où
 ```
 
 Une page pour déposer une image et choisir l'usage : dépistage de la rétinopathie
@@ -116,6 +117,11 @@ le 24 nov. sur une image ISIC 2019 (probabilités identiques à `predict.py`). L
 que sur la machine locale ; l'image est écrite dans un fichier temporaire puis supprimée
 après l'analyse. Premier passage plus lent (chargement des poids), puis quelques secondes
 par image sur ce PC. Pas de carte d'occlusion dans la démo (`predict.py --explain`).
+
+Le paquet contient le code et la page (`src/pipeline/demo_page.html`), pas les têtes, les
+seuils ni les poids : la démo les lit sous `--root` (par défaut le dossier courant, comme
+`predict.py`) et refuse de démarrer en listant ceux qui manquent. La CI construit la wheel,
+l'installe dans un environnement neuf hors du dépôt et vérifie que la page répond.
 
 ## Explicabilité (Grad-CAM)
 
