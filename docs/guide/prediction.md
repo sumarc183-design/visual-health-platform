@@ -1,0 +1,161 @@
+# Prédiction et explicabilité
+
+`predict.py` sur une image nouvelle, puis Grad-CAM et contrôle par occlusion. Retour au [guide](../GUIDE.md).
+
+## Prédire sur une image nouvelle
+
+```bash
+python predict.py image1.jpg image2.png --head heads/odir_crop-mask_head.pt \
+    --checkpoint third_party/retfound/checkpoints/RETFound_mae_natureCFP.pth \
+    --thresholds results/decision_odir.json --policy f1 --out predictions.json
+```
+
+`--out` écrit `{"schema", "provenance", "predictions"}` (schéma
+`visual-health/predictions-v2`, 23 nov.) : la provenance donne la tête, le checkpoint et le
+fichier de seuils avec leurs empreintes, la politique, la préparation des images, le routeur
+et le commit ; chaque prédiction porte l'empreinte du contenu de son image (`image_sha256`).
+Deux runs sur des chaînes différentes, ou une image remplacée au même chemin, se
+distinguent ainsi sur l'export seul.
+
+**Choisir le modèle** : la tête indique le sien. RETFound est l'exemple
+ci-dessus ; pour RETFound-Green (tête RFMiD uniquement) :
+
+```bash
+python scripts/train_green_head.py --rfmid-root data/raw/rfmid --embeddings embeddings \
+    --checkpoint third_party/retfound_green/retfoundgreen_statedict.pth
+python scripts/decision_metrics.py --dataset rfmid --variant green --head heads/rfmid_green_head.pt \
+    --embeddings embeddings --out results/decision_rfmid_green.json
+python predict.py image1.jpg --head heads/rfmid_green_head.pt \
+    --checkpoint third_party/retfound_green/retfoundgreen_statedict.pth \
+    --thresholds results/decision_rfmid_green.json
+```
+
+Dépistage RD (tête Green RFMiD + EyePACS ; le script vérifie qu'elle redonne exactement
+le seuil et les mesures sur DDR de `results/dr_screening_sensitivity.json`) :
+
+```bash
+python scripts/save_dr_screening_head.py --rfmid-root data/raw/rfmid --embeddings embeddings \
+    --checkpoint third_party/retfound_green/retfoundgreen_statedict.pth
+python predict.py image1.jpg --dr-screening
+```
+
+Peau (aide en dermoscopie, 8 classes ISIC 2019 ; contrôle de flou propre à la peau,
+calibré par `scripts/calibrate_skin_quality.py`). Tête servie depuis le 20 novembre :
+PanDerm-Large appris sur ISIC 2019 (« P »), seuil « sensibilité » de la validation ISIC
+2019, enregistrée et vérifiée par `scripts/save_panderm_skin_head.py` ; poids PanDerm
+dans `third_party/panderm/panderm_large.pth`. L'ancienne tête DINOv2-B
+(`heads/isic2019_dinov2b_head.pt`) reste utilisable avec `--head`. Le routeur, actif par défaut,
+avertit si l'image ne ressemble pas au type de la tête (`--no-modality-check` pour le
+désactiver) :
+
+```bash
+python predict.py lesion.jpg --skin
+```
+
+Localisation (`--explain DOSSIER`, 20 novembre) : pour chaque maladie positive (trois au
+plus, `--explain-max`), une planche PNG montre l'image et, à droite, en cyan, au plus 5 %
+des pixels, ceux dont le masquage fait le plus baisser le score (carte d'occlusion, carré
+de 1/7 de l'image ; moins si peu de pixels ont un effet positif, aucun s'il n'y en a pas).
+Chaque planche porte le nom de l'image, son extension et une empreinte de son chemin : deux
+images de même nom ne s'écrasent pas ; le JSON donne aussi la part de l'effet hors de la rétine (un fort pourcentage
+signale un raccourci possible). Environ 20 s par carte avec Green sur ce PC (processeur).
+Ce n'est pas une segmentation : sur IDRiD, les cartes de Green suivent les lésions mieux que
+leur seule position, mais l'accord reste modeste (AUROC au pixel 0,66) ; rien n'est mesuré
+pour les autres maladies ni pour la peau. `predict.py` redonne les cartes de cette mesure
+(écart ≤ 2×10⁻⁵ sur les 3 images disponibles sur ce PC,
+[contrôle](../../results/predict_check_explain.json)).
+
+```bash
+python predict.py mon_fond_d_oeil.jpg --dr-screening --explain cartes/
+```
+
+Même chaîne que l'entraînement (`src/pipeline/inference.py`, testé pour
+redonner exactement les probabilités de `run_baseline.py` ; Green : écart
+≤ 6×10⁻⁶ sur 20 images avec les vrais poids,
+[contrôle](../../results/predict_check_rfmid_green.json)) : contrôle qualité sur
+le fichier d'origine, prétraitement et taille d'image lus dans la tête, modèle
+figé, tête, puis décision par maladie.
+
+- `--thresholds` : seuils choisis sur la validation par
+  `scripts/decision_metrics.py`. `--policy f1` : compromis entre maladies
+  ratées et fausses alertes ; `--policy sensitivity` : dépistage
+  (sensibilité ≥ 0,90 visée), beaucoup plus de fausses alertes. Sans
+  fichier de seuils : probabilités seules. Les seuils publiés valent pour
+  les têtes du run publié (crop-mask, 30 epochs, graine 42).
+- Maladies en preuve insuffisante (moins de 10 cas) : probabilité sans
+  décision.
+- `--reject-unusable` : une image qui échoue au contrôle qualité n'est pas
+  passée dans le modèle (par défaut, l'échec est signalé et le résultat
+  donné).
+- Les seuils sont **liés à la tête** : `scripts/decision_metrics.py --head
+  <tête> --embeddings embeddings` enregistre l'identité exacte de ses poids et ce
+  qu'elle suppose (modèle, prétraitement, taille, classes), après avoir vérifié
+  qu'elle redonne les prédictions de validation et de test (`--head` seul est
+  refusé). `predict.py` refuse ensuite les seuils d'une autre tête, même
+  réentraînée à l'identique, et tout seuil hors de [0, 1]. Un ancien fichier sans
+  identité n'est accepté qu'avec `--allow-unverified-thresholds`, signalé comme
+  non vérifié.
+- Refus si la tête a été entraînée avec un autre checkpoint ou une autre
+  version du prétraitement (têtes récentes ; les anciennes sont acceptées
+  avec un avertissement).
+
+Outil de recherche, non validé cliniquement : les décisions ne sont pas un
+diagnostic.
+
+## Explicabilité (Grad-CAM)
+
+```bash
+python scripts/gradcam_examples.py --dataset rfmid --data-root <chemin RFMiD> \
+    --checkpoint third_party/retfound/checkpoints/RETFound_mae_natureCFP.pth \
+    --head heads/rfmid_head.pt --out results/gradcam_rfmid.png
+```
+
+Pour les classes les mieux reconnues (ou `--classes`), prend les vrais
+positifs de validation les plus sûrs et les montre à côté de leur carte
+Grad-CAM. À relire : la chaleur doit tomber sur des structures plausibles
+(lésions, disque optique, macula), pas sur un artefact (bords, fond noir,
+texte).
+
+Deux pièges propres aux ViT, gérés dans `src/explainability/gradcam.py` :
+- un bloc de transformer sort une séquence de tokens, pas une carte 2D :
+  `reshape_transform` retire le token CLS et replie les 196 patches en grille
+  14×14 ;
+- le backbone est gelé : sans entrée dérivable, aucune activation ne porte de
+  gradient et Grad-CAM échoue. L'entrée est donc rendue dérivable.
+
+### Contrôle par occlusion
+
+Sur RETFound, Grad-CAM s'allume surtout sur le fond noir et les bords
+(planches de `results/`) : tokens « artefacts » de forte norme des ViT MAE,
+ou vrai raccourci (forme du masque, caméra) ? L'occlusion tranche sans passer
+par les gradients :
+
+```bash
+python scripts/occlusion_examples.py --dataset rfmid --data-root <chemin RFMiD> \
+    --checkpoint third_party/retfound/checkpoints/RETFound_mae_natureCFP.pth \
+    --head heads/rfmid_head.pt --out results/occlusion_rfmid.png --json results/occlusion_rfmid.json
+```
+
+Mêmes classes et mêmes images que la planche Grad-CAM. Un carré gris de
+32 px glisse sur l'image (pas de 16 px) ; la carte montre la chute du
+**logit** de la classe quand chaque zone est cachée (le logit, car à p = 1,00
+la probabilité est saturée). Gris = moyenne ImageNet, pas noir : du noir sur
+le fond noir ne changerait rien et masquerait un raccourci sur la forme du
+masque. Deux mesures par image :
+
+- `fond gris` (`fond Δ` sur les anciennes planches) : variation du logit quand tout le hors-champ (marges noires ou
+  blanches) est remplacé par du gris. Proche de 0 : le fond ne compte pas.
+  Fortement négatif : raccourci.
+- `hors champ a/b` : part de l'effet d'occlusion hors rétine (a) contre part
+  de l'image hors rétine (b). a nettement au-dessus de b : le modèle
+  s'appuie sur le fond plus que sa surface ne l'explique.
+
+Ces planches portent sur 3 images par classe choisies parmi les mieux
+prédites. Pour un contrôle sur la population :
+`scripts/occlusion_population.py` tire des malades et des sains au hasard
+(graine fixe), passe les mêmes images dans plusieurs têtes et donne la
+différence appariée ; `notebooks/kaggle_gpu_checks.ipynb` le lance sur ODIR
+(`none` contre `crop-mask`, ~45 min sur T4).
+
+Si l'occlusion tombe sur les lésions alors que Grad-CAM tombe sur le fond,
+c'est Grad-CAM qui se trompe sur ce modèle, pas le modèle.

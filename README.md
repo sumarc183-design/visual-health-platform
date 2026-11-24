@@ -393,7 +393,7 @@ et sera retiré quand Green fera au moins aussi bien partout. Aux seuils de vali
 
 ODIR : le diagnostic patient recopié sur les deux yeux étiquetait faux
 20,8 % des images ; le loader utilise l'étiquette de l'œil photographié
-([explication](docs/GUIDE.md#odir-5k)), d'où 0,806 → 0,845. Le passage au
+([explication](docs/guide/donnees.md#odir-5k)), d'où 0,806 → 0,845. Le passage au
 split 70/15/15 (moins d'images d'entraînement) rend ces chiffres non
 comparables aux résultats actuels.
 </details>
@@ -465,8 +465,8 @@ les patients, les deux yeux et une image comptée dans plusieurs classes
   l'occlusion.
 
 Méthode :
-[GUIDE](docs/GUIDE.md#contrôle-par-occlusion),
-[prétraitement](docs/GUIDE.md#prétraitement-commun-crop-mask).
+[GUIDE](docs/guide/prediction.md#contrôle-par-occlusion),
+[prétraitement](docs/guide/entrainement.md#prétraitement-commun-crop-mask).
 
 ## Localisation des lésions
 
@@ -652,7 +652,7 @@ appareils et annotateurs), sans rôle dans le développement au moment de cette
 mesure, mais qui a depuis servi à d'autres analyses ; rien n'y est réglé, les seuils viennent de la validation de la base
 d'origine ([`scripts/external_validation.py`](scripts/external_validation.py),
 [résultats](results/external_aptos.json), voir le
-[GUIDE](docs/GUIDE.md#validation-externe-aptos-2019)) :
+[GUIDE](docs/guide/validations.md#validation-externe-aptos-2019)) :
 
 | Tête entraînée sur | Test de sa base | **APTOS, toute rétinopathie** | APTOS, à adresser (stade ≥ 2) | Sensibilité au seuil « dépistage » (visée 0,90) |
 |---|---|---|---|---|

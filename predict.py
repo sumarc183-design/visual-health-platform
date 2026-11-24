@@ -70,7 +70,7 @@ mesurée sur IDRiD le 6 novembre pour la rétinopathie : avec Green, les cartes 
 lésions au-delà de leur position typique et évitent le disque optique, mais l'accord reste
 modeste, AUROC au pixel 0,66 ; avec RETFound, pas mieux que la position ; pas de validation
 externe, rien de mesuré pour les autres maladies ni pour la peau). Ce n'est pas une
-segmentation des lésions. Durée : voir docs/GUIDE.md.
+segmentation des lésions. Durée : voir docs/guide/prediction.md.
 """
 
 from __future__ import annotations

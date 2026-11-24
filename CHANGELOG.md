@@ -5,6 +5,11 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Modifié
+- `docs/GUIDE.md` devient un sommaire ; le contenu, inchangé, est réparti en cinq pages
+  dans `docs/guide/` (installation, données, entraînement, validations, prédiction). Liens
+  du README et de `predict.py` mis à jour.
+
 ### Corrigé
 - Audit indépendant du 23 nov., constat N2 : `verify_cache_sources.py` échoue si aucun cache
   n'a été contrôlé (dossier vide, filtre sans correspondance) et affiche un bilan de
