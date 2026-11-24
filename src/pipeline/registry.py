@@ -1,0 +1,109 @@
+"""Registre des têtes servies : une entrée par usage de `predict.py`.
+
+Point d'entrée unique pour savoir quelle tête, quel modèle figé et quels seuils sont servis,
+pour quel type d'image et avec quelle politique de seuil. `predict.py` lit ses préréglages
+ici ; `tests/test_registry.py` vérifie que chaque tête existe, que son type d'image est celui
+déclaré et que ses seuils lui sont liés (`head_sha256`). Ajouter une modalité : voir
+`docs/MODULARITE.md`.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from pathlib import Path
+
+GREEN_CHECKPOINT = Path("third_party/retfound_green/retfoundgreen_statedict.pth")
+RETFOUND_CHECKPOINT = Path("third_party/retfound/checkpoints/RETFound_mae_natureCFP.pth")
+PANDERM_CHECKPOINT = Path("third_party/panderm/panderm_large.pth")
+
+
+@dataclass(frozen=True)
+class ServedHead:
+    name: str
+    modality: str  # "fundus" ou "dermoscopy" (MODALITIES de src/pipeline/inference.py)
+    head: Path
+    checkpoint: Path
+    thresholds: Path
+    policy: str  # politique de seuil retenue pour cette tête
+    flag: str | None  # option de predict.py qui la sert (None : --head explicite)
+    summary: str
+    warning: str | None = None  # message affiché avec chaque prédiction
+    status: str = "servi"  # "servi" (défaut d'une option) ou "sur demande"
+    decided: str = ""  # décision ou plan qui l'a retenue
+    extra: dict = field(default_factory=dict)
+
+    def preset(self) -> dict:
+        """Arguments que `predict.py` complète quand l'option est donnée."""
+        return {"head": self.head, "checkpoint": self.checkpoint, "thresholds": self.thresholds, "policy": self.policy}
+
+
+SKIN_WARNING = (
+    "Aide en dermoscopie seulement : tête apprise sur des images de dermoscopie (ISIC 2019), "
+    "non validée sur des photos de téléphone ni cliniquement."
+)
+
+REGISTRY: dict[str, ServedHead] = {
+    entry.name: entry
+    for entry in (
+        ServedHead(
+            name="dr_screening",
+            modality="fundus",
+            head=Path("heads/dr_screening_green_head.pt"),
+            checkpoint=GREEN_CHECKPOINT,
+            thresholds=Path("results/decision_dr_screening.json"),
+            policy="sensitivity",
+            flag="--dr-screening",
+            summary="Dépistage de la rétinopathie diabétique (Green, RFMiD + EyePACS)",
+            decided=(
+                "scripts/dr_screening_sensitivity.py : critère atteint le 12 nov. 2026 sur DDR (base du "
+                "pré-entraînement de Green) ; reconfirmé le 16 nov. sur Messidor-2, sensibilité 0,832 "
+                "[0,802 ; 0,859], spécificité 0,41"
+            ),
+        ),
+        ServedHead(
+            name="skin",
+            modality="dermoscopy",
+            head=Path("heads/isic2019_panderm_head.pt"),
+            checkpoint=PANDERM_CHECKPOINT,
+            thresholds=Path("results/decision_isic2019_panderm.json"),
+            policy="sensitivity",
+            flag="--skin",
+            summary="Lésions de la peau en dermoscopie, 8 classes (PanDerm, ISIC 2019)",
+            warning=SKIN_WARNING,
+            decided=(
+                "décision du tuteur du 20 nov. 2026 (scripts/save_panderm_skin_head.py) : PanDerm-Large "
+                "appris sur ISIC 2019 seul (« P »), seuil « sensibilité » de la validation ISIC 2019"
+            ),
+        ),
+        ServedHead(
+            name="retina_rfmid",
+            modality="fundus",
+            head=Path("heads/rfmid_green_head.pt"),
+            checkpoint=GREEN_CHECKPOINT,
+            thresholds=Path("results/decision_rfmid_green.json"),
+            policy="f1",
+            flag=None,
+            summary="Maladies de la rétine, 28 classes RFMiD (Green, modèle rétine par défaut)",
+            status="sur demande",
+            decided="Green modèle rétine par défaut (Messidor-2, DeepDRiD)",
+        ),
+        ServedHead(
+            name="retina_odir",
+            modality="fundus",
+            head=Path("heads/odir_crop-mask_head.pt"),
+            checkpoint=RETFOUND_CHECKPOINT,
+            thresholds=Path("results/decision_odir.json"),
+            policy="f1",
+            flag=None,
+            summary="8 catégories ODIR-5K (RETFound, prétraitement crop-mask)",
+            status="sur demande",
+        ),
+    )
+}
+
+
+def by_flag(flag: str) -> ServedHead:
+    for entry in REGISTRY.values():
+        if entry.flag == flag:
+            return entry
+    raise KeyError(flag)

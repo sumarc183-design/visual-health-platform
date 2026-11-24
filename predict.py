@@ -91,32 +91,16 @@ from src.eval.provenance import run_info  # noqa: E402
 from src.explainability.occlusion import overlay  # noqa: E402
 from src.models.embedding_cache import file_fingerprint  # noqa: E402
 from src.pipeline.inference import DISCLAIMER, THRESHOLD_POLICIES, Prediction, Predictor  # noqa: E402
+from src.pipeline.registry import REGISTRY, SKIN_WARNING  # noqa: E402
 
 # Format de --out (constat N3, audit du 23 nov.) : {"schema", "provenance" du run (tête, checkpoint,
 # seuils et leurs empreintes, préparation, commit), "predictions" : une entrée par image}.
 OUTPUT_SCHEMA = "visual-health/predictions-v2"
 
-# Réglage « dépistage » de la rétinopathie diabétique (scripts/dr_screening_sensitivity.py,
-# critère atteint le 12 novembre 2026 sur DDR, base du pré-entraînement de Green ; reconfirmé
-# le 16 novembre sur Messidor-2 : sensibilité 0,832 [0,802 ; 0,859], spécificité 0,41).
-DR_SCREENING = {
-    "head": Path("heads/dr_screening_green_head.pt"),
-    "checkpoint": Path("third_party/retfound_green/retfoundgreen_statedict.pth"),
-    "thresholds": Path("results/decision_dr_screening.json"),
-    "policy": "sensitivity",
-}
-# Tête peau servie (décision du tuteur du 20 novembre 2026, scripts/save_panderm_skin_head.py) :
-# PanDerm-Large appris sur ISIC 2019 seul (« P »), seuil « sensibilité » de la validation ISIC 2019.
-SKIN = {
-    "head": Path("heads/isic2019_panderm_head.pt"),
-    "checkpoint": Path("third_party/panderm/panderm_large.pth"),
-    "thresholds": Path("results/decision_isic2019_panderm.json"),
-    "policy": "sensitivity",
-}
-SKIN_WARNING = (
-    "Aide en dermoscopie seulement : tête apprise sur des images de dermoscopie (ISIC 2019), "
-    "non validée sur des photos de téléphone ni cliniquement."
-)
+# Préréglages des options --dr-screening et --skin : registre des têtes servies
+# (src/pipeline/registry.py, origine et décision de chaque tête).
+DR_SCREENING = REGISTRY["dr_screening"].preset()
+SKIN = REGISTRY["skin"].preset()
 POLICY_NOTES = {
     "sensitivity": (
         "Seuils « sensibilité » : réglés bas pour ne pas manquer de cas. Positif = à examiner, "
