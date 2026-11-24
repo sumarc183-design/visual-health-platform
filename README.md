@@ -854,6 +854,7 @@ docs/                   guide, carte du modèle, roadmap, cas d'usage
 | Document | Contenu |
 |---|---|
 | [GUIDE.md](docs/GUIDE.md) | Installation, poids, données, exécution, validations externes, tests |
+| [MODULARITE.md](docs/MODULARITE.md) | Registre des têtes servies, ajouter une tête ou une modalité |
 | [MODEL_CARD.md](docs/MODEL_CARD.md) | Usage prévu, données, métriques, limites |
 | [ROADMAP.md](docs/ROADMAP.md) | Jalons J30 / J60 / J90 |
 | [USE_CASES.md](docs/USE_CASES.md) | Arbitrage entre fond d'œil, dermatologie et TSA |

@@ -15,3 +15,4 @@ Le guide est réparti en pages courtes :
 
 Index des scripts par thème : [scripts/README.md](../scripts/README.md). Index des
 résultats et des têtes (servi, actuel, historique) : [results/README.md](../results/README.md).
+Têtes servies et ajout d'une modalité : [MODULARITE.md](MODULARITE.md).

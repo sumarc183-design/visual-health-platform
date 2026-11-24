@@ -15,6 +15,10 @@ selon [SemVer](https://semver.org/lang/fr/).
   Python 3.12.10, CPU) ; `requirements.txt` garde les bornes pour Kaggle et Colab.
 - `results/README.md` : index des fichiers de `results/` et `heads/` (servi, actuel,
   historique), sans déplacement ni suppression.
+- Registre des têtes servies (`src/pipeline/registry.py`) : `predict.py` y lit les
+  préréglages de `--dr-screening` et `--skin` (inchangés) ; `tests/test_registry.py` vérifie
+  chaque tête et le lien de ses seuils. Guide `docs/MODULARITE.md` (ajouter une tête ou une
+  modalité).
 
 ### Corrigé
 - Audit indépendant du 23 nov., constat N2 : `verify_cache_sources.py` échoue si aucun cache
