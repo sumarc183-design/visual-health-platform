@@ -10,7 +10,8 @@ license-files = ["LICENSE"]
 dynamic = ["dependencies"]
 
 [project.scripts]
-# Après `pip install -e .` : mêmes commandes que `python predict.py`, `python run_baseline.py` et `python demo.py`.
+# Après `pip install -e .` : mêmes commandes que `python predict.py`, `python run_baseline.py` et `python demo.py`
+# (têtes, seuils et poids lus dans le dossier courant ou sous --root : non inclus dans le paquet).
 vh-predict = "predict:main"
 vh-baseline = "run_baseline:main"
 vh-demo = "demo:main"
@@ -24,6 +25,10 @@ py-modules = ["predict", "run_baseline", "demo"]
 
 [tool.setuptools.packages.find]
 include = ["src*"]
+
+[tool.setuptools.package-data]
+# Page de la démo (demo.py), lue depuis le paquet installé.
+"src.pipeline" = ["demo_page.html"]
 
 [tool.setuptools.dynamic]
 dependencies = { file = ["requirements.txt"] }

@@ -71,3 +71,21 @@ def test_rejects_non_image_and_unknown_usage(server):
 
 def test_listens_only_locally():
     assert demo.HOST == "127.0.0.1"
+
+
+def test_page_ships_inside_the_package():
+    assert demo.PAGE_FILE.parent.name == "pipeline" and demo.PAGE_FILE.exists()
+
+
+def test_start_refuses_a_root_without_artifacts(tmp_path, capsys):
+    missing = demo.missing_artifacts(tmp_path)
+    assert "heads/isic2019_panderm_head.pt" in [m.replace("\\", "/") for m in missing]
+    with pytest.raises(SystemExit):
+        demo.main(["--root", str(tmp_path)])
+    assert "fichiers absents" in capsys.readouterr().err
+
+
+def test_repository_root_has_the_served_heads_and_thresholds():
+    root = Path(demo.__file__).resolve().parent
+    tracked = [m for m in demo.missing_artifacts(root) if not m.replace("\\", "/").startswith("third_party/")]
+    assert tracked == []
