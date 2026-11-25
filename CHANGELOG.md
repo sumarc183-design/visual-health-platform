@@ -21,6 +21,11 @@ selon [SemVer](https://semver.org/lang/fr/).
   modalité).
 - Démo locale dans le navigateur (`demo.py`, commande `vh-demo`) : dépistage RD ou peau,
   même calcul que `predict.py`, écoute sur 127.0.0.1 seulement, image temporaire supprimée.
+- `docs/DEFINITIONS_ETIQUETTES.md` : définitions des étiquettes selon les bases (stades,
+  non gradable, unité image/œil/patient, confirmation histologique) ; les points non
+  documentés sont marqués « à vérifier ».
+- `docs/plans/depistage_par_patient.md` : plan du dépistage par patient (deux yeux), proposé
+  le 25 nov., à valider avant tout calcul.
 
 ### Corrigé
 - Audit indépendant du 24 nov., constat 2 : la page de la démo est livrée avec le paquet
