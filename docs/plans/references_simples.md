@@ -1,6 +1,6 @@
 # Plan : références simples (rétine et peau)
 
-**Statut : proposé le 25 novembre 2026, à valider par le tuteur avant tout calcul.**
+**Statut : proposé et validé par le tuteur le 25 novembre 2026 (Point du 25-11), avant tout calcul.**
 Aucune des références décrites ici n'a encore été apprise ni mesurée. Le commit qui ajoute
 ce fichier sert d'empreinte.
 
@@ -76,7 +76,7 @@ son propre plan.
 - Le profil ISIC est incomplet : les valeurs manquantes sont gardées et signalées, sans
   imputation savante.
 
-## Exécution prévue (après validation)
+## Exécution prévue (après le plan par patient, avant J60)
 
 Deux scripts sur CPU, `scripts/baseline_generalist_retina.py` et `scripts/baseline_skin_profile.py`.
 Ils écriront `results/baseline_generalist_retina.json` et `results/baseline_skin_profile.json`

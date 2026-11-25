@@ -501,11 +501,11 @@ cache (cosinus ≥ 0,9999999, écart de score ≤ 10⁻⁵). Lecture non cliniqu
   n'expliquent donc pas les erreurs et ne doivent pas être montrées comme justification de
   l'avertissement.
 
-### Proposition d'intégration à `predict.py` (pour le Point du 25-11)
+### Intégration à `predict.py` (accordée au Point du 25-11)
 
-**Préparé le 23 novembre dans la branche `quality-warning`, non fusionné** en attendant la
-décision du tuteur : `predict.py --quality-warning` (désactivé par défaut, fonds d'œil
-seulement), `src/pipeline/quality_warning.py`. De l'image d'origine au score, la chaîne
+**Préparée le 23 novembre, accordée par le tuteur le 25 novembre** en simple avertissement,
+avec le message révisé après la relecture par un ophtalmologiste :
+`predict.py --quality-warning` (désactivé par défaut, fonds d'œil seulement), `src/pipeline/quality_warning.py`. De l'image d'origine au score, la chaîne
 redonne les scores archivés des 400 images de validation DeepDRiD (écart ≤ 1,3×10⁻⁵, aucune
 décision changée au seuil ; `scripts/check_quality_warning.py`,
 `results/quality_warning_check.json`).

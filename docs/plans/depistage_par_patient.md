@@ -1,6 +1,6 @@
 # Plan : dépistage de la rétinopathie par patient (deux yeux)
 
-**Statut : proposé le 25 novembre 2026, à valider par le tuteur avant tout calcul.**
+**Statut : proposé et validé par le tuteur le 25 novembre 2026 (Point du 25-11), avant tout calcul.**
 Aucun score n'a été agrégé par patient au moment de l'écriture. Seules la structure des
 données (patients, yeux, images par œil) et la répartition des étiquettes ont été lues.
 Le commit qui ajoute ce fichier sert d'empreinte : le calcul ne sera lancé qu'après sa

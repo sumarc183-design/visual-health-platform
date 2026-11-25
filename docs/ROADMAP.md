@@ -48,7 +48,8 @@ J60 le 31 décembre 2026 et J90 le 30 janvier 2027.
   0,3 % de fausses alertes, le détecteur 67 % avec 17 % (AUROC +0,115 [+0,090 ; +0,140]) :
   complémentaires. Relecture de 24 planches sur 105 : une partie des fausses alertes au
   stade 4 montre un vrai défaut ; cartes d'occlusion pour moitié hors de la rétine.
-  Décision attendue au Point du 25-11.
+  Point du 25-11 : accordé en simple avertissement (`predict.py --quality-warning`), avec le
+  message « visibilité réduite, à vérifier » révisé après la relecture d'un ophtalmologiste.
 - [x] Identification de modalité : routeur entraîné et évalué le 9 novembre
   (DINOv2-B figé, plan fixé avant le run) : 499/500 fonds d'œil, 499/500 dermoscopies
   et 500/500 photos ordinaires bien routés sur d'autres sources. Critère « aucune

@@ -25,10 +25,10 @@ selon [SemVer](https://semver.org/lang/fr/).
   non gradable, unité image/œil/patient, confirmation histologique) ; les points non
   documentés sont marqués « à vérifier ».
 - `docs/plans/depistage_par_patient.md` : plan du dépistage par patient (deux yeux), proposé
-  le 25 nov., à valider avant tout calcul.
+  et validé par le tuteur le 25 nov., avant tout calcul.
 - `docs/plans/references_simples.md` : plan des références simples (DINOv2-B généraliste
   contre Green sur RFMiD et ODIR ; profil du patient seul contre la tête peau sur ISIC 2019),
-  proposé le 25 nov., à valider avant tout calcul.
+  proposé et validé par le tuteur le 25 nov., avant tout calcul.
 - `predict.py --quality-warning` (fonds d'œil, désactivé par défaut) : avertissement
   « visibilité réduite, à vérifier » du détecteur DeepDRiD validé sur DDR, seuil 0,989 ; ne bloque
   jamais et ne change pas le résultat. Score et provenance du détecteur dans `--out`.
