@@ -511,12 +511,38 @@ décision changée au seuil ; `scripts/check_quality_warning.py`,
 `results/quality_warning_check.json`).
 
 Si le tuteur accepte, une option `--quality-warning` calculerait le score DINOv2-B en plus de
-la prédiction, sans jamais bloquer ni modifier le résultat. Message proposé :
+la prédiction, sans jamais bloquer ni modifier le résultat. Message proposé (révisé le
+25 novembre après la relecture ci-dessous) :
 
-> Qualité d'image douteuse (détecteur appris sur DeepDRiD). Environ une image signalée sur
-> quatre est réellement inexploitable : vérifiez l'image ou reprenez la photo si possible.
-> Le résultat ci-dessous reste affiché ; il n'est pas démontré moins fiable sur ces images.
-> Les rétinopathies sévères déclenchent souvent cet avertissement à tort.
+> Visibilité réduite sur cette photo, à vérifier (détecteur appris sur DeepDRiD). La gêne
+> peut venir de la prise de vue ou de l'œil lui-même (lésion, opacité), surtout en cas de
+> rétinopathie sévère. Environ une image signalée sur quatre est jugée non gradable :
+> vérifiez l'image ou reprenez la photo si possible. Le résultat ci-dessous reste affiché ;
+> il n'est pas démontré moins fiable sur ces images.
+
+Version du 23 novembre, remplacée : « Qualité d'image douteuse […] Les rétinopathies sévères
+déclenchent souvent cet avertissement à tort. » La relecture montre que la plupart de ces
+alertes correspondent à une vraie gêne de lecture.
+
+**Relecture par un ophtalmologiste (25 novembre 2026, descriptive, hors critères du plan).**
+60 planches de l'échantillon tiré le 20 novembre (graine 42), un seul lecteur, sans aveugle
+(le nom des fichiers donnait la catégorie et le score). Question : la photo est-elle assez
+lisible pour une gradation complète de la rétinopathie (seuil strict, critères de qualité du
+dépistage NHS) ?
+
+| Groupe relu | Lisibles | IC 95 % (Wilson) |
+|---|---|---|
+| Stade 4 signalé par le détecteur | 9 / 30 | 30 % [17 ; 48] |
+| Non gradable pour DDR, non signalé | 0 / 30 | 0 % [0 ; 11] |
+
+- Stade 4 : 21 images sur 30 ont une visibilité réellement réduite, mais pas toujours par un
+  défaut de prise de vue : une lésion ou une opacité peut masquer la rétine, et la cause d'un
+  voile reste parfois indéterminable sur une seule photo. Les 44 % de fausses alertes au
+  stade 4 surestiment donc l'erreur du détecteur ; l'ordre de grandeur des vraies fausses
+  alertes n'est pas estimé ici (échantillon petit, non prévu par le plan).
+- Images manquées : les 30 avis concordent avec DDR. Un cas typique : papille nette, région
+  maculaire masquée ; le détecteur passe à côté d'un défaut localisé.
+- Les avis par image restent en local (fichier dérivé de DDR) ; seuls ces totaux sont publiés.
 
 Pour la fiche du modèle : « Avertissement qualité : DINOv2-B figé + régression logistique
 (DeepDRiD, notes d'experts), seuil 0,989. Validé sur DDR (base indépendante) pour les images

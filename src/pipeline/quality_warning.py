@@ -1,4 +1,4 @@
-"""Avertissement « qualité d'image douteuse » pour les fonds d'œil (`predict.py --quality-warning`).
+"""Avertissement « visibilité réduite, à vérifier » pour les fonds d'œil (`predict.py --quality-warning`).
 
 Détecteur appris le 10 novembre 2026 sur les notes d'experts de DeepDRiD (DINOv2-B figé +
 régression logistique, `results/quality_deepdrid_detector.npz`), seuil 0,989 fixé sur la
@@ -35,10 +35,11 @@ THRESHOLD = 0.989
 RETINA_SIZE = 512
 TRANSFORM = "crop-mask-512/area-224/imagenet"
 MESSAGE = (
-    "Qualité d'image douteuse (détecteur appris sur DeepDRiD). Environ une image signalée sur "
-    "quatre est réellement inexploitable : vérifiez l'image ou reprenez la photo si possible. "
-    "Le résultat ci-dessous reste affiché ; il n'est pas démontré moins fiable sur ces images. "
-    "Les rétinopathies sévères déclenchent souvent cet avertissement à tort."
+    "Visibilité réduite sur cette photo, à vérifier (détecteur appris sur DeepDRiD). La gêne "
+    "peut venir de la prise de vue ou de l'œil lui-même (lésion, opacité), surtout en cas de "
+    "rétinopathie sévère. Environ une image signalée sur quatre est jugée non gradable : "
+    "vérifiez l'image ou reprenez la photo si possible. Le résultat ci-dessous reste affiché ; "
+    "il n'est pas démontré moins fiable sur ces images."
 )
 
 

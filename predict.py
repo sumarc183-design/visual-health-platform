@@ -201,7 +201,7 @@ def main() -> None:
     parser.add_argument(
         "--quality-warning",
         action="store_true",
-        help="Fonds d'œil : avertit si la qualité semble douteuse (détecteur DeepDRiD validé sur DDR)",
+        help="Fonds d'œil : avertit si la visibilité semble réduite (détecteur DeepDRiD validé sur DDR)",
     )
     parser.add_argument("--quality-checkpoint", type=Path, default=Path("third_party/dinov2/dinov2_vitb14_timm.pth"))
     parser.add_argument("--out", type=Path, default=None, help="Résultats JSON")
