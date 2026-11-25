@@ -1,0 +1,146 @@
+{
+ "plan": "docs/plans/references_simples.md (empreinte 1e1c199, validé le 25 nov. 2026)",
+ "run": {
+  "git_commit": "1934e63-dirty",
+  "python": "3.12.10",
+  "versions": {
+   "numpy": "2.5.5",
+   "scikit-learn": "1.9.1",
+   "torch": "2.15.0+cpu",
+   "timm": "1.0.31"
+  }
+ },
+ "train_images": 21712,
+ "test_images": 6191,
+ "missing_rate": {
+  "train": {
+   "age_approx": 0.017179439941046426,
+   "sex": 0.015245025792188652,
+   "anatom_site_general": 0.10519528371407516
+  },
+  "test": {
+   "age_approx": 0.05233403327410758,
+   "sex": 0.05443385559683411,
+   "anatom_site_general": 0.09820707478597965
+  }
+ },
+ "profile_model": {
+  "type": "LogisticRegression (sklearn, réglages par défaut)",
+  "features": [
+   "age",
+   "age_missing",
+   "sex_female",
+   "sex_male",
+   "sex_missing",
+   "anatom_site_general_anterior torso",
+   "anatom_site_general_head/neck",
+   "anatom_site_general_lateral torso",
+   "anatom_site_general_lower extremity",
+   "anatom_site_general_missing",
+   "anatom_site_general_oral/genital",
+   "anatom_site_general_palms/soles",
+   "anatom_site_general_posterior torso",
+   "anatom_site_general_upper extremity"
+  ],
+  "converged": true,
+  "n_iter": 84
+ },
+ "served_head_auroc_macro": 0.9179474182286067,
+ "profile_auroc_macro": 0.6920562472035372,
+ "profile_auroc_per_class": {
+  "MEL": 0.624302040366081,
+  "NV": 0.8022029448507404,
+  "BCC": 0.6609235881705207,
+  "AK": 0.8857348321671956,
+  "BKL": 0.6733085693309885,
+  "DF": 0.5958872275265719,
+  "VASC": 0.5455636855341143,
+  "SCC": 0.7485270896820847
+ },
+ "served_head_auroc_per_class": {
+  "MEL": 0.9099457001348511,
+  "NV": 0.9354726769556427,
+  "BCC": 0.9316601777568034,
+  "AK": 0.8956355105218983,
+  "BKL": 0.8560008875593762,
+  "DF": 0.9636678076022338,
+  "VASC": 0.946749693546145,
+  "SCC": 0.9044468917519034
+ },
+ "served_minus_profile": {
+  "MEL": {
+   "diff": 0.28564365976877015,
+   "ci": [
+    0.2669730863001464,
+    0.3017063745267495
+   ]
+  },
+  "NV": {
+   "diff": 0.13326973210490245,
+   "ci": [
+    0.12360003010442933,
+    0.14355280203678972
+   ]
+  },
+  "BCC": {
+   "diff": 0.2707365895862829,
+   "ci": [
+    0.25306526474226526,
+    0.28787653846453815
+   ]
+  },
+  "AK": {
+   "diff": 0.009900678354702541,
+   "ci": [
+    -0.009727068966535923,
+    0.025613636265286278
+   ]
+  },
+  "BKL": {
+   "diff": 0.18269231822838772,
+   "ci": [
+    0.15982429446828253,
+    0.20471362148918723
+   ]
+  },
+  "DF": {
+   "diff": 0.36778058007566206,
+   "ci": [
+    0.28620997005722665,
+    0.44774219860111597
+   ]
+  },
+  "VASC": {
+   "diff": 0.40118600801203075,
+   "ci": [
+    0.3181507483690116,
+    0.47769900884584815
+   ]
+  },
+  "SCC": {
+   "diff": 0.1559198020698187,
+   "ci": [
+    0.12547138890604675,
+    0.1844225036651274
+   ]
+  },
+  "macro": {
+   "diff": 0.22589117102506967,
+   "ci": [
+    0.20909956629118787,
+    0.2404777671381409
+   ]
+  }
+ },
+ "bootstrap": {
+  "unit": "image",
+  "n_boot": 1000,
+  "seed": 42,
+  "paired": true
+ },
+ "criterion": {
+  "rule": "borne basse de l'écart tête servie - profil > 0",
+  "met": true
+ },
+ "derm12345": "non mesurée : métadonnées sans âge, sexe ni site"
+}
