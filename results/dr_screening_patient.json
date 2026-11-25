@@ -1,0 +1,265 @@
+{
+ "plan": "docs/plans/depistage_par_patient.md (empreinte 42079e1, validé le 25 nov. 2026)",
+ "run": {
+  "git_commit": "bd5e12d",
+  "python": "3.12.10",
+  "versions": {
+   "numpy": "2.5.5",
+   "scikit-learn": "1.9.1",
+   "torch": "2.15.0+cpu",
+   "timm": "1.0.31"
+  }
+ },
+ "served_head": {
+  "head_file": "dr_screening_green_head.pt",
+  "head_sha256": "99ffd6c6b739a059b11b8cb99c19113aee2216a2933cd417ebbb59788ff7f4e5",
+  "head_contract": {
+   "backbone": "green",
+   "checkpoint_sha256": "431de5dbc1bebbb3",
+   "preprocess": "crop-mask",
+   "preprocess_version": 1,
+   "image_size": 392,
+   "class_names": [
+    "DR"
+   ],
+   "modality": "fundus",
+   "transform": null
+  },
+  "checkpoint_sha256": "431de5dbc1bebbb3",
+  "thresholds_file": "decision_dr_screening.json",
+  "thresholds_fingerprint": "eae50efc4d35443a"
+ },
+ "threshold_A_image": 0.12375830113887787,
+ "threshold_B_patient": 0.1779700070619583,
+ "target_sensitivity": 0.9,
+ "bootstrap": {
+  "unit": "patient",
+  "n_boot": 1000,
+  "seed": 42,
+  "paired": true
+ },
+ "eyepacs_validation": {
+  "n_images": 998,
+  "n_patients": 499,
+  "n_positive_patients": 150,
+  "image_threshold_reproduced": 0.12375836074352264,
+  "patient_metrics_at_threshold_B": {
+   "threshold": 0.1779700070619583,
+   "tp": 135,
+   "fp": 227,
+   "fn": 15,
+   "tn": 122,
+   "sensitivity": 0.9,
+   "specificity": 0.3495702005730659,
+   "ppv": 0.3729281767955801,
+   "npv": 0.8905109489051095,
+   "f1": 0.52734375
+  }
+ },
+ "deepdrid": {
+  "n_patients": 500,
+  "n_positive": 337,
+  "n_eyes": 1000,
+  "rules": {
+   "A": {
+    "tp": 332,
+    "fp": 124,
+    "fn": 5,
+    "tn": 39,
+    "sensitivity": 0.9851632047477745,
+    "specificity": 0.2392638036809816,
+    "ppv": 0.7280701754385965,
+    "npv": 0.8863636363636364,
+    "referred_per_100": 91.2,
+    "referable_sensitivity": 1.0,
+    "n_referable": 248
+   },
+   "B": {
+    "tp": 309,
+    "fp": 69,
+    "fn": 28,
+    "tn": 94,
+    "sensitivity": 0.9169139465875371,
+    "specificity": 0.5766871165644172,
+    "ppv": 0.8174603174603174,
+    "npv": 0.7704918032786885,
+    "referred_per_100": 75.6,
+    "referable_sensitivity": 0.9798387096774194,
+    "n_referable": 248
+   },
+   "C": {
+    "tp": 326,
+    "fp": 96,
+    "fn": 11,
+    "tn": 67,
+    "sensitivity": 0.9673590504451038,
+    "specificity": 0.4110429447852761,
+    "ppv": 0.7725118483412322,
+    "npv": 0.8589743589743589,
+    "referred_per_100": 84.39999999999999,
+    "referable_sensitivity": 0.9959677419354839,
+    "n_referable": 248
+   }
+  },
+  "spec_diff_B_minus_A": 0.3374233128834356,
+  "ci95": {
+   "spec_diff_B_minus_A": [
+    0.2652999754118515,
+    0.41099743150684936
+   ],
+   "sens_B": [
+    0.8862956303137166,
+    0.9441176470588235
+   ],
+   "spec_B": [
+    0.5,
+    0.6533461538461538
+   ],
+   "sens_A": [
+    0.9707559339525283,
+    0.996996996996997
+   ],
+   "spec_A": [
+    0.1730654761904762,
+    0.3087486468932669
+   ]
+  }
+ },
+ "criteria": {
+  "specificity_gain": {
+   "value": 0.3374233128834356,
+   "ci95": [
+    0.2652999754118515,
+    0.41099743150684936
+   ],
+   "rule": "borne basse > 0",
+   "met": true
+  },
+  "sensitivity_B": {
+   "value": 0.9169139465875371,
+   "ci95": [
+    0.8862956303137166,
+    0.9441176470588235
+   ],
+   "rule": "borne basse >= 0.8",
+   "met": true
+  }
+ },
+ "criteria_met": true,
+ "deepdrid_good_quality_only": {
+  "n_patients": 327,
+  "n_positive": 206,
+  "n_eyes": 472,
+  "rules": {
+   "A": {
+    "tp": 203,
+    "fp": 88,
+    "fn": 3,
+    "tn": 33,
+    "sensitivity": 0.9854368932038835,
+    "specificity": 0.2727272727272727,
+    "ppv": 0.697594501718213,
+    "npv": 0.9166666666666666,
+    "referred_per_100": 88.9908256880734,
+    "referable_sensitivity": 1.0,
+    "n_referable": 156
+   },
+   "B": {
+    "tp": 190,
+    "fp": 52,
+    "fn": 16,
+    "tn": 69,
+    "sensitivity": 0.9223300970873787,
+    "specificity": 0.5702479338842975,
+    "ppv": 0.7851239669421488,
+    "npv": 0.8117647058823529,
+    "referred_per_100": 74.00611620795107,
+    "referable_sensitivity": 0.9807692307692307,
+    "n_referable": 156
+   },
+   "C": {
+    "tp": 200,
+    "fp": 71,
+    "fn": 6,
+    "tn": 50,
+    "sensitivity": 0.970873786407767,
+    "specificity": 0.4132231404958678,
+    "ppv": 0.7380073800738007,
+    "npv": 0.8928571428571429,
+    "referred_per_100": 82.87461773700305,
+    "referable_sensitivity": 0.9935897435897436,
+    "n_referable": 156
+   }
+  },
+  "spec_diff_B_minus_A": 0.2975206611570248
+ },
+ "messidor2": {
+  "n_patients": 874,
+  "n_positive": 423,
+  "n_eyes": 1744,
+  "rules": {
+   "A": {
+    "tp": 376,
+    "fp": 326,
+    "fn": 47,
+    "tn": 125,
+    "sensitivity": 0.8888888888888888,
+    "specificity": 0.2771618625277162,
+    "ppv": 0.5356125356125356,
+    "npv": 0.7267441860465116,
+    "referred_per_100": 80.32036613272311,
+    "referable_sensitivity": 0.9701492537313433,
+    "n_referable": 268
+   },
+   "B": {
+    "tp": 344,
+    "fp": 251,
+    "fn": 79,
+    "tn": 200,
+    "sensitivity": 0.8132387706855791,
+    "specificity": 0.4434589800443459,
+    "ppv": 0.5781512605042017,
+    "npv": 0.7168458781362007,
+    "referred_per_100": 68.07780320366132,
+    "referable_sensitivity": 0.9365671641791045,
+    "n_referable": 268
+   },
+   "C": {
+    "tp": 344,
+    "fp": 251,
+    "fn": 79,
+    "tn": 200,
+    "sensitivity": 0.8132387706855791,
+    "specificity": 0.4434589800443459,
+    "ppv": 0.5781512605042017,
+    "npv": 0.7168458781362007,
+    "referred_per_100": 68.07780320366132,
+    "referable_sensitivity": 0.9365671641791045,
+    "n_referable": 268
+   }
+  },
+  "spec_diff_B_minus_A": 0.16629711751662973,
+  "ci95": {
+   "spec_diff_B_minus_A": [
+    0.13210347160884092,
+    0.20131327336806026
+   ],
+   "sens_B": [
+    0.7793702416707411,
+    0.8501463746144597
+   ],
+   "spec_B": [
+    0.3981394993894994,
+    0.48590021691973967
+   ],
+   "sens_A": [
+    0.8591533290653008,
+    0.9170769902329896
+   ],
+   "spec_A": [
+    0.23777551748750891,
+    0.31702307539287844
+   ]
+  }
+ }
+}

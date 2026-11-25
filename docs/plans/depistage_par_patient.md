@@ -95,3 +95,55 @@ niveau image pour rappel.
 Un script `scripts/dr_screening_patient.py`, sur CPU, en quelques minutes, sans GPU. Il écrira
 `results/dr_screening_patient.json` (totaux seulement, aucune donnée par image) et sera
 couvert par un test des règles d'agrégation sur des données synthétiques.
+
+## Résultat (25 novembre 2026, passage unique)
+
+Script `scripts/dr_screening_patient.py`, résultat `results/dr_screening_patient.json`
+(totaux seulement). Le seuil par image archivé (0,1238) est d'abord redonné exactement sur la
+validation EyePACS (998 images). Au niveau patient (499 patients, dont 150 malades), la
+règle du plan donne le **seuil B = 0,178**.
+
+**DeepDRiD (mesure principale)** : 500 patients, dont 337 avec une rétinopathie (grade ≥ 1).
+
+| Règle | Sensibilité | Spécificité | Adressés pour 100 | Sensibilité « à adresser » (grade ≥ 2, 248 patients) |
+|---|---|---|---|---|
+| A, référence (seuil par image, max) | 0,985 [0,971 ; 0,997] | 0,239 [0,173 ; 0,309] | 91 | 1,000 |
+| **B, principale (moyenne par œil, seuil B)** | **0,917 [0,886 ; 0,944]** | **0,577 [0,500 ; 0,653]** | 76 | 0,980 |
+| C, secondaire (max, seuil B) | 0,967 | 0,411 | 84 | 0,996 |
+
+**Critères : atteints tous les deux.**
+
+1. Écart de spécificité B − A : +0,337 [+0,265 ; +0,411], borne basse > 0 ;
+2. Sensibilité de B : 0,917, borne basse 0,886 ≥ 0,80.
+
+**Messidor-2 (confirmation, sans critère)** : 874 patients, dont 423 malades. B et C sont
+identiques, car il y a une seule image par œil.
+
+| Règle | Sensibilité | Spécificité | Adressés pour 100 | Sensibilité « à adresser » (268 patients) |
+|---|---|---|---|---|
+| A | 0,889 [0,859 ; 0,917] | 0,277 [0,238 ; 0,317] | 80 | 0,970 |
+| B | 0,813 [0,779 ; 0,850] | 0,443 [0,398 ; 0,486] | 68 | 0,937 |
+
+Le gain de spécificité va dans le même sens (+0,166 [+0,132 ; +0,201]). En revanche, la
+borne basse de la sensibilité passe sous 0,80 (0,779). C'est l'écart de sens à signaler.
+
+**DeepDRiD, images de bonne qualité seulement (sans critère)** : 327 patients. Pour B,
+sensibilité 0,922 et spécificité 0,570, proches du résultat principal.
+
+**Lecture**
+
+- La règle A par patient est plus permissive que la décision par image : un seul œil
+  au-dessus du seuil suffit. Sa spécificité (0,24) est donc plus basse que celle mesurée par
+  image (0,47).
+- Le gain de B vient pour moitié du seuil choisi au niveau du patient (C : 0,411) et pour
+  moitié de la moyenne des deux photos d'un même œil (B : 0,577). Sur Messidor-2, qui n'a
+  qu'une photo par œil, seul le seuil joue.
+- Ce n'est pas un modèle meilleur, c'est un autre compromis, réglé au bon niveau : on
+  adresse moins de personnes saines, mais on manque plus de malades. Sur DeepDRiD, 28
+  malades sont manqués au lieu de 5, dont 5 « à adresser » sur 248. Le seuil est choisi sur
+  EyePACS, où sa spécificité n'est que de 0,35 : il se transporte mal d'une base à l'autre.
+
+**Conséquence (prévue par le plan)** : proposer au tuteur une décision par patient dans
+`predict.py`. Une option prendrait les images d'un même patient et rendrait une décision
+unique avec le seuil B ; le réglage par image resterait disponible. Rien n'est branché avant
+sa décision, et la baisse de sensibilité sur Messidor-2 lui est signalée.

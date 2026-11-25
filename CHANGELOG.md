@@ -29,6 +29,11 @@ selon [SemVer](https://semver.org/lang/fr/).
 - `docs/plans/references_simples.md` : plan des références simples (DINOv2-B généraliste
   contre Green sur RFMiD et ODIR ; profil du patient seul contre la tête peau sur ISIC 2019),
   proposé et validé par le tuteur le 25 nov., avant tout calcul.
+- `scripts/dr_screening_patient.py` : dépistage par patient selon le plan validé (passage
+  unique du 25 nov.). Critères atteints sur DeepDRiD : spécificité 0,577 contre 0,239 pour la
+  règle actuelle agrégée par patient (écart +0,337 [+0,265 ; +0,411]), sensibilité 0,917
+  [0,886 ; 0,944]. Sur Messidor-2, même sens, mais la borne basse de la sensibilité est de
+  0,779. Rien n'est branché dans `predict.py` avant la décision du tuteur.
 - `predict.py --quality-warning` (fonds d'œil, désactivé par défaut) : avertissement
   « visibilité réduite, à vérifier » du détecteur DeepDRiD validé sur DDR, seuil 0,989 ; ne bloque
   jamais et ne change pas le résultat. Score et provenance du détecteur dans `--out`.
