@@ -1,0 +1,13 @@
+/data/
+third_party/
+checkpoints/
+*.pt
+*.ckpt
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+.DS_Store
+/embeddings/
+# Tokens de patch (150 Mo), recalculables : notebooks/kaggle_localization_idrid.ipynb
+results/localization/localization_*.npz
