@@ -26,6 +26,9 @@ selon [SemVer](https://semver.org/lang/fr/).
   documentés sont marqués « à vérifier ».
 - `docs/plans/depistage_par_patient.md` : plan du dépistage par patient (deux yeux), proposé
   le 25 nov., à valider avant tout calcul.
+- `docs/plans/references_simples.md` : plan des références simples (DINOv2-B généraliste
+  contre Green sur RFMiD et ODIR ; profil du patient seul contre la tête peau sur ISIC 2019),
+  proposé le 25 nov., à valider avant tout calcul.
 
 ### Corrigé
 - Audit indépendant du 24 nov., constat 2 : la page de la démo est livrée avec le paquet
