@@ -60,6 +60,24 @@ def retina_tensor(image_path: str | Path) -> torch.Tensor:
     return torch.from_numpy(small).permute(2, 0, 1).float() / 255.0
 
 
+class QualityDetector:
+    """Régression logistique archivée du 10 novembre, appliquée telle quelle à des embeddings
+    DINOv2-B. Seule implémentation du détecteur : `predict.py` et les scripts de validation DDR
+    l'utilisent tous les deux."""
+
+    def __init__(self, path: str | Path = DETECTOR):
+        with np.load(path) as z:
+            self.coef = z["coef"].astype(np.float64)[0]
+            self.intercept = float(z["intercept"][0])
+            self.mean = z["scaler_mean"].astype(np.float64)
+            self.scale = z["scaler_scale"].astype(np.float64)
+            self.val_scores = z["val_scores"] if "val_scores" in z.files else None
+
+    def __call__(self, X: np.ndarray) -> np.ndarray:
+        z = ((np.asarray(X, dtype=np.float64) - self.mean) / self.scale) @ self.coef + self.intercept
+        return 1 / (1 + np.exp(-z))
+
+
 class QualityWarning:
     """Charge le détecteur archivé et vérifie qu'il va avec le checkpoint DINOv2-B."""
 
@@ -68,11 +86,7 @@ class QualityWarning:
             raise ValueError(f"détecteur de qualité différent de celui validé sur DDR ({detector})")
         if file_fingerprint(checkpoint) != CHECKPOINT_SHA256:
             raise ValueError(f"checkpoint DINOv2 différent de celui du détecteur de qualité ({checkpoint})")
-        with np.load(detector) as z:
-            self.coef = z["coef"].astype(np.float64)[0]
-            self.intercept = float(z["intercept"][0])
-            self.mean = z["scaler_mean"].astype(np.float64)
-            self.scale = z["scaler_scale"].astype(np.float64)
+        self.detector = QualityDetector(detector)
         self.backbone = backbone if backbone is not None else DINOv2Backbone(checkpoint)
         self.provenance = {
             "detector": str(detector),
@@ -83,8 +97,7 @@ class QualityWarning:
         }
 
     def score_embeddings(self, X: np.ndarray) -> np.ndarray:
-        z = ((np.asarray(X, dtype=np.float64) - self.mean) / self.scale) @ self.coef + self.intercept
-        return 1 / (1 + np.exp(-z))
+        return self.detector(X)
 
     @torch.no_grad()
     def embed(self, image_path: str | Path) -> np.ndarray:

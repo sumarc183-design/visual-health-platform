@@ -6,6 +6,11 @@ selon [SemVer](https://semver.org/lang/fr/).
 ## [Non publié]
 
 ### Modifié
+- Détecteur qualité des fonds d'œil : une seule implémentation (`QualityDetector` dans
+  `src/pipeline/quality_warning.py`), utilisée par `predict.py --quality-warning` et par les
+  scripts de validation DDR, avec le même seuil, le même checkpoint et la même préparation
+  (vérifié par un test). Résultats inchangés : 66,6 % des non gradables DDR signalées, comme
+  dans `results/quality_ddr_validation.json`.
 - `docs/GUIDE.md` devient un sommaire ; le contenu, inchangé, est réparti en cinq pages
   dans `docs/guide/` (installation, données, entraînement, validations, prédiction). Liens
   du README et de `predict.py` mis à jour.

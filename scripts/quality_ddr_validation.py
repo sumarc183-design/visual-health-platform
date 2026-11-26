@@ -68,32 +68,18 @@ from src.eval.metrics import (
 from src.eval.predictions import check_gap  # noqa: E402
 from src.eval.provenance import run_info  # noqa: E402
 from src.models.embedding_cache import file_fingerprint, load_checked  # noqa: E402
+from src.pipeline.quality_warning import CHECKPOINT_SHA256, DETECTOR, THRESHOLD, QualityDetector  # noqa: E402
 
 PLAN = "fixé le 20 novembre 2026 avant tout calcul d'embedding qualité sur DDR (docstring du script)"
-DETECTOR = Path("results/quality_deepdrid_detector.npz")
-WARNING_THRESHOLD = 0.989  # seuil d'avertissement du 10 nov. (results/quality_deepdrid_threshold.json)
 CRITERION_AUROC = 0.70
 CRITERION_FALSE_ALERTS = 0.20
-
-
-class Detector:
-    """Régression logistique archivée du 10 novembre, appliquée telle quelle."""
-
-    def __init__(self, path: Path):
-        with np.load(path) as z:
-            self.coef = z["coef"].astype(np.float64)[0]
-            self.intercept = float(z["intercept"][0])
-            self.mean = z["scaler_mean"].astype(np.float64)
-            self.scale = z["scaler_scale"].astype(np.float64)
-            self.val_scores = z["val_scores"]
-
-    def __call__(self, X: np.ndarray) -> np.ndarray:
-        z = ((X.astype(np.float64) - self.mean) / self.scale) @ self.coef + self.intercept
-        return 1 / (1 + np.exp(-z))
+# Détecteur et seuil du 10 nov. : une seule implémentation, celle servie par `predict.py`.
+Detector = QualityDetector
+WARNING_THRESHOLD = THRESHOLD
 
 
 # Contrats des deux caches du détecteur (constat F5) : DINOv2-B, transformation du détecteur.
-DEEPDRID_CACHE = {"checkpoint_sha256": "ba7954cb2db99604", "transform": TRANSFORM}
+DEEPDRID_CACHE = {"checkpoint_sha256": CHECKPOINT_SHA256, "transform": TRANSFORM}
 DDR_CACHE = {"checkpoint_tensor_sha256": EXPECTED_TENSOR_DIGEST, "transform": TRANSFORM}
 
 
