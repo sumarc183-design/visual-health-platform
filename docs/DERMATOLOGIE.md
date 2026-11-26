@@ -254,6 +254,13 @@ dépistage de population, ce seuil ne repère qu'un mélanome sur deux : d'où l
 commercial. Le routeur de modalité reste DINOv2-B. L'ancienne tête DINOv2-B (ci-dessous)
 reste disponible avec `--head`.
 
+**Sous-groupes (26 nov., plan validé avant calcul,
+[résultats](plans/sous_groupes_phototypes.md#résultat-passage-unique-du-26-novembre-2026))** :
+le mélanome est moins bien classé chez les patients de 40 ans ou moins (ISIC 2019 −0,043 ;
+MILK10k −0,136) et sur peau plus foncée (teint 0 à 2 de MILK10k : 0,793 contre 0,897,
+−0,103 [−0,149 ; −0,058]). Peau très foncée non évaluée (teints 0 et 1 trop rares). Aucun
+écart cohérent selon le sexe.
+
 ## Tête « peau » du socle (12 novembre 2026)
 
 *Tête servie jusqu'au 20 novembre 2026, remplacée par PanDerm P (ci-dessus).*

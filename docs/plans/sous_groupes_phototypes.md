@@ -105,3 +105,50 @@ propre plan.
 Un script sur CPU, `scripts/subgroup_performance.py`, qui lit les scores archivés et les
 métadonnées. Il écrit `results/subgroup_performance.json` (totaux par groupe seulement, rien
 par image) et s'accompagne d'un test sur données synthétiques.
+
+## Résultat (passage unique du 26 novembre 2026)
+
+Calculé une seule fois, avec les règles et précisions ci-dessus. Fichier :
+`results/subgroup_performance.json` (totaux par groupe). L'ensemble des bases redonne bien les
+chiffres publiés : ISIC 2019 macro 0,918 ; ODIR 0,848.
+
+### Peau, tête servie P : deux écarts nets, confirmés sur une base externe
+
+| Groupe | Base | Mélanomes | AUROC mélanome, groupe / reste | Écart [IC 95 %] |
+|---|---|---|---|---|
+| **≤ 40 ans** | ISIC 2019 test | 227 | 0,872 / 0,916 | **−0,043 [−0,070 ; −0,017]** |
+| **≤ 40 ans** | MILK10k | 52 | 0,764 / 0,900 | **−0,136 [−0,221 ; −0,062]** |
+| **Teint 0-2 (plus foncé)** | MILK10k | 137 | 0,793 / 0,897 | **−0,103 [−0,149 ; −0,058]** |
+
+- **Patients de 40 ans ou moins** : le mélanome est moins bien classé sur les deux bases.
+  L'AUROC macro est aussi plus basse (ISIC −0,039 ; MILK10k −0,037), donc ce n'est pas propre
+  au mélanome.
+- **Peau plus foncée** (teint 0 à 2 de MILK10k, 617 lésions) : nette baisse pour le mélanome.
+  À l'inverse, l'AUROC macro y est plus haute (+0,078, classes MEL, NV, BCC, AK, BKL). Les
+  teints 0 et 1 sont rares (environ 110 lésions) : le groupe est surtout fait du teint 2.
+  **La peau très foncée n'est donc pas évaluée.**
+- **Plus de 60 ans** : le mélanome est mieux classé (ISIC +0,024, sous le seuil de 0,03 ;
+  MILK10k +0,046, signalé).
+- **Sexe** : un écart est signalé sur les deux bases, mais **en sens opposé** (femmes moins
+  bien classées sur ISIC, −0,031 ; hommes sur MILK10k, −0,035, borne à −0,000). Ce n'est pas un
+  écart cohérent : c'est une piste, pas une conclusion.
+- Le teint 3 est signalé (mélanome +0,053, macro −0,055), mais c'est surtout l'image en miroir
+  du groupe 0-2, puisque le teint 3 représente 60 % de la base.
+
+### Rétine, tête de la baseline ODIR
+
+- Aucun écart net selon le sexe ni l'âge. Seul le groupe des 50 ans ou moins sort tout juste
+  du seuil : +0,063 [+0,000 ; +0,120], sur deux classes seulement (N, D). C'est une piste.
+- Le dépistage de la rétinopathie n'a pas pu être découpé (aucune base n'a l'âge ni le sexe).
+- L'empreinte du checkpoint RETFound n'est pas vérifiable sur ce poste (avertissement
+  habituel).
+
+### Conséquence, comme prévu
+
+Aucun modèle servi n'est modifié. La limite d'usage de la tête peau est écrite dans le README,
+dans `docs/DERMATOLOGIE.md` et dans la note J90 : **moins fiable pour le mélanome chez les
+patients de 40 ans ou moins et sur peau plus foncée ; non évaluée sur peau très foncée.**
+
+Réserve : une trentaine de comparaisons. Les deux écarts retenus tiennent parce qu'ils sont
+grands et qu'ils vont dans le même sens d'une base à l'autre (âge) ou qu'ils sont mesurés sur
+une base externe avec un IC loin de 0 (teint), pas parce qu'ils passent le seuil une fois.

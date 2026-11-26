@@ -47,6 +47,11 @@ selon [SemVer](https://semver.org/lang/fr/).
   Green 0,871 contre DINOv2-B 0,863, écart +0,008 [−0,015 ; +0,035], **critère non atteint**,
   l'apport du modèle spécialisé n'est pas démontré par ce test. Confirmation ODIR avec RETFound
   au lieu de Green (écart au plan, signalé). `extract_embeddings.py` accepte ODIR.
+- `scripts/subgroup_performance.py` : performances par sous-groupe (plan validé le 26 nov.,
+  passage unique). Tête peau servie : mélanome moins bien classé chez les 40 ans ou moins
+  (ISIC 2019 −0,043 [−0,070 ; −0,017] ; MILK10k −0,136 [−0,221 ; −0,062]) et sur peau plus
+  foncée (MILK10k, teint 0 à 2 : −0,103 [−0,149 ; −0,058]) ; peau très foncée non évaluée.
+  Limite d'usage ajoutée au README et à `docs/DERMATOLOGIE.md` ; aucun modèle modifié.
 - `predict.py --quality-warning` (fonds d'œil, désactivé par défaut) : avertissement
   « visibilité réduite, à vérifier » du détecteur DeepDRiD validé sur DDR, seuil 0,989 ; ne bloque
   jamais et ne change pas le résultat. Score et provenance du détecteur dans `--out`.

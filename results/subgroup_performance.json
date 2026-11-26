@@ -1,0 +1,666 @@
+{
+ "plan": "docs/plans/sous_groupes_phototypes.md (validé par le tuteur le 26 nov. 2026)",
+ "run": {
+  "git_commit": "1ff4562",
+  "python": "3.12.10",
+  "versions": {
+   "numpy": "2.5.5",
+   "scikit-learn": "1.9.1",
+   "torch": "2.15.0+cpu",
+   "timm": "1.0.31"
+  }
+ },
+ "rules": {
+  "bootstrap": "grappes de toute la base (image ISIC, lésion MILK10k, patient ODIR), groupe et reste dans le même tirage",
+  "n_boot": 1000,
+  "seed": 42,
+  "flag": "IC excluant 0 et |écart| > 0.03",
+  "min_positives": 30,
+  "skin_tone_scale": "MILK10k skin_tone_class : 0 très foncé à 5 très clair (ISIC, MILK10k Benchmark)"
+ },
+ "isic2019_test": {
+  "whole": {
+   "images": 6191,
+   "auroc_macro": 0.9179474182286067,
+   "auroc_melanoma": 0.9099457001348511
+  },
+  "sex": {
+   "femme": {
+    "images": 2849,
+    "auroc_macro": {
+     "group": 0.9164694281382946,
+     "rest": 0.9212782495981162,
+     "diff": -0.004808821459821644,
+     "ci95": [
+      -0.016739334821352363,
+      0.00637206345690234
+     ],
+     "flagged": false,
+     "bootstrap_skipped": 0,
+     "classes": [
+      "MEL",
+      "NV",
+      "BCC",
+      "AK",
+      "BKL",
+      "DF",
+      "VASC",
+      "SCC"
+     ]
+    },
+    "melanoma_positives": 656,
+    "auroc_melanoma": {
+     "group": 0.8955483356133151,
+     "rest": 0.926189614008384,
+     "diff": -0.030641278395068805,
+     "ci95": [
+      -0.04835806652224241,
+      -0.013707325546170017
+     ],
+     "flagged": true,
+     "bootstrap_skipped": 0
+    }
+   },
+   "homme": {
+    "images": 3005,
+    "auroc_macro": {
+     "group": 0.9106963256149557,
+     "rest": 0.9135573937500193,
+     "diff": -0.0028610681350635936,
+     "ci95": [
+      -0.014382575653955837,
+      0.008370237687424146
+     ],
+     "flagged": false,
+     "bootstrap_skipped": 0,
+     "classes": [
+      "MEL",
+      "NV",
+      "BCC",
+      "AK",
+      "BKL",
+      "VASC",
+      "SCC"
+     ]
+    },
+    "melanoma_positives": 636,
+    "auroc_melanoma": {
+     "group": 0.9295472706951159,
+     "rest": 0.8927272780002842,
+     "diff": 0.036819992694831716,
+     "ci95": [
+      0.019975185062660907,
+      0.0545502488951879
+     ],
+     "flagged": true,
+     "bootstrap_skipped": 0
+    }
+   },
+   "sexe manquant": {
+    "images": 337,
+    "note": "valeur manquante : rapporté sans conclusion",
+    "auroc_macro": {
+     "group": 0.9272736585398279,
+     "rest": 0.9062872926134181,
+     "diff": 0.02098636592640979,
+     "ci95": [
+      -0.0013213039382190567,
+      0.04230894091849272
+     ],
+     "flagged": false,
+     "bootstrap_skipped": 0,
+     "classes": [
+      "MEL",
+      "NV",
+      "BCC",
+      "BKL"
+     ]
+    },
+    "melanoma_positives": 35,
+    "auroc_melanoma": {
+     "group": 0.8855250709555345,
+     "rest": 0.9114956234230003,
+     "diff": -0.025970552467465824,
+     "ci95": [
+      -0.0923523314403372,
+      0.031722696326560516
+     ],
+     "flagged": false,
+     "bootstrap_skipped": 0
+    }
+   }
+  },
+  "age": {
+   "41 à 60 ans": {
+    "images": 2041,
+    "auroc_macro": {
+     "group": 0.922921698109258,
+     "rest": 0.9153493684589743,
+     "diff": 0.007572329650283649,
+     "ci95": [
+      -0.004751998608892643,
+      0.01999731504112096
+     ],
+     "flagged": false,
+     "bootstrap_skipped": 0,
+     "classes": [
+      "MEL",
+      "NV",
+      "BCC",
+      "AK",
+      "BKL",
+      "DF",
+      "VASC",
+      "SCC"
+     ]
+    },
+    "melanoma_positives": 407,
+    "auroc_melanoma": {
+     "group": 0.9115990364460378,
+     "rest": 0.9096035805626599,
+     "diff": 0.0019954558833779057,
+     "ci95": [
+      -0.015917608627538125,
+      0.019436915072253126
+     ],
+     "flagged": false,
+     "bootstrap_skipped": 0
+    }
+   },
+   "> 60 ans": {
+    "images": 2304,
+    "auroc_macro": {
+     "group": 0.8894676014599829,
+     "rest": 0.9147180147224221,
+     "diff": -0.025250413262439153,
+     "ci95": [
+      -0.036985132051700696,
+      -0.013043457727987746
+     ],
+     "flagged": false,
+     "bootstrap_skipped": 0,
+     "classes": [
+      "MEL",
+      "NV",
+      "BCC",
+      "AK",
+      "BKL",
+      "VASC",
+      "SCC"
+     ]
+    },
+    "melanoma_positives": 660,
+    "auroc_melanoma": {
+     "group": 0.9202047850770478,
+     "rest": 0.8958388818013354,
+     "diff": 0.02436590327571242,
+     "ci95": [
+      0.007377706329336168,
+      0.04204458553159942
+     ],
+     "flagged": false,
+     "bootstrap_skipped": 0
+    }
+   },
+   "âge manquant": {
+    "images": 324,
+    "note": "valeur manquante : rapporté sans conclusion",
+    "auroc_macro": {
+     "group": 0.92389256968331,
+     "rest": 0.9064719385764639,
+     "diff": 0.017420631106846107,
+     "ci95": [
+      -0.0061480380078157565,
+      0.039571332543537306
+     ],
+     "flagged": false,
+     "bootstrap_skipped": 0,
+     "classes": [
+      "MEL",
+      "NV",
+      "BCC",
+      "BKL"
+     ]
+    },
+    "melanoma_positives": 33,
+    "auroc_melanoma": {
+     "group": 0.8798292200354056,
+     "rest": 0.911537581483413,
+     "diff": -0.03170836144800737,
+     "ci95": [
+      -0.10173806184202129,
+      0.029030540127542512
+     ],
+     "flagged": false,
+     "bootstrap_skipped": 0
+    }
+   },
+   "≤ 40 ans": {
+    "images": 1522,
+    "auroc_macro": {
+     "group": 0.8689776387357525,
+     "rest": 0.9076678229092631,
+     "diff": -0.038690184173510556,
+     "ci95": [
+      -0.0639561234534708,
+      -0.016393003888146504
+     ],
+     "flagged": true,
+     "bootstrap_skipped": 0,
+     "classes": [
+      "MEL",
+      "NV",
+      "BCC",
+      "BKL"
+     ]
+    },
+    "melanoma_positives": 227,
+    "auroc_melanoma": {
+     "group": 0.8724780160903508,
+     "rest": 0.915758934257113,
+     "diff": -0.04328091816676216,
+     "ci95": [
+      -0.06985935923312443,
+      -0.017456488306588712
+     ],
+     "flagged": true,
+     "bootstrap_skipped": 0
+    }
+   }
+  }
+ },
+ "milk10k_dermoscopic": {
+  "whole": {
+   "images": 5240,
+   "auroc_macro": 0.8547936225515642,
+   "auroc_melanoma": 0.886353050336349
+  },
+  "skin_tone": {
+   "teint 0-2 (plus foncé)": {
+    "images": 617,
+    "auroc_macro": {
+     "group": 0.8994561055044917,
+     "rest": 0.8217532423003286,
+     "diff": 0.07770286320416309,
+     "ci95": [
+      0.05875072809917974,
+      0.09507565395671838
+     ],
+     "flagged": true,
+     "bootstrap_skipped": 0,
+     "classes": [
+      "MEL",
+      "NV",
+      "BCC",
+      "AK",
+      "BKL"
+     ]
+    },
+    "melanoma_positives": 137,
+    "auroc_melanoma": {
+     "group": 0.7931721411192215,
+     "rest": 0.8966034854673358,
+     "diff": -0.1034313443481143,
+     "ci95": [
+      -0.1490043175506633,
+      -0.05778664499838072
+     ],
+     "flagged": true,
+     "bootstrap_skipped": 0
+    }
+   },
+   "teint 3": {
+    "images": 3174,
+    "auroc_macro": {
+     "group": 0.8000964138819985,
+     "rest": 0.8548362570920638,
+     "diff": -0.05473984321006531,
+     "ci95": [
+      -0.07014409442245817,
+      -0.03915050450533344
+     ],
+     "flagged": true,
+     "bootstrap_skipped": 0,
+     "classes": [
+      "MEL",
+      "NV",
+      "BCC",
+      "AK",
+      "BKL",
+      "SCC"
+     ]
+    },
+    "melanoma_positives": 200,
+    "auroc_melanoma": {
+     "group": 0.9075958305312709,
+     "rest": 0.8549229074889868,
+     "diff": 0.0526729230422841,
+     "ci95": [
+      0.01904259395064891,
+      0.08821255722650394
+     ],
+     "flagged": true,
+     "bootstrap_skipped": 0
+    }
+   },
+   "teint 4-5 (plus clair)": {
+    "images": 1449,
+    "auroc_macro": {
+     "group": 0.820033770822817,
+     "rest": 0.8252102061218108,
+     "diff": -0.005176435298993809,
+     "ci95": [
+      -0.022645861444660017,
+      0.013377207350838768
+     ],
+     "flagged": false,
+     "bootstrap_skipped": 0,
+     "classes": [
+      "MEL",
+      "NV",
+      "BCC",
+      "AK",
+      "BKL",
+      "SCC"
+     ]
+    },
+    "melanoma_positives": 113,
+    "auroc_melanoma": {
+     "group": 0.8738805574691324,
+     "rest": 0.8907051386686231,
+     "diff": -0.016824581199490707,
+     "ci95": [
+      -0.06127558646702706,
+      0.023454607797466706
+     ],
+     "flagged": false,
+     "bootstrap_skipped": 0
+    }
+   }
+  },
+  "sex": {
+   "femme": {
+    "images": 2088,
+    "auroc_macro": {
+     "group": 0.8225211461373064,
+     "rest": 0.8228219424668408,
+     "diff": -0.00030079632953439184,
+     "ci95": [
+      -0.016673071415384755,
+      0.01583989653211698
+     ],
+     "flagged": false,
+     "bootstrap_skipped": 0,
+     "classes": [
+      "MEL",
+      "NV",
+      "BCC",
+      "AK",
+      "BKL",
+      "SCC"
+     ]
+    },
+    "melanoma_positives": 166,
+    "auroc_melanoma": {
+     "group": 0.9078394744430375,
+     "rest": 0.8730098512974641,
+     "diff": 0.03482962314557336,
+     "ci95": [
+      0.0001899922569658708,
+      0.06931990969881917
+     ],
+     "flagged": true,
+     "bootstrap_skipped": 0
+    }
+   },
+   "homme": {
+    "images": 3152,
+    "auroc_macro": {
+     "group": 0.8344440508310079,
+     "rest": 0.8373667589568912,
+     "diff": -0.0029227081258832444,
+     "ci95": [
+      -0.020841688560166098,
+      0.01715759717352727
+     ],
+     "flagged": false,
+     "bootstrap_skipped": 0,
+     "classes": [
+      "MEL",
+      "NV",
+      "BCC",
+      "AK",
+      "BKL",
+      "DF",
+      "SCC"
+     ]
+    },
+    "melanoma_positives": 284,
+    "auroc_melanoma": {
+     "group": 0.8730098512974641,
+     "rest": 0.9078394744430375,
+     "diff": -0.03482962314557336,
+     "ci95": [
+      -0.06931990969881917,
+      -0.00018999225696587186
+     ],
+     "flagged": true,
+     "bootstrap_skipped": 0
+    }
+   }
+  },
+  "age": {
+   "41 à 60 ans": {
+    "images": 1783,
+    "auroc_macro": {
+     "group": 0.8078205957044903,
+     "rest": 0.8294874456158459,
+     "diff": -0.02166684991135559,
+     "ci95": [
+      -0.038249915465739734,
+      -0.004282577824184728
+     ],
+     "flagged": false,
+     "bootstrap_skipped": 0,
+     "classes": [
+      "MEL",
+      "NV",
+      "BCC",
+      "AK",
+      "BKL",
+      "SCC"
+     ]
+    },
+    "melanoma_positives": 162,
+    "auroc_melanoma": {
+     "group": 0.8901760077988744,
+     "rest": 0.884894025454928,
+     "diff": 0.00528198234394639,
+     "ci95": [
+      -0.031530721709169277,
+      0.04315139203997465
+     ],
+     "flagged": false,
+     "bootstrap_skipped": 0
+    }
+   },
+   "> 60 ans": {
+    "images": 2803,
+    "auroc_macro": {
+     "group": 0.8060776988577132,
+     "rest": 0.8291162973287346,
+     "diff": -0.02303859847102141,
+     "ci95": [
+      -0.04151089608645806,
+      -0.006028757265457318
+     ],
+     "flagged": false,
+     "bootstrap_skipped": 0,
+     "classes": [
+      "MEL",
+      "NV",
+      "BCC",
+      "AK",
+      "BKL",
+      "SCC"
+     ]
+    },
+    "melanoma_positives": 236,
+    "auroc_melanoma": {
+     "group": 0.9077931767611074,
+     "rest": 0.8620938279078957,
+     "diff": 0.045699348853211696,
+     "ci95": [
+      0.011308164163533993,
+      0.0819026940696323
+     ],
+     "flagged": true,
+     "bootstrap_skipped": 0
+    }
+   },
+   "âge manquant": {
+    "images": 20,
+    "note": "valeur manquante : rapporté sans conclusion",
+    "auroc_macro": "effectif insuffisant",
+    "melanoma_positives": 0,
+    "auroc_melanoma": "effectif insuffisant"
+   },
+   "≤ 40 ans": {
+    "images": 634,
+    "auroc_macro": {
+     "group": 0.864365609393043,
+     "rest": 0.901493801797934,
+     "diff": -0.03712819240489107,
+     "ci95": [
+      -0.06888520981470675,
+      -0.009262031792421297
+     ],
+     "flagged": true,
+     "bootstrap_skipped": 0,
+     "classes": [
+      "MEL",
+      "NV",
+      "BCC"
+     ]
+    },
+    "melanoma_positives": 52,
+    "auroc_melanoma": {
+     "group": 0.7642743854084061,
+     "rest": 0.9003364015896975,
+     "diff": -0.13606201618129143,
+     "ci95": [
+      -0.22112336064168256,
+      -0.06181271718779585
+     ],
+     "flagged": true,
+     "bootstrap_skipped": 0
+    }
+   }
+  }
+ },
+ "odir_test": {
+  "whole": {
+   "images": 965,
+   "auroc_macro": 0.8482545164074831
+  },
+  "sex": {
+   "femme": {
+    "images": 473,
+    "auroc_macro": {
+     "group": 0.8456595523432835,
+     "rest": 0.855764361738912,
+     "diff": -0.010104809395628522,
+     "ci95": [
+      -0.041739440614591485,
+      0.020908949204160338
+     ],
+     "flagged": false,
+     "bootstrap_skipped": 51,
+     "classes": [
+      "N",
+      "D",
+      "C",
+      "M",
+      "O"
+     ]
+    }
+   },
+   "homme": {
+    "images": 492,
+    "auroc_macro": {
+     "group": 0.7647280678841809,
+     "rest": 0.7584231202465913,
+     "diff": 0.006304947637589597,
+     "ci95": [
+      -0.04411881202910449,
+      0.0589620429443008
+     ],
+     "flagged": false,
+     "bootstrap_skipped": 0,
+     "classes": [
+      "N",
+      "D",
+      "O"
+     ]
+    }
+   }
+  },
+  "age": {
+   "51 à 65 ans": {
+    "images": 519,
+    "auroc_macro": {
+     "group": 0.740074097731927,
+     "rest": 0.7835309159452662,
+     "diff": -0.04345681821333924,
+     "ci95": [
+      -0.08977899041891262,
+      0.009518268869871421
+     ],
+     "flagged": false,
+     "bootstrap_skipped": 0,
+     "classes": [
+      "N",
+      "D",
+      "O"
+     ]
+    }
+   },
+   "> 65 ans": {
+    "images": 223,
+    "auroc_macro": {
+     "group": 0.7391608592625178,
+     "rest": 0.7554426082296932,
+     "diff": -0.01628174896717538,
+     "ci95": [
+      -0.10178630714209387,
+      0.05300812768620714
+     ],
+     "flagged": false,
+     "bootstrap_skipped": 0,
+     "classes": [
+      "N",
+      "O"
+     ]
+    }
+   },
+   "≤ 50 ans": {
+    "images": 223,
+    "auroc_macro": {
+     "group": 0.8309821270347586,
+     "rest": 0.7683676582761251,
+     "diff": 0.06261446875863352,
+     "ci95": [
+      0.00029216986627864805,
+      0.12016302019208953
+     ],
+     "flagged": true,
+     "bootstrap_skipped": 0,
+     "classes": [
+      "N",
+      "D"
+     ]
+    }
+   }
+  }
+ }
+}

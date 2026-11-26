@@ -58,7 +58,9 @@ score de RETFound et de RETFound-Green.*
 **Limites** : projet de recherche, sans validation clinique. Les seuils choisis
 sur une base se transfèrent mal à une autre ; les résultats dépendent des
 maladies, des données et du protocole. La localisation IDRiD est évaluée
-séparément et ne produit pas de segmentation dans `predict.py`.
+séparément et ne produit pas de segmentation dans `predict.py`. Tête peau : moins fiable
+pour le mélanome chez les patients de 40 ans ou moins et sur peau plus foncée, non évaluée
+sur peau très foncée ([sous-groupes](docs/plans/sous_groupes_phototypes.md#résultat-passage-unique-du-26-novembre-2026)).
 
 [Résultats détaillés](#résultats) · [Explicabilité](#explicabilité) ·
 [Localisation IDRiD](#localisation-des-lésions) ·
