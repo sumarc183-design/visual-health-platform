@@ -53,6 +53,12 @@ selon [SemVer](https://semver.org/lang/fr/).
   liée à la tête et aux seuils servis. La décision par image reste affichée ; la borne basse
   de sensibilité sur Messidor-2 (0,779) est rappelée. Ajoutée sous `patient_decision` dans
   `--out`. Vérifiée sur un patient DeepDRiD réel contre le score archivé.
+- `predict.py --review-band` (avec `--skin`, désactivé par défaut) : avertissement « score
+  proche du seuil, à revoir par un professionnel » pour le mélanome, largeur fixée par le
+  plan du score de confiance (`src/pipeline/review_band.py`). Liée à la tête et au seuil qui
+  l'ont produite ; refusée si le critère n'était pas atteint. Ne change pas la décision.
+  Vérifiée sur deux images du test ISIC 2019 (une proche du seuil, une loin) contre les scores
+  archivés.
 - `scripts/confidence_band.py` : zone « à revoir » autour du seuil (plan
   `docs/plans/score_de_confiance.md`, validé le 26 nov., passage unique). Mélanome sur
   MILK10k, k = 10 % : sensibilité +0,027 [+0,012 ; +0,044], spécificité +0,020

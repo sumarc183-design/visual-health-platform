@@ -133,9 +133,10 @@ sur leur validation avant tout calcul (0,1238 rétine ; 0,0612 mélanome).
 
 ### Conséquence, comme prévu
 
-- **Peau** : option désactivée par défaut à ajouter dans `predict.py` (« score proche du
-  seuil : à revoir par un professionnel »), largeur de k = 10 % (0,2524 en logit), liée à la
-  tête et au seuil. Elle ne bloque jamais et ne change pas la décision affichée.
+- **Peau** : option désactivée par défaut ajoutée dans `predict.py`, `--skin --review-band`
+  (« score proche du seuil : à revoir par un professionnel »), largeur de k = 10 % (0,2524 en
+  logit), liée à la tête et au seuil. Elle ne bloque jamais et ne change pas la décision
+  affichée.
 - **Rétine** : rien n'est ajouté. La calibration et le seuil suffisent ; aucune zone « à
   revoir » n'est démontrée. La mauvaise calibration externe est écrite dans les limites du
   README.

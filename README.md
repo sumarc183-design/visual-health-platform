@@ -43,7 +43,9 @@ confirmation suit un plan fixé avant calcul, avec des intervalles de confiance 
   - 0,811 sur ISIC 2020, sous le critère fixé (≥ 0,80 pour la borne basse).
 
   PanDerm n'a pas été validée sur des photos de téléphone : usage limité à la dermoscopie
-  (l'ancienne tête DINOv2-B y perdait 0,21 d'AUROC sur PAD-UFES-20).
+  (l'ancienne tête DINOv2-B y perdait 0,21 d'AUROC sur PAD-UFES-20). L'option
+  `--review-band` signale les scores de mélanome proches du seuil, « à revoir » : sur
+  MILK10k, 6 % des lésions, et hors de cette zone sensibilité 0,829 contre 0,802.
 - **Multi-pathologies** : AUROC macro de **0,846 sur RFMiD** (28 maladies) et **0,848 sur
   ODIR**, avec une tête linéaire sur RETFound figé.
 - **Qualité d'image** : un détecteur appris (DINOv2-B) est validé sur DDR pour les images

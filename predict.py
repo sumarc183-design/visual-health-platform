@@ -62,6 +62,12 @@ patient, une lettre par image (G : œil gauche, D : œil droit). Moyenne des sco
 0,239 ; Messidor-2 : borne basse de la sensibilité 0,779. La décision par image reste
 affichée.
 
+Zone « à revoir » (`--review-band`, avec `--skin`, désactivée par défaut, plan validé par le
+tuteur le 26 nov.) : un score de mélanome proche du seuil est signalé « à revoir par un
+professionnel ». Sur MILK10k, 6 % des lésions sont signalées ; hors de cette zone,
+sensibilité 0,829 contre 0,802 et spécificité 0,863 contre 0,843. N'avertit que ; la décision
+affichée ne change pas (`src/pipeline/review_band.py`). Non retenue pour la rétinopathie.
+
 Outil de recherche, non validé cliniquement : les décisions ne sont pas un
 diagnostic.
 
@@ -76,6 +82,7 @@ Exemple :
         --thresholds results/decision_rfmid_green.json
     python predict.py image1.jpg --dr-screening
     python predict.py lesion.jpg --skin
+    python predict.py lesion.jpg --skin --review-band
     python predict.py image1.jpg --dr-screening --explain cartes/
     python predict.py og1.jpg og2.jpg od1.jpg --dr-screening --patient-eyes G G D
 
@@ -109,6 +116,8 @@ from src.pipeline.inference import DISCLAIMER, THRESHOLD_POLICIES, Prediction, P
 from src.pipeline.patient_decision import EYES, load_patient_rule  # noqa: E402
 from src.pipeline.quality_warning import MESSAGE as QUALITY_MESSAGE  # noqa: E402
 from src.pipeline.registry import REGISTRY, SKIN_WARNING  # noqa: E402
+from src.pipeline.review_band import MESSAGE as REVIEW_MESSAGE  # noqa: E402
+from src.pipeline.review_band import load_review_band  # noqa: E402
 
 # Format de --out (constat N3, audit du 23 nov.) : {"schema", "provenance" du run (tête, checkpoint,
 # seuils et leurs empreintes, préparation, commit), "predictions" : une entrée par image}.
@@ -233,6 +242,11 @@ def main() -> None:
         metavar="G|D",
         help="Avec --dr-screening : images d'un même patient, un œil par image ; ajoute la décision par patient",
     )
+    parser.add_argument(
+        "--review-band",
+        action="store_true",
+        help="Avec --skin : signale un score de mélanome proche du seuil, à revoir (ne change pas la décision)",
+    )
     parser.add_argument("--out", type=Path, default=None, help="Résultats JSON")
     parser.add_argument(
         "--explain",
@@ -261,6 +275,8 @@ def main() -> None:
             parser.error("--patient-eyes : avec --dr-screening seulement (règle mesurée sur cette tête)")
         if len(args.patient_eyes) != len(args.images):
             parser.error("--patient-eyes : une lettre (G ou D) par image, dans le même ordre")
+    if args.review_band and not args.skin:
+        parser.error("--review-band : avec --skin seulement (zone mesurée pour le mélanome de cette tête)")
     if args.head is None or args.checkpoint is None:
         parser.error("--head et --checkpoint sont requis (ou --dr-screening, ou --skin)")
 
@@ -304,6 +320,10 @@ def main() -> None:
     if args.patient_eyes is not None:
         patient_rule = load_patient_rule(args.head, args.thresholds)
         provenance["patient_decision"] = patient_rule.provenance
+    review = None
+    if args.review_band:
+        review = load_review_band(args.head, args.thresholds)
+        provenance["review_band"] = review.provenance
     results = []
     for image in args.images:
         prediction = predictor.predict(image, reject_unusable=args.reject_unusable)
@@ -325,9 +345,19 @@ def main() -> None:
             print(f"\n{image} : refusée par le contrôle qualité ({' ; '.join(prediction.quality['reasons'])})")
             results.append(prediction.to_dict())
             continue
+        band = None
+        if review is not None:
+            melanoma = prediction.findings[review.provenance["class"]]
+            if melanoma.get("threshold") != review.threshold:
+                raise ValueError("zone « à revoir » : seuil appliqué différent de celui de la zone")
+            band = review.check(melanoma["probability"])
+            if band["to_review"]:
+                prediction.warnings.append(REVIEW_MESSAGE)
         if args.explain is not None:
             prediction.explanations = explain(predictor, prediction, image, args.explain, args.explain_max)
         results.append(prediction.to_dict())
+        if band is not None:
+            results[-1]["review_band"] = band
         print(f"\n{image}")
         for warning in prediction.warnings:
             print(f"  ⚠ {warning}")
