@@ -34,6 +34,14 @@ selon [SemVer](https://semver.org/lang/fr/).
   règle actuelle agrégée par patient (écart +0,337 [+0,265 ; +0,411]), sensibilité 0,917
   [0,886 ; 0,944]. Sur Messidor-2, même sens, mais la borne basse de la sensibilité est de
   0,779. Rien n'est branché dans `predict.py` avant la décision du tuteur.
+- `scripts/baseline_skin_profile.py` : référence « profil du patient seul » (âge, sexe, site)
+  contre la tête peau servie, test ISIC 2019 : 0,692 contre 0,918, écart +0,226
+  [+0,209 ; +0,240], critère atteint. Le profil seul prédit presque aussi bien la kératose
+  actinique. DERM12345 non mesuré (pas de métadonnées de profil).
+- `scripts/baseline_generalist_retina.py` : référence « généraliste » en rétine, test RFMiD :
+  Green 0,871 contre DINOv2-B 0,863, écart +0,008 [−0,015 ; +0,035], **critère non atteint**,
+  l'apport du modèle spécialisé n'est pas démontré par ce test. Confirmation ODIR avec RETFound
+  au lieu de Green (écart au plan, signalé). `extract_embeddings.py` accepte ODIR.
 - `predict.py --quality-warning` (fonds d'œil, désactivé par défaut) : avertissement
   « visibilité réduite, à vérifier » du détecteur DeepDRiD validé sur DDR, seuil 0,989 ; ne bloque
   jamais et ne change pas le résultat. Score et provenance du détecteur dans `--out`.

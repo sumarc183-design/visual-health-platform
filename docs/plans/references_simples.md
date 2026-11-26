@@ -81,3 +81,40 @@ son propre plan.
 Deux scripts sur CPU, `scripts/baseline_generalist_retina.py` et `scripts/baseline_skin_profile.py`.
 Ils écriront `results/baseline_generalist_retina.json` et `results/baseline_skin_profile.json`
 (totaux seulement), avec un test sur données synthétiques pour chacun.
+
+## Résultat (passage unique du 25 novembre 2026)
+
+Calculé une seule fois avec les réglages ci-dessus, sans retouche après lecture.
+Fichiers : `results/baseline_generalist_retina.json` et `results/baseline_skin_profile.json`.
+
+### Rétine : critère non atteint
+
+| Test, AUROC macro | Green | DINOv2-B | RETFound |
+|---|---|---|---|
+| RFMiD (640 images, 27 classes) | 0,871 | 0,863 | 0,846 |
+| ODIR-5K, par œil | – | 0,846 | 0,848 |
+
+- **Green − DINOv2-B sur RFMiD : +0,008 [−0,015 ; +0,035]**. La borne basse est sous 0 :
+  l'apport du modèle spécialisé **n'est pas démontré** sur ce test. Un modèle généraliste
+  d'images naturelles, avec la même tête, fait à peu près aussi bien.
+- RETFound − DINOv2-B (sans critère) : RFMiD −0,017 [−0,052 ; +0,018] ; ODIR +0,002
+  [−0,034 ; +0,035].
+- **Écart au plan** : ODIR devait comparer Green à DINOv2-B. Il n'existe pas d'embedding Green
+  d'ODIR, et ODIR fait partie du pré-entraînement de Green. La confirmation ODIR compare donc
+  RETFound (le modèle de la baseline ODIR) à DINOv2-B.
+- L'empreinte du checkpoint RETFound ne peut pas être vérifiée sur ce poste (avertissement
+  habituel).
+
+**Conséquence, comme prévu** : le README et la note J90 disent que l'apport du modèle
+spécialisé n'est pas démontré par ce test. Le choix de Green repose sur d'autres arguments
+(confirmations externes de la rétinopathie, dépistage, coût sur CPU), pas sur ce test.
+
+### Peau : critère atteint
+
+- Tête servie (PanDerm) **0,918** contre profil seul **0,692** sur le test ISIC 2019
+  (6 191 images) : écart **+0,226 [+0,209 ; +0,240]**. L'image apporte nettement plus que
+  l'âge, le sexe et le site.
+- AUROC du profil seul par classe : MEL 0,624, NV 0,802, BCC 0,661, AK 0,886, BKL 0,673,
+  DF 0,596, VASC 0,546, SCC 0,749. **Kératose actinique** : le profil seul (sujet âgé, tête
+  et cou) fait presque aussi bien que l'image (écart d'environ +0,01).
+- DERM12345 : non mesuré, son `metadata.csv` ne contient ni âge, ni sexe, ni site.

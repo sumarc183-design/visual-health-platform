@@ -381,6 +381,17 @@ et sera retiré quand Green fera au moins aussi bien partout. Aux seuils de vali
   par RETFound : attendre quelques points de moins. Le fine-tuning partiel
   (voir plus haut) gagne +0,026 en test.
 
+**Références simples** (plan validé le 25 nov., passage unique,
+[résultats](docs/plans/references_simples.md#résultat-passage-unique-du-25-novembre-2026)) :
+
+| Comparaison (test, AUROC macro) | Écart [IC 95 %] | Lecture |
+|---|---|---|
+| Rétine, RFMiD : Green 0,871 − DINOv2-B généraliste 0,863 | +0,008 [−0,015 ; +0,035] | **Apport du modèle spécialisé non démontré** |
+| Peau, ISIC 2019 : PanDerm 0,918 − profil seul (âge, sexe, site) 0,692 | +0,226 [+0,209 ; +0,240] | L'image apporte nettement plus que le profil |
+
+Sur ce test, un modèle généraliste d'images naturelles fait à peu près aussi bien que Green ;
+le choix de Green repose sur d'autres arguments (confirmations externes, dépistage, CPU).
+
 <details>
 <summary>Historique (prétraitement <code>none</code>, 2 et 3 novembre)</summary>
 
