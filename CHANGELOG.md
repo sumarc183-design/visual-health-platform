@@ -53,6 +53,12 @@ selon [SemVer](https://semver.org/lang/fr/).
   liée à la tête et aux seuils servis. La décision par image reste affichée ; la borne basse
   de sensibilité sur Messidor-2 (0,779) est rappelée. Ajoutée sous `patient_decision` dans
   `--out`. Vérifiée sur un patient DeepDRiD réel contre le score archivé.
+- `scripts/confidence_band.py` : zone « à revoir » autour du seuil (plan
+  `docs/plans/score_de_confiance.md`, validé le 26 nov., passage unique). Mélanome sur
+  MILK10k, k = 10 % : sensibilité +0,027 [+0,012 ; +0,044], spécificité +0,020
+  [+0,016 ; +0,025] hors bande, critère atteint. Rétinopathie : critère non atteint
+  (spécificité sans gain sur DeepDRiD et Messidor-2). ECE hors site de la rétinopathie 0,11 à
+  0,12, écrite dans les limites du README.
 - `scripts/subgroup_performance.py` : performances par sous-groupe (plan validé le 26 nov.,
   passage unique). Tête peau servie : mélanome moins bien classé chez les 40 ans ou moins
   (ISIC 2019 −0,043 [−0,070 ; −0,017] ; MILK10k −0,136 [−0,221 ; −0,062]) et sur peau plus

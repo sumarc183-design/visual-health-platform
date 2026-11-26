@@ -1,0 +1,461 @@
+{
+ "plan": "docs/plans/score_de_confiance.md (validé par le tuteur le 26 nov. 2026)",
+ "run": {
+  "git_commit": "6f3d8c8",
+  "python": "3.12.10",
+  "versions": {
+   "numpy": "2.5.5",
+   "scikit-learn": "1.9.1",
+   "torch": "2.15.0+cpu",
+   "timm": "1.0.31"
+  }
+ },
+ "rules": {
+  "distance": "|logit(score) - logit(seuil)|",
+  "fractions": [
+   0.05,
+   0.1,
+   0.2
+  ],
+  "main_fraction": 0.1,
+  "bootstrap": {
+   "n_boot": 1000,
+   "seed": 42,
+   "paired": true
+  },
+  "criterion": "k = 10 % : borne basse écart spécificité > 0 ; borne basse écart sensibilité >= -0,01 ; part réelle dans la bande entre 5 et 20 %",
+  "ece_bins": 15
+ },
+ "retina": {
+  "decision": "rétinopathie à adresser, par image (--dr-screening), stade >= 1",
+  "served_head": {
+   "head_file": "dr_screening_green_head.pt",
+   "head_sha256": "99ffd6c6b739a059b11b8cb99c19113aee2216a2933cd417ebbb59788ff7f4e5",
+   "head_contract": {
+    "backbone": "green",
+    "checkpoint_sha256": "431de5dbc1bebbb3",
+    "preprocess": "crop-mask",
+    "preprocess_version": 1,
+    "image_size": 392,
+    "class_names": [
+     "DR"
+    ],
+    "modality": "fundus",
+    "transform": null
+   },
+   "checkpoint_sha256": "431de5dbc1bebbb3",
+   "thresholds_file": "decision_dr_screening.json",
+   "thresholds_fingerprint": "eae50efc4d35443a"
+  },
+  "threshold": 0.12375830113887787,
+  "validation": {
+   "base": "EyePACS",
+   "n": 998,
+   "threshold_reproduced": 0.12375836074352264
+  },
+  "widths_logit": {
+   "0.05": 0.08633052539801396,
+   "0.10": 0.14105728660651573,
+   "0.20": 0.32661188389380247
+  },
+  "deepdrid": {
+   "n": 2000,
+   "positives": 1086,
+   "ece_15": 0.11657476943905931,
+   "bands": {
+    "0.05": {
+     "fraction_in_band": 0.038,
+     "sens_all": 0.9456721915285451,
+     "spec_all": 0.4737417943107221,
+     "sens_kept": 0.9505135387488328,
+     "spec_kept": 0.47010550996483,
+     "sens_diff": 0.004841347220287728,
+     "spec_diff": -0.0036362843458920824,
+     "n": 2000,
+     "positives_in_band": 15,
+     "positives_in_band_missed_by_current_decision": 6,
+     "negatives_in_band": 61,
+     "ci95": {
+      "sens_diff": [
+       0.001198067282793394,
+       0.00928175391790083
+      ],
+      "spec_diff": [
+       -0.012560894734870879,
+       0.005333751284280368
+      ],
+      "fraction_in_band": [
+       0.0285,
+       0.048
+      ]
+     },
+     "bootstrap_skipped": 0
+    },
+    "0.10": {
+     "fraction_in_band": 0.0565,
+     "sens_all": 0.9456721915285451,
+     "spec_all": 0.4737417943107221,
+     "sens_kept": 0.9539906103286385,
+     "spec_kept": 0.46228710462287104,
+     "sens_diff": 0.00831841880009343,
+     "spec_diff": -0.011454689687851072,
+     "n": 2000,
+     "positives_in_band": 21,
+     "positives_in_band_missed_by_current_decision": 10,
+     "negatives_in_band": 92,
+     "ci95": {
+      "sens_diff": [
+       0.003245049265994207,
+       0.014238052830518273
+      ],
+      "spec_diff": [
+       -0.022806638780687047,
+       -0.0004403465367366469
+      ],
+      "fraction_in_band": [
+       0.0454875,
+       0.0685
+      ]
+     },
+     "bootstrap_skipped": 0
+    },
+    "0.20": {
+     "fraction_in_band": 0.136,
+     "sens_all": 0.9456721915285451,
+     "spec_all": 0.4737417943107221,
+     "sens_kept": 0.9632495164410058,
+     "spec_kept": 0.45244956772334294,
+     "sens_diff": 0.017577324912460668,
+     "spec_diff": -0.02129222658737917,
+     "n": 2000,
+     "positives_in_band": 52,
+     "positives_in_band_missed_by_current_decision": 21,
+     "negatives_in_band": 220,
+     "ci95": {
+      "sens_diff": [
+       0.009782024687523493,
+       0.026321972727743375
+      ],
+      "spec_diff": [
+       -0.04108452258613081,
+       -0.001661433595733263
+      ],
+      "fraction_in_band": [
+       0.1184875,
+       0.154
+      ]
+     },
+     "bootstrap_skipped": 0
+    }
+   },
+   "criterion_k10": {
+    "specificity_gain": false,
+    "sensitivity_not_lower": true,
+    "band_transposable": true,
+    "met": false
+   }
+  },
+  "messidor2": {
+   "n": 1744,
+   "positives": 727,
+   "ece_15": 0.10776328793104734,
+   "bands": {
+    "0.05": {
+     "fraction_in_band": 0.05045871559633028,
+     "sens_all": 0.8321870701513068,
+     "spec_all": 0.40904621435594885,
+     "sens_kept": 0.839943342776204,
+     "spec_kept": 0.4,
+     "sens_diff": 0.007756272624897198,
+     "spec_diff": -0.009046214355948823,
+     "n": 1744,
+     "positives_in_band": 21,
+     "positives_in_band_missed_by_current_decision": 9,
+     "negatives_in_band": 67,
+     "ci95": {
+      "sens_diff": [
+       0.0012352940643855336,
+       0.01535640223436894
+      ],
+      "spec_diff": [
+       -0.017200293991169107,
+       -0.0011459584784766666
+      ],
+      "fraction_in_band": [
+       0.04065293576587299,
+       0.06096278061347155
+      ]
+     },
+     "bootstrap_skipped": 0
+    },
+    "0.10": {
+     "fraction_in_band": 0.0860091743119266,
+     "sens_all": 0.8321870701513068,
+     "spec_all": 0.40904621435594885,
+     "sens_kept": 0.8445078459343794,
+     "spec_kept": 0.4008958566629339,
+     "sens_diff": 0.012320775783072668,
+     "spec_diff": -0.00815035769301492,
+     "n": 1744,
+     "positives_in_band": 26,
+     "positives_in_band_missed_by_current_decision": 13,
+     "negatives_in_band": 124,
+     "ci95": {
+      "sens_diff": [
+       0.004179773727897693,
+       0.020966378156297302
+      ],
+      "spec_diff": [
+       -0.018849165947116574,
+       0.0032767039853072487
+      ],
+      "fraction_in_band": [
+       0.07277936962750717,
+       0.0998923527753334
+      ]
+     },
+     "bootstrap_skipped": 0
+    },
+    "0.20": {
+     "fraction_in_band": 0.20355504587155962,
+     "sens_all": 0.8321870701513068,
+     "spec_all": 0.40904621435594885,
+     "sens_kept": 0.8790697674418605,
+     "spec_kept": 0.37231182795698925,
+     "sens_diff": 0.04688269729055372,
+     "spec_diff": -0.036734386398959595,
+     "n": 1744,
+     "positives_in_band": 82,
+     "positives_in_band_missed_by_current_decision": 44,
+     "negatives_in_band": 273,
+     "ci95": {
+      "sens_diff": [
+       0.031787545806445175,
+       0.06213281710894784
+      ],
+      "spec_diff": [
+       -0.056802168522760044,
+       -0.017821115766286724
+      ],
+      "fraction_in_band": [
+       0.1846303823506217,
+       0.2237553626017931
+      ]
+     },
+     "bootstrap_skipped": 0
+    }
+   },
+   "criterion_k10": {
+    "specificity_gain": false,
+    "sensitivity_not_lower": true,
+    "band_transposable": true,
+    "met": false
+   }
+  },
+  "criterion_met": false
+ },
+ "skin": {
+  "decision": "mélanome, tête servie P, seuil « sensibilité »",
+  "head_sha256": "c96e6b1e604aa1be58aa002fb292149bb0cacef2b1eb3bff5491780178e0df5f",
+  "threshold": 0.061183370649814606,
+  "validation": {
+   "base": "ISIC 2019, validation",
+   "n": 3619,
+   "threshold_reproduced": 0.061183370649814606
+  },
+  "widths_logit": {
+   "0.05": 0.1152194808342396,
+   "0.10": 0.2523597303938314,
+   "0.20": 0.5230992296374791
+  },
+  "milk10k_dermoscopic": {
+   "n": 5240,
+   "positives": 450,
+   "ece_15": 0.022487313046832165,
+   "bands": {
+    "0.05": {
+     "fraction_in_band": 0.03244274809160305,
+     "sens_all": 0.8022222222222222,
+     "spec_all": 0.8430062630480167,
+     "sens_kept": 0.8154205607476636,
+     "spec_kept": 0.8552348125807842,
+     "sens_diff": 0.013198338525441389,
+     "spec_diff": 0.012228549532767419,
+     "n": 5240,
+     "positives_in_band": 22,
+     "positives_in_band_missed_by_current_decision": 10,
+     "negatives_in_band": 148,
+     "ci95": {
+      "sens_diff": [
+       0.002122605516383272,
+       0.024234318248506703
+      ],
+      "spec_diff": [
+       0.008980848291637006,
+       0.01539840611928582
+      ],
+      "fraction_in_band": [
+       0.028239503816793892,
+       0.037022900763358776
+      ]
+     },
+     "bootstrap_skipped": 0
+    },
+    "0.10": {
+     "fraction_in_band": 0.06412213740458016,
+     "sens_all": 0.8022222222222222,
+     "spec_all": 0.8430062630480167,
+     "sens_kept": 0.8288508557457213,
+     "spec_kept": 0.8631813125695217,
+     "sens_diff": 0.02662863352349909,
+     "spec_diff": 0.02017504952150495,
+     "n": 5240,
+     "positives_in_band": 41,
+     "positives_in_band_missed_by_current_decision": 19,
+     "negatives_in_band": 295,
+     "ci95": {
+      "sens_diff": [
+       0.011717550845125227,
+       0.043754053234422725
+      ],
+      "spec_diff": [
+       0.015844006005865944,
+       0.024541624287025762
+      ],
+      "fraction_in_band": [
+       0.05781965648854962,
+       0.07061068702290077
+      ]
+     },
+     "bootstrap_skipped": 0
+    },
+    "0.20": {
+     "fraction_in_band": 0.13091603053435114,
+     "sens_all": 0.8022222222222222,
+     "spec_all": 0.8430062630480167,
+     "sens_kept": 0.8438356164383561,
+     "spec_kept": 0.8801623299116734,
+     "sens_diff": 0.04161339421613397,
+     "spec_diff": 0.03715606686365669,
+     "n": 5240,
+     "positives_in_band": 85,
+     "positives_in_band_missed_by_current_decision": 32,
+     "negatives_in_band": 601,
+     "ci95": {
+      "sens_diff": [
+       0.020539724216432898,
+       0.06570586938890621
+      ],
+      "spec_diff": [
+       0.03133955179668313,
+       0.0429650440540557
+      ],
+      "fraction_in_band": [
+       0.12213263358778625,
+       0.14027194656488548
+      ]
+     },
+     "bootstrap_skipped": 0
+    }
+   },
+   "criterion_k10": {
+    "specificity_gain": true,
+    "sensitivity_not_lower": true,
+    "band_transposable": true,
+    "met": true
+   }
+  },
+  "isic2019_test_same_source": {
+   "n": 6191,
+   "positives": 1327,
+   "ece_15": 0.017405763037945367,
+   "bands": {
+    "0.05": {
+     "fraction_in_band": 0.04118882248425133,
+     "sens_all": 0.9570459683496609,
+     "spec_all": 0.5394736842105263,
+     "sens_kept": 0.9642041127189642,
+     "spec_kept": 0.5422885572139303,
+     "sens_diff": 0.007158144369303288,
+     "spec_diff": 0.002814873003403995,
+     "n": 6191,
+     "positives_in_band": 14,
+     "positives_in_band_missed_by_current_decision": 10,
+     "negatives_in_band": 241,
+     "ci95": {
+      "sens_diff": [
+       0.002903273929718056,
+       0.011907368979310108
+      ],
+      "spec_diff": [
+       -0.0002808086241284924,
+       0.005975067876939288
+      ],
+      "fraction_in_band": [
+       0.03618155386851882,
+       0.04619609109998385
+      ]
+     },
+     "bootstrap_skipped": 0
+    },
+    "0.10": {
+     "fraction_in_band": 0.08609271523178808,
+     "sens_all": 0.9570459683496609,
+     "spec_all": 0.5394736842105263,
+     "sens_kept": 0.9699537750385208,
+     "spec_kept": 0.5428899082568808,
+     "sens_diff": 0.012907806688859824,
+     "spec_diff": 0.0034162240463544435,
+     "n": 6191,
+     "positives_in_band": 29,
+     "positives_in_band_missed_by_current_decision": 18,
+     "negatives_in_band": 504,
+     "ci95": {
+      "sens_diff": [
+       0.006800126175211388,
+       0.01917049577798399
+      ],
+      "spec_diff": [
+       -0.001288554273933959,
+       0.008421712334382351
+      ],
+      "fraction_in_band": [
+       0.07914714908738492,
+       0.09319980617024713
+      ]
+     },
+     "bootstrap_skipped": 0
+    },
+    "0.20": {
+     "fraction_in_band": 0.1700856081408496,
+     "sens_all": 0.9570459683496609,
+     "spec_all": 0.5394736842105263,
+     "sens_kept": 0.97639653815893,
+     "spec_kept": 0.5487457977760538,
+     "sens_diff": 0.01935056980926908,
+     "spec_diff": 0.009272113565527484,
+     "n": 6191,
+     "positives_in_band": 56,
+     "positives_in_band_missed_by_current_decision": 27,
+     "negatives_in_band": 997,
+     "ci95": {
+      "sens_diff": [
+       0.011607408250785151,
+       0.027494898274448974
+      ],
+      "spec_diff": [
+       0.0024754738268649716,
+       0.01631976427056771
+      ],
+      "fraction_in_band": [
+       0.16055564529155225,
+       0.17913099660797932
+      ]
+     },
+     "bootstrap_skipped": 0
+    }
+   }
+  },
+  "criterion_met": true
+ }
+}

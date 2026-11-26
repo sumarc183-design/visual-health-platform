@@ -63,6 +63,9 @@ maladies, des données et du protocole. La localisation IDRiD est évaluée
 séparément et ne produit pas de segmentation dans `predict.py`. Tête peau : moins fiable
 pour le mélanome chez les patients de 40 ans ou moins et sur peau plus foncée, non évaluée
 sur peau très foncée ([sous-groupes](docs/plans/sous_groupes_phototypes.md#résultat-passage-unique-du-26-novembre-2026)).
+Rétinopathie : hors du site d'apprentissage, le score est mal calibré (ECE 0,11 à 0,12 sur
+DeepDRiD et Messidor-2) et ne doit pas être lu comme une probabilité
+([score de confiance](docs/plans/score_de_confiance.md#résultat-passage-unique-du-26-novembre-2026)).
 
 [Résultats détaillés](#résultats) · [Explicabilité](#explicabilité) ·
 [Localisation IDRiD](#localisation-des-lésions) ·

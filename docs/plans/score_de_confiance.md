@@ -95,3 +95,49 @@ Pour la peau, seul MILK10k compte pour le critère. Le test ISIC 2019 est rappor
 Un script sur CPU, `scripts/confidence_band.py`, qui lit les scores archivés et écrit
 `results/confidence_band.json` (totaux seulement, rien par image). Il s'accompagne d'un test
 sur données synthétiques. Passage unique.
+
+## Résultat (passage unique du 26 novembre 2026)
+
+Calculé une seule fois, avec les règles ci-dessus (`scripts/confidence_band.py`,
+`results/confidence_band.json`, totaux seulement). Les deux seuils archivés sont retrouvés
+sur leur validation avant tout calcul (0,1238 rétine ; 0,0612 mélanome).
+
+### Peau, mélanome : critère atteint
+
+| MILK10k (5 240 lésions, 450 mélanomes) | Part dans la bande | Sensibilité, tous → hors bande | Spécificité, tous → hors bande |
+|---|---|---|---|
+| k = 5 % | 3,2 % | 0,802 → 0,815 | 0,843 → 0,855 |
+| **k = 10 % (principal)** | **6,4 %** | **0,802 → 0,829 (+0,027 [+0,012 ; +0,044])** | **0,843 → 0,863 (+0,020 [+0,016 ; +0,025])** |
+| k = 20 % | 13,1 % | 0,802 → 0,844 | 0,843 → 0,880 |
+
+- À k = 10 %, 41 mélanomes tombent dans la bande, dont 19 que la décision actuelle aurait
+  manqués : ils seraient renvoyés à un humain au lieu d'être déclarés bénins.
+- ISIC 2019 test (même source, sans critère) : sensibilité 0,957 → 0,970, spécificité
+  quasi inchangée (0,539 → 0,543), 8,6 % des images dans la bande.
+- Calibration (ECE, 15 classes) : 0,022 sur MILK10k, 0,017 sur ISIC 2019.
+
+### Rétine, rétinopathie par image : critère non atteint
+
+| k = 10 % | Part dans la bande | Sensibilité, tous → hors bande | Spécificité, tous → hors bande |
+|---|---|---|---|
+| DeepDRiD (2 000 images) | 5,7 % | 0,946 → 0,954 | 0,474 → 0,462 (−0,012 [−0,023 ; −0,000]) |
+| Messidor-2 (1 744 images) | 8,6 % | 0,832 → 0,845 | 0,409 → 0,401 (−0,008 [−0,019 ; +0,003]) |
+
+- La sensibilité hors bande monte, mais la spécificité ne monte pas (elle baisse un peu) :
+  le seuil est placé bas, et les sains proches du seuil sont surtout ceux qu'il classait
+  déjà bien. La bande ne repère donc pas les cas où la décision se trompe le plus.
+- **Constat descriptif, sans critère** : hors du site d'apprentissage, les probabilités de
+  rétinopathie sont **mal calibrées** (ECE 0,117 sur DeepDRiD, 0,108 sur Messidor-2), loin
+  des 0,02-0,03 mesurés sur RFMiD et ODIR. Le score affiché ne doit pas être lu comme une
+  probabilité sur un autre site.
+
+### Conséquence, comme prévu
+
+- **Peau** : option désactivée par défaut à ajouter dans `predict.py` (« score proche du
+  seuil : à revoir par un professionnel »), largeur de k = 10 % (0,2524 en logit), liée à la
+  tête et au seuil. Elle ne bloque jamais et ne change pas la décision affichée.
+- **Rétine** : rien n'est ajouté. La calibration et le seuil suffisent ; aucune zone « à
+  revoir » n'est démontrée. La mauvaise calibration externe est écrite dans les limites du
+  README.
+- Point J60 « score de confiance » coché avec ce résultat. Le choix de la part de cas
+  renvoyés à un humain reste une décision médicale.

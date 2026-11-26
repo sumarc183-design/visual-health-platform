@@ -42,6 +42,18 @@ bien plus élevées que dans une population dépistée : dans la vraie vie, à s
 | Myopie (MYA) | 50 | 11 / 2 | 2 / 33 | 2 / 56 |
 | Trou maculaire (MH) | 162 | 14 / 66 | 6 / 109 | 0 / 167 |
 
+## Zone « à revoir » et calibration externe (26 novembre 2026)
+
+Plan validé avant calcul, passage unique ([résultat](plans/score_de_confiance.md#résultat-passage-unique-du-26-novembre-2026)) :
+
+- **Mélanome (tête peau servie)** : renvoyer à un humain les cas proches du seuil (6,4 % des
+  lésions de MILK10k) améliore la sensibilité (+0,027) et la spécificité (+0,020) sur les
+  autres cas. Critère atteint.
+- **Rétinopathie (`--dr-screening`)** : la même bande n'améliore pas la spécificité sur
+  DeepDRiD ni sur Messidor-2. Critère non atteint.
+- **Calibration hors site** : ECE 0,02 pour le mélanome sur MILK10k, mais 0,11 à 0,12 pour la
+  rétinopathie sur DeepDRiD et Messidor-2.
+
 ## Ce qu'on en retient
 
 - **Myopie et cataracte** : peu de fausses alertes même à haute sensibilité ; seuils faciles
