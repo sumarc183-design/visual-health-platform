@@ -1,6 +1,6 @@
 # Plan : performances par sous-groupe (âge, sexe, teint de peau)
 
-**Statut : proposé le 26 novembre 2026, à valider par le tuteur avant tout calcul.**
+**Statut : proposé et validé par le tuteur le 26 novembre 2026, avant tout calcul.**
 
 Aucun chiffre par sous-groupe n'a été calculé à ce jour. Les découpages, les mesures et la règle
 de lecture ci-dessous sont fixés avant le calcul et ne seront pas retouchés après lecture.
@@ -65,6 +65,21 @@ par image sur ISIC 2019 (le test n'a pas d'identifiant de lésion).
   est rapporté, mais sans conclusion.
 - Le nombre de comparaisons est élevé (une trentaine). Un écart isolé, juste au-dessus du seuil,
   se lit comme une piste à confirmer, pas comme une preuve.
+
+## Précisions fixées avant le calcul (26 novembre 2026)
+
+Elles ont été écrites après la validation et avant tout calcul, sans aucun chiffre par groupe
+sous les yeux.
+
+- **Échelle de teint** : d'après la page MILK10k Benchmark de l'ISIC, `skin_tone_class` va de
+  0 (très foncé) à 5 (très clair). Le groupe 0 à 2 réunit donc les peaux les plus foncées.
+- **Bootstrap** : à chaque tirage, on rééchantillonne les grappes de toute la base (image,
+  lésion ou patient), puis on mesure le groupe et le reste dans ce même tirage. Les tirages
+  où une mesure n'est pas définie sont écartés et comptés.
+- **AUROC macro** : on ne garde que les classes ayant au moins 30 positifs dans le groupe et
+  au moins un dans le reste. La liste des classes gardées est rapportée. Si aucune classe ne
+  convient, la mesure est notée « effectif insuffisant ».
+- **Mélanome** : « effectif insuffisant » s'il y a moins de 30 mélanomes dans le groupe.
 
 ## Conséquence prévue
 
