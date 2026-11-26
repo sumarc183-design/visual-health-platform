@@ -30,7 +30,9 @@ confirmation suit un plan fixé avant calcul, avec des intervalles de confiance 
 - **Dépistage de la rétinopathie diabétique** (`--dr-screening`, Green). Sur trois bases
   jamais vues par les modèles, il repère 83 % (Messidor-2), 96 % (IDRiD) et 95 % (DeepDRiD)
   des rétinopathies. En contrepartie, environ **une image sans rétinopathie sur deux
-  déclenche une fausse alerte** (spécificité par image 0,41 à 0,48).
+  déclenche une fausse alerte** (spécificité par image 0,41 à 0,48). L'option
+  `--patient-eyes` décide par patient (deux yeux) : sur DeepDRiD, spécificité 0,577 contre
+  0,239 et sensibilité 0,917 ; sur Messidor-2, borne basse de la sensibilité 0,779.
 - **Green ou RETFound** : Green est meilleur sur deux bases indépendantes sur trois
   (Messidor-2 **+0,080 [+0,048 ; +0,111]**, DeepDRiD **+0,035 [+0,017 ; +0,056]** d'AUROC)
   et sans gain démontré sur IDRiD (intervalle incluant zéro, ce qui ne prouve pas une
@@ -83,6 +85,8 @@ Dépistage de la rétinopathie diabétique (tête Green RFMiD + EyePACS, seuil �
 
 ```bash
 python predict.py mon_fond_d_oeil.jpg --dr-screening
+# option : une décision par patient à partir des deux yeux (G : gauche, D : droit)
+python predict.py og.jpg od.jpg --dr-screening --patient-eyes G D
 ```
 
 Sur des bases vues par aucun des modèles : 83 % des rétinopathies repérées sur Messidor-2,

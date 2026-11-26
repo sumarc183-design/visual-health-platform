@@ -47,6 +47,12 @@ selon [SemVer](https://semver.org/lang/fr/).
   Green 0,871 contre DINOv2-B 0,863, écart +0,008 [−0,015 ; +0,035], **critère non atteint**,
   l'apport du modèle spécialisé n'est pas démontré par ce test. Confirmation ODIR avec RETFound
   au lieu de Green (écart au plan, signalé). `extract_embeddings.py` accepte ODIR.
+- `predict.py --patient-eyes G D ...` (avec `--dr-screening`, désactivé par défaut,
+  accordé par le tuteur le 26 nov.) : décision par patient à partir des deux yeux, règle B
+  du plan (moyenne par œil, maximum des yeux, seuil 0,178 choisi par patient sur EyePACS),
+  liée à la tête et aux seuils servis. La décision par image reste affichée ; la borne basse
+  de sensibilité sur Messidor-2 (0,779) est rappelée. Ajoutée sous `patient_decision` dans
+  `--out`. Vérifiée sur un patient DeepDRiD réel contre le score archivé.
 - `scripts/subgroup_performance.py` : performances par sous-groupe (plan validé le 26 nov.,
   passage unique). Tête peau servie : mélanome moins bien classé chez les 40 ans ou moins
   (ISIC 2019 −0,043 [−0,070 ; −0,017] ; MILK10k −0,136 [−0,221 ; −0,062]) et sur peau plus

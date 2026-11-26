@@ -54,6 +54,14 @@ adresser, mais spécificité 0,41 (plus d'une fausse alerte pour deux images sai
 IDRiD (Inde) : 96 %, spécificité 0,48. Sur DDR : 87 %, spécificité 0,52, chiffres
 peut-être optimistes (DDR fait partie du pré-entraînement de Green, découvert le 13 nov.).
 
+Décision par patient (`--patient-eyes G D ...`, avec `--dr-screening`, désactivée par
+défaut, accordée par le tuteur le 26 nov.) : toutes les images sont celles d'un même
+patient, une lettre par image (G : œil gauche, D : œil droit). Moyenne des scores de chaque
+œil, maximum des deux yeux, seuil choisi par patient sur EyePACS (règle B,
+`src/pipeline/patient_decision.py`). DeepDRiD : sensibilité 0,917, spécificité 0,577 contre
+0,239 ; Messidor-2 : borne basse de la sensibilité 0,779. La décision par image reste
+affichée.
+
 Outil de recherche, non validé cliniquement : les décisions ne sont pas un
 diagnostic.
 
@@ -69,6 +77,7 @@ Exemple :
     python predict.py image1.jpg --dr-screening
     python predict.py lesion.jpg --skin
     python predict.py image1.jpg --dr-screening --explain cartes/
+    python predict.py og1.jpg og2.jpg od1.jpg --dr-screening --patient-eyes G G D
 
 Localisation (`--explain DOSSIER`) : pour chaque maladie positive (3 au plus), une image
 PNG montre en rouge les zones dont le masquage fait baisser le score (carte d'occlusion,
@@ -97,6 +106,7 @@ from src.eval.provenance import run_info  # noqa: E402
 from src.explainability.occlusion import overlay  # noqa: E402
 from src.models.embedding_cache import file_fingerprint  # noqa: E402
 from src.pipeline.inference import DISCLAIMER, THRESHOLD_POLICIES, Prediction, Predictor  # noqa: E402
+from src.pipeline.patient_decision import EYES, load_patient_rule  # noqa: E402
 from src.pipeline.quality_warning import MESSAGE as QUALITY_MESSAGE  # noqa: E402
 from src.pipeline.registry import REGISTRY, SKIN_WARNING  # noqa: E402
 
@@ -163,6 +173,17 @@ def explain(predictor: Predictor, prediction: Prediction, image: Path, out_dir: 
     return items
 
 
+def print_patient(patient: dict) -> None:
+    print("\nDécision par patient (deux yeux)")
+    for warning in patient["warnings"]:
+        print(f"  ⚠ {warning}")
+    for eye, e in patient["eyes"].items():
+        print(f"  {EYES[eye]} : score moyen {e['score']:.3f} ({e['images']} image(s))")
+    if patient["refer"] is not None:
+        verdict = "à adresser" if patient["refer"] else "pas d'adressage"
+        print(f"  Rétinopathie, patient : {patient['score']:.3f} (seuil {patient['threshold']:.3f}) → {verdict}")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("images", type=Path, nargs="+", help="Images (fond d'œil, ou peau avec une tête peau)")
@@ -204,6 +225,14 @@ def main() -> None:
         help="Fonds d'œil : avertit si la visibilité semble réduite (détecteur DeepDRiD validé sur DDR)",
     )
     parser.add_argument("--quality-checkpoint", type=Path, default=Path("third_party/dinov2/dinov2_vitb14_timm.pth"))
+    parser.add_argument(
+        "--patient-eyes",
+        nargs="+",
+        choices=sorted(EYES),
+        default=None,
+        metavar="G|D",
+        help="Avec --dr-screening : images d'un même patient, un œil par image ; ajoute la décision par patient",
+    )
     parser.add_argument("--out", type=Path, default=None, help="Résultats JSON")
     parser.add_argument(
         "--explain",
@@ -227,6 +256,11 @@ def main() -> None:
             if getattr(args, name) is None:
                 setattr(args, name, value)
     args.policy = args.policy or "f1"
+    if args.patient_eyes is not None:
+        if not args.dr_screening:
+            parser.error("--patient-eyes : avec --dr-screening seulement (règle mesurée sur cette tête)")
+        if len(args.patient_eyes) != len(args.images):
+            parser.error("--patient-eyes : une lettre (G ou D) par image, dans le même ordre")
     if args.head is None or args.checkpoint is None:
         parser.error("--head et --checkpoint sont requis (ou --dr-screening, ou --skin)")
 
@@ -266,6 +300,10 @@ def main() -> None:
         same = check is not None and args.router_checkpoint.resolve() == args.quality_checkpoint.resolve()
         quality = QualityWarning(args.quality_checkpoint, backbone=check.backbone if same else None)
         provenance["quality_warning"] = quality.provenance
+    patient_rule = None
+    if args.patient_eyes is not None:
+        patient_rule = load_patient_rule(args.head, args.thresholds)
+        provenance["patient_decision"] = patient_rule.provenance
     results = []
     for image in args.images:
         prediction = predictor.predict(image, reject_unusable=args.reject_unusable)
@@ -304,10 +342,17 @@ def main() -> None:
         )
         for name, finding in sorted(prediction.findings.items(), key=lambda kv: -kv[1]["probability"]):
             print(finding_line(name, finding, missing))
+    patient = None
+    if patient_rule is not None:
+        scores = [None if r["rejected"] else r["findings"]["DR"]["probability"] for r in results]
+        patient = patient_rule.decide(args.patient_eyes, scores)
+        print_patient(patient)
     print(f"\n{DISCLAIMER}")
     if args.out is not None:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         export = {"schema": OUTPUT_SCHEMA, "provenance": provenance, "predictions": results}
+        if patient is not None:
+            export["patient_decision"] = patient
         args.out.write_text(json.dumps(export, indent=2, ensure_ascii=False, allow_nan=False), encoding="utf-8")
         print(f"Résultats : {args.out}")
 

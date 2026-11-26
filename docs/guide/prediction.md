@@ -39,6 +39,18 @@ python scripts/save_dr_screening_head.py --rfmid-root data/raw/rfmid --embedding
 python predict.py image1.jpg --dr-screening
 ```
 
+Décision par patient (option accordée le 26 novembre, désactivée par défaut) : toutes les
+images sont celles d'un même patient, une lettre par image (G : œil gauche, D : œil droit).
+Le score de chaque œil est la moyenne de ses images, celui du patient le maximum des deux
+yeux, comparé au seuil choisi par patient sur EyePACS (règle B,
+`results/dr_screening_patient.json`). La décision par image reste affichée ; avec `--out`, la
+décision du patient est ajoutée sous `patient_decision`. Sur Messidor-2, la borne basse de
+la sensibilité est de 0,779.
+
+```bash
+python predict.py og1.jpg og2.jpg od1.jpg od2.jpg --dr-screening --patient-eyes G G D D
+```
+
 Peau (aide en dermoscopie, 8 classes ISIC 2019 ; contrôle de flou propre à la peau,
 calibré par `scripts/calibrate_skin_quality.py`). Tête servie depuis le 20 novembre :
 PanDerm-Large appris sur ISIC 2019 (« P »), seuil « sensibilité » de la validation ISIC

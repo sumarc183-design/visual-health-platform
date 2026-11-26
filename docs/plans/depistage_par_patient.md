@@ -147,3 +147,10 @@ sensibilité 0,922 et spécificité 0,570, proches du résultat principal.
 `predict.py`. Une option prendrait les images d'un même patient et rendrait une décision
 unique avec le seuil B ; le réglage par image resterait disponible. Rien n'est branché avant
 sa décision, et la baisse de sensibilité sur Messidor-2 lui est signalée.
+
+**Décision du tuteur (26 novembre 2026)** : accordée, en option désactivée par défaut.
+`predict.py --dr-screening --patient-eyes G D ...` (`src/pipeline/patient_decision.py`) lit le
+seuil B dans `results/dr_screening_patient.json` et le refuse pour une autre tête ou d'autres
+seuils par image. Vérifié de bout en bout sur le patient 1 de DeepDRiD (4 images) : chaque
+image redonne son score archivé, et le score du patient (0,114) est identique à 5×10⁻⁷ près.
+La borne basse de 0,779 sur Messidor-2 est rappelée à chaque décision.
