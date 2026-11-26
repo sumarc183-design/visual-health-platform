@@ -1,6 +1,7 @@
 # Plan : score de confiance et zone « à revoir »
 
-**Statut : proposé le 26 novembre 2026, à valider par le tuteur avant tout calcul.**
+**Statut : proposé et validé par le tuteur le 26 novembre 2026, avant tout calcul.** Le
+tuteur a aussi accepté de laisser de côté la décision par patient (voir « Réserves »).
 
 Aucun chiffre de ce plan n'a été calculé à ce jour. La règle, les mesures et le critère
 ci-dessous sont fixés avant le calcul et ne seront pas retouchés après lecture.
