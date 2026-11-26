@@ -18,7 +18,7 @@ J60 le 31 décembre 2026 et J90 le 30 janvier 2027.
 - [x] Protocole d'évaluation (2026-11-03) : IC à 95 % par bootstrap (patients pour ODIR, images pour RFMiD), prédictions sauvegardées, comparaison appariée entre variantes, test ODIR mis de côté (70/15/15), cache d'embeddings
 - [x] Prétraitement commun `crop-mask` (2026-11-04) : +0,020 d'AUROC sur ODIR (significatif), neutre sur RFMiD, raccourci DMLA réduit sur les exemples examinés (92 % → 5 % de l'effet hors rétine) ; test final : RFMiD 0,846, ODIR 0,848
 - [x] Tête (2026-11-04) : balayage de 24 configurations × 6 durées (régularisation, pondération des classes rares, standardisation, 5 à 50 epochs), sur la validation seulement : pas de gain démontré (+0,003 RFMiD, +0,007 ODIR au mieux, maxima biaisés vers le haut). Archivé : `scripts/sweep_head.py`, `results/sweep_head_*.json`. Tête inchangée
-- [ ] Contrôle qualité au-delà du flou et de la résolution : définir des défauts
+- [x] Contrôle qualité au-delà du flou et de la résolution : définir des défauts
   annotés et mesurer leur détection avant d'ajouter des règles de rejet.
   Diagnostic descriptif d'exposition préparé et exécuté le 9 novembre sur
   120 images du train ODIR ; [protocole et limites](QUALITE_EXPOSITION.md).
@@ -50,6 +50,9 @@ J60 le 31 décembre 2026 et J90 le 30 janvier 2027.
   stade 4 montre un vrai défaut ; cartes d'occlusion pour moitié hors de la rétine.
   Point du 25-11 : accordé en simple avertissement (`predict.py --quality-warning`), avec le
   message « visibilité réduite, à vérifier » révisé après la relecture d'un ophtalmologiste.
+  Fait sous cette forme (26 nov.) : avertissement désactivé par défaut, jamais de rejet ;
+  une seule implémentation du détecteur pour `predict.py` et les validations DDR. Non validé
+  pour les défauts légers.
 - [x] Identification de modalité : routeur entraîné et évalué le 9 novembre
   (DINOv2-B figé, plan fixé avant le run) : 499/500 fonds d'œil, 499/500 dermoscopies
   et 500/500 photos ordinaires bien routés sur d'autres sources. Critère « aucune
