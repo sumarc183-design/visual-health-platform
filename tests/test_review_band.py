@@ -46,3 +46,33 @@ def test_cli_refuses_review_band_without_skin(monkeypatch):
     monkeypatch.setattr(sys, "argv", ["predict.py", "a.jpg", "--dr-screening", "--review-band"])
     with pytest.raises(SystemExit):
         predict.main()
+
+
+def test_legacy_windows_console_does_not_crash_on_warning_sign(monkeypatch):
+    import io
+
+    out = io.TextIOWrapper(io.BytesIO(), encoding="cp1252")
+    monkeypatch.setattr(sys, "stdout", out)
+    monkeypatch.setattr(sys, "stderr", out)
+    predict.safe_console()
+    print("  ⚠ Mélanome : à revoir")  # « ⚠ » n'existe pas en cp1252
+    out.flush()
+    assert out.buffer.getvalue().startswith(b"  ? M\xe9lanome")
+
+
+def test_dermatologist_sample_is_blind_balanced_and_reproducible():
+    import numpy as np
+
+    from scripts.skin_review_sample import draw
+
+    in_band = np.zeros(500, bool)
+    in_band[::7] = True
+    melanoma = np.zeros(500, bool)
+    melanoma[::3] = True
+    a, b = draw(in_band, melanoma), draw(in_band, melanoma)
+    assert a.equals(b) and list(a["case"]) == [f"{i:02d}" for i in range(1, 21)]
+    assert (a["group"] == "A").sum() == 10 and in_band[a.loc[a.group == "A", "index"]].all()
+    for g in ("A", "B"):
+        assert melanoma[a.loc[a.group == g, "index"]].sum() == 5  # 5 mélanomes par groupe
+    assert not in_band[a.loc[a.group == "B", "index"]].any()
+    assert list(a["group"]) != ["A"] * 10 + ["B"] * 10  # mélangés : le numéro ne donne pas le groupe

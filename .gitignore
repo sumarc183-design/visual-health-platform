@@ -42,6 +42,8 @@ results/green_predictions_*.npz
 
 # Planches de relecture DDR (images CC BY-NC-SA) : locales, jamais versionnées
 /reports/ddr_quality_review/
+/reports/skin_review/
+/reports/skin_review_cle.csv
 
 # Construction du paquet (pip wheel, pip install -e .)
 build/
