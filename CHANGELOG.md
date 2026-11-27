@@ -19,7 +19,8 @@ selon [SemVer](https://semver.org/lang/fr/).
 - Plan glaucome, prérequis vérifiés le 27 nov. avant tout calcul : provenance d'AIROGS Lite
   (md5 identiques à Zenodo), licence CC BY-NC-ND 4.0 notée dans `docs/DROITS_DONNEES.md`,
   pré-entraînement de RETFound sans ODIR ni PAPILA ; licence PAPILA encore à lire. Deux
-  précisions demandées au tuteur (yeux suspects, tête gardée hors du dépôt).
+  précisions validées par le tuteur le 27 nov. (yeux suspects exclus de l'analyse principale,
+  tête gardée hors du dépôt).
   `src/data/airogs_dataset.py` (une image = un groupe) et son test ; `airogs` ajouté à
   `scripts/extract_embeddings.py`.
 - `scripts/glaucoma_head.py` (plan glaucome) et son test sur données synthétiques : étape

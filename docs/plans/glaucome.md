@@ -46,16 +46,17 @@ Ce sont les leçons de DDR pour Green et d'ISIC 2024 pour PanDerm.
 | Quasi-doublons | à faire sur les embeddings, avant toute lecture des scores | — |
 
 Effectifs, comptés sur les étiquettes seulement (aucun score) : AIROGS Lite, 1 500 RG sur
-15 000 ; ODIR, 326 yeux sur 7 000 avec la mention « glaucoma », dont 44 « suspected
-glaucoma » ; PAPILA, d'après l'article, 87 yeux glaucome, 68 suspects et 333 sains.
+15 000 ; ODIR (`full_df.csv`, 6 392 images, base des embeddings), 272 yeux « glaucoma »
+et 41 « suspected glaucoma » seul (le tableur d'origine, 7 000 yeux, en donne 282 et 44) ; PAPILA, d'après l'article, 87 yeux glaucome, 68 suspects et 333 sains.
 
-### Précisions demandées au tuteur avant le calcul
+### Précisions validées par le tuteur le 27 novembre 2026, avant le calcul
 
-1. **Yeux suspects** (44 dans ODIR, 68 dans PAPILA), non prévus par le plan. Proposition :
-   ils sont exclus de l'analyse principale (glaucome contre aucune mention de glaucome), puis
+1. **Yeux suspects** (41 dans ODIR, 68 dans PAPILA), non prévus par le plan : ils sont
+   exclus de l'analyse principale (glaucome contre aucune mention de glaucome), puis
    rapportés à part, sans critère.
 2. **Tête apprise sur une base ND** : la conséquence prévue « enregistrée dans `heads/` »
-   devient « gardée en local, hors du dépôt », tant que le statut de la tête au regard de la
+   devient « gardée en local, hors du dépôt »
+   (`results/glaucoma_head.pt`, non versionné), tant que le statut de la tête au regard de la
    licence n'est pas tranché.
 
 ## Méthode (fixée)
@@ -76,9 +77,9 @@ glaucoma » ; PAPILA, d'après l'article, 87 yeux glaucome, 68 suspects et 333 s
 
 ## Conséquence prévue
 
-- **Critère principal atteint** : la tête est enregistrée dans `heads/` avec son contrat,
-  ajoutée au registre comme « sur demande », sans option dédiée dans `predict.py`. Elle
-  alimente la note J90.
+- **Critère principal atteint** : la tête est gardée en local avec son contrat (précision 2),
+  sans option dans `predict.py` ni entrée dans le registre tant que la licence n'est pas
+  tranchée. Elle alimente la note J90.
 - **Critère non atteint** : le résultat est écrit tel quel dans la note J90. Rien n'est servi.
 - Dans les deux cas, aucun réglage n'est fait après lecture des bases de confirmation.
 

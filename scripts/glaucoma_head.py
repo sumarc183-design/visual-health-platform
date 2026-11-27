@@ -16,8 +16,8 @@ Deux étapes, dans cet ordre :
 
 Étiquettes ODIR par œil, depuis les mots-clés de l'œil photographié : « glaucoma » ->
 glaucome ; « suspected glaucoma » seul -> suspect ; aucune mention -> pas de glaucome.
-Les suspects sont exclus de l'analyse principale et rapportés à part (précision 1 soumise
-au tuteur le 27 nov.).
+Les suspects sont exclus de l'analyse principale et rapportés à part (précision 1 validée
+par le tuteur le 27 nov.).
 
 Critère principal (fixé) : borne basse de l'IC à 95 % de l'AUROC sur ODIR >= 0,80, bootstrap
 par patient (1 000 tirages, graine 42). PAPILA (confirmation secondaire) sera ajoutée quand
