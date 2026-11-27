@@ -16,6 +16,11 @@ selon [SemVer](https://semver.org/lang/fr/).
   du README et de `predict.py` mis à jour.
 
 ### Ajouté
+- Tête glaucome (plan validé le 27 nov., passage unique du 27 nov.) : apprise sur AIROGS
+  Lite, aucune image de confirmation liée par un quasi-doublon. ODIR (principale) : AUROC
+  0,849 [0,818 ; 0,880], critère atteint. PAPILA (secondaire) : 0,828 [0,770 ; 0,886], non
+  atteint ; au seuil d'AIROGS, sensibilité 0,29 sur PAPILA. `results/glaucoma_head.json`,
+  `results/glaucoma_duplicates.json` ; tête gardée en local, rien n'est servi.
 - Plan glaucome, prérequis vérifiés le 27 nov. avant tout calcul : provenance d'AIROGS Lite
   (md5 identiques à Zenodo), licence CC BY-NC-ND 4.0 notée dans `docs/DROITS_DONNEES.md`,
   pré-entraînement de RETFound sans ODIR ni PAPILA ; licence PAPILA encore à lire. Deux

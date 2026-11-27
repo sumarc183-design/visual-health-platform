@@ -1,0 +1,22 @@
+{
+  "plan": "docs/plans/glaucome.md, validé par le tuteur le 27 novembre 2026 avant tout calcul",
+  "computed": "2026-11-27T12:36",
+  "run": {
+    "git_commit": "4d9f7bd",
+    "python": "3.12.10",
+    "versions": {
+      "numpy": "2.5.5",
+      "scikit-learn": "1.9.1",
+      "torch": "2.15.0+cpu",
+      "timm": "1.0.31"
+    }
+  },
+  "threshold_cosine": 0.999,
+  "airogs_images": 15000,
+  "airogs_near_duplicate_pairs": 2,
+  "airogs_independent_groups": 14998,
+  "airogs_odir_pairs": 0,
+  "odir_images_linked": [],
+  "airogs_papila_pairs": 0,
+  "papila_images_linked": []
+}

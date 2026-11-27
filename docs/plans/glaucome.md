@@ -99,3 +99,39 @@ Sur CPU :
 - un test sur données synthétiques.
 
 Passage unique.
+
+## Résultat (passage unique du 27 novembre 2026)
+
+Calculé une seule fois le 27 novembre à 12 h 36, après la validation du plan et des deux
+précisions (`scripts/glaucoma_head.py`, `results/glaucoma_duplicates.json`,
+`results/glaucoma_head.json`). La tête est gardée en local (`results/glaucoma_head.pt`, non
+versionné).
+
+**Doublons** (cosinus >= 0,999) : 2 paires dans AIROGS, regroupées avant le découpage
+(14 998 groupes) ; aucune entre AIROGS et ODIR, aucune entre AIROGS et PAPILA. Aucune image
+de confirmation n'a été retirée.
+
+**Apprentissage** : 12 000 images AIROGS ; validation sur 3 000 (306 RG), AUROC 0,940
+[0,926 ; 0,953]. Seuil « sensibilité 0,90 » choisi sur cette validation : 0,0626.
+
+| Base (suspects exclus) | Yeux | Glaucomes | Patients | AUROC [IC 95 %] | Sensibilité au seuil | Spécificité au seuil |
+|---|---|---|---|---|---|---|
+| **ODIR** (principale) | 6 351 | 272 | 3 351 | **0,849 [0,818 ; 0,880]** | 0,857 [0,809 ; 0,901] | 0,639 [0,624 ; 0,655] |
+| **PAPILA** (secondaire) | 420 | 87 | 210 | **0,828 [0,770 ; 0,886]** | 0,287 [0,185 ; 0,409] | 0,991 [0,981 ; 1,000] |
+
+Suspects comptés comme glaucome (rapporté sans critère) : ODIR 0,844 [0,815 ; 0,872] sur
+6 392 yeux ; PAPILA 0,780 [0,725 ; 0,835] sur 488 yeux.
+
+- **Critère principal atteint** : borne basse 0,818 >= 0,80 sur ODIR.
+- **Critère secondaire non atteint** : borne basse 0,770 < 0,80 sur PAPILA (87 glaucomes,
+  donc la règle s'applique). L'estimation centrale (0,828) est proche de celle d'ODIR, mais
+  l'intervalle est large.
+- **Le seuil ne se transpose pas à PAPILA** : la sensibilité tombe à 0,29, avec une
+  spécificité de 0,99. Les scores y sont plus bas que sur AIROGS et ODIR (autre appareil,
+  images de 2 576 × 1 934 px, glaucome diagnostiqué cliniquement). Comme prévu, rien n'est
+  réglé après lecture des bases de confirmation : c'est une limite, écrite telle quelle.
+
+**Conséquence, appliquée comme prévue** : la tête reste en local avec son contrat, sans
+option dans `predict.py` ni entrée au registre (précision 2). Elle alimente la note J90 :
+l'ajout d'une tête au socle rétine fonctionne en ordonnancement (AUROC), mais le seuil
+dépend de l'appareil, comme pour la rétinopathie hors site.

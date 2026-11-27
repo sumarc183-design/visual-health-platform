@@ -1,0 +1,117 @@
+{
+  "plan": "docs/plans/glaucome.md, validé par le tuteur le 27 novembre 2026 avant tout calcul",
+  "computed": "2026-11-27T12:36",
+  "run": {
+    "git_commit": "4d9f7bd",
+    "python": "3.12.10",
+    "versions": {
+      "numpy": "2.5.5",
+      "scikit-learn": "1.9.1",
+      "torch": "2.15.0+cpu",
+      "timm": "1.0.31"
+    }
+  },
+  "airogs": {
+    "train": 12000,
+    "val": {
+      "n": 3000,
+      "n_glaucoma": 306,
+      "auroc": 0.9400507542784499,
+      "ci": [
+        0.9262942218314526,
+        0.9526879630695131
+      ]
+    }
+  },
+  "threshold": 0.06255622208118439,
+  "odir": {
+    "excluded_duplicates": 0,
+    "main": {
+      "n_eyes": 6351,
+      "n_glaucoma": 272,
+      "n_patients": 3351,
+      "auroc": 0.8491195581703648,
+      "ci": [
+        0.8178268978236822,
+        0.8800696008942236
+      ],
+      "sensitivity": 0.8566176470588235,
+      "sensitivity_ci": [
+        0.8089834806804973,
+        0.900800311290594
+      ],
+      "specificity": 0.6387563744036848,
+      "specificity_ci": [
+        0.6240939888843644,
+        0.6545218927977968
+      ]
+    },
+    "suspects_as_glaucoma": {
+      "n_eyes": 6392,
+      "n_glaucoma": 313,
+      "n_patients": 3358,
+      "auroc": 0.8442467048609706,
+      "ci": [
+        0.8154030207128613,
+        0.872227636686939
+      ],
+      "sensitivity": 0.8466453674121406,
+      "sensitivity_ci": [
+        0.8006478405315615,
+        0.8888979370249728
+      ],
+      "specificity": 0.6387563744036848,
+      "specificity_ci": [
+        0.6238429190364188,
+        0.6546449497740551
+      ]
+    }
+  },
+  "papila": {
+    "excluded_duplicates": 0,
+    "main": {
+      "n_eyes": 420,
+      "n_glaucoma": 87,
+      "n_patients": 210,
+      "auroc": 0.828483656069863,
+      "ci": [
+        0.7704754629126095,
+        0.8864518194036923
+      ],
+      "sensitivity": 0.28735632183908044,
+      "sensitivity_ci": [
+        0.18516081871345028,
+        0.4091376089663761
+      ],
+      "specificity": 0.990990990990991,
+      "specificity_ci": [
+        0.9811882558863958,
+        1.0
+      ]
+    },
+    "suspects_as_glaucoma": {
+      "n_eyes": 488,
+      "n_glaucoma": 155,
+      "n_patients": 244,
+      "auroc": 0.7796958248571152,
+      "ci": [
+        0.7250158978641149,
+        0.8351301141458382
+      ],
+      "sensitivity": 0.18064516129032257,
+      "sensitivity_ci": [
+        0.11266980581715143,
+        0.25806451612903225
+      ],
+      "specificity": 0.990990990990991,
+      "specificity_ci": [
+        0.9791044776119403,
+        1.0
+      ]
+    }
+  },
+  "criterion": "borne basse de l'IC à 95 % de l'AUROC sur ODIR >= 0.8",
+  "criterion_met": true,
+  "secondary_criterion": "même règle sur PAPILA, sans conclure sous 30 glaucomes",
+  "secondary_criterion_met": false
+}

@@ -20,13 +20,15 @@ jour. La décision revient au tuteur à J90 (30 janvier 2027). Les cases « à c
 |---|---|---|---|---|
 | **TSA depuis la rétine** | AI-Hub : accès à négocier ; KIDS : formulaire envoyé le 18 nov., sans réponse. *À compléter* | oui : RETFound, Green (fond d'œil) | à établir : dépend des bases obtenues | très forte |
 | **Maladie de Fabry (OCT, équipe de Wu Yuan, Université de Pékin)** | collaboration acceptée ; envoi de la réponse et du protocole début décembre ; données chez le partenaire | oui : modèle de fondation OCT (nouvelle modalité pour le socle) | faible : un seul centre ; à prévoir dans le protocole (découpage par patient, puis cohorte distincte si possible) | forte (maladie rare) |
-| **Glaucome sur fond d'œil** | AIROGS lite sur le poste (15 000 images, glaucome à adresser oui/non) ; PAPILA à télécharger, licence à vérifier | oui : RETFound (Green a vu une partie d'AIROGS en pré-entraînement) | possible : PAPILA, ou ODIR (classe G) | faible (sujet très étudié) ; extension directe du socle rétine |
+| **Glaucome sur fond d'œil** | oui : AIROGS Lite (CC BY-NC-ND 4.0) et PAPILA (CC BY 4.0) sur le poste, ODIR déjà utilisée | oui : RETFound (Green a vu une partie d'AIROGS en pré-entraînement) | **faite le 27 nov.** : ODIR, AUROC 0,849 [0,818 ; 0,880], critère atteint ; PAPILA, 0,828 [0,770 ; 0,886], critère secondaire non atteint ; seuil non transposable à PAPILA | faible (sujet très étudié) ; extension directe du socle rétine |
 | ~~Pré-éclampsie (OCTA, Zenodo)~~ | base sur le poste, mais **sans images** : seulement des mesures (vitesses, densités vasculaires) | non applicable | – | écartée : un modèle d'image n'a rien à y apprendre |
 
 ## Lecture provisoire
 
-- **Aucune candidate ne remplit aujourd'hui les trois critères à la fois.** Le glaucome est
-  la seule réalisable sans attendre personne, mais c'est aussi la moins différenciante.
+- **Le glaucome est la seule candidate qui remplit les trois critères** (27 nov. : critère
+  principal atteint sur ODIR, voir [`plans/glaucome.md`](plans/glaucome.md)). C'est aussi la
+  moins différenciante, et deux limites restent : seuil non transposable à PAPILA, tête
+  non publiable tant que la clause ND d'AIROGS n'est pas tranchée.
 - **Fabry** est la plus avancée parmi les pistes différenciantes : l'équipe a accepté. Tout
   dépend de la date de réception des données et de la possibilité d'une validation externe.
 - **TSA** reste suspendue à l'accès AI-Hub ou KIDS.
