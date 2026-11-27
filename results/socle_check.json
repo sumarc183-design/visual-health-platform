@@ -1,0 +1,40 @@
+{
+ "plan": "docs/plans/socle_modulaire.md (validé par le tuteur le 26 nov. 2026)",
+ "run": {
+  "git_commit": "f27fc44-dirty",
+  "python": "3.12.10",
+  "versions": {
+   "numpy": "2.5.5",
+   "scikit-learn": "1.9.1",
+   "torch": "2.15.0+cpu",
+   "timm": "1.0.31"
+  }
+ },
+ "seed": 42,
+ "tolerance": 1e-05,
+ "heads": {
+  "dr_screening": {
+   "base": "Messidor-2",
+   "snapshot": "results\\confirmation_messidor2.npz",
+   "snapshot_sha256": "d44150c67b6cdfa1",
+   "images": 20,
+   "rejected": 0,
+   "scores_compared": 20,
+   "max_abs_gap": 5.960464477539062e-07,
+   "decision_disagreements": 0,
+   "met": true
+  },
+  "skin": {
+   "base": "MILK10k (dermoscopie)",
+   "snapshot": "results\\panderm_snapshot_milk10k.npz",
+   "snapshot_sha256": "1026dbe1001975d4",
+   "images": 20,
+   "rejected": 0,
+   "scores_compared": 160,
+   "max_abs_gap": 1.5795230865478516e-06,
+   "decision_disagreements": 0,
+   "met": true
+  }
+ },
+ "criterion_met": true
+}

@@ -51,3 +51,20 @@ En plus des étapes ci-dessus :
 | `docs/MODEL_CARD.md` | Usage prévu, limites, validations |
 
 Le routeur ne fait qu'avertir : la modalité reste déclarée par la tête choisie.
+
+## Validation sur deux modalités (26 novembre 2026)
+
+Point J90, selon le plan validé par le tuteur ([`plans/socle_modulaire.md`](plans/socle_modulaire.md)).
+Les deux têtes servies, fond d'œil et dermoscopie, remplissent les six critères :
+
+| Critère | Rétinopathie (`--dr-screening`) | Peau (`--skin`) |
+|---|---|---|
+| Même socle (registre, contrat, seuils liés, format de sortie) | oui (`tests/test_registry.py`) | oui |
+| Validation externe, critère fixé avant calcul | Messidor-2 et DeepDRiD | DERM12345 (mélanome 0,947) |
+| Contrôle qualité propre, sur images réelles | flou + avertissement appris (DDR) | flou (ISIC 2019) |
+| Type d'image vérifié (routeur, avertissement) | oui | oui (sans distinguer photo et dermoscopie) |
+| `predict.py` redonne les scores archivés sur base externe | Messidor-2 : écart ≤ 6×10⁻⁷ | MILK10k : écart ≤ 1,6×10⁻⁶ |
+| Limites d'usage écrites | calibration hors site, spécificité | sous-groupes, dermoscopie seulement |
+
+Le socle est validé **techniquement**, pas cliniquement. Une troisième modalité relève de
+l'arbitrage J90 de la 3e indication.
