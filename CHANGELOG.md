@@ -22,6 +22,9 @@ selon [SemVer](https://semver.org/lang/fr/).
   précisions demandées au tuteur (yeux suspects, tête gardée hors du dépôt).
   `src/data/airogs_dataset.py` (une image = un groupe) et son test ; `airogs` ajouté à
   `scripts/extract_embeddings.py`.
+- `scripts/glaucoma_head.py` (plan glaucome) et son test sur données synthétiques : étape
+  « doublons » (cosinus >= 0,999, dans AIROGS et entre AIROGS et ODIR, sans score), puis étape
+  « calcul », qui exige la première ; tête gardée hors du dépôt. Rien n'est calculé.
 - `requirements-lock.txt` : versions exactes de l'environnement validé (Windows 11,
   Python 3.12.10, CPU) ; `requirements.txt` garde les bornes pour Kaggle et Colab.
 - `results/README.md` : index des fichiers de `results/` et `heads/` (servi, actuel,
