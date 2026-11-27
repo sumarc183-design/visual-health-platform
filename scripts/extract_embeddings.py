@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extrait les embeddings d'un jeu (APTOS, DDR, EyePACS, RFMiD, ODIR, ISIC 2019) dans le cache.
+"""Extrait les embeddings d'un jeu (AIROGS, APTOS, DDR, EyePACS, RFMiD, ODIR, ISIC 2019) dans le cache.
 
 Même extraction que run_baseline.py (`dataset_embeddings`, backbone figé) et
 même cache avec empreinte
@@ -36,6 +36,7 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from run_baseline import dataset_embeddings  # noqa: E402
+from src.data.airogs_dataset import AIROGSDataset  # noqa: E402
 from src.data.aptos_dataset import APTOSDataset  # noqa: E402
 from src.data.ddr_dataset import DDRDataset  # noqa: E402
 from src.data.eyepacs_dataset import EyePACSDataset  # noqa: E402
@@ -55,6 +56,7 @@ from src.models.timm_backbones import (  # noqa: E402
 )
 
 DATASETS = {
+    "airogs": AIROGSDataset,
     "aptos": APTOSDataset,
     "ddr": DDRDataset,
     "eyepacs": EyePACSDataset,

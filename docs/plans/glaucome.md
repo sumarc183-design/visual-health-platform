@@ -35,6 +35,29 @@ Ce sont les leçons de DDR pour Green et d'ISIC 2024 pour PanDerm.
 - **Doublons** : contrôle de quasi-doublons entre AIROGS et chaque base de confirmation, comme
   pour la peau.
 
+### État des prérequis (27 novembre 2026, avant tout calcul)
+
+| Prérequis | État | Source |
+|---|---|---|
+| Pré-entraînement de RETFound | MEH-MIDAS et Kaggle EyePACS seulement : ni ODIR ni PAPILA. PAPILA n'apparaît que parmi les tests de l'article de RETFound, pas dans son pré-entraînement | article de RETFound ; `third_party/retfound/BENCHMARK.md` |
+| Provenance d'AIROGS Lite | fichiers locaux identiques à ceux du dépôt Zenodo (md5 de `cfp.zip` et de `dev_labels.csv` vérifiés) | doi:10.5281/zenodo.7056954 |
+| Licence AIROGS Lite | CC BY-NC-ND 4.0, notée dans `docs/DROITS_DONNEES.md`. La clause ND laisse ouvert le statut d'une tête apprise : d'ici là, la tête reste hors du dépôt | page Zenodo |
+| Licence PAPILA | non confirmée (page figshare inaccessible au robot ; un portail de l'université indique GPL 3.0+). À lire par Marc au téléchargement ; sans licence lue, PAPILA n'est pas utilisée | `docs/DROITS_DONNEES.md` |
+| Quasi-doublons | à faire sur les embeddings, avant toute lecture des scores | — |
+
+Effectifs, comptés sur les étiquettes seulement (aucun score) : AIROGS Lite, 1 500 RG sur
+15 000 ; ODIR, 326 yeux sur 7 000 avec la mention « glaucoma », dont 44 « suspected
+glaucoma » ; PAPILA, d'après l'article, 87 yeux glaucome, 68 suspects et 333 sains.
+
+### Précisions demandées au tuteur avant le calcul
+
+1. **Yeux suspects** (44 dans ODIR, 68 dans PAPILA), non prévus par le plan. Proposition :
+   ils sont exclus de l'analyse principale (glaucome contre aucune mention de glaucome), puis
+   rapportés à part, sans critère.
+2. **Tête apprise sur une base ND** : la conséquence prévue « enregistrée dans `heads/` »
+   devient « gardée en local, hors du dépôt », tant que le statut de la tête au regard de la
+   licence n'est pas tranché.
+
 ## Méthode (fixée)
 
 - Tête linéaire (`fit_head`, graine 42) sur les embeddings RETFound `crop-mask`.

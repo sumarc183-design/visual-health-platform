@@ -16,6 +16,12 @@ selon [SemVer](https://semver.org/lang/fr/).
   du README et de `predict.py` mis à jour.
 
 ### Ajouté
+- Plan glaucome, prérequis vérifiés le 27 nov. avant tout calcul : provenance d'AIROGS Lite
+  (md5 identiques à Zenodo), licence CC BY-NC-ND 4.0 notée dans `docs/DROITS_DONNEES.md`,
+  pré-entraînement de RETFound sans ODIR ni PAPILA ; licence PAPILA encore à lire. Deux
+  précisions demandées au tuteur (yeux suspects, tête gardée hors du dépôt).
+  `src/data/airogs_dataset.py` (une image = un groupe) et son test ; `airogs` ajouté à
+  `scripts/extract_embeddings.py`.
 - `requirements-lock.txt` : versions exactes de l'environnement validé (Windows 11,
   Python 3.12.10, CPU) ; `requirements.txt` garde les bornes pour Kaggle et Colab.
 - `results/README.md` : index des fichiers de `results/` et `heads/` (servi, actuel,
