@@ -1,0 +1,50 @@
+# Note de synthèse : arbitrage de la 3e indication (J90)
+
+**Brouillon du 26 novembre 2026.** Le tuteur a validé les trois critères d'arbitrage le même
+jour. La décision revient au tuteur à J90 (30 janvier 2027). Les cases « à compléter » sont
+à remplir par Marc (état des demandes d'accès).
+
+## Critères (validés par le tuteur le 26 novembre)
+
+1. **Accès aux données** : données disponibles ou accordées, avec une licence compatible avec
+   l'usage prévu, dans des délais compatibles avec J90.
+2. **Modèle figé adapté** : un modèle de fondation existant couvre la modalité, comme pour
+   la rétine (RETFound, Green) et la peau (PanDerm). On n'entraîne pas de nouveau modèle.
+3. **Validation externe possible** : une seconde base, indépendante de l'apprentissage **et du
+   pré-entraînement du modèle figé**, permet de confirmer le résultat. C'est la leçon de DDR
+   pour Green et d'ISIC 2024 pour PanDerm.
+
+## Candidates
+
+| Candidate | 1. Accès aux données | 2. Modèle figé | 3. Validation externe | Différenciation |
+|---|---|---|---|---|
+| **TSA depuis la rétine** | AI-Hub : accès à négocier ; KIDS : formulaire envoyé le 18 nov., sans réponse. *À compléter* | oui : RETFound, Green (fond d'œil) | à établir : dépend des bases obtenues | très forte |
+| **Maladie de Fabry (OCT, équipe de Wu Yuan, Université de Pékin)** | collaboration acceptée ; envoi de la réponse et du protocole début décembre ; données chez le partenaire | oui : modèle de fondation OCT (nouvelle modalité pour le socle) | faible : un seul centre ; à prévoir dans le protocole (découpage par patient, puis cohorte distincte si possible) | forte (maladie rare) |
+| **Glaucome sur fond d'œil** | AIROGS lite sur le poste (15 000 images, glaucome à adresser oui/non) ; PAPILA à télécharger, licence à vérifier | oui : RETFound (Green a vu une partie d'AIROGS en pré-entraînement) | possible : PAPILA, ou ODIR (classe G) | faible (sujet très étudié) ; extension directe du socle rétine |
+| ~~Pré-éclampsie (OCTA, Zenodo)~~ | base sur le poste, mais **sans images** : seulement des mesures (vitesses, densités vasculaires) | non applicable | – | écartée : un modèle d'image n'a rien à y apprendre |
+
+## Lecture provisoire
+
+- **Aucune candidate ne remplit aujourd'hui les trois critères à la fois.** Le glaucome est
+  la seule réalisable sans attendre personne, mais c'est aussi la moins différenciante.
+- **Fabry** est la plus avancée parmi les pistes différenciantes : l'équipe a accepté. Tout
+  dépend de la date de réception des données et de la possibilité d'une validation externe.
+- **TSA** reste suspendue à l'accès AI-Hub ou KIDS.
+
+## Décision du tuteur (26 novembre 2026)
+
+- **Collaborations (Fabry, TSA) : on attend.** Aucune date butoir n'est fixée pour l'instant.
+  L'envoi Fabry reste prévu début décembre.
+- **Glaucome** : la piste qui ne dépend de personne est préparée. Son plan,
+  [`plans/glaucome.md`](plans/glaucome.md), a été validé tel quel par le tuteur le 27 novembre,
+  avant tout calcul. Il montrerait
+  l'ajout d'une tête sur le socle rétine. Sa différenciation est faible, et la note J90 le
+  dira clairement.
+- Le choix final de la 3e indication reste à faire à J90.
+
+## Ce qui reste à faire
+
+- Marc : état des demandes AI-Hub et KIDS (lignes « à compléter ») ; envoi Fabry début
+  décembre.
+- Avant tout calcul sur une candidate : un plan validé par le tuteur, comme pour les autres
+  analyses.

@@ -53,6 +53,23 @@ selon [SemVer](https://semver.org/lang/fr/).
   liée à la tête et aux seuils servis. La décision par image reste affichée ; la borne basse
   de sensibilité sur Messidor-2 (0,779) est rappelée. Ajoutée sous `patient_decision` dans
   `--out`. Vérifiée sur un patient DeepDRiD réel contre le score archivé.
+- `docs/TROISIEME_INDICATION.md` : brouillon de la note J90 pour arbitrer la 3e indication
+  (critères validés par le tuteur le 26 nov. : accès aux données, modèle figé adapté,
+  validation externe). Collaborations (Fabry, TSA) en attente ; plan glaucome proposé le 26 nov.
+  (`docs/plans/glaucome.md`), validé tel quel par le tuteur le 27 nov. (rien de calculé).
+- `scripts/socle_check.py` : contrôle de bout en bout du socle (plan
+  `docs/plans/socle_modulaire.md`, validé le 26 nov., passage unique) : `predict.py` redonne
+  les scores archivés sur 20 images de Messidor-2 (`--dr-screening`, écart ≤ 6×10⁻⁷) et 20 de
+  MILK10k (`--skin`, 8 classes, écart ≤ 1,6×10⁻⁶), sans décision changée. Point J90 « socle
+  modulaire » coché ; note dans `docs/MODULARITE.md`.
+- `scripts/skin_review_sample.py` et `docs/plans/relecture_dermatologue.md` : échantillon en
+  aveugle de 20 lésions MILK10k (10 dans la zone « à revoir », 10 hors zone, 5 mélanomes par
+  groupe) pour la relecture
+  par un dermatologue, accordée par le tuteur le 26 nov.
+- `predict.py` : sur une console Windows classique (cp1252), un caractère non affichable
+  (« ⚠ ») est remplacé au lieu d'arrêter l'affichage.
+- Notebooks `kaggle_ddr_green224`, `kaggle_quality_ddr`, `kaggle_quality_ddr_extras` : clonage
+  du dépôt privé avec le secret `GITHUB_TOKEN`, comme les autres notebooks.
 - `predict.py --review-band` (avec `--skin`, désactivé par défaut) : avertissement « score
   proche du seuil, à revoir par un professionnel » pour le mélanome, largeur fixée par le
   plan du score de confiance (`src/pipeline/review_band.py`). Liée à la tête et au seuil qui
