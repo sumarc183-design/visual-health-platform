@@ -261,6 +261,14 @@ MILK10k −0,136) et sur peau plus foncée (teint 0 à 2 de MILK10k : 0,793 cont
 −0,103 [−0,149 ; −0,058]). Peau très foncée non évaluée (teints 0 et 1 trop rares). Aucun
 écart cohérent selon le sexe.
 
+**Zone « à revoir » (26 nov., plan validé avant calcul,
+[résultat](plans/score_de_confiance.md#résultat-passage-unique-du-26-novembre-2026))** :
+`predict.py --skin --review-band` (désactivée par défaut) signale un score de mélanome
+proche du seuil. Sur MILK10k, 6,4 % des lésions sont signalées, dont 19 mélanomes que le
+seuil seul aurait manqués ; hors de cette zone, sensibilité 0,829 contre 0,802 et
+spécificité 0,863 contre 0,843. La décision affichée ne change pas. Calibration du
+mélanome sur MILK10k : ECE 0,022.
+
 ## Tête « peau » du socle (12 novembre 2026)
 
 *Tête servie jusqu'au 20 novembre 2026, remplacée par PanDerm P (ci-dessus).*

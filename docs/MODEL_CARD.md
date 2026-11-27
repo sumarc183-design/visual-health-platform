@@ -74,7 +74,10 @@ avec Green. Résultats détaillés :
   (sensibilité moyenne 0,37 sur RFMiD, 0,44 sur ODIR). Avec des seuils par
   maladie choisis sur la validation pour une sensibilité de 0,90, le test
   donne 0,82 (RFMiD) et 0,90 (ODIR), mais beaucoup de fausses alertes (VPP
-  0,29 et 0,35). Probabilités bien calibrées (ECE ≈ 0,02-0,03). Plusieurs
+  0,29 et 0,35). Probabilités bien calibrées sur RFMiD et ODIR (ECE ≈ 0,02-0,03) ;
+  hors site, le score de rétinopathie de `--dr-screening` l'est mal (ECE 0,11 à 0,12 sur
+  DeepDRiD et Messidor-2, [score de confiance](plans/score_de_confiance.md#résultat-passage-unique-du-26-novembre-2026)) :
+  il ne se lit pas comme une probabilité sur un autre site. Plusieurs
   maladies restent inutilisables en dépistage (hypertension, drusen,
   « autres », anomalies papillaires) ; 14 classes RFMiD sur 28 ont trop peu
   de cas pour fixer un seuil. Le compromis par maladie reste à valider avec
@@ -206,6 +209,13 @@ sur DERM12345 (externe, critère J90 atteint), sensibilité 0,922 et spécificit
 seuil ; sur le reste d'ISIC 2020 (dépistage), sensibilité 0,486. Poids CC BY-NC-ND 4.0 :
 non commercial. Détails : [DERMATOLOGIE.md](DERMATOLOGIE.md#tête-peau-servie--panderm-p-20-novembre-2026).
 
+Sous-groupes (26 novembre 2026, plan validé, [résultats](plans/sous_groupes_phototypes.md#résultat-passage-unique-du-26-novembre-2026)) :
+mélanome moins bien classé chez les patients de 40 ans ou moins (ISIC 2019 −0,043 ; MILK10k
+−0,136) et sur peau plus foncée (MILK10k, teint 0 à 2 : −0,103) ; peau très foncée non
+évaluée. Zone « à revoir » (`--skin --review-band`, désactivée par défaut) : un score de
+mélanome proche du seuil est signalé ; sur MILK10k, 6 % des lésions, et hors de cette zone
+sensibilité 0,829 contre 0,802, spécificité 0,863 contre 0,843.
+
 Tête servie jusqu'au 20 novembre, gardée en référence :
 `heads/isic2019_dinov2b_head.pt` : DINOv2-B figé (même modèle que le routeur) et tête
 linéaire à 8 classes, apprise sur ISIC 2019 (données CC BY-NC : usage non commercial).
@@ -229,4 +239,7 @@ Outil de recherche, pas de tri clinique.
 
 Jeux de données publics dé-identifiés. Avant tout produit : licence
 RETFound, validation clinique, et évaluation des performances par
-sous-groupe (âge, sexe, origine, appareil).
+sous-groupe (âge, sexe, origine, appareil). Faite le 26 novembre 2026 pour l'âge, le sexe et
+le teint de peau, là où les bases le permettent (peau : ISIC 2019, MILK10k ; rétine : ODIR) ;
+la rétinopathie n'a pas pu être découpée (aucune base n'a l'âge ni le sexe), et l'origine
+n'est pas disponible.
