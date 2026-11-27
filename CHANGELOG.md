@@ -26,6 +26,10 @@ selon [SemVer](https://semver.org/lang/fr/).
 - `scripts/glaucoma_head.py` (plan glaucome) et son test sur données synthétiques : étape
   « doublons » (cosinus >= 0,999, dans AIROGS et entre AIROGS et ODIR, sans score), puis étape
   « calcul », qui exige la première ; tête gardée hors du dépôt. Rien n'est calculé.
+- PAPILA (confirmation secondaire du plan glaucome) : licence CC BY 4.0 lue sur figshare le
+  27 nov., notée dans `docs/DROITS_DONNEES.md` ; `src/data/papila_dataset.py` (diagnostic par
+  œil, effectifs identiques au tableau 4 de l'article) et son test ; PAPILA ajoutée à
+  `scripts/extract_embeddings.py` et aux deux étapes de `scripts/glaucoma_head.py`.
 - `requirements-lock.txt` : versions exactes de l'environnement validé (Windows 11,
   Python 3.12.10, CPU) ; `requirements.txt` garde les bornes pour Kaggle et Colab.
 - `results/README.md` : index des fichiers de `results/` et `heads/` (servi, actuel,

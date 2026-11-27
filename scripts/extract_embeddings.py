@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extrait les embeddings d'un jeu (AIROGS, APTOS, DDR, EyePACS, RFMiD, ODIR, ISIC 2019) dans le cache.
+"""Extrait les embeddings d'un jeu (AIROGS, APTOS, DDR, EyePACS, RFMiD, ODIR, PAPILA, ISIC 2019) dans le cache.
 
 Même extraction que run_baseline.py (`dataset_embeddings`, backbone figé) et
 même cache avec empreinte
@@ -43,6 +43,7 @@ from src.data.eyepacs_dataset import EyePACSDataset  # noqa: E402
 from src.data.fundus_preprocess import PREPROCESS_CHOICES, PREPROCESS_VERSION  # noqa: E402
 from src.data.isic_dataset import ISIC2019Dataset  # noqa: E402
 from src.data.odir_dataset import ODIRDataset  # noqa: E402
+from src.data.papila_dataset import PAPILADataset  # noqa: E402
 from src.data.rfmid_dataset import RFMiDDataset  # noqa: E402
 from src.models.embedding_cache import EmbeddingCache, cache_file_name, file_fingerprint  # noqa: E402
 from src.models.retfound_backbone import RETFoundBackbone  # noqa: E402
@@ -62,6 +63,7 @@ DATASETS = {
     "eyepacs": EyePACSDataset,
     "rfmid": RFMiDDataset,
     "odir": ODIRDataset,
+    "papila": PAPILADataset,
     "isic2019": ISIC2019Dataset,
 }
 # trois découpages, sans fichier d'étiquettes (ODIR : découpage par patient 70/15/15 du projet)

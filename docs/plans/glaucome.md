@@ -42,7 +42,7 @@ Ce sont les leçons de DDR pour Green et d'ISIC 2024 pour PanDerm.
 | Pré-entraînement de RETFound | MEH-MIDAS et Kaggle EyePACS seulement : ni ODIR ni PAPILA. PAPILA n'apparaît que parmi les tests de l'article de RETFound, pas dans son pré-entraînement | article de RETFound ; `third_party/retfound/BENCHMARK.md` |
 | Provenance d'AIROGS Lite | fichiers locaux identiques à ceux du dépôt Zenodo (md5 de `cfp.zip` et de `dev_labels.csv` vérifiés) | doi:10.5281/zenodo.7056954 |
 | Licence AIROGS Lite | CC BY-NC-ND 4.0, notée dans `docs/DROITS_DONNEES.md`. La clause ND laisse ouvert le statut d'une tête apprise : d'ici là, la tête reste hors du dépôt | page Zenodo |
-| Licence PAPILA | non confirmée (page figshare inaccessible au robot ; un portail de l'université indique GPL 3.0+). À lire par Marc au téléchargement ; sans licence lue, PAPILA n'est pas utilisée | `docs/DROITS_DONNEES.md` |
+| Licence PAPILA | CC BY 4.0, lue sur la page figshare le 27 nov. ; citer l'article (doi:10.1038/s41597-022-01388-1). Archive v1.1, 488 images, md5 notée | `docs/DROITS_DONNEES.md` |
 | Quasi-doublons | à faire sur les embeddings, avant toute lecture des scores | — |
 
 Effectifs, comptés sur les étiquettes seulement (aucun score) : AIROGS Lite, 1 500 RG sur
