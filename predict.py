@@ -193,7 +193,16 @@ def print_patient(patient: dict) -> None:
         print(f"  Rétinopathie, patient : {patient['score']:.3f} (seuil {patient['threshold']:.3f}) → {verdict}")
 
 
+def safe_console() -> None:
+    """Console Windows classique (cp1252) : un caractère non affichable (« ⚠ », « œ » selon la
+    page de code) est remplacé au lieu de faire planter l'affichage, après le calcul."""
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(errors="replace")
+
+
 def main() -> None:
+    safe_console()
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("images", type=Path, nargs="+", help="Images (fond d'œil, ou peau avec une tête peau)")
     parser.add_argument("--head", type=Path, default=None, help="Tête sauvegardée par run_baseline.py --save-head")
