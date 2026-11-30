@@ -33,8 +33,19 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
           cache: pip
+      # Depuis le 26 nov., le disque du runner sature pendant les tests rapides (« No space left
+      # on device », sans changement de code). On libère les outils inutiles du runner et on
+      # installe torch en version CPU (comme sous Windows), sans les bibliothèques CUDA (plusieurs Go).
+      - name: Libérer de l'espace disque
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h . | tail -1
       - name: Installer les dépendances
-        run: pip install -r requirements-dev.txt
+        run: |
+          pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements-dev.txt
+          pip cache purge
+          df -h . | tail -1
       # Les tests écrivent des checkpoints ViT-L aléatoires (~1,2 Go chacun) :
       # dossier temporaire fixe, vidé après chaque exécution, sinon le disque
       # du runner (~14 Go) sature (« iostream error » dans torch.save).
