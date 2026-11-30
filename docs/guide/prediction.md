@@ -112,6 +112,13 @@ figé, tête, puis décision par maladie.
 - `--reject-unusable` : une image qui échoue au contrôle qualité n'est pas
   passée dans le modèle (par défaut, l'échec est signalé et le résultat
   donné).
+- `--quality-warning` (fonds d'œil) demande deux fichiers locaux, non
+  versionnés : le checkpoint DINOv2-B (`--quality-checkpoint`) et le
+  détecteur `results/quality_deepdrid_detector.npz`. Ce dernier contient aussi des
+  scores par image, d'où son absence du dépôt ; il est fourni par l'auteur du projet.
+  Les deux empreintes sont vérifiées au chargement (détecteur `950776ad28b4342c`,
+  checkpoint `ba7954cb2db99604`) ; sans le fichier, l'option s'arrête avec un message
+  explicite et le test d'empreinte locale est sauté.
 - Les seuils sont **liés à la tête** : `scripts/decision_metrics.py --head
   <tête> --embeddings embeddings` enregistre l'identité exacte de ses poids et ce
   qu'elle suppose (modèle, prétraitement, taille, classes), après avoir vérifié

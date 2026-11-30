@@ -82,6 +82,12 @@ class QualityWarning:
     """Charge le détecteur archivé et vérifie qu'il va avec le checkpoint DINOv2-B."""
 
     def __init__(self, checkpoint: str | Path, detector: str | Path = DETECTOR, backbone=None):
+        if not Path(detector).is_file():
+            raise FileNotFoundError(
+                f"détecteur de qualité absent ({detector}) : fichier local, non versionné (il contient des "
+                "scores par image). Le placer à cet emplacement ; son empreinte est vérifiée au chargement "
+                "(voir docs/guide/prediction.md)."
+            )
         if file_fingerprint(detector) != DETECTOR_SHA256:
             raise ValueError(f"détecteur de qualité différent de celui validé sur DDR ({detector})")
         if file_fingerprint(checkpoint) != CHECKPOINT_SHA256:

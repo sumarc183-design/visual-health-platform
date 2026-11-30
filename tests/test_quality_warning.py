@@ -76,12 +76,24 @@ def test_other_detector_or_checkpoint_is_refused(files, tmp_path):
         qw.QualityWarning(checkpoint, changed, backbone=FixedBackbone(np.zeros(4)))
 
 
-def test_shipped_detector_matches_the_validated_one():
-    """Le fichier servi est celui validé sur DDR (même empreinte que results/quality_ddr_validation.json)."""
+def test_served_fingerprint_is_the_validated_one():
+    """L'empreinte attendue est celle validée sur DDR (results/quality_ddr_validation.json, versionné)."""
     import json
 
     validated = json.loads(open("results/quality_ddr_validation.json", encoding="utf-8").read())
-    assert validated["detector"]["sha256"] == qw.DETECTOR_SHA256 == file_fingerprint(qw.DETECTOR)
+    assert validated["detector"]["sha256"] == qw.DETECTOR_SHA256
+
+
+@pytest.mark.skipif(not qw.DETECTOR.is_file(), reason="détecteur local non versionné absent (checkout propre, CI)")
+def test_local_detector_matches_the_validated_one():
+    """Quand le fichier local est présent, c'est bien celui validé sur DDR."""
+    assert file_fingerprint(qw.DETECTOR) == qw.DETECTOR_SHA256
+
+
+def test_missing_detector_gives_a_clear_error(files, tmp_path):
+    _, checkpoint, _ = files
+    with pytest.raises(FileNotFoundError, match="non versionné"):
+        qw.QualityWarning(checkpoint, tmp_path / "absent.npz", backbone=FixedBackbone(np.zeros(4)))
 
 
 def test_validation_scripts_use_the_served_detector():

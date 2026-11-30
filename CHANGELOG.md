@@ -6,6 +6,10 @@ selon [SemVer](https://semver.org/lang/fr/).
 ## [Non publié]
 
 ### Modifié
+- Checkout propre et CI : sans le détecteur qualité local (`results/quality_deepdrid_detector.npz`,
+  non versionné car il contient des scores par image), `--quality-warning` s'arrête avec un message
+  explicite et le test d'empreinte du fichier local est sauté ; l'empreinte attendue reste
+  vérifiée contre `results/quality_ddr_validation.json`. Procédure dans `docs/guide/prediction.md`.
 - Détecteur qualité des fonds d'œil : une seule implémentation (`QualityDetector` dans
   `src/pipeline/quality_warning.py`), utilisée par `predict.py --quality-warning` et par les
   scripts de validation DDR, avec le même seuil, le même checkpoint et la même préparation
