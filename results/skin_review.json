@@ -1,0 +1,54 @@
+{
+  "plan": "docs/plans/relecture_dermatologue.md (lecture descriptive, sans critère)",
+  "relecteur": "dermatologue relecteur (un seul lecteur)",
+  "groupes": "A : zone « à revoir » (5 mélanomes, 5 autres) ; B : hors zone (5 mélanomes, 5 autres)",
+  "provenance": "saisie aidée par un outil ; confirmation écrite du relecteur que les réponses sont son jugement",
+  "q1_non_par_groupe": {
+    "A": {
+      "non": 10,
+      "n": 10,
+      "part_non": 1.0,
+      "wilson_95": [
+        0.7225,
+        1.0
+      ]
+    },
+    "B": {
+      "non": 10,
+      "n": 10,
+      "part_non": 1.0,
+      "wilson_95": [
+        0.7225,
+        1.0
+      ]
+    }
+  },
+  "q2_par_diagnostic": {
+    "autre": {
+      "oui": 5,
+      "non": 5
+    },
+    "melanome": {
+      "oui": 9,
+      "non": 1
+    }
+  },
+  "q2_par_groupe_et_diagnostic": {
+    "A_autre": {
+      "oui": 3,
+      "n": 5
+    },
+    "A_melanome": {
+      "oui": 4,
+      "n": 5
+    },
+    "B_autre": {
+      "oui": 2,
+      "n": 5
+    },
+    "B_melanome": {
+      "oui": 5,
+      "n": 5
+    }
+  }
+}

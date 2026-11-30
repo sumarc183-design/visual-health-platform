@@ -51,3 +51,5 @@ dist/
 *.egg-info/
 # Contrat local de la tête glaucome (reste avec la tête, hors du dépôt)
 /results/glaucoma_head_contract.json
+# Originaux reçus des relecteurs et notes de provenance (jamais publiés)
+/prive/

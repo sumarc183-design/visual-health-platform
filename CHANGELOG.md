@@ -5,6 +5,13 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Ajouté
+- Relecture dermatologue (20 cas MILK10k en aveugle, lecture du 30 nov.) : Q1 « non » pour
+  les 20 cas (aucune différence entre la zone « à revoir » et le reste) ; Q2 « envisager un
+  mélanome » pour 9 mélanomes sur 10 et 5 autres lésions sur 10. Remarques sur le message près
+  du seuil et la limite d'usage, à intégrer. `scripts/skin_review_results.py`,
+  `results/skin_review.json`, `results/skin_review_judgments.csv` ; fichier reçu dans `prive/`.
+
 ## [1.3.0] — 2026-11-30
 
 ### Modifié

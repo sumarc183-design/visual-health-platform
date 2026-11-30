@@ -71,3 +71,42 @@ Une fois les 20 cas relus, sans retour en arrière :
 (non versionné) les 20 images numérotées, la fiche à remplir et une notice avec
 l'attribution des images (MILK10k, CC BY-NC). La correspondance est écrite à part, dans
 `reports/skin_review_cle.csv` (non versionné, à ne pas envoyer).
+
+## Résultat (lecture du 30 novembre 2026)
+
+Fiche reçue le 30 novembre, saisie avec l'aide d'un outil ; le dermatologue a confirmé par
+écrit que les réponses aux questions 1 à 4 sont son propre jugement après relecture des 20
+images (fichier reçu et confirmation dans `prive/`, non publiés). Levée d'aveugle et comptes :
+`scripts/skin_review_results.py`, `results/skin_review.json`, réponses oui/non publiées telles
+quelles dans `results/skin_review_judgments.csv` (sans commentaire ni identifiant d'image).
+
+**Question 1 (conclure sur l'image seule)** : « non » pour les 20 cas, 10/10 dans la zone
+« à revoir » comme hors zone (IC de Wilson [0,72 ; 1,00] dans chaque groupe). Le relecteur a
+compris « conclure » comme arrêter une décision clinique sans autre information : sur une
+image de dermoscopie isolée, il ne conclut jamais. La question ne distingue donc pas la zone
+du reste ; on ne peut rien en tirer sur la zone.
+
+**Question 2 (envisager un mélanome dans le bilan)** : « oui » pour 14 cas.
+
+| Diagnostic de la base | Zone « à revoir » (A) | Hors zone (B) | Total |
+|---|---|---|---|
+| Mélanome | 4 / 5 | 5 / 5 | 9 / 10 |
+| Autre lésion | 3 / 5 | 2 / 5 | 5 / 10 |
+
+Le seul mélanome non retenu (cas 09) est dans la zone « à revoir ». Avec 10 cas par groupe,
+ce n'est qu'une indication.
+
+**Questions 3 et 4 (formulation)** :
+- Message près du seuil : « la décision affichée ne change pas » brouille l'action attendue ;
+  mettre l'action en premier et réserver le chiffre de 6 % à la documentation de validation,
+  avec son dénominateur et la définition de la zone. Formulation proposée par le relecteur :
+  « Relecture nécessaire. Le score du modèle est proche du seuil utilisé pour signaler un
+  mélanome. Faites examiner l'image par un professionnel qualifié avant de décider de la
+  suite. »
+- Limite d'usage : « moins fiable » est trop vague. Préciser pour chaque sous-groupe la
+  métrique qui baisse, le groupe de comparaison, l'effectif et l'incertitude ; dire comment la
+  teinte de peau a été mesurée ; distinguer une performance plus faible d'une absence
+  d'évaluation ; ajouter le type d'image validé (dermoscopie, pas photo standard).
+
+Comme prévu, ces deux textes seront révisés à partir de ces remarques ; la révision est une
+étape à part, sans changement de modèle ni de seuil.
