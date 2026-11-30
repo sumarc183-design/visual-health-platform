@@ -63,8 +63,8 @@ patient, une lettre par image (G : œil gauche, D : œil droit). Moyenne des sco
 affichée.
 
 Zone « à revoir » (`--review-band`, avec `--skin`, désactivée par défaut, plan validé par le
-tuteur le 26 nov.) : un score de mélanome proche du seuil est signalé « à revoir par un
-professionnel ». Sur MILK10k, 6 % des lésions sont signalées ; hors de cette zone,
+tuteur le 26 nov.) : un score de mélanome proche du seuil est signalé (« Relecture
+nécessaire »). Sur MILK10k, 6,4 % des lésions (336 sur 5 240) sont signalées ; hors de cette zone,
 sensibilité 0,829 contre 0,802 et spécificité 0,863 contre 0,843. N'avertit que ; la décision
 affichée ne change pas (`src/pipeline/review_band.py`). Non retenue pour la rétinopathie.
 

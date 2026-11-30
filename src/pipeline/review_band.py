@@ -26,10 +26,7 @@ RESULT = Path("results/confidence_band.json")
 CLASS = "MEL"
 MAIN = "0.10"
 EPS = 1e-7
-MESSAGE = (
-    "Mélanome : score proche du seuil, à revoir par un professionnel. La décision affichée ne "
-    "change pas (zone « à revoir » mesurée sur MILK10k : 6 % des lésions)."
-)
+MESSAGE = "Relecture nécessaire : le score de mélanome est proche du seuil utilisé pour le signaler."
 
 
 def _logit(p: float) -> float:

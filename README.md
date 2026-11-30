@@ -45,7 +45,7 @@ confirmation suit un plan fixé avant calcul, avec des intervalles de confiance 
   PanDerm n'a pas été validée sur des photos de téléphone : usage limité à la dermoscopie
   (l'ancienne tête DINOv2-B y perdait 0,21 d'AUROC sur PAD-UFES-20). L'option
   `--review-band` signale les scores de mélanome proches du seuil, « à revoir » : sur
-  MILK10k, 6 % des lésions, et hors de cette zone sensibilité 0,829 contre 0,802.
+  MILK10k, 6,4 % des lésions (336 sur 5 240, score à moins de 0,2524 du seuil en logit), et hors de cette zone sensibilité 0,829 contre 0,802.
 - **Multi-pathologies** : AUROC macro de **0,846 sur RFMiD** (28 maladies) et **0,848 sur
   ODIR**, avec une tête linéaire sur RETFound figé.
 - **Qualité d'image** : un détecteur appris (DINOv2-B) est validé sur DDR pour les images
@@ -62,9 +62,7 @@ score de RETFound et de RETFound-Green.*
 **Limites** : projet de recherche, sans validation clinique. Les seuils choisis
 sur une base se transfèrent mal à une autre ; les résultats dépendent des
 maladies, des données et du protocole. La localisation IDRiD est évaluée
-séparément et ne produit pas de segmentation dans `predict.py`. Tête peau : moins fiable
-pour le mélanome chez les patients de 40 ans ou moins et sur peau plus foncée, non évaluée
-sur peau très foncée ([sous-groupes](docs/plans/sous_groupes_phototypes.md#résultat-passage-unique-du-26-novembre-2026)).
+séparément et ne produit pas de segmentation dans `predict.py`. Tête peau : validée sur des images de dermoscopie seulement, pas sur des photos cliniques ou de smartphone. Mélanome moins bien classé chez les patients de 40 ans ou moins : AUROC 0,764 contre 0,900 pour les autres patients sur MILK10k (52 mélanomes ; écart −0,136 [−0,221 ; −0,062]), 0,872 contre 0,916 sur ISIC 2019 (227 mélanomes ; −0,043 [−0,070 ; −0,017]). Sur peau plus foncée (classes 0 à 2 de `skin_tone_class`, une estimation fournie avec MILK10k, pas un phototype mesuré) : 0,793 contre 0,897 (137 mélanomes ; −0,103 [−0,149 ; −0,058]). Peau très foncée : non évaluée faute de cas, ce qui ne veut pas dire que la performance y est bonne ou mauvaise ([sous-groupes](docs/plans/sous_groupes_phototypes.md#résultat-passage-unique-du-26-novembre-2026)).
 Rétinopathie : hors du site d'apprentissage, le score est mal calibré (ECE 0,11 à 0,12 sur
 DeepDRiD et Messidor-2) et ne doit pas être lu comme une probabilité
 ([score de confiance](docs/plans/score_de_confiance.md#résultat-passage-unique-du-26-novembre-2026)).

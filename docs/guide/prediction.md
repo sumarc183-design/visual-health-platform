@@ -67,7 +67,8 @@ python predict.py lesion.jpg --skin
 Zone « à revoir » (option accordée le 26 novembre, désactivée par défaut, avec `--skin`
 seulement) : si le score du mélanome est proche du seuil (distance en logit inférieure à
 0,2524, largeur qui place 10 % de la validation ISIC 2019 dans la zone), un avertissement
-« à revoir par un professionnel » s'ajoute. La décision affichée ne change pas. Sur MILK10k,
+s'ajoute : « Relecture nécessaire : le score de mélanome est proche du seuil utilisé pour le
+signaler. » La décision affichée ne change pas. Sur MILK10k,
 6,4 % des lésions sont signalées ; hors de cette zone, sensibilité 0,829 contre 0,802 et
 spécificité 0,863 contre 0,843 (`results/confidence_band.json`). Avec `--out`, le détail est
 ajouté sous `review_band` pour chaque image. La zone n'a pas été retenue pour la

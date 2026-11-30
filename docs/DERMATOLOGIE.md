@@ -256,15 +256,13 @@ reste disponible avec `--head`.
 
 **Sous-groupes (26 nov., plan validé avant calcul,
 [résultats](plans/sous_groupes_phototypes.md#résultat-passage-unique-du-26-novembre-2026))** :
-le mélanome est moins bien classé chez les patients de 40 ans ou moins (ISIC 2019 −0,043 ;
-MILK10k −0,136) et sur peau plus foncée (teint 0 à 2 de MILK10k : 0,793 contre 0,897,
-−0,103 [−0,149 ; −0,058]). Peau très foncée non évaluée (teints 0 et 1 trop rares). Aucun
-écart cohérent selon le sexe.
+tête validée sur des images de dermoscopie seulement, pas sur des photos cliniques ou de smartphone. Mélanome moins bien classé chez les patients de 40 ans ou moins : AUROC 0,764 contre 0,900 pour les autres patients sur MILK10k (52 mélanomes ; écart −0,136 [−0,221 ; −0,062]), 0,872 contre 0,916 sur ISIC 2019 (227 mélanomes ; −0,043 [−0,070 ; −0,017]). Sur peau plus foncée (classes 0 à 2 de `skin_tone_class`, une estimation fournie avec MILK10k, pas un phototype mesuré) : 0,793 contre 0,897 (137 mélanomes ; −0,103 [−0,149 ; −0,058]). Peau très foncée : non évaluée faute de cas, ce qui ne veut pas dire que la performance y est bonne ou mauvaise. Aucun écart cohérent selon le sexe. Formulation revue d'après la relecture du
+dermatologue du 30 novembre ([plan](plans/relecture_dermatologue.md#résultat-lecture-du-30-novembre-2026)).
 
 **Zone « à revoir » (26 nov., plan validé avant calcul,
 [résultat](plans/score_de_confiance.md#résultat-passage-unique-du-26-novembre-2026))** :
 `predict.py --skin --review-band` (désactivée par défaut) signale un score de mélanome
-proche du seuil. Sur MILK10k, 6,4 % des lésions sont signalées, dont 19 mélanomes que le
+proche du seuil. Sur MILK10k, 6,4 % des lésions (336 sur 5 240, score à moins de 0,2524 du seuil en logit) sont signalées, dont 19 mélanomes que le
 seuil seul aurait manqués ; hors de cette zone, sensibilité 0,829 contre 0,802 et
 spécificité 0,863 contre 0,843. La décision affichée ne change pas. Calibration du
 mélanome sur MILK10k : ECE 0,022.

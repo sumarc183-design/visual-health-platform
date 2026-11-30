@@ -5,6 +5,14 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Modifié
+- Peau, d'après la relecture du dermatologue (30 nov.) : le message de la zone « à revoir »
+  devient « Relecture nécessaire : le score de mélanome est proche du seuil utilisé pour le
+  signaler. » (le chiffre de 6 % passe dans la documentation, avec son dénominateur : 336
+  lésions sur 5 240) ; la limite d'usage donne le type d'image validé (dermoscopie), l'AUROC
+  de chaque groupe et du reste, l'effectif, l'IC, la nature de l'échelle de teint, et
+  distingue « non évaluée » de « moins bien classé ». Modèle et seuil inchangés.
+
 ### Ajouté
 - Relecture dermatologue (20 cas MILK10k en aveugle, lecture du 30 nov.) : Q1 « non » pour
   les 20 cas (aucune différence entre la zone « à revoir » et le reste) ; Q2 « envisager un
