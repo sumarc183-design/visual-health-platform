@@ -72,7 +72,7 @@ avant la validation du plan (`c450a4e`) et avant le calcul (`1d0ab8e`) :
   graine 42 ;
 - écart : bootstrap apparié sur les mêmes tirages de patients (1 000 tirages, graine 42).
 
-**Question 2, point à valider par le tuteur avant le calcul DDI** : DDI compte 656 images de
+**Question 2, substitution validée par le tuteur le 30 novembre, avant le calcul DDI** : DDI compte 656 images de
 570 patients, mais ne fournit **aucun identifiant patient** (vérifié dans le chargeur officiel
 des auteurs). Le bootstrap par patient annoncé est donc impossible. Substitution proposée : une
 image = un groupe, fusionné avec ses quasi-doublons (cosinus ≥ 0,999) ; déclarée comme une
