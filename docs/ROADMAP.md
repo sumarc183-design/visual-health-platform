@@ -87,6 +87,6 @@ J60 le 31 décembre 2026 et J90 le 30 janvier 2027.
   PAD-UFES-20 (photos de smartphone) : l'ancienne tête DINOv2-B ne transfère pas (−0,214 d'AUROC macro face à une tête apprise sur place) ; PanDerm non mesurée sur cette base ; usage réservé à la dermoscopie.
   Relecture dermatologue (30 nov., 20 cas en aveugle, [résultat](plans/relecture_dermatologue.md#résultat-lecture-du-30-novembre-2026)) : mélanome envisagé pour 9 mélanomes sur 10 ; message de la zone « à revoir » et limite d'usage réécrits.
 - [ ] Dossier d'accès AI-Hub (étude TSA/rétine) avancé
-  AI-Hub réservé aux demandeurs coréens : partenariat demandé à l'équipe de Yonsei le 18 nov., relancé le 30, sans réponse ; CUHK (ARIA) relancé le même jour.
+  AI-Hub réservé aux demandeurs coréens : l'équipe de Yonsei, sollicitée comme partenaire et pour ses propres données, a refusé le 30 nov. (pas de consentement au transfert hors de Corée). Reste CUHK (ARIA), relancé le 30 nov., sans réponse.
 - [ ] Note de synthèse pour arbitrage de la 3e indication (brouillon du 26 nov., critères validés par le tuteur : [TROISIEME_INDICATION.md](TROISIEME_INDICATION.md))
   Glaucome évalué le 27 nov. (critère principal atteint sur ODIR, [plan](plans/glaucome.md)) ; Fabry : réponse et protocole envoyés le 30 nov. ; choix final à J90.

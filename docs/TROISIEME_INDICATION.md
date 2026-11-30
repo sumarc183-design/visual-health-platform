@@ -18,7 +18,7 @@ tuteur a validé les trois critères d'arbitrage le 26 novembre. La décision re
 
 | Candidate | 1. Accès aux données | 2. Modèle figé | 3. Validation externe | Différenciation |
 |---|---|---|---|---|
-| **TSA depuis la rétine** | AI-Hub réservé aux demandeurs coréens : partenariat demandé le 18 nov. à l'équipe de Yonsei (études TSA et TDAH sur rétinographies), qui a aussi été sollicitée pour ses propres données ; CUHK (ARIA) sollicitée le même jour ; aucune réponse au 30 nov., relancées le 30 nov. | oui : RETFound, Green (fond d'œil) | à établir : dépend des bases obtenues | très forte |
+| **TSA depuis la rétine** | **Yonsei : refus le 30 nov.** (études TSA et TDAH sur rétinographies) : les participants n'ont pas consenti au transfert de leurs données hors de Corée ; la voie AI-Hub, réservée aux demandeurs coréens, passait par cette équipe. Reste CUHK (ARIA), sollicitée le 18 nov. et relancée le 30, sans réponse | oui : RETFound, Green (fond d'œil) | à établir : dépend des bases obtenues | très forte |
 | **Maladie de Fabry (OCT, équipe de Wu Yuan, Université de Pékin)** | collaboration acceptée ; réponse et protocole d'une page envoyés le 30 nov. (OCT de plus de 30 patients ; témoins sains à confirmer) ; données chez le partenaire, rien transféré avant l'accord | oui : modèle de fondation OCT (nouvelle modalité pour le socle) | faible : un seul centre ; à prévoir dans le protocole (découpage par patient, puis cohorte distincte si possible) | forte (maladie rare) |
 | **Glaucome sur fond d'œil** | oui : AIROGS Lite (CC BY-NC-ND 4.0) et PAPILA (CC BY 4.0) sur le poste, ODIR déjà utilisée | oui : RETFound (Green a vu une partie d'AIROGS en pré-entraînement) | **faite le 27 nov.** : ODIR, AUROC 0,849 [0,818 ; 0,880], critère atteint ; PAPILA, 0,828 [0,770 ; 0,886], critère secondaire non atteint ; seuil non transposable à PAPILA | faible (sujet très étudié) ; extension directe du socle rétine |
 | ~~Pré-éclampsie (OCTA, Zenodo)~~ | base sur le poste, mais **sans images** : seulement des mesures (vitesses, densités vasculaires) | non applicable | – | écartée : un modèle d'image n'a rien à y apprendre |
@@ -31,7 +31,8 @@ tuteur a validé les trois critères d'arbitrage le 26 novembre. La décision re
   non publiable tant que la clause ND d'AIROGS n'est pas tranchée.
 - **Fabry** est la plus avancée parmi les pistes différenciantes : l'équipe a accepté. Tout
   dépend de la date de réception des données et de la possibilité d'une validation externe.
-- **TSA** reste suspendue à l'accès AI-Hub ou KIDS.
+- **TSA** : Yonsei a refusé le 30 novembre (données sans consentement au transfert hors de
+  Corée), ce qui ferme aussi la voie AI-Hub. Il ne reste que CUHK (ARIA), sans réponse.
 
 ## Décision du tuteur (26 novembre 2026)
 
@@ -46,7 +47,7 @@ tuteur a validé les trois critères d'arbitrage le 26 novembre. La décision re
 
 ## Ce qui reste à faire
 
-- Marc : attendre les réponses de Yonsei, CUHK et Sun Yat-sen (relancées le 30 nov.) et du
+- Marc : attendre les réponses de CUHK et Sun Yat-sen (relancées le 30 nov.) et du
   Dr Zhou pour Fabry (accord de collaboration, témoins sains). La demande KIDS et PROMPT
   (Sun Yat-sen) porte sur les maladies rénales et la pré-éclampsie, pas sur le TSA.
 - Avant tout calcul sur une candidate : un plan validé par le tuteur, comme pour les autres
