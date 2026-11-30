@@ -25,7 +25,7 @@ confirmation suit un plan fixé avant calcul, avec des intervalles de confiance 
 
 ## En bref
 
-État au 20 novembre 2026.
+État au 30 novembre 2026 (version 1.3.0).
 
 - **Dépistage de la rétinopathie diabétique** (`--dr-screening`, Green). Sur trois bases
   jamais vues par les modèles, il repère 83 % (Messidor-2), 96 % (IDRiD) et 95 % (DeepDRiD)
@@ -48,6 +48,13 @@ confirmation suit un plan fixé avant calcul, avec des intervalles de confiance 
   MILK10k, 6,4 % des lésions (336 sur 5 240, score à moins de 0,2524 du seuil en logit), et hors de cette zone sensibilité 0,829 contre 0,802.
 - **Multi-pathologies** : AUROC macro de **0,846 sur RFMiD** (28 maladies) et **0,848 sur
   ODIR**, avec une tête linéaire sur RETFound figé.
+- **Glaucome** (27 novembre, passage unique, tête apprise sur AIROGS) : AUROC **0,849
+  [0,818 ; 0,880]** sur ODIR, critère atteint ; 0,828 [0,770 ; 0,886] sur PAPILA, critère
+  secondaire non atteint, et le seuil ne s'y transpose pas (sensibilité 0,29). Tête gardée en
+  local, sans option dans `predict.py` ([plan et résultat](docs/plans/glaucome.md)).
+- **Relecture par un dermatologue** (30 novembre, 20 cas en aveugle) : mélanome envisagé pour
+  9 mélanomes sur 10 ; message de la zone « à revoir » et limite d'usage réécrits d'après ses
+  remarques ([résultat](docs/plans/relecture_dermatologue.md#résultat-lecture-du-30-novembre-2026)).
 - **Qualité d'image** : un détecteur appris (DINOv2-B) est validé sur DDR pour les images
   non gradables (AUROC **0,803 [0,787 ; 0,820]**). Une alerte sur quatre seulement est une
   vraie image inexploitable. Depuis le 25 novembre, il est disponible dans `predict.py` en
