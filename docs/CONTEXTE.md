@@ -17,20 +17,21 @@ projet de recherche non commercial : il ne contient aucune projection de chiffre
   La HAS recommande un fond d'œil tous les ans, ou tous les deux ans pour les patients
   équilibrés, et admet la lecture différée de photographies
   ([HAS, 2011](https://has-sante.fr/jcms/c_1028305/fr/depistage-de-la-retinopathie-diabetique-par-lecture-differee-de-photographies-du-fond-d-oeil)).
-  En 2014, seulement 61 % des diabétiques avaient eu un examen ophtalmologique dans les deux
-  ans, pour un objectif de 80 % ([Le Quotidien du médecin](https://www.lequotidiendumedecin.fr/liberal/honoraires/pathologies-chroniques-meilleur-suivi-global-des-diabetiques-le-fond-doeil-revoir)).
-  Chiffre ancien : la valeur actuelle reste à vérifier dans le rapport « Charges et produits »
-  de l'Assurance maladie.
+  En 2025, **73,1 %** des patients diabétiques suivis par un médecin traitant avaient eu un
+  examen du fond d'œil (ou une rétinographie) dans les deux ans, contre 72,2 % en 2024
+  (indicateur de la rémunération sur objectifs des médecins, [Assurance maladie](https://www.ameli.fr/medecin/actualites/rosp-dernier-bilan-avant-la-transition-vers-le-volet-prevention-du-forfait-medecin-traitant)) :
+  environ un patient sur quatre n'est pas examiné dans les délais.
 
 ### Mélanome
 
 - **En France** : près de 17 900 nouveaux cas de mélanome cutané en 2023 ; le nombre annuel
   de cas a été multiplié par 5,4 chez l'homme et par 3,4 chez la femme depuis 1990
   ([Santé publique France](https://www.santepubliquefrance.fr/cancers-de-la-peau/donnees)).
-- **Accès au dermatologue** : 61 jours d'attente en moyenne en 2017, et plus de six mois dans
-  10 % des cas ([DREES 2018, repris par Previssima](https://www.previssima.fr/actualite/acces-aux-soins-il-faut-en-moyenne-2-jours-pour-voir-un-generaliste-et-52-pour-consulter-un-ophtalmologiste.html)).
-  Les estimations plus récentes vont de 32 à 95 jours selon la méthode (données de plateformes
-  de rendez-vous, appels « patient mystère ») : l'ordre de grandeur est de un à trois mois.
+- **Accès au dermatologue** : en 2025, délai médian de **32 jours** pour un rendez-vous en
+  ville, de 7 jours en Savoie à 90 jours dans l'Aisne (étude Doctolib et Fondation
+  Jean-Jaurès sur les praticiens libéraux qui utilisent Doctolib, [franceinfo](https://www.franceinfo.fr/sante/avec-32-a-42-jours-d-attente-les-rendez-vous-en-dermatologie-et-cardiologie-restent-les-plus-longs-a-obtenir-selon-une-etude_8011949.html)).
+  La DREES donnait 61 jours en moyenne en 2017, avec une autre méthode
+  ([Previssima](https://www.previssima.fr/actualite/acces-aux-soins-il-faut-en-moyenne-2-jours-pour-voir-un-generaliste-et-52-pour-consulter-un-ophtalmologiste.html)).
 
 ## Les acteurs existants
 
@@ -41,6 +42,14 @@ projet de recherche non commercial : il ne contient aucune projection de chiffre
 | AEYE-DS, AEYE Health | rétinopathie diabétique, caméra portable | autorisé par la FDA en 2022 (caméra de table) puis en avril 2024 (caméra portable) ([Ophthalmology Times](https://www.ophthalmologytimes.com/view/aeye-health-receives-fda-clearance-for-first-ever-fully-autonomous-ai-for-portable-dr-screening)) | sensibilité 92 %, spécificité 94 % (communiqué) ; remboursé aux États-Unis (code CPT 92229) |
 | OphtAI, Evolucare et ADCIS (France) | rétinopathie, glaucome, DMLA chez le diabétique | marqué CE en 2019, puis selon le règlement MDR en décembre 2025 ([Evolucare](https://www.evolucare.com/en/?p=25555471)) | appris sur plus de 80 000 images OPHDIAT (AP-HP) ; étude prospective en cours |
 | DermaSensor | cancers de la peau, en médecine générale | autorisé par la FDA en janvier 2024, premier de ce type ([STAT](https://www.statnews.com/2024/01/17/fda-ai-skin-cancer-medical-device-dermasensor/)) | sensibilité 95,5 % sur 224 lésions à haut risque ; pas un critère de diagnostic à lui seul |
+
+**Évaluations indépendantes** : sur des images réelles de deux hôpitaux américains, sept
+algorithmes de cinq entreprises ont donné des performances très différentes, la plupart pas
+meilleures que les lecteurs humains ([Lee et al., *Diabetes Care*, 2021](https://pubmed.ncbi.nlm.nih.gov/33402366/)).
+Dans une comparaison indépendante, IDx-DR avait une sensibilité de 99,3 % mais une spécificité
+de 68,9 % ([étude IDx-DR et RetCAD](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11724818/)).
+Les chiffres des études pivots ne se retrouvent donc pas toujours sur d'autres images, ce qui
+rejoint le constat du projet sur les seuils.
 
 **Ce que cela veut dire pour Visual Health** : le dépistage de la rétinopathie par IA est un
 marché déjà occupé par des produits autorisés, avec des spécificités de 88 à 94 %. Celle de
@@ -54,9 +63,13 @@ pas un concurrent de ces produits** et ne cherche pas à l'être.
   2017/745, MDR), et de la classe IIb ou III si une erreur peut entraîner une dégradation
   grave ou irréversible ; un logiciel de détection du cancer peut ainsi être classé III
   ([Johner Institute](https://www.johner-institute.com/articles/regulatory-affairs/mdr-rule-11-software/),
-  guide MDCG 2019-11). Il faut alors un organisme notifié et une évaluation clinique. Une
-  modification de la règle 11 a été proposée par la Commission (COM(2025) 1023) ; son
-  adoption reste à vérifier.
+  guide MDCG 2019-11). Il faut alors un organisme notifié et une évaluation clinique.
+- **Révision en cours** : la Commission a proposé le 16 décembre 2025 une révision ciblée du
+  MDR (COM(2025) 1023), où un logiciel partirait de la classe I et monterait selon la gravité
+  de la situation clinique. En octobre 2026, le texte était encore discuté au Parlement
+  (rapport de la commission SANT de juillet 2026) et le Conseil n'avait pas de position
+  commune ; il n'est pas en vigueur ([état d'octobre 2026](https://www.deemedconsulting.com/insights/2026-10-05-eu-mdr-ivdr-targeted-revision-proposal-status)).
+  Un logiciel cliniquement utile resterait probablement en classe IIa.
 - **IA à haut risque** : un logiciel médical d'IA qui passe par un organisme notifié est aussi
   un système à haut risque au sens du règlement européen sur l'IA (même source).
 - **Visual Health** reste hors de ce cadre parce que c'est un outil de recherche, sans usage
@@ -103,8 +116,10 @@ les collaborations scientifiques et dans la méthode, pas dans la vente d'un log
 
 ## Ce qu'il reste à vérifier avant un échange extérieur
 
-- Le taux actuel de fond d'œil chez les diabétiques en France (le chiffre de 61 % date de 2014).
-- Le délai d'accès au dermatologue : le chiffre officiel (DREES, 61 jours) porte sur 2017.
-- Les performances des produits viennent de leurs études pivots ou de communiqués d'entreprise,
-  pas d'évaluations indépendantes.
-- L'état de la proposition de modification de la règle 11 du MDR.
+Revérifié le 30 novembre 2026 : taux de fond d'œil (2025), délai dermatologue (2025),
+évaluations indépendantes des produits, état de la révision du MDR. Restent :
+
+- Le délai dermatologue de 2025 ne couvre que les praticiens libéraux inscrits sur Doctolib.
+- Les performances d'AEYE-DS et de DermaSensor viennent encore de communiqués ou d'études des
+  fabricants.
+- L'issue de la révision du MDR, attendue au plus tôt fin 2026.
