@@ -1,8 +1,8 @@
 # Note de synthèse : arbitrage de la 3e indication (J90)
 
-**Brouillon du 26 novembre 2026.** Le tuteur a validé les trois critères d'arbitrage le même
-jour. La décision revient au tuteur à J90 (30 janvier 2027). Les cases « à compléter » sont
-à remplir par Marc (état des demandes d'accès).
+**Brouillon du 26 novembre 2026**, état des demandes d'accès mis à jour le 30 novembre. Le
+tuteur a validé les trois critères d'arbitrage le 26 novembre. La décision revient au tuteur
+à J90 (30 janvier 2027).
 
 ## Critères (validés par le tuteur le 26 novembre)
 
@@ -18,7 +18,7 @@ jour. La décision revient au tuteur à J90 (30 janvier 2027). Les cases « à c
 
 | Candidate | 1. Accès aux données | 2. Modèle figé | 3. Validation externe | Différenciation |
 |---|---|---|---|---|
-| **TSA depuis la rétine** | AI-Hub : accès à négocier ; KIDS : formulaire envoyé le 18 nov., sans réponse. *À compléter* | oui : RETFound, Green (fond d'œil) | à établir : dépend des bases obtenues | très forte |
+| **TSA depuis la rétine** | AI-Hub réservé aux demandeurs coréens : partenariat demandé le 18 nov. à l'équipe de Yonsei (études TSA et TDAH sur rétinographies), qui a aussi été sollicitée pour ses propres données ; CUHK (ARIA) sollicitée le même jour ; aucune réponse au 30 nov. | oui : RETFound, Green (fond d'œil) | à établir : dépend des bases obtenues | très forte |
 | **Maladie de Fabry (OCT, équipe de Wu Yuan, Université de Pékin)** | collaboration acceptée ; envoi de la réponse et du protocole début décembre ; données chez le partenaire | oui : modèle de fondation OCT (nouvelle modalité pour le socle) | faible : un seul centre ; à prévoir dans le protocole (découpage par patient, puis cohorte distincte si possible) | forte (maladie rare) |
 | **Glaucome sur fond d'œil** | oui : AIROGS Lite (CC BY-NC-ND 4.0) et PAPILA (CC BY 4.0) sur le poste, ODIR déjà utilisée | oui : RETFound (Green a vu une partie d'AIROGS en pré-entraînement) | **faite le 27 nov.** : ODIR, AUROC 0,849 [0,818 ; 0,880], critère atteint ; PAPILA, 0,828 [0,770 ; 0,886], critère secondaire non atteint ; seuil non transposable à PAPILA | faible (sujet très étudié) ; extension directe du socle rétine |
 | ~~Pré-éclampsie (OCTA, Zenodo)~~ | base sur le poste, mais **sans images** : seulement des mesures (vitesses, densités vasculaires) | non applicable | – | écartée : un modèle d'image n'a rien à y apprendre |
@@ -46,7 +46,8 @@ jour. La décision revient au tuteur à J90 (30 janvier 2027). Les cases « à c
 
 ## Ce qui reste à faire
 
-- Marc : état des demandes AI-Hub et KIDS (lignes « à compléter ») ; envoi Fabry début
-  décembre.
+- Marc : relancer Yonsei et CUHK si rien n'arrive (aucune réponse au 30 nov.) ; envoi Fabry
+  début décembre. La demande KIDS et PROMPT (Sun Yat-sen, 18 nov., sans réponse) porte sur
+  les maladies rénales et la pré-éclampsie, pas sur le TSA.
 - Avant tout calcul sur une candidate : un plan validé par le tuteur, comme pour les autres
   analyses.
