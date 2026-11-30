@@ -53,7 +53,9 @@ confirmation suit un plan fixé avant calcul, avec des intervalles de confiance 
   secondaire non atteint, et le seuil ne s'y transpose pas (sensibilité 0,29). Tête gardée en
   local, sans option dans `predict.py` ([plan et résultat](docs/plans/glaucome.md)).
 - **Relecture par un dermatologue** (30 novembre, 20 cas en aveugle) : mélanome envisagé pour
-  9 mélanomes sur 10 ; message de la zone « à revoir » et limite d'usage réécrits d'après ses
+  9 mélanomes sur 10, mais aussi pour 5 autres lésions sur 10, et aucune conclusion possible sur
+  l'image seule pour les 20 cas. Relecture exploratoire d'un seul lecteur, qui sert à la
+  formulation des messages, pas à mesurer le modèle ni la zone « à revoir » ; message de la zone « à revoir » et limite d'usage réécrits d'après ses
   remarques ([résultat](docs/plans/relecture_dermatologue.md#résultat-lecture-du-30-novembre-2026)).
 - **Qualité d'image** : un détecteur appris (DINOv2-B) est validé sur DDR pour les images
   non gradables (AUROC **0,803 [0,787 ; 0,820]**). Une alerte sur quatre seulement est une

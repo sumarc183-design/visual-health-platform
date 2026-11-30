@@ -122,9 +122,14 @@ def ddi_table(root: Path) -> pd.DataFrame:
     meta["tone"] = meta["skin_tone"].map(TONE_GROUPS)
     if meta["tone"].isna().any():
         raise ValueError(f"skin_tone inattendu : {sorted(set(meta.loc[meta['tone'].isna(), 'skin_tone']))}")
-    malignant = meta["malignant"].astype(str).str.lower().map({"true": 1, "false": 0})
+    # Le CSV livré par Stanford a `malignancy(malig=1)` (0/1) ; le chargeur des auteurs en dérive
+    # `malignant`. On accepte les deux, et rien d'autre.
+    column = "malignant" if "malignant" in meta else "malignancy(malig=1)"
+    if column not in meta:
+        raise ValueError("aucune colonne de malignité (malignant ou malignancy(malig=1))")
+    malignant = meta[column].astype(str).str.strip().str.lower().map({"true": 1, "false": 0, "1": 1, "0": 0})
     if malignant.isna().any():
-        raise ValueError("colonne malignant inattendue")
+        raise ValueError(f"colonne {column} inattendue")
     meta["malignant"] = malignant.astype(int)
     if meta["DDI_file"].duplicated().any():
         raise ValueError("fichiers DDI en double")
@@ -173,7 +178,8 @@ def run_pad(root: Path, cache: Path) -> dict:
 
 def run_ddi(root: Path, cache: Path) -> dict:
     meta = ddi_table(root)
-    paths = [root / f for f in meta["DDI_file"]]
+    images = root / "images" if (root / "images").is_dir() else root  # disposition du chargeur des auteurs
+    paths = [images / f for f in meta["DDI_file"]]
     absent = [p.name for p in paths if not p.is_file()]
     if absent:
         raise FileNotFoundError(f"{len(absent)} images DDI absentes")

@@ -7,7 +7,8 @@ Panthéon-Sorbonne). Not a medical device, no clinical validation, non-commercia
 
 Visual Health evaluates existing medical-imaging foundation models, kept frozen, on screening
 tasks from retinal and skin images, with analysis plans fixed before any computation and
-external validation on datasets the models have never seen.
+external validation on datasets not used to train the classifier, checked against the
+foundation models' documented pre-training data.
 
 ## The approach
 
@@ -18,8 +19,12 @@ external validation on datasets the models have never seen.
 - **Plans fixed before computation.** For each question, the analysis plan and its success
   criterion are written, time-stamped and approved by the supervisor before any result is
   seen. Each confirmation is run once; nothing is tuned after reading the results.
-- **Patient-level uncertainty.** 95% confidence intervals use a bootstrap that resamples
-  patients, so that both eyes of one person are never split between training and test.
+- **Three separate safeguards.** (1) *Splitting*: training and test are split by patient where
+  a patient identifier exists; otherwise near-duplicate images are grouped before the split.
+  (2) *Uncertainty*: 95% confidence intervals use a bootstrap that resamples patients (or
+  images when no identifier exists), so correlated eyes count once. (3) *Independence*: each
+  external dataset is checked against the foundation model's pre-training data; when the
+  model's authors evaluated on it themselves, this is declared.
 - **Leakage checks.** Near-duplicate images are detected and grouped before any split, and
   external datasets are checked against the models' pre-training data.
 
@@ -31,8 +36,8 @@ All results come from public datasets. "External" means a dataset not used for t
 |---|---|---|
 | Diabetic retinopathy screening (fundus) | Detects 83% (Messidor-2), 96% (IDRiD) and 95% (DeepDRiD) of retinopathy cases | About one image without retinopathy in two triggers a false alert (specificity 0.41 to 0.48 per image; 0.58 per patient on DeepDRiD) |
 | Multiple retinal diseases (fundus) | Mean AUROC 0.846 on RFMiD (28 diseases), 0.848 on ODIR | Rare diseases have too few cases for a decision threshold |
-| Glaucoma (fundus) | AUROC 0.849 [0.818; 0.880] on ODIR; 0.828 [0.770; 0.886] on PAPILA | The decision threshold does not transfer to another camera (sensitivity 0.29 on PAPILA) |
-| Melanoma (dermoscopy) | AUROC 0.947 [0.930; 0.962] on DERM12345 (Turkey); sensitivity 0.92, specificity 0.80 | Lower on screening-type data (ISIC 2020, AUROC 0.811); not validated on phone photographs |
+| Glaucoma (fundus) | AUROC 0.849 [0.818; 0.880] on ODIR; 0.828 [0.770; 0.886] on PAPILA | The decision threshold does not transfer to another cohort (PAPILA differs in camera, population and glaucoma definition; sensitivity 0.29) |
+| Melanoma (dermoscopy) | AUROC 0.947 [0.930; 0.962] on DERM12345 (Turkey); sensitivity 0.92, specificity 0.80 | Lower on screening-type data (ISIC 2020, AUROC 0.811); does not work on phone photographs (cancer AUROC 0.594 on PAD-UFES-20, against 0.924 for a classifier trained on those photos) |
 | Image quality (fundus) | Flags 67% of the images that graders could not read (DDR) | 17% of readable images also trigger a warning |
 
 **What does not transfer well:** decision thresholds. A threshold chosen on one dataset often

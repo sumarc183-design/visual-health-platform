@@ -31,6 +31,15 @@ def test_ddi_table_refuses_unknown_values(tmp_path):
         pc.ddi_table(tmp_path)
 
 
+def test_ddi_table_accepts_the_stanford_column(tmp_path):
+    pd.DataFrame(
+        [(1, "000001.png", 34, 1, "melanoma"), (2, "000002.png", 56, 0, "nevus")],
+        columns=["DDI_ID", "DDI_file", "skin_tone", "malignancy(malig=1)", "disease"],
+    ).to_csv(tmp_path / "ddi_metadata.csv", index=False)
+    t = pc.ddi_table(tmp_path)
+    assert list(t["malignant"]) == [1, 0] and list(t["tone"]) == ["III-IV", "V-VI"]
+
+
 def test_criterion_reads_the_lower_bound():
     assert pc.criterion_met({"diff": -0.02, "ci": [-0.04, 0.0]})
     assert not pc.criterion_met({"diff": -0.02, "ci": [-0.06, 0.02]})

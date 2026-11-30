@@ -5,6 +5,16 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Corrigé
+- Audit du 30 nov. : la fiche partenaire sépare découpage, intervalles de confiance et
+  indépendance vis-à-vis du pré-entraînement, présente PAPILA comme une autre cohorte (appareil,
+  population, définition) et donne le résultat sur photos de smartphone ; la relecture du
+  dermatologue est présentée avec ses deux dénominateurs (9 mélanomes sur 10, 5 autres lésions
+  sur 10) comme une relecture exploratoire ; feuille de route à jour pour PanDerm sur
+  PAD-UFES-20. Plan photos cliniques : choix de calcul consignés, absence d'identifiant patient
+  dans DDI déclarée (substitution à valider par le tuteur) ; chargeur DDI adapté au CSV livré
+  (`malignancy(malig=1)`, sous-dossier `images/`).
+
 ### Ajouté
 - Photos de smartphone (plan `docs/plans/photos_cliniques.md` validé le 30 nov., passage unique
   du 30 nov.) : sur PAD-UFES-20, la tête peau PanDerm repère mal les cancers (AUROC 0,594

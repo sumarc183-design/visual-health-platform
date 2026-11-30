@@ -12,7 +12,7 @@ mesure, la tête linéaire. Trois constats du projet le montrent :
 
 | Constat | Base | Ce qui change |
 |---|---|---|
-| Glaucome : seuil fixé sur AIROGS | PAPILA (autre appareil, diagnostic clinique) | sensibilité 0,86 sur ODIR, mais **0,29** sur PAPILA ; l'ordonnancement (AUROC 0,83) tient |
+| Glaucome : seuil fixé sur AIROGS | PAPILA (autre cohorte : appareil, population et définition du glaucome différents) | sensibilité 0,86 sur ODIR, mais **0,29** sur PAPILA ; l'ordonnancement (AUROC 0,83) tient |
 | Rétinopathie : score hors du site d'apprentissage | DeepDRiD, Messidor-2 | score mal calibré (ECE 0,11 à 0,12) : il ne se lit pas comme une probabilité |
 | Mélanome : population de dépistage | ISIC 2020 | sensibilité 0,49 au seuil choisi sur ISIC 2019, contre 0,92 sur DERM12345 |
 

@@ -58,6 +58,32 @@ la mesure n'est pas aveugle pour eux, comme pour HAM10000.
 - Représentations PanDerm de PAD-UFES-20 : à extraire (environ 25 minutes sur le PC du projet,
   estimé à 0,6 s par image).
 
+## Précisions de calcul (consignées le 30 novembre après l'audit)
+
+L'audit du 30 novembre demande d'écrire dans le plan les choix de calcul qui changent l'AUROC.
+Pour la question 1, ils étaient fixés dans `scripts/photos_cliniques.py`, commité (`c7ef8aa`)
+avant la validation du plan (`c450a4e`) et avant le calcul (`1d0ab8e`) :
+
+- correspondance des classes : ACK → AK, SEK → BKL, NEV → NV, BCC, SCC, MEL, comme le
+  12 novembre ; DF et VASC absents de PAD-UFES-20, non évalués ;
+- score binaire « cancer » (ou « malin » sur DDI) = somme des probabilités BCC + SCC + MEL de
+  la tête, pour la tête P comme pour la référence ;
+- référence : prédictions hors pli, 5 plis groupés par patient (graine 0), tête linéaire
+  graine 42 ;
+- écart : bootstrap apparié sur les mêmes tirages de patients (1 000 tirages, graine 42).
+
+**Question 2, point à valider par le tuteur avant le calcul DDI** : DDI compte 656 images de
+570 patients, mais ne fournit **aucun identifiant patient** (vérifié dans le chargeur officiel
+des auteurs). Le bootstrap par patient annoncé est donc impossible. Substitution proposée : une
+image = un groupe, fusionné avec ses quasi-doublons (cosinus ≥ 0,999) ; déclarée comme une
+limite, car deux photos d'un même patient peuvent rester dans des tirages séparés et rendre
+l'IC un peu trop étroit. Le CSV livré nomme la malignité `malignancy(malig=1)` (0/1) ; le
+script accepte ce nom et la disposition des images dans un sous-dossier `images/`.
+
+**Portée** : même en cas de succès, la question 1 n'aurait porté que sur le classement (AUROC)
+dans cette cohorte ; le choix d'un seuil et sa validation sur un autre site restent des étapes
+distinctes. Sur DDI, un IC qui recouvre zéro n'exclut pas un écart important.
+
 ## Résultat (passage unique du 30 novembre 2026)
 
 **Question 1, photos de smartphone (PAD-UFES-20)** : calculé une seule fois le 30 novembre à
