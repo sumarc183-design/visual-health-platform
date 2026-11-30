@@ -5,6 +5,13 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Ajouté
+- Photos de smartphone (plan `docs/plans/photos_cliniques.md` validé le 30 nov., passage unique
+  du 30 nov.) : sur PAD-UFES-20, la tête peau PanDerm repère mal les cancers (AUROC 0,594
+  [0,567 ; 0,622], contre 0,924 pour une tête apprise sur place ; écart −0,330
+  [−0,357 ; −0,301]), critère non atteint. Usage maintenu à la dermoscopie, limite d'usage
+  chiffrée. `scripts/photos_cliniques.py`, `results/photos_cliniques_pad.json`.
+
 ### Documentation
 - `docs/plans/photos_cliniques.md` : plan proposé le 30 nov., à valider par le tuteur avant tout
   calcul. PanDerm sur photos de smartphone (PAD-UFES-20, critère fixé) et sur peau très foncée

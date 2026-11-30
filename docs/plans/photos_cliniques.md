@@ -57,3 +57,31 @@ la mesure n'est pas aveugle pour eux, comme pour HAM10000.
 - Accès à DDI : demande de Marc sur le portail Stanford AIMI (compte et accord d'usage).
 - Représentations PanDerm de PAD-UFES-20 : à extraire (environ 25 minutes sur le PC du projet,
   estimé à 0,6 s par image).
+
+## Résultat (passage unique du 30 novembre 2026)
+
+**Question 1, photos de smartphone (PAD-UFES-20)** : calculé une seule fois le 30 novembre à
+15 h 24, après la validation du plan (`scripts/photos_cliniques.py pad`,
+`results/photos_cliniques_pad.json`). 2 298 photos, 1 373 patients ; 16 paires de
+quasi-doublons fusionnées avec les patients avant le découpage.
+
+| AUROC [IC 95 %] | Tête P, transfert | Tête apprise dans PAD-UFES-20 | Écart [IC 95 %] |
+|---|---|---|---|
+| « Cancer » (BCC, SCC, MEL contre le reste) | **0,594 [0,567 ; 0,622]** | 0,924 [0,912 ; 0,936] | **−0,330 [−0,357 ; −0,301]** |
+| Macro, 6 classes (IC seuls) | [0,680 ; 0,720] | [0,909 ; 0,930] | −0,220 [−0,241 ; −0,201] |
+
+- **Critère non atteint**, très nettement : la borne basse de l'écart (−0,357) est loin du
+  seuil de −0,05. PanDerm ne se transpose pas aux photos de smartphone.
+- Toutes les classes perdent : kératose actinique −0,41, mélanome −0,25 [−0,35 ; −0,18],
+  carcinome basocellulaire −0,22.
+- C'est plus bas que l'ancienne tête DINOv2-B sur la même base le 12 novembre (AUROC
+  « cancer » 0,666) : sur les photos de smartphone, un modèle plus spécialisé en dermoscopie
+  ne fait pas mieux.
+- Réserve déclarée : les auteurs de PanDerm ont eux-mêmes évalué leur modèle sur
+  PAD-UFES-20 ; le résultat va pourtant dans le sens d'un mauvais transfert.
+
+**Conséquence, appliquée comme prévue** : l'usage reste limité à la dermoscopie ; la limite
+d'usage du README, de la fiche modèle et de `docs/DERMATOLOGIE.md` donne maintenant le
+chiffre mesuré. Aucune option « photo » n'est proposée.
+
+**Question 2 (DDI, peau très foncée)** : en attente du téléchargement de la base.
