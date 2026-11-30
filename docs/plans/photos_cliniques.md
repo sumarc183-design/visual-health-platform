@@ -1,8 +1,7 @@
 # Plan : photos cliniques et de smartphone, peau très foncée
 
-**Statut : proposé le 30 novembre 2026, à valider par le tuteur avant tout calcul.** Rien
-n'est calculé. Ce plan élargirait l'usage de la tête peau au-delà de la dermoscopie : c'est
-une décision du tuteur.
+**Statut : proposé le 30 novembre 2026, validé tel quel par le tuteur le 30 novembre 2026,
+avant tout calcul.** Ce plan élargit l'évaluation de la tête peau au-delà de la dermoscopie.
 
 ## Pourquoi
 
