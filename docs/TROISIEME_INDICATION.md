@@ -18,8 +18,8 @@ tuteur a validé les trois critères d'arbitrage le 26 novembre. La décision re
 
 | Candidate | 1. Accès aux données | 2. Modèle figé | 3. Validation externe | Différenciation |
 |---|---|---|---|---|
-| **TSA depuis la rétine** | AI-Hub réservé aux demandeurs coréens : partenariat demandé le 18 nov. à l'équipe de Yonsei (études TSA et TDAH sur rétinographies), qui a aussi été sollicitée pour ses propres données ; CUHK (ARIA) sollicitée le même jour ; aucune réponse au 30 nov. | oui : RETFound, Green (fond d'œil) | à établir : dépend des bases obtenues | très forte |
-| **Maladie de Fabry (OCT, équipe de Wu Yuan, Université de Pékin)** | collaboration acceptée ; envoi de la réponse et du protocole début décembre ; données chez le partenaire | oui : modèle de fondation OCT (nouvelle modalité pour le socle) | faible : un seul centre ; à prévoir dans le protocole (découpage par patient, puis cohorte distincte si possible) | forte (maladie rare) |
+| **TSA depuis la rétine** | AI-Hub réservé aux demandeurs coréens : partenariat demandé le 18 nov. à l'équipe de Yonsei (études TSA et TDAH sur rétinographies), qui a aussi été sollicitée pour ses propres données ; CUHK (ARIA) sollicitée le même jour ; aucune réponse au 30 nov., relancées le 30 nov. | oui : RETFound, Green (fond d'œil) | à établir : dépend des bases obtenues | très forte |
+| **Maladie de Fabry (OCT, équipe de Wu Yuan, Université de Pékin)** | collaboration acceptée ; réponse et protocole d'une page envoyés le 30 nov. (OCT de plus de 30 patients ; témoins sains à confirmer) ; données chez le partenaire, rien transféré avant l'accord | oui : modèle de fondation OCT (nouvelle modalité pour le socle) | faible : un seul centre ; à prévoir dans le protocole (découpage par patient, puis cohorte distincte si possible) | forte (maladie rare) |
 | **Glaucome sur fond d'œil** | oui : AIROGS Lite (CC BY-NC-ND 4.0) et PAPILA (CC BY 4.0) sur le poste, ODIR déjà utilisée | oui : RETFound (Green a vu une partie d'AIROGS en pré-entraînement) | **faite le 27 nov.** : ODIR, AUROC 0,849 [0,818 ; 0,880], critère atteint ; PAPILA, 0,828 [0,770 ; 0,886], critère secondaire non atteint ; seuil non transposable à PAPILA | faible (sujet très étudié) ; extension directe du socle rétine |
 | ~~Pré-éclampsie (OCTA, Zenodo)~~ | base sur le poste, mais **sans images** : seulement des mesures (vitesses, densités vasculaires) | non applicable | – | écartée : un modèle d'image n'a rien à y apprendre |
 
@@ -36,7 +36,7 @@ tuteur a validé les trois critères d'arbitrage le 26 novembre. La décision re
 ## Décision du tuteur (26 novembre 2026)
 
 - **Collaborations (Fabry, TSA) : on attend.** Aucune date butoir n'est fixée pour l'instant.
-  L'envoi Fabry reste prévu début décembre.
+  L'envoi Fabry reste prévu début décembre (fait le 30 novembre).
 - **Glaucome** : la piste qui ne dépend de personne est préparée. Son plan,
   [`plans/glaucome.md`](plans/glaucome.md), a été validé tel quel par le tuteur le 27 novembre,
   avant tout calcul. Il montrerait
@@ -46,8 +46,8 @@ tuteur a validé les trois critères d'arbitrage le 26 novembre. La décision re
 
 ## Ce qui reste à faire
 
-- Marc : relancer Yonsei et CUHK si rien n'arrive (aucune réponse au 30 nov.) ; envoi Fabry
-  début décembre. La demande KIDS et PROMPT (Sun Yat-sen, 18 nov., sans réponse) porte sur
-  les maladies rénales et la pré-éclampsie, pas sur le TSA.
+- Marc : attendre les réponses de Yonsei, CUHK et Sun Yat-sen (relancées le 30 nov.) et du
+  Dr Zhou pour Fabry (accord de collaboration, témoins sains). La demande KIDS et PROMPT
+  (Sun Yat-sen) porte sur les maladies rénales et la pré-éclampsie, pas sur le TSA.
 - Avant tout calcul sur une candidate : un plan validé par le tuteur, comme pour les autres
   analyses.
