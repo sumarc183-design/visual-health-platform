@@ -5,6 +5,13 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Documentation
+- Documents pour les partenaires et les non-spécialistes, sans chiffre nouveau sur les modèles :
+  fiche partenaire en anglais (`docs/PARTNERS.md`), adaptation à un nouveau site avec les temps
+  de calcul mesurés le 30 nov. sur le PC du projet (`docs/ADAPTATION_SITE.md`), contexte,
+  produits existants, cadre réglementaire et positionnement avec sources datées
+  (`docs/CONTEXTE.md`), glossaire (`docs/GLOSSAIRE.md`).
+
 ### Modifié
 - Peau, d'après la relecture du dermatologue (30 nov.) : le message de la zone « à revoir »
   devient « Relecture nécessaire : le score de mélanome est proche du seuil utilisé pour le

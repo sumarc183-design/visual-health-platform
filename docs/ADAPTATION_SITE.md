@@ -1,0 +1,81 @@
+# Adapter Visual Health à un nouveau site
+
+*État au 30 novembre 2026. Projet de recherche, pas un dispositif médical. Les temps de calcul
+ont été mesurés le 30 novembre sur le PC du projet (Intel Core i9-13900H, 32 Go, sans carte
+graphique). Les effectifs conseillés sont un calcul, pas une mesure.*
+
+## Pourquoi adapter
+
+Les modèles de fondation restent figés : un site n'a pas à réentraîner de gros modèle. Ce qui
+se transpose mal d'un site à l'autre, c'est **le seuil de décision** et, dans une moindre
+mesure, la tête linéaire. Trois constats du projet le montrent :
+
+| Constat | Base | Ce qui change |
+|---|---|---|
+| Glaucome : seuil fixé sur AIROGS | PAPILA (autre appareil, diagnostic clinique) | sensibilité 0,86 sur ODIR, mais **0,29** sur PAPILA ; l'ordonnancement (AUROC 0,83) tient |
+| Rétinopathie : score hors du site d'apprentissage | DeepDRiD, Messidor-2 | score mal calibré (ECE 0,11 à 0,12) : il ne se lit pas comme une probabilité |
+| Mélanome : population de dépistage | ISIC 2020 | sensibilité 0,49 au seuil choisi sur ISIC 2019, contre 0,92 sur DERM12345 |
+
+Conclusion : sur un nouveau site, on **vérifie** le seuil sur ses propres images avant tout
+usage, et on le **recale** si la sensibilité visée n'est pas tenue.
+
+## Ce que le site doit fournir
+
+- Des images **désidentifiées**, prises avec l'appareil et le protocole du site, avec leur
+  étiquette (diagnostic posé par le site), l'œil ou la localisation, l'appareil, une classe
+  d'âge et le sexe.
+- Un code patient anonyme, pour que les deux yeux d'une même personne restent du même côté
+  du découpage et que les intervalles de confiance soient calculés par patient.
+- **Ordre de grandeur pour vérifier ou recaler un seuil** : la sensibilité est mesurée sur
+  les cas positifs. Pour une sensibilité de 0,90, l'IC à 95 % (Wilson) vaut :
+
+  | Cas positifs | IC à 95 % autour de 0,90 |
+  |---|---|
+  | 50 | [0,79 ; 0,96] |
+  | 100 | [0,83 ; 0,95] |
+  | 150 | [0,84 ; 0,94] |
+  | 300 | [0,86 ; 0,93] |
+
+  Il faut donc **au moins une centaine de cas positifs**, et plutôt 150, plus quelques
+  centaines de cas négatifs pour la spécificité. Pour une maladie rare, l'IC reste large :
+  l'étude est alors présentée comme un pilote.
+- Pour réapprendre une tête (si le recalage du seuil ne suffit pas) : quelques milliers
+  d'images annotées, découpées par patient en apprentissage, validation et test.
+
+## Les étapes et leur coût
+
+| Étape | Ce qui se passe | Temps mesuré |
+|---|---|---|
+| 1. Plan d'analyse | question, critère et découpage fixés avant de voir une image | une semaine après la description des données |
+| 2. Contrôle des doublons | images presque identiques regroupées avant le découpage | quelques minutes |
+| 3. Représentations | chaque image passe une fois dans le modèle figé | environ 0,5 s par image après environ 10 s de démarrage (rétine 0,5 s, peau 0,6 s) |
+| 4. Vérification du seuil | sensibilité et spécificité au seuil servi, avec IC par patient | quelques secondes |
+| 5. Recalage du seuil (si besoin) | seuil choisi sur la partie validation du site, évalué sur sa partie test | quelques secondes |
+| 6. Nouvelle tête (si besoin) | tête linéaire réapprise sur les représentations | 0,8 s pour 1 000 images, 10 s pour 12 000 |
+| 7. Rapport | tous les résultats et leurs limites, résultats négatifs compris | deux semaines après l'analyse |
+
+Exemple : 2 000 images d'un site demandent environ 17 minutes de calcul pour les
+représentations, puis quelques secondes pour le reste. Le coût réel est dans la collecte et
+l'annotation des images, pas dans le calcul.
+
+## Où tourne le calcul
+
+Sur un seul ordinateur à accès contrôlé, sans carte graphique ni service en ligne. Les images
+ne sont ni envoyées dans le cloud, ni redistribuées. Si le site ne peut pas faire sortir ses
+données, le calcul peut être fait chez lui, sur un ordinateur portable ordinaire.
+
+## Ce que le site obtient
+
+- Le seuil vérifié (ou recalé) pour ses appareils, avec la sensibilité et la spécificité
+  mesurées sur ses propres images et leurs IC.
+- La liste des limites constatées : sous-groupes moins bien classés, images inexploitables,
+  cas où le seuil ne tient pas.
+- Un rapport écrit, partagé avant toute présentation.
+
+## Ce qui reste incertain
+
+- Les effectifs ci-dessus sont un calcul pour une sensibilité de 0,90, pas une mesure faite
+  sur un site partenaire : aucun site n'a encore été adapté.
+- Un seuil recalé sur un site ne vaut que pour ses appareils et sa population.
+- Les licences des modèles (RETFound, PanDerm) et de plusieurs bases d'apprentissage limitent
+  l'usage à la recherche non commerciale.

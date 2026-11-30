@@ -50,8 +50,8 @@ confirmation suit un plan fixé avant calcul, avec des intervalles de confiance 
   ODIR**, avec une tête linéaire sur RETFound figé.
 - **Qualité d'image** : un détecteur appris (DINOv2-B) est validé sur DDR pour les images
   non gradables (AUROC **0,803 [0,787 ; 0,820]**). Une alerte sur quatre seulement est une
-  vraie image inexploitable. Il n'est pas branché dans `predict.py` : la décision revient au
-  tuteur ([détails](docs/QUALITE_EXPOSITION.md)).
+  vraie image inexploitable. Depuis le 25 novembre, il est disponible dans `predict.py` en
+  simple avertissement (`--quality-warning`, jamais de rejet) ([détails](docs/QUALITE_EXPOSITION.md)).
 
 [![Occlusion de RETFound et de RETFound-Green comparée aux masques d'experts, sur quatre images tirées au hasard](results/localization_examples.png)](#localisation-des-lésions)
 
@@ -884,6 +884,10 @@ docs/                   guide, carte du modèle, roadmap, cas d'usage
 | [MODALITE.md](docs/MODALITE.md) | Routeur de modalité : fond d'œil, dermoscopie ou inconnu ; 998/1 000 images bien routées sur d'autres sources, un critère non atteint |
 | [DERMATOLOGIE.md](docs/DERMATOLOGIE.md) | Seconde indication : plan fixé avant le run et résultats ISIC 2019 ; gain d'AUROC macro de PanDerm sur DINOv2-L de +0,037 [+0,030 ; +0,043] |
 | [DROITS_DONNEES.md](docs/DROITS_DONNEES.md) | Licences des modèles et des données, points à trancher pour un usage en entreprise |
+| [PARTNERS.md](docs/PARTNERS.md) | Fiche en anglais pour les partenaires de recherche : méthode, résultats, limites, ce qu'une collaboration demande |
+| [ADAPTATION_SITE.md](docs/ADAPTATION_SITE.md) | Adapter l'outil à un nouveau site : seuils à vérifier, données à fournir, temps de calcul mesurés |
+| [CONTEXTE.md](docs/CONTEXTE.md) | Besoin, produits existants, cadre réglementaire et positionnement (sources datées) |
+| [GLOSSAIRE.md](docs/GLOSSAIRE.md) | Termes médicaux et techniques expliqués aux non-spécialistes |
 | [CHANGELOG.md](CHANGELOG.md) | Historique des versions |
 
 ## Licences et attributions
