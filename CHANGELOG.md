@@ -5,6 +5,8 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+## [1.3.0] — 2026-11-30
+
 ### Modifié
 - Checkout propre et CI : sans le détecteur qualité local (`results/quality_deepdrid_detector.npz`,
   non versionné car il contient des scores par image), `--quality-warning` s'arrête avec un message
