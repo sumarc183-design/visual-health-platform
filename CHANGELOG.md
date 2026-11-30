@@ -6,6 +6,9 @@ selon [SemVer](https://semver.org/lang/fr/).
 ## [Non publié]
 
 ### Documentation
+- `docs/plans/photos_cliniques.md` : plan proposé le 30 nov., à valider par le tuteur avant tout
+  calcul. PanDerm sur photos de smartphone (PAD-UFES-20, critère fixé) et sur peau très foncée
+  (DDI, Fitzpatrick V-VI, accès à demander). SCIN et Fitzpatrick17k écartées. Rien n'est calculé.
 - Documents pour les partenaires et les non-spécialistes, sans chiffre nouveau sur les modèles :
   fiche partenaire en anglais (`docs/PARTNERS.md`), adaptation à un nouveau site avec les temps
   de calcul mesurés le 30 nov. sur le PC du projet (`docs/ADAPTATION_SITE.md`), contexte,
