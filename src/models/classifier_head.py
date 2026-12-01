@@ -123,7 +123,17 @@ def fit_head(X_train: np.ndarray, y_train: np.ndarray, seed: int = 42) -> MultiL
     Déplacée de `scripts/robustness_checks.py` le 23 nov. 2026, sans changement de calcul."""
     torch.manual_seed(seed)
     loader = DataLoader(
-        list(zip(torch.from_numpy(X_train), torch.from_numpy(y_train), strict=True)), batch_size=16, shuffle=True
+        list(
+            zip(
+                # Copie seulement si le tableau est en lecture seule (cache mappé) : mêmes valeurs,
+                # sans l'avertissement de PyTorch relevé par l'audit du 1er déc.
+                torch.from_numpy(np.require(X_train, requirements="W")),
+                torch.from_numpy(np.require(y_train, requirements="W")),
+                strict=True,
+            )
+        ),
+        batch_size=16,
+        shuffle=True,
     )
     return train_head(MultiLabelHead(X_train.shape[1], y_train.shape[1]), loader, epochs=30, lr=1e-3, device="cpu")
 

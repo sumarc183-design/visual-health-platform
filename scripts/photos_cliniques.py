@@ -52,7 +52,7 @@ from scripts.train_modality_router_v2 import Item, embed  # noqa: E402
 from src.data.isic_dataset import CLASS_NAMES, SKIN_TRANSFORM  # noqa: E402
 from src.eval.duplicates import NEAR_DUPLICATE_COSINE, independent_groups  # noqa: E402
 from src.eval.metrics import auroc_ci, bootstrap_auroc_ci, paired_bootstrap_diff  # noqa: E402
-from src.eval.provenance import run_info  # noqa: E402
+from src.eval.provenance import input_fingerprints, run_info  # noqa: E402
 from src.models.classifier_head import fit_head, sigmoid_scores  # noqa: E402
 from src.models.embedding_cache import EmbeddingCache, file_fingerprint  # noqa: E402
 from src.models.timm_backbones import PANDERM_IMAGE_SIZE, PanDermBackbone  # noqa: E402
@@ -163,7 +163,12 @@ def run_pad(root: Path, cache: Path) -> dict:
     transfer = transfer_scores(served, X)
     reference = in_domain_scores(X, y, meta["diagnostic"].to_numpy(), groups)
     y_cancer = y[:, [EVALUATED.index(c) for c in CANCER]].max(axis=1)
-    out = {"images": len(meta), "patients": int(meta["patient_id"].nunique()), "near_duplicate_pairs": n_pairs}
+    out = {
+        "inputs": input_fingerprints({"head": HEAD, "checkpoint": CHECKPOINT, "metadata": meta, "embeddings": X}),
+        "images": len(meta),
+        "patients": int(meta["patient_id"].nunique()),
+        "near_duplicate_pairs": n_pairs,
+    }
     for name, p in (("transfer", transfer), ("in_domain", reference)):
         out[name] = {
             **bootstrap_auroc_ci(y, p, EVALUATED, groups),
@@ -190,7 +195,12 @@ def run_ddi(root: Path, cache: Path) -> dict:
     score = cancer_score(transfer_scores(served, X))
     y = meta["malignant"].to_numpy()
     tone = meta["tone"].to_numpy()
-    out = {"images": len(meta), "near_duplicate_pairs": n_pairs, "by_tone": {}}
+    out = {
+        "inputs": input_fingerprints({"head": HEAD, "checkpoint": CHECKPOINT, "metadata": meta, "embeddings": X}),
+        "images": len(meta),
+        "near_duplicate_pairs": n_pairs,
+        "by_tone": {},
+    }
     for t in TONE_GROUPS.values():
         m = tone == t
         out["by_tone"][t] = {

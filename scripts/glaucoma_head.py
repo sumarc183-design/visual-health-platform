@@ -52,7 +52,7 @@ from src.data.papila_dataset import PAPILADataset  # noqa: E402
 from src.eval.decision import choose_threshold, decision_metrics  # noqa: E402
 from src.eval.duplicates import NEAR_DUPLICATE_COSINE, independent_groups, near_duplicate_pairs  # noqa: E402
 from src.eval.metrics import auroc_ci, rate_ci  # noqa: E402
-from src.eval.provenance import run_info  # noqa: E402
+from src.eval.provenance import check_inputs_unchanged, input_fingerprints, run_info  # noqa: E402
 from src.models.classifier_head import fit_head, sigmoid_scores  # noqa: E402
 from src.models.embedding_cache import load_embeddings  # noqa: E402
 
@@ -208,7 +208,17 @@ def main() -> None:
     tables = {"odir": odir_table(args.odir_root), "papila": papila_table(args.papila_root)}
     X_air = load_embeddings(args.embeddings, "airogs", air["key"].tolist())
     X_ext = {name: load_embeddings(args.embeddings, name, t["key"].tolist()) for name, t in tables.items()}
-    stamp = {"plan": PLAN, "computed": datetime.now().isoformat(timespec="minutes"), "run": run_info()}
+    inputs = input_fingerprints(
+        {"airogs": air, "airogs_embeddings": X_air}
+        | {name: t for name, t in tables.items()}
+        | {f"{name}_embeddings": X for name, X in X_ext.items()}
+    )
+    stamp = {
+        "plan": PLAN,
+        "computed": datetime.now().isoformat(timespec="minutes"),
+        "run": run_info(),
+        "inputs": inputs,
+    }
 
     if args.step == "doublons":
         if DUPLICATES.exists():
@@ -223,6 +233,8 @@ def main() -> None:
     if RESULT.exists():
         raise FileExistsError(f"{RESULT} existe déjà : passage unique")
     report = json.loads(DUPLICATES.read_text(encoding="utf-8"))
+    # Les indices de l'étape « doublons » ne valent que pour les mêmes entrées (audit du 1er déc.).
+    check_inputs_unchanged(report.get("inputs"), inputs)
     externals = {name: (X_ext[name], tables[name], set(report[f"{name}_images_linked"])) for name in tables}
     groups_air, _ = independent_groups(X_air, air["id"].tolist())
     result, head = run(X_air, air["glaucoma"].to_numpy(), groups_air, externals)

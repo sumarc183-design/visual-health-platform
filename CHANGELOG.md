@@ -6,6 +6,13 @@ selon [SemVer](https://semver.org/lang/fr/).
 ## [Non publié]
 
 ### Corrigé
+- Audit du 1er déc. : le plan photos cliniques ne relie plus l'absence d'écart démontré sur
+  DDI à la faible performance générale ; les deux observations sont données côte à côte. Les
+  rapports des futurs passages enregistrent les empreintes de leurs entrées (tête, checkpoint,
+  table, représentations ; `src/eval/provenance.py`), et le script glaucome refuse de réutiliser
+  les indices de l'étape « doublons » si ses entrées ont changé. Résultats archivés inchangés.
+  Plus d'avertissement PyTorch sur les représentations en lecture seule (`fit_head`, mêmes
+  valeurs).
 - Audit du 30 nov. : la fiche partenaire sépare découpage, intervalles de confiance et
   indépendance vis-à-vis du pré-entraînement, présente PAPILA comme une autre cohorte (appareil,
   population, définition) et donne le résultat sur photos de smartphone ; la relecture du
