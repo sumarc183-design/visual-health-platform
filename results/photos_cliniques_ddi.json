@@ -1,0 +1,68 @@
+{
+  "plan": "docs/plans/photos_cliniques.md, validé par le tuteur le 2026-11-30",
+  "head": "heads\\isic2019_panderm_head.pt",
+  "near_duplicate_cosine": 0.999,
+  "run": {
+    "git_commit": "88248e7",
+    "python": "3.12.10",
+    "versions": {
+      "numpy": "2.5.5",
+      "scikit-learn": "1.9.1",
+      "torch": "2.15.0+cpu",
+      "timm": "1.0.31"
+    }
+  },
+  "images": 656,
+  "near_duplicate_pairs": 2,
+  "by_tone": {
+    "I-II": {
+      "images": 208,
+      "malignant": 49,
+      "auroc": {
+        "auroc": 0.542549095109742,
+        "ci": [
+          0.45786442860371995,
+          0.635916817906836
+        ]
+      }
+    },
+    "III-IV": {
+      "images": 241,
+      "malignant": 74,
+      "auroc": {
+        "auroc": 0.6121540702379025,
+        "ci": [
+          0.527591905918426,
+          0.6848972790543376
+        ]
+      }
+    },
+    "V-VI": {
+      "images": 207,
+      "malignant": 48,
+      "auroc": {
+        "auroc": 0.5704926624737946,
+        "ci": [
+          0.4706942706061618,
+          0.6650267578542493
+        ]
+      }
+    }
+  },
+  "all": {
+    "auroc": 0.5831313679387471,
+    "ci": [
+      0.5324372821147553,
+      0.6344226504749707
+    ]
+  },
+  "v_vi_minus_i_ii": {
+    "difference": 0.02794356736405257,
+    "ci95": [
+      -0.11025656240431211,
+      0.1622589903742093
+    ],
+    "draws": 1000
+  },
+  "criterion": "descriptif, sans critère de réussite"
+}

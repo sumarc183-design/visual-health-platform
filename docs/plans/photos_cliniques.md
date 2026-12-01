@@ -110,4 +110,30 @@ quasi-doublons fusionnées avec les patients avant le découpage.
 d'usage du README, de la fiche modèle et de `docs/DERMATOLOGIE.md` donne maintenant le
 chiffre mesuré. Aucune option « photo » n'est proposée.
 
-**Question 2 (DDI, peau très foncée)** : en attente du téléchargement de la base.
+**Question 2, peau très foncée (DDI)** : calculé une seule fois le 30 novembre au soir, après la
+validation du plan et de la substitution (`scripts/photos_cliniques.py ddi`,
+`results/photos_cliniques_ddi.json`, code `88248e7`). Base téléchargée par Marc sur Redivis
+(Stanford AIMI) : 656 images, toutes présentes, CSV conforme au chargeur ; 2 paires de
+quasi-doublons fusionnées. Tête P appliquée telle quelle, score « malin » = BCC + SCC + MEL.
+
+| Phototype | Images | Malignes | AUROC malin contre bénin [IC 95 %] |
+|---|---|---|---|
+| I-II | 208 | 49 | 0,543 [0,458 ; 0,636] |
+| III-IV | 241 | 74 | 0,612 [0,528 ; 0,685] |
+| **V-VI** | **207** | **48** | **0,570 [0,471 ; 0,665]** |
+| Toutes | 656 | 171 | 0,583 [0,532 ; 0,634] |
+
+- **Écart V-VI − I-II : +0,028 [−0,110 ; +0,162]**. L'IC recouvre 0 : comme prévu, la limite
+  devient « évaluée sur 207 images de peau très foncée, sans écart démontré », avec l'IC. Un IC
+  aussi large n'exclut pas un écart important dans un sens ou dans l'autre.
+- **Lecture indispensable** : DDI contient des photos cliniques, pas de la dermoscopie. Sur ces
+  photos, la tête classe à peine mieux que le hasard **dans tous les groupes**, comme sur les
+  photos de smartphone (question 1). L'absence d'écart vient donc d'une performance faible
+  partout, pas d'une performance bonne sur peau très foncée. Ce résultat ne dit rien de la
+  dermoscopie sur peau très foncée, qui reste non évaluée.
+- Limite de la substitution : sans identifiant patient, deux photos d'un même patient peuvent
+  tomber dans des tirages séparés ; l'IC peut être un peu trop étroit.
+
+**Conséquence, appliquée comme prévue** : la limite d'usage du README, de la fiche modèle et de
+`docs/DERMATOLOGIE.md` donne les chiffres mesurés. Aucune image ni étiquette de DDI n'est
+versionnée ; seuls les totaux par groupe sont publiés.
