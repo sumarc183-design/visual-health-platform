@@ -1,0 +1,158 @@
+{
+  "plan": "docs/plans/tete_photo.md, validé par le tuteur le 2026-12-01",
+  "near_duplicate_cosine": 0.999,
+  "run": {
+    "git_commit": "a0d9e02",
+    "python": "3.12.10",
+    "versions": {
+      "numpy": "2.5.5",
+      "scikit-learn": "1.9.1",
+      "torch": "2.15.0+cpu",
+      "timm": "1.0.31"
+    }
+  },
+  "inputs": {
+    "checkpoint": "23405e92f853c6f7",
+    "ddi": "ddc449b643661c08",
+    "ddi_embeddings": "a6b77033dcf08b78",
+    "pad": "160f23d6161ad834",
+    "pad_embeddings": "a62f76703522e2bc",
+    "served_head": "70cbc046c1964a5c"
+  },
+  "photo_head_sha256": "969450ae5f6e1cc6",
+  "pad": {
+    "images": 2298,
+    "near_duplicate_pairs": 16,
+    "split": {
+      "fit": 1590,
+      "validation": 359,
+      "test": 349
+    },
+    "threshold": 0.3076253855711002,
+    "test": {
+      "images": 349,
+      "positives": 145,
+      "auroc": 0.8848039215686273,
+      "ci": [
+        0.8353699514603766,
+        0.9267155559649696
+      ],
+      "sensitivity": 0.8413793103448276,
+      "sensitivity_ci": [
+        0.7564796633941093,
+        0.9102586206896551
+      ],
+      "specificity": 0.8088235294117647,
+      "specificity_ci": [
+        0.7499734042553191,
+        0.8717948717948718
+      ]
+    }
+  },
+  "ddi": {
+    "removed_linked_to_pad": 0,
+    "near_duplicate_pairs": 2,
+    "photo_head": {
+      "images": 656,
+      "positives": 171,
+      "auroc": 0.6410080183276059,
+      "ci": [
+        0.5928274215155042,
+        0.6912568698746403
+      ],
+      "sensitivity": 0.22807017543859648,
+      "sensitivity_ci": [
+        0.1632567071772529,
+        0.2907053648332718
+      ],
+      "specificity": 0.9360824742268041,
+      "specificity_ci": [
+        0.9149321191906502,
+        0.9567119608786275
+      ]
+    },
+    "served_head_auroc": {
+      "auroc": 0.5831313679387471,
+      "ci": [
+        0.5276446022293954,
+        0.6319708738107095
+      ]
+    },
+    "gap_photo_minus_served": {
+      "diff": 0.05787665038885881,
+      "ci": [
+        -0.0021685909291545343,
+        0.11958936106322791
+      ]
+    },
+    "by_tone": {
+      "I-II": {
+        "images": 208,
+        "positives": 49,
+        "auroc": 0.5913233217815428,
+        "ci": [
+          0.49924337286189413,
+          0.6773101420519898
+        ],
+        "sensitivity": 0.14285714285714285,
+        "sensitivity_ci": [
+          0.06,
+          0.24600409836065565
+        ],
+        "specificity": 0.949685534591195,
+        "specificity_ci": [
+          0.9142813321647677,
+          0.9811320754716981
+        ]
+      },
+      "III-IV": {
+        "images": 241,
+        "positives": 74,
+        "auroc": 0.7312671953390516,
+        "ci": [
+          0.6560817615705375,
+          0.8007313612386858
+        ],
+        "sensitivity": 0.3108108108108108,
+        "sensitivity_ci": [
+          0.2028936545240893,
+          0.4265727124183005
+        ],
+        "specificity": 0.9401197604790419,
+        "specificity_ci": [
+          0.9,
+          0.9717553799276328
+        ]
+      },
+      "V-VI": {
+        "images": 207,
+        "positives": 48,
+        "auroc": 0.5476939203354299,
+        "ci": [
+          0.43743718982630275,
+          0.6530461718073288
+        ],
+        "sensitivity": 0.1875,
+        "sensitivity_ci": [
+          0.08159183673469388,
+          0.3055697278911565
+        ],
+        "specificity": 0.9182389937106918,
+        "specificity_ci": [
+          0.8701157538114059,
+          0.9559817216981132
+        ]
+      }
+    },
+    "v_vi_minus_i_ii": {
+      "difference": -0.043629401446112936,
+      "ci95": [
+        -0.18232027436116954,
+        0.08822034364629795
+      ],
+      "draws": 1000
+    }
+  },
+  "criterion": "DDI : borne basse de l'écart tête photo − tête P > 0 et AUROC >= 0.7",
+  "criterion_met": false
+}

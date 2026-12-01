@@ -1,7 +1,7 @@
 # Plan : tête « photo » pour les photos cliniques et de smartphone
 
-**Statut : proposé le 1er décembre 2026, à valider par le tuteur avant tout calcul.** Aucune
-tête n'est apprise et aucun score n'est calculé avant cette validation.
+**Statut : proposé le 1er décembre 2026, validé tel quel par le tuteur le 1er décembre 2026,
+avant tout calcul ; passage unique le 1er décembre (résultat en fin de document).**
 
 ## Pourquoi
 
@@ -99,3 +99,35 @@ ISIC 2019 ; un contrôle PAD-UFES-20 contre DDI est fait avant l'apprentissage (
 - Script écrit et commité avant la validation, lancé une seule fois après ; il refusera de
   réécrire son résultat.
 - Calcul : quelques secondes (représentations déjà en cache, tête linéaire).
+
+## Résultat (passage unique du 1er décembre 2026)
+
+Calculé une seule fois à 15 h 45, après la validation du plan (`scripts/tete_photo.py`, commité
+avant la validation en `064cd1f` ; `results/tete_photo.json` ; tête en local, non versionnée).
+Aucune image de DDI liée à PAD-UFES-20 (0 retirée) ; 16 paires de quasi-doublons fusionnées
+dans PAD-UFES-20, 2 dans DDI. Découpage de PAD-UFES-20 : 1 590 images d'apprentissage, 359 de
+validation, 349 de test ; seuil retenu sur la validation : 0,3076.
+
+| AUROC [IC 95 %] | Tête photo (PAD-UFES-20) | Tête P (dermoscopie) | Écart photo − P |
+|---|---|---|---|
+| PAD-UFES-20, test interne (349 images, 145 cancers) | 0,885 [0,835 ; 0,927] | – | – |
+| **DDI, test externe (656 images, 171 malignes)** | **0,641 [0,593 ; 0,691]** | 0,583 [0,528 ; 0,632] | **+0,058 [−0,002 ; +0,120]** |
+
+- **Critère non atteint** : la borne basse de l'écart (−0,002) ne dépasse pas 0, et l'AUROC
+  sur DDI (0,641) reste sous 0,70. La tête photo fait un peu mieux que la tête P, sans que
+  le gain soit démontré.
+- **Le seuil ne tient pas hors du site** : sensibilité 0,84 [0,76 ; 0,91] et spécificité 0,81
+  sur le test interne de PAD-UFES-20, mais sensibilité **0,23** [0,16 ; 0,29] (spécificité
+  0,94) sur DDI.
+- Par phototype sur DDI (descriptif) : I-II 0,591, III-IV 0,731, V-VI 0,548 ; écart V-VI −
+  I-II −0,044 [−0,182 ; +0,088], sans écart démontré.
+- Les IC de la tête P sur DDI sont tirés ici avec la graine 42 (0,528 ; 0,632), d'où une
+  légère différence avec le passage du 30 novembre (graine 0) ; le point estimé est le même.
+
+**Lecture** : une tête apprise sur des photos de smartphone d'un centre brésilien classe bien
+dans ce centre (0,885), mais se transpose mal à des photos cliniques d'un autre pays. Le
+décalage de tâche déclaré à l'avance (malignités de DDI absentes de PAD-UFES-20) peut y
+contribuer ; ce plan ne permet pas de le séparer des autres différences.
+
+**Conséquence, appliquée comme prévue** : l'usage reste limité à la dermoscopie ; la limite
+d'usage cite ce résultat. Aucune option « photo » n'est proposée ; la tête reste en local.
