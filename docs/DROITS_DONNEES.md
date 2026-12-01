@@ -187,5 +187,9 @@ Rien n'a été téléchargé ni demandé.
    auteurs, autre modèle, ou préentraînement sur des données propres ?
 3. APTOS et EyePACS : retirer les étiquettes publiées dans `results/` (et de l'historique
    git ?), et décider si ces bases peuvent rester dans le projet. Licence d'ODIR.
+   **Décision de Marc du 1er décembre 2026 : l'historique n'est pas réécrit.** D'anciens
+   commits (dont `7371bd6`) contiennent encore des archives APTOS/EyePACS. Conséquence : le
+   dépôt reste privé et n'est pas ouvert aux partenaires ; les documents qui leur sont
+   destinés (fiche partenaire, adaptation au site, pilote) sont partagés à part, en export.
 4. Pour la dermatologie : partir de SLICE-3D Permissive (compatible a priori) ou des jeux
    CC BY-NC (plus proches de la dermoscopie classique) ?

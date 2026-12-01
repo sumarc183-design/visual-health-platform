@@ -126,11 +126,13 @@ quasi-doublons fusionnées. Tête P appliquée telle quelle, score « malin » =
 - **Écart V-VI − I-II : +0,028 [−0,110 ; +0,162]**. L'IC recouvre 0 : comme prévu, la limite
   devient « évaluée sur 207 images de peau très foncée, sans écart démontré », avec l'IC. Un IC
   aussi large n'exclut pas un écart important dans un sens ou dans l'autre.
-- **Lecture indispensable** : DDI contient des photos cliniques, pas de la dermoscopie. Sur ces
-  photos, la tête classe à peine mieux que le hasard **dans tous les groupes**, comme sur les
-  photos de smartphone (question 1). L'absence d'écart vient donc d'une performance faible
-  partout, pas d'une performance bonne sur peau très foncée. Ce résultat ne dit rien de la
-  dermoscopie sur peau très foncée, qui reste non évaluée.
+- **Lecture indispensable** : DDI contient des photos cliniques, pas de la dermoscopie. Deux
+  observations coexistent, sans que le protocole, descriptif, permette de relier l'une à
+  l'autre : l'écart entre phototypes n'est pas démontré (IC large), et la tête classe à peine
+  mieux que le hasard **dans tous les groupes**, comme sur les photos de smartphone
+  (question 1). L'absence d'écart démontré ne veut donc pas dire que la tête fonctionne sur
+  peau très foncée. Ce résultat ne dit rien de la dermoscopie sur peau très foncée, qui reste
+  non évaluée.
 - Limite de la substitution : sans identifiant patient, deux photos d'un même patient peuvent
   tomber dans des tirages séparés ; l'IC peut être un peu trop étroit.
 
