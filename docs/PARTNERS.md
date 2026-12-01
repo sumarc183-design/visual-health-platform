@@ -37,7 +37,7 @@ All results come from public datasets. "External" means a dataset not used for t
 | Diabetic retinopathy screening (fundus) | Detects 83% (Messidor-2), 96% (IDRiD) and 95% (DeepDRiD) of retinopathy cases | About one image without retinopathy in two triggers a false alert (specificity 0.41 to 0.48 per image; 0.58 per patient on DeepDRiD) |
 | Multiple retinal diseases (fundus) | Mean AUROC 0.846 on RFMiD (28 diseases), 0.848 on ODIR | Rare diseases have too few cases for a decision threshold |
 | Glaucoma (fundus) | AUROC 0.849 [0.818; 0.880] on ODIR; 0.828 [0.770; 0.886] on PAPILA | The decision threshold does not transfer to another cohort (PAPILA differs in camera, population and glaucoma definition; sensitivity 0.29) |
-| Melanoma (dermoscopy) | AUROC 0.947 [0.930; 0.962] on DERM12345 (Turkey); sensitivity 0.92, specificity 0.80 | Lower on screening-type data (ISIC 2020, AUROC 0.811); does not work on phone photographs (cancer AUROC 0.594 on PAD-UFES-20, against 0.924 for a classifier trained on those photos) |
+| Melanoma (dermoscopy) | AUROC 0.947 [0.930; 0.962] on DERM12345 (Turkey); sensitivity 0.92, specificity 0.80 | Lower on screening-type data (ISIC 2020, AUROC 0.811); does not work on phone photographs (cancer AUROC 0.594 on PAD-UFES-20, against 0.924 for a classifier trained on those photos), nor on clinical photographs (DDI: AUROC 0.583, close to chance for every skin type); dermoscopy on very dark skin not yet evaluated |
 | Image quality (fundus) | Flags 67% of the images that graders could not read (DDR) | 17% of readable images also trigger a warning |
 
 **What does not transfer well:** decision thresholds. A threshold chosen on one dataset often
