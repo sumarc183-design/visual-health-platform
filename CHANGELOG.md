@@ -23,6 +23,19 @@ selon [SemVer](https://semver.org/lang/fr/).
   (`malignancy(malig=1)`, sous-dossier `images/`).
 
 ### Ajouté
+- Tête photo multi-sources (plan `docs/plans/tete_photo_multisources.md`, accord du tuteur le
+  1er déc., passage unique) : une source laissée de côté sur PAD-UFES-20, MILK10k (5 240
+  photos cliniques, utilisées pour la première fois) et DDI. AUROC 0,734 sur PAD-UFES-20,
+  0,731 sur MILK10k, 0,608 sur DDI : critère (≥ 0,70 sur les trois) non atteint, seuil non
+  transposable d'une source à l'autre.
+- Tête photo (plan `docs/plans/tete_photo.md` validé le 1er déc., passage unique) : apprise
+  sur PAD-UFES-20 (test interne 0,885), elle se transpose mal aux photos cliniques de DDI
+  (AUROC 0,641 [0,593 ; 0,691] ; écart avec la tête P +0,058 [−0,002 ; +0,120] ; sensibilité
+  0,23 au seuil choisi au Brésil). Critère non atteint ; tête gardée en local.
+- Recalage des probabilités par site (plan `docs/plans/recalibration_site.md` validé le
+  1er déc., passage unique) : ECE 0,119 → 0,028 sur DeepDRiD, 0,127 → 0,075 sur Messidor-2.
+  Critère (≤ 0,05 sur les deux bases) non atteint ; le score n'est toujours pas une
+  probabilité hors site.
 - Doublons entre bases de test et ISIC 2019 (contrôle demandé par le tuteur, 1er déc.) : aucun
   fichier identique ni quasi-doublon (cosinus ≥ 0,999) entre DDI (656 images) ou PAD-UFES-20
   (2 298) et les 31 522 images d'ISIC 2019. `scripts/doublons_inter_bases.py`,

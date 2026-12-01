@@ -77,3 +77,36 @@ IC à 95 % dépasse 0,60.
 
 Représentations : environ 55 minutes (5 240 images à environ 0,6 s). Analyse : moins d'une
 minute.
+
+## Résultat (passage unique du 1er décembre 2026)
+
+Calculé une seule fois vers 17 h, après le commit du plan et du script (`023728e`)
+(`results/tete_photo_multisources.json`, totaux seulement ; têtes non sauvegardées). Le
+rapport indique `023728e-dirty` : d'autres fichiers suivis (plan de recalage, CHANGELOG)
+étaient modifiés, pas le script. Sources : PAD-UFES-20 2 298 photos (1 089 malignes),
+MILK10k 5 117 photos cliniques (3 634 malignes, 123 indéterminées retirées), DDI 656 (171).
+Aucune image de test liée à une image d'apprentissage.
+
+| Source laissée de côté | AUROC [IC 95 %] | Sensibilité au seuil figé | Spécificité | Critère |
+|---|---|---|---|---|
+| PAD-UFES-20 | 0,734 [0,710 ; 0,758] | 0,91 [0,90 ; 0,93] | 0,39 | atteint |
+| MILK10k, photos cliniques | 0,731 [0,716 ; 0,746] | 0,56 [0,55 ; 0,58] | 0,76 | atteint |
+| **DDI** | **0,608 [0,553 ; 0,658]** | 0,29 [0,22 ; 0,36] | 0,88 | **non atteint** |
+
+- **Critère non atteint** (il fallait les trois sources) : la tête multi-sources tient
+  au-dessus de 0,70 sur PAD-UFES-20 et MILK10k quand elle ne les a pas vues, mais pas sur
+  DDI.
+- Sur DDI, apprendre sur deux sources ne fait pas mieux que sur une seule (0,608 contre
+  0,641 pour la tête photo mono-source, sans comparaison appariée). Par phototype : I-II
+  0,564, III-IV 0,700, V-VI 0,512.
+- Le seuil ne tient pas d'une source à l'autre : la sensibilité visée de 0,90 n'est tenue que
+  sur PAD-UFES-20 (0,91), pas sur MILK10k (0,56) ni sur DDI (0,29).
+
+**Lecture** : mélanger les sources aide à classer une source inconnue quand elle ressemble
+aux autres (PAD-UFES-20, MILK10k : cancers cutanés courants, BCC et SCC en majorité). DDI
+reste à part : malignités différentes (dont des lymphomes cutanés), beaucoup de peaux très
+foncées, photos cliniques variées. Ce plan ne permet pas de dire laquelle de ces différences
+compte le plus.
+
+**Conséquence, appliquée comme prévue** : l'usage reste limité à la dermoscopie ; aucune
+option « photo ». Résultat cité dans le CHANGELOG.

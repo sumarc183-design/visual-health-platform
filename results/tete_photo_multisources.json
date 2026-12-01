@@ -1,0 +1,201 @@
+{
+  "plan": "docs/plans/tete_photo_multisources.md, accord du tuteur le 2026-12-01",
+  "near_duplicate_cosine": 0.999,
+  "run": {
+    "git_commit": "023728e-dirty",
+    "python": "3.12.10",
+    "versions": {
+      "numpy": "2.5.5",
+      "scikit-learn": "1.9.1",
+      "torch": "2.15.0+cpu",
+      "timm": "1.0.31"
+    }
+  },
+  "inputs": {
+    "ddi": "ddc449b643661c08",
+    "ddi_embeddings": "a6b77033dcf08b78",
+    "milk": "01dd5e2474e3dc69",
+    "milk_embeddings": "34b8f853a86e5873",
+    "pad": "160f23d6161ad834",
+    "pad_embeddings": "a62f76703522e2bc"
+  },
+  "sources": {
+    "pad_ufes20": {
+      "images": 2298,
+      "malignant": 1089
+    },
+    "milk10k_clinical": {
+      "images": 5117,
+      "malignant": 3634
+    },
+    "ddi": {
+      "images": 656,
+      "malignant": 171
+    }
+  },
+  "rounds": {
+    "pad_ufes20": {
+      "train_sources": [
+        "milk10k_clinical",
+        "ddi"
+      ],
+      "train_images": {
+        "fit": 4907,
+        "validation": 866
+      },
+      "train_near_duplicate_pairs": 4,
+      "test_removed_linked_to_train": 0,
+      "test_near_duplicate_pairs": 16,
+      "threshold": 0.3846588432788849,
+      "test": {
+        "images": 2298,
+        "positives": 1089,
+        "auroc": 0.7344825805236364,
+        "ci": [
+          0.7099273615072461,
+          0.7578677366999261
+        ],
+        "sensitivity": 0.9136822773186409,
+        "sensitivity_ci": [
+          0.895276599107588,
+          0.9330335793809744
+        ],
+        "specificity": 0.3945409429280397,
+        "specificity_ci": [
+          0.36112901529576524,
+          0.4269091408275469
+        ]
+      },
+      "criterion_met": true
+    },
+    "milk10k_clinical": {
+      "train_sources": [
+        "pad_ufes20",
+        "ddi"
+      ],
+      "train_images": {
+        "fit": 2489,
+        "validation": 465
+      },
+      "train_near_duplicate_pairs": 18,
+      "test_removed_linked_to_train": 0,
+      "test_near_duplicate_pairs": 2,
+      "threshold": 0.16168376803398132,
+      "test": {
+        "images": 5117,
+        "positives": 3634,
+        "auroc": 0.7312617665406991,
+        "ci": [
+          0.7160015624177791,
+          0.7464868102845682
+        ],
+        "sensitivity": 0.5627407815079802,
+        "sensitivity_ci": [
+          0.5470766546350309,
+          0.579063140798257
+        ],
+        "specificity": 0.7599460552933244,
+        "specificity_ci": [
+          0.7385361756934393,
+          0.7809686111373735
+        ]
+      },
+      "criterion_met": true
+    },
+    "ddi": {
+      "train_sources": [
+        "pad_ufes20",
+        "milk10k_clinical"
+      ],
+      "train_images": {
+        "fit": 6320,
+        "validation": 1095
+      },
+      "train_near_duplicate_pairs": 18,
+      "test_removed_linked_to_train": 0,
+      "test_near_duplicate_pairs": 2,
+      "threshold": 0.5868091583251953,
+      "test": {
+        "images": 656,
+        "positives": 171,
+        "auroc": 0.6081027310544402,
+        "ci": [
+          0.5527340631908784,
+          0.6584370856804166
+        ],
+        "sensitivity": 0.28654970760233917,
+        "sensitivity_ci": [
+          0.21764066496163684,
+          0.3558282208588957
+        ],
+        "specificity": 0.8783505154639175,
+        "specificity_ci": [
+          0.8495850810418932,
+          0.9058589994781319
+        ]
+      },
+      "criterion_met": false,
+      "by_tone": {
+        "I-II": {
+          "images": 208,
+          "positives": 49,
+          "auroc": 0.5644974971120523,
+          "ci": [
+            0.4613606776502992,
+            0.6692563230452894
+          ],
+          "sensitivity": 0.3469387755102041,
+          "sensitivity_ci": [
+            0.20454545454545456,
+            0.4902053274139844
+          ],
+          "specificity": 0.8050314465408805,
+          "specificity_ci": [
+            0.7450947493091197,
+            0.8627673796791444
+          ]
+        },
+        "III-IV": {
+          "images": 241,
+          "positives": 74,
+          "auroc": 0.6995468522414631,
+          "ci": [
+            0.6275751947177148,
+            0.7668014126302124
+          ],
+          "sensitivity": 0.3918918918918919,
+          "sensitivity_ci": [
+            0.27497023809523813,
+            0.5072517845554835
+          ],
+          "specificity": 0.8682634730538922,
+          "specificity_ci": [
+            0.8170605426468466,
+            0.9147792260843731
+          ]
+        },
+        "V-VI": {
+          "images": 207,
+          "positives": 48,
+          "auroc": 0.5119234800838575,
+          "ci": [
+            0.40500468485762603,
+            0.617160214617634
+          ],
+          "sensitivity": 0.0625,
+          "sensitivity_ci": [
+            0.0,
+            0.13954651162790696
+          ],
+          "specificity": 0.9622641509433962,
+          "specificity_ci": [
+            0.9308176100628931,
+            0.9877337795129206
+          ]
+        }
+      }
+    }
+  },
+  "criterion": "pour chaque source laissée de côté : AUROC >= 0.7 et borne basse > 0.6",
+  "criterion_met": false
+}

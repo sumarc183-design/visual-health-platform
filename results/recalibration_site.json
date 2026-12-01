@@ -1,0 +1,125 @@
+{
+  "plan": "docs/plans/recalibration_site.md, validé par le tuteur le 2026-12-01",
+  "threshold_served": 0.12375830113887787,
+  "run": {
+    "git_commit": "960f889-dirty",
+    "python": "3.12.10",
+    "versions": {
+      "numpy": "2.5.5",
+      "scikit-learn": "1.9.1",
+      "torch": "2.15.0+cpu",
+      "timm": "1.0.31"
+    }
+  },
+  "inputs": {
+    "deepdrid": "0b0d2a889a80e91b",
+    "messidor2": "d44150c67b6cdfa1",
+    "thresholds": "eae50efc4d35443a"
+  },
+  "bases": {
+    "deepdrid": {
+      "patients": {
+        "calibration": 150,
+        "evaluation": 350
+      },
+      "images": {
+        "calibration": 600,
+        "evaluation": 1400
+      },
+      "platt": {
+        "a": 1.1025117147307961,
+        "b": 0.8809871938027278
+      },
+      "ece_before": 0.11868757274866636,
+      "ece_after": 0.027911459025825026,
+      "ece_after_minus_before": {
+        "diff": -0.09077611372284133,
+        "ci": [
+          -0.10407640455360609,
+          -0.043024763985122845
+        ]
+      },
+      "decisions_unchanged": true,
+      "calibration_size": {
+        "25": {
+          "draws": 20,
+          "median": 0.05857035474503925,
+          "range": [
+            0.024188441368901293,
+            0.11105149637460975
+          ]
+        },
+        "50": {
+          "draws": 20,
+          "median": 0.040705867036547036,
+          "range": [
+            0.02326800986225397,
+            0.07345185727708474
+          ]
+        },
+        "100": {
+          "draws": 20,
+          "median": 0.030663192990282133,
+          "range": [
+            0.02627812239434764,
+            0.04277272206856163
+          ]
+        }
+      },
+      "criterion_met": true
+    },
+    "messidor2": {
+      "patients": {
+        "calibration": 262,
+        "evaluation": 612
+      },
+      "images": {
+        "calibration": 522,
+        "evaluation": 1222
+      },
+      "platt": {
+        "a": 0.7296091198427377,
+        "b": 0.1356193898158976
+      },
+      "ece_before": 0.1268319025452427,
+      "ece_after": 0.07532928829543724,
+      "ece_after_minus_before": {
+        "diff": -0.05150261424980547,
+        "ci": [
+          -0.056095678854091675,
+          -0.027425722576326174
+        ]
+      },
+      "decisions_unchanged": true,
+      "calibration_size": {
+        "25": {
+          "draws": 20,
+          "median": 0.10081378395253127,
+          "range": [
+            0.05795501593738054,
+            0.20971644034676276
+          ]
+        },
+        "50": {
+          "draws": 20,
+          "median": 0.10557537101198591,
+          "range": [
+            0.054587963911185915,
+            0.1721502132761493
+          ]
+        },
+        "100": {
+          "draws": 20,
+          "median": 0.08924998179895072,
+          "range": [
+            0.0597882963025076,
+            0.12854715040797712
+          ]
+        }
+      },
+      "criterion_met": false
+    }
+  },
+  "criterion": "sur les deux bases : ECE après <= 0.05 et borne haute de l'écart après − avant < 0",
+  "criterion_met": false
+}

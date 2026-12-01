@@ -1,8 +1,7 @@
 # Plan : recaler les probabilités de rétinopathie sur un nouveau site
 
-**Statut : proposé le 1er décembre 2026, à valider par le tuteur avant tout calcul.** Plan
-J60 (calibration hors site, relevée par l'audit du 1er décembre). Aucun calcul n'est fait
-avant la validation.
+**Statut : proposé le 1er décembre 2026, validé tel quel par le tuteur le 1er décembre 2026,
+avant tout calcul.** Plan J60 (calibration hors site, relevée par l'audit du 1er décembre).
 
 ## Pourquoi
 
@@ -82,3 +81,36 @@ elle fera l'objet d'un plan séparé après le choix de la base et la vérificat
 - Script écrit et commité avant la validation, lancé une seule fois après ; il refusera de
   réécrire son résultat.
 - Calcul : quelques secondes.
+
+## Résultat (passage unique du 1er décembre 2026)
+
+Calculé une seule fois à 16 h 06, juste après le commit du script (`960f889`), après la
+validation du plan (`scripts/recalibration_site.py`, `results/recalibration_site.json`,
+totaux seulement). Les décisions au seuil servi sont identiques avant et après recalage sur
+les deux bases (vérifié par le script).
+
+| ECE sur la partie évaluation | DeepDRiD (350 patients, 1 400 images) | Messidor-2 (612 patients, 1 222 images) |
+|---|---|---|
+| Avant recalage | 0,119 | 0,127 |
+| **Après recalage de Platt** | **0,028** | **0,075** |
+| Écart après − avant [IC 95 %] | −0,091 [−0,104 ; −0,043] | −0,052 [−0,056 ; −0,027] |
+| Critère (≤ 0,05 et amélioration démontrée) | atteint | **non atteint** |
+
+- **Critère non atteint** (il fallait les deux bases) : le recalage améliore nettement la
+  calibration partout, mais ne la ramène sous 0,05 que sur DeepDRiD.
+- Effectif nécessaire (ECE médiane sur 20 tirages, étendue) :
+
+  | Patients de recalage | DeepDRiD | Messidor-2 |
+  |---|---|---|
+  | 25 | 0,059 [0,024 ; 0,111] | 0,101 [0,058 ; 0,210] |
+  | 50 | 0,041 [0,023 ; 0,073] | 0,106 [0,055 ; 0,172] |
+  | 100 | 0,031 [0,026 ; 0,043] | 0,089 [0,060 ; 0,129] |
+
+  Sur DeepDRiD, une cinquantaine de patients suffit en médiane ; sur Messidor-2, même 100
+  patients laissent l'ECE vers 0,09, et 25 patients donnent un résultat très variable.
+- Lecture : un recalage à deux paramètres ne corrige qu'un décalage global. Sur Messidor-2,
+  l'erreur restante n'est pas de ce type ; ce plan ne dit pas laquelle.
+
+**Conséquence, appliquée comme prévue** : la limite reste — le score de rétinopathie n'est
+jamais présenté comme une probabilité hors du site d'apprentissage. `docs/ADAPTATION_SITE.md`
+n'ajoute pas d'étape de recalage des probabilités ; le recalage du seuil, lui, reste prévu.
