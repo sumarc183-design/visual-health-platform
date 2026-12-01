@@ -21,6 +21,12 @@ selon [SemVer](https://semver.org/lang/fr/).
   [0,567 ; 0,622], contre 0,924 pour une tête apprise sur place ; écart −0,330
   [−0,357 ; −0,301]), critère non atteint. Usage maintenu à la dermoscopie, limite d'usage
   chiffrée. `scripts/photos_cliniques.py`, `results/photos_cliniques_pad.json`.
+- Peau très foncée (même plan, passage unique du 30 nov. au soir, DDI de Stanford AIMI,
+  656 photos cliniques) : AUROC malin contre bénin 0,570 [0,471 ; 0,665] en phototypes V-VI
+  (207 images, 48 malignes) contre 0,543 [0,458 ; 0,636] en I-II ; écart +0,028
+  [−0,110 ; +0,162], sans écart démontré. Sur ces photos cliniques, la tête est proche du
+  hasard dans tous les groupes (0,583) : la dermoscopie sur peau très foncée reste non évaluée.
+  Limite d'usage réécrite. `results/photos_cliniques_ddi.json` (totaux par groupe seulement).
 
 ### Documentation
 - `docs/plans/photos_cliniques.md` : plan proposé le 30 nov., à valider par le tuteur avant tout
