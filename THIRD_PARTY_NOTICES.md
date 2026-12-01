@@ -54,6 +54,11 @@ que les checkpoints officiels se chargent sans renommage.
   attribution. Aucun code ni poids de PanDerm n'est copié ici : le modèle est construit
   avec timm (`beit_large_patch16_224`) et les poids PanDerm-Large sont téléchargés à
   l'exécution depuis le Google Drive des auteurs, sans modification.
+- `heads/isic2019_panderm_head.pt` : tête linéaire apprise sur ISIC 2019 au-dessus des
+  sorties de PanDerm-Large ; elle ne contient aucun paramètre de PanDerm. Publiée pour la
+  recherche académique non commerciale seulement, avec attribution, et inutilisable sans les
+  poids PanDerm obtenus chez les auteurs sous leur licence. Licence revérifiée le
+  1er décembre 2026 ; détail dans [DROITS_DONNEES.md](docs/DROITS_DONNEES.md).
 
 ## Jeux de données
 

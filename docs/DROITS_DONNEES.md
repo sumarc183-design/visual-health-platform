@@ -117,9 +117,24 @@ RETFound-Green et DINOv2 : usage non commercial seulement, comme les modèles de
 Depuis le 20 novembre, `heads/isic2019_panderm_head.pt` (tête peau servie) est apprise sur
 ISIC 2019 au-dessus de PanDerm-Large. Ce n'est pas une modification des poids PanDerm, qui
 ne sont ni copiés ni redistribués ; mais elle n'a de sens qu'avec eux, sous CC BY-NC-ND.
-Lecture retenue, **à faire confirmer par le tuteur** (ce n'est pas un avis juridique) : la
-tête est publiée pour la recherche non commerciale seulement, avec attribution à PanDerm
-et à ISIC, comme les autres têtes.
+Licence revérifiée le 1er décembre 2026 sur le dépôt des auteurs : code et poids sous
+CC BY-NC-ND 4.0, « non-commercial academic research purposes » avec attribution ; aucune
+clause sur les modèles appris au-dessus de PanDerm.
+
+Lecture retenue (ce n'est pas un avis juridique) : la tête ne contient aucun paramètre de
+PanDerm et n'en modifie aucun ; c'est un classifieur linéaire appris sur les sorties du
+modèle, comme le « linear probing » que les auteurs proposent eux-mêmes. Elle n'est donc
+pas traitée comme une version modifiée des poids. Par prudence, elle hérite de toutes leurs
+conditions :
+
+- recherche académique non commerciale seulement, avec attribution à PanDerm et à ISIC ;
+- les poids PanDerm ne sont ni copiés ni redistribués : chaque utilisateur les télécharge
+  chez les auteurs et accepte leur licence ;
+- aucun poids de PanDerm affiné (fine-tuning) n'est produit ni publié par le projet.
+
+**Confirmation écrite demandée aux auteurs** (brouillon préparé le 1er décembre, envoyé par
+Marc). Si les auteurs s'opposent à la publication de la tête, elle est retirée du dépôt et
+gardée en local, comme la tête glaucome.
 
 ## Fichiers dérivés de DDR (20 novembre 2026)
 
