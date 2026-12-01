@@ -23,6 +23,10 @@ selon [SemVer](https://semver.org/lang/fr/).
   (`malignancy(malig=1)`, sous-dossier `images/`).
 
 ### Ajouté
+- Doublons entre bases de test et ISIC 2019 (contrôle demandé par le tuteur, 1er déc.) : aucun
+  fichier identique ni quasi-doublon (cosinus ≥ 0,999) entre DDI (656 images) ou PAD-UFES-20
+  (2 298) et les 31 522 images d'ISIC 2019. `scripts/doublons_inter_bases.py`,
+  `results/doublons_inter_bases.json`, section dans `docs/DERMATOLOGIE.md`.
 - Photos de smartphone (plan `docs/plans/photos_cliniques.md` validé le 30 nov., passage unique
   du 30 nov.) : sur PAD-UFES-20, la tête peau PanDerm repère mal les cancers (AUROC 0,594
   [0,567 ; 0,622], contre 0,924 pour une tête apprise sur place ; écart −0,330

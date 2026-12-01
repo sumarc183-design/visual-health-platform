@@ -1,0 +1,37 @@
+{
+  "control": "doublons DDI / PAD-UFES-20 contre ISIC 2019, accord du tuteur du 2026-12-01",
+  "near_duplicate_cosine": 0.999,
+  "reference_images": 31522,
+  "reference_file_fingerprint_assumed": 31522,
+  "run": {
+    "git_commit": "f128e47-dirty",
+    "python": "3.12.10",
+    "versions": {
+      "numpy": "2.5.5",
+      "scikit-learn": "1.9.1",
+      "torch": "2.15.0+cpu",
+      "timm": "1.0.31"
+    }
+  },
+  "inputs": {
+    "ddi": "14d36cd32a101aaa",
+    "isic2019": "4b7ae6adb1754cb4",
+    "pad_ufes20": "7aea2bb119eb3405"
+  },
+  "bases": {
+    "ddi": {
+      "images": 656,
+      "same_file_isic_keys": [],
+      "near_duplicate_pairs": 0,
+      "test_images_linked": 0,
+      "near_duplicate_isic_keys": []
+    },
+    "pad_ufes20": {
+      "images": 2298,
+      "same_file_isic_keys": [],
+      "near_duplicate_pairs": 0,
+      "test_images_linked": 0,
+      "near_duplicate_isic_keys": []
+    }
+  }
+}

@@ -504,3 +504,21 @@ type de photo. L'outil peau doit donc être réservé à la dermoscopie, type d�
 usage au téléphone demanderait une tête apprise sur des photos de téléphone, puis une
 validation sur une autre base.
 
+## Doublons entre bases de test et ISIC 2019 (1er décembre 2026)
+
+Contrôle demandé par le tuteur après les passages uniques du
+[plan photos cliniques](plans/photos_cliniques.md) : la tête servie est apprise sur ISIC 2019,
+une image de test presque identique à une image d'ISIC 2019 aurait donc été vue à
+l'apprentissage. Passage unique (`scripts/doublons_inter_bases.py`,
+`results/doublons_inter_bases.json`), sur les représentations PanDerm-Large en cache (même
+checkpoint et même transformation, vérifiés).
+
+| Base de test | Images | Fichier identique dans ISIC 2019 | Quasi-doublons (cosinus ≥ 0,999) |
+|---|---|---|---|
+| DDI | 656 | 0 | 0 |
+| PAD-UFES-20 | 2 298 | 0 | 0 |
+
+Aucun recouvrement avec les 31 522 images d'ISIC 2019 du cache. Réserve : les empreintes de
+fichier d'ISIC 2019 sont celles enregistrées dans le cache, sans relecture des images ; le
+contrôle par cosinus, lui, porte sur toutes les images. Il ne couvre pas le pré-entraînement
+de PanDerm (ISIC 2024 et sources privées, non disponibles ici).
