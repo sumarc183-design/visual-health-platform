@@ -24,6 +24,16 @@ avant tout calcul.** Ce plan élargit l'évaluation de la tête peau au-delà de
 de leur code). PAD-UFES-20 ne figure pas dans les 11 sources de pré-entraînement listées, mais
 la mesure n'est pas aveugle pour eux, comme pour HAM10000.
 
+**Vérifié le 1er décembre 2026 dans l'article (arXiv:2410.15038, version 3, section
+« Pretraining dataset for developing PanDerm »)** : ni DDI ni PAD-UFES-20 ne figurent parmi
+les sources de pré-entraînement (cohortes MYM et HOP, MMT, ACEMID, NSSI, Edu1 et Edu2,
+ISIC 2024, TCGA-SKCM, UAH89k). Les deux bases sont en revanche des **bases d'évaluation** des
+auteurs : « DDI (2 classes) : We grouped the classes of the DDI dataset into melanoma and
+others. The dataset contains 647 clinical images from the US. » Réserve : Edu1 et Edu2
+(149 377 photos cliniques « curated from in-house educational resources ») ne sont pas
+décrites image par image ; un recouvrement avec des photos publiques ne peut pas être exclu
+à partir de l'article seul.
+
 ## Questions
 
 1. **PanDerm sur photos de smartphone** (PAD-UFES-20). La tête P, apprise sur la dermoscopie
@@ -71,6 +81,13 @@ avant la validation du plan (`c450a4e`) et avant le calcul (`1d0ab8e`) :
 - référence : prédictions hors pli, 5 plis groupés par patient (graine 0), tête linéaire
   graine 42 ;
 - écart : bootstrap apparié sur les mêmes tirages de patients (1 000 tirages, graine 42).
+
+**Précision du 1er décembre (relecture du script)** : les IC des AUROC simples (par base, par
+phototype, toutes images) ont été tirés avec la graine 0, valeur par défaut de `auroc_ci`, et
+non 42 comme l'annonçaient les critères ; les écarts (apparié, V-VI − I-II) utilisent bien la
+graine 42. Seul le tirage aléatoire de l'IC change, pas la méthode ni les points estimés ; les
+résultats archivés ne sont pas recalculés (passage unique). Le script de la tête photo passe
+la graine 42 explicitement.
 
 **Question 2, substitution validée par le tuteur le 30 novembre, avant le calcul DDI** : DDI compte 656 images de
 570 patients, mais ne fournit **aucun identifiant patient** (vérifié dans le chargeur officiel
