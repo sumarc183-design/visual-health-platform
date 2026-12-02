@@ -1,0 +1,48 @@
+{
+  "plan": "docs/plans/recalibration_isotonique.md, accord du 2026-12-01",
+  "threshold_served": 0.12375830113887787,
+  "run": {
+    "git_commit": "3882c8a",
+    "python": "3.12.10",
+    "versions": {
+      "numpy": "2.5.5",
+      "scikit-learn": "1.9.1",
+      "torch": "2.15.0+cpu",
+      "timm": "1.0.31"
+    }
+  },
+  "inputs": {
+    "idrid": "65afe3f23ce7f9f2",
+    "thresholds": "eae50efc4d35443a"
+  },
+  "images": {
+    "calibration": 154,
+    "evaluation": 362
+  },
+  "positives_evaluation": 245,
+  "ece_before": 0.14812510524032566,
+  "isotonic": {
+    "ece_after": 0.04617426614589416,
+    "ece_after_minus_before": {
+      "diff": -0.10195083909443149,
+      "ci": [
+        -0.1206549008450289,
+        -0.08101724677823396
+      ]
+    },
+    "decisions_changed": 20
+  },
+  "platt_comparison": {
+    "ece_after": 0.04635951223419414,
+    "ece_after_minus_before": {
+      "diff": -0.10176559300613151,
+      "ci": [
+        -0.10686169053670809,
+        -0.05705194874852024
+      ]
+    }
+  },
+  "descriptive_only": false,
+  "criterion_met": true,
+  "criterion": "IDRiD : ECE isotonique <= 0.05 et borne haute de l'écart < 0"
+}

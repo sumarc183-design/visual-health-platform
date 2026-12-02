@@ -63,3 +63,32 @@ recalage est déjà au plus 0,05, le résultat est seulement descriptif (rien à
 ## Coût
 
 Quelques secondes.
+
+## Résultat (passage unique du 2 décembre 2026)
+
+Calculé une seule fois à 9 h 37, juste après le commit du plan et du script (`3882c8a`)
+(`results/recalibration_isotonique.json`). IDRiD : 154 images de recalage, 362 d'évaluation
+(245 avec rétinopathie).
+
+| ECE sur la partie évaluation | Valeur | Écart après − avant [IC 95 %] |
+|---|---|---|
+| Avant recalage | 0,148 | – |
+| **Isotonique (principale)** | **0,046** | −0,102 [−0,121 ; −0,081] |
+| Platt (comparaison) | 0,046 | −0,102 [−0,107 ; −0,057] |
+
+- **Critère atteint** : l'ECE après recalage isotonique (0,046) est sous 0,05, et
+  l'amélioration est démontrée.
+- **Mais l'isotonique ne fait pas mieux que Platt** sur IDRiD (0,046 dans les deux cas). La
+  méthode plus souple n'apporte donc rien ici ; l'hypothèse « Platt échoue sur Messidor-2
+  parce qu'il est trop rigide » n'est pas confirmée par cette base.
+- **L'isotonique change des décisions** : 20 images sur 362 changent de côté du seuil, car
+  la fonction est en escaliers (plusieurs scores ramenés à la même valeur). Platt, strictement
+  croissant, n'en change aucune.
+
+**Bilan des trois bases** : le recalage des probabilités ramène l'ECE sous 0,05 sur
+DeepDRiD (Platt, 0,028) et sur IDRiD (0,046), pas sur Messidor-2 (Platt, 0,075).
+
+**Conséquence, appliquée comme prévue** : `docs/ADAPTATION_SITE.md` décrit le recalage des
+probabilités comme une option à confirmer chez le partenaire, avec Platt de préférence
+(décisions inchangées, aussi bon que l'isotonique sur IDRiD). Rien ne change dans
+`predict.py`, et la limite « pas une probabilité hors site sans recalage » reste.

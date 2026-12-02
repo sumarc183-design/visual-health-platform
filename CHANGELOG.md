@@ -23,6 +23,10 @@ selon [SemVer](https://semver.org/lang/fr/).
   (`malignancy(malig=1)`, sous-dossier `images/`).
 
 ### Ajouté
+- Recalage isotonique sur IDRiD (plan `docs/plans/recalibration_isotonique.md`, passage unique
+  du 2 déc.) : ECE 0,148 → 0,046, critère atteint ; Platt fait aussi bien (0,046) sans changer
+  de décision (l'isotonique en change 20 sur 362). Recalage des probabilités ajouté comme
+  option à confirmer dans `docs/ADAPTATION_SITE.md`.
 - Tête photo multi-sources (plan `docs/plans/tete_photo_multisources.md`, accord du tuteur le
   1er déc., passage unique) : une source laissée de côté sur PAD-UFES-20, MILK10k (5 240
   photos cliniques, utilisées pour la première fois) et DDI. AUROC 0,734 sur PAD-UFES-20,
