@@ -23,6 +23,12 @@ selon [SemVer](https://semver.org/lang/fr/).
   (`malignancy(malig=1)`, sous-dossier `images/`).
 
 ### Ajouté
+- Localisation externe sur DDR (plan `docs/plans/localisation_externe.md`, passage unique du
+  2 déc.) : la segmentation par case apprise sur IDRiD, sans réapprentissage, atteint son
+  critère sur 757 images d'un second centre (exsudats durs, Green : AP 0,447 contre 0,027
+  pour la position, écart +0,421 [+0,396 ; +0,444]) ; RETFound, aveugle à DDR, dépasse aussi
+  la position (+0,136). Porte sur la segmentation, pas sur les cartes d'occlusion de
+  `--explain` (README mis à jour).
 - Recalage isotonique sur IDRiD (plan `docs/plans/recalibration_isotonique.md`, passage unique
   du 2 déc.) : ECE 0,148 → 0,046, critère atteint ; Platt fait aussi bien (0,046) sans changer
   de décision (l'isotonique en change 20 sur 362). Recalage des probabilités ajouté comme

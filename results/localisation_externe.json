@@ -1,0 +1,214 @@
+{
+  "plan": "docs/plans/localisation_externe.md, validé par le tuteur le 2026-12-01",
+  "run": {
+    "git_commit": "21f47ee",
+    "python": "3.12.10",
+    "versions": {
+      "numpy": "2.5.5",
+      "scikit-learn": "1.9.1",
+      "torch": "2.15.0+cpu",
+      "timm": "1.0.31"
+    }
+  },
+  "inputs": {
+    "ddr_tokens_green": "447e4a7edac71cfb",
+    "ddr_tokens_retfound": "976574d85713b9e3",
+    "idrid_tokens_green": "e03f94bb51015ad2",
+    "idrid_tokens_retfound": "40b83caf3425bf92"
+  },
+  "ddr_images": 757,
+  "removed_linked_to_idrid": 0,
+  "near_duplicate_pairs": 0,
+  "lesions": {
+    "MA": {
+      "images_with_lesion": 570,
+      "positive_cells": 14408,
+      "position": {
+        "value": 0.008667150766963165,
+        "ci": [
+          0.007696443000372034,
+          0.009762674903919926
+        ]
+      },
+      "RETFound": {
+        "value": 0.009780410445216565,
+        "ci": [
+          0.008393115002146415,
+          0.011707577417081675
+        ]
+      },
+      "RETFound-Green": {
+        "value": 0.05743193948146001,
+        "ci": [
+          0.045050814143179636,
+          0.07257269142837366
+        ]
+      },
+      "RETFound-Green_minus_position": {
+        "value": 0.04876478871449685,
+        "ci": [
+          0.03672029013022256,
+          0.0635345309234669
+        ]
+      },
+      "RETFound_minus_position": {
+        "value": 0.0011132596782533997,
+        "ci": [
+          0.0002976968451160324,
+          0.002525461112268667
+        ]
+      },
+      "RETFound-Green_minus_RETFound": {
+        "value": 0.04765152903624345,
+        "ci": [
+          0.0360743816409682,
+          0.06228559827127216
+        ]
+      },
+      "draws": 1000
+    },
+    "HE": {
+      "images_with_lesion": 601,
+      "positive_cells": 39156,
+      "position": {
+        "value": 0.023974990931313587,
+        "ci": [
+          0.02098570365791846,
+          0.027372871058437425
+        ]
+      },
+      "RETFound": {
+        "value": 0.05475862599420221,
+        "ci": [
+          0.04307660320648658,
+          0.07049268654695363
+        ]
+      },
+      "RETFound-Green": {
+        "value": 0.2687104041149061,
+        "ci": [
+          0.2422093979721068,
+          0.298990970994021
+        ]
+      },
+      "RETFound-Green_minus_position": {
+        "value": 0.24473541318359252,
+        "ci": [
+          0.21890215578292685,
+          0.27327306358329845
+        ]
+      },
+      "RETFound_minus_position": {
+        "value": 0.030783635062888625,
+        "ci": [
+          0.02048791694738644,
+          0.04459980972528587
+        ]
+      },
+      "RETFound-Green_minus_RETFound": {
+        "value": 0.21395177812070387,
+        "ci": [
+          0.1886635011553914,
+          0.23928715594337302
+        ]
+      },
+      "draws": 1000
+    },
+    "EX": {
+      "images_with_lesion": 485,
+      "positive_cells": 34875,
+      "position": {
+        "value": 0.026656181915346366,
+        "ci": [
+          0.02272181527040103,
+          0.03070024808968684
+        ]
+      },
+      "RETFound": {
+        "value": 0.16247354334205083,
+        "ci": [
+          0.13374276361320353,
+          0.19329552174088302
+        ]
+      },
+      "RETFound-Green": {
+        "value": 0.44735473315068697,
+        "ci": [
+          0.4204836679447474,
+          0.4723381769906852
+        ]
+      },
+      "RETFound-Green_minus_position": {
+        "value": 0.4206985512353406,
+        "ci": [
+          0.395601559812695,
+          0.44427987347831077
+        ]
+      },
+      "RETFound_minus_position": {
+        "value": 0.13581736142670447,
+        "ci": [
+          0.1086594098727341,
+          0.16574253760913732
+        ]
+      },
+      "RETFound-Green_minus_RETFound": {
+        "value": 0.28488118980863614,
+        "ci": [
+          0.2538690799851415,
+          0.31491839140940375
+        ]
+      },
+      "draws": 1000
+    },
+    "SE": {
+      "images_with_lesion": 238,
+      "positive_cells": 6297,
+      "position": {
+        "value": 0.003809707277582896,
+        "ci": [
+          0.0031644263737033765,
+          0.0045079649014141765
+        ]
+      },
+      "RETFound": {
+        "value": 0.061532195496725596,
+        "ci": [
+          0.04322406239658949,
+          0.08145643313808126
+        ]
+      },
+      "RETFound-Green": {
+        "value": 0.0569228011965826,
+        "ci": [
+          0.04120059381416537,
+          0.08245691020042428
+        ]
+      },
+      "RETFound-Green_minus_position": {
+        "value": 0.0531130939189997,
+        "ci": [
+          0.037575480483727795,
+          0.07826574309571234
+        ]
+      },
+      "RETFound_minus_position": {
+        "value": 0.0577224882191427,
+        "ci": [
+          0.039549741899540705,
+          0.07700463766779354
+        ]
+      },
+      "RETFound-Green_minus_RETFound": {
+        "value": -0.0046093943001429966,
+        "ci": [
+          -0.028688831356574112,
+          0.026125730755319907
+        ]
+      },
+      "draws": 1000
+    }
+  },
+  "criterion": "exsudats durs, Green : borne basse de l'écart AP Green − position > 0.1",
+  "criterion_met": true
+}

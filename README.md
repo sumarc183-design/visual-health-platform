@@ -547,6 +547,17 @@ petites lésions ; la référence « autres images » reste estimée sur le mêm
 une AP par case ne se compare pas aux scores au pixel du
 challenge IDRiD. Pas de segmentation dans `predict.py`.
 
+**Validation externe (DDR, 2 décembre 2026)** : la même segmentation, apprise sur
+IDRiD et appliquée sans réapprentissage à 757 images de DDR (Chine, second centre),
+reste nettement au-dessus de la position pour les exsudats durs : Green AP 0,447
+contre 0,027, écart +0,421 [+0,396 ; +0,444], critère fixé avant calcul atteint
+([plan et résultat](docs/plans/localisation_externe.md),
+[rapport](results/localisation_externe.json)). RETFound, dont le pré-entraînement ne
+contient pas DDR, dépasse aussi la position (+0,136) ; DDR fait partie du
+pré-entraînement de Green. Hémorragies : Green 0,269 ; exsudats mous et
+microanévrismes faibles (≈ 0,06). Cette validation porte sur la segmentation par
+case, pas sur les cartes d'occlusion de `--explain`.
+
 ## Décisions et calibration
 
 L'AUROC mesure le classement ; un outil de dépistage décide oui/non. Seuils
@@ -834,7 +845,7 @@ leurs étiquettes ; choix sur la validation, mesure sur le test
 | 2. Identification de la modalité | 🟡 Routeur entraîné et évalué (9 nov.) : 998/1 000 images bien routées sur d'autres sources ; actif par défaut dans `predict.py` en avertissement, jamais bloquant (décision du tuteur, 12 nov. ; [détails](docs/MODALITE.md)) ; ne distingue pas photo de peau et dermoscopie |
 | 3. Prétraitement fond d'œil | ✅ `crop-mask` (recadrage + masque commun), normalisation ImageNet, 224×224 |
 | 4. Classification multi-label | ✅ RFMiD et ODIR, AUROC mesurée |
-| 5. Localisation des zones suspectes | 🟡 Mesurée sur IDRiD (81 images, [détails](#localisation-des-lésions)) ; dans `predict.py --explain` depuis le 20 nov. (mêmes cartes que la mesure, [contrôle](results/predict_check_explain.json)) ; pas de validation externe |
+| 5. Localisation des zones suspectes | 🟡 Mesurée sur IDRiD (81 images, [détails](#localisation-des-lésions)) ; dans `predict.py --explain` depuis le 20 nov. (mêmes cartes que la mesure, [contrôle](results/predict_check_explain.json)) ; segmentation par case validée sur DDR pour les exsudats durs ([détails](docs/plans/localisation_externe.md)), cartes d'occlusion de `--explain` sans validation externe |
 | 6. Explicabilité | 🟡 Grad-CAM peu fiable sur ce ViT (chaleur sur le fond) ; l'occlusion le remplace. Voir [Explicabilité](#explicabilité) |
 | 7. Score de confiance calibré | ✅ Seuils par maladie choisis sur la validation ; ECE ≈ 0,02-0,03 sur RFMiD et ODIR. 26 nov. (plan validé, [résultat](docs/plans/score_de_confiance.md#résultat-passage-unique-du-26-novembre-2026)) : zone « à revoir » utile pour le mélanome (`--skin --review-band`), pas pour la rétinopathie ; score de rétinopathie mal calibré hors site (ECE ≈ 0,11). Le compromis par maladie reste une décision médicale |
 | 8. Prédiction sur image nouvelle | ✅ `predict.py` ; avec les vrais poids, mêmes probabilités que l'entraînement (écart ≤ 10⁻⁶ sur 20 images, [contrôle](results/predict_check_odir.json)) |

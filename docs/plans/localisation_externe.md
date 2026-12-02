@@ -80,3 +80,49 @@ tard.
 - Script écrit et commité avant le calcul ; passage unique.
 - Calcul : quelques minutes (représentations de quelques centaines d'images, environ 0,5 s
   par image).
+
+## Résultat (passage unique du 2 décembre 2026)
+
+Calculé une seule fois le 2 décembre après-midi, script commité avant le calcul
+(`62c3011` ; lancé depuis `21f47ee`, qui n'ajoute qu'un plan sans rapport). Rapport :
+[`results/localisation_externe.json`](../../results/localisation_externe.json), avec les
+empreintes des entrées. Masques d'IDRiD retéléchargés le 2 décembre avec le compte déjà
+utilisé : inventaire identique à celui du 6 novembre (486 fichiers).
+
+- **757 images DDR**, toutes gardées : aucune image liée à IDRiD (cosinus ≥ 0,999), aucune
+  paire de quasi-doublons dans DDR.
+- Précision moyenne (AP) par case, 56×56, sur la rétine ; IC à 95 % par bootstrap
+  (1 000 tirages, graine 42) :
+
+| DDR (757 images) | Images avec la lésion | Position seule | RETFound | Green | Green − position | RETFound − position | Green − RETFound |
+|---|---|---|---|---|---|---|---|
+| **Exsudats durs** | 485 | 0,027 | 0,162 | **0,447** | **+0,421 [+0,396 ; +0,444]** | +0,136 [+0,109 ; +0,166] | +0,285 [+0,254 ; +0,315] |
+| Hémorragies | 601 | 0,024 | 0,055 | 0,269 | +0,245 [+0,219 ; +0,273] | +0,031 [+0,020 ; +0,045] | +0,214 [+0,189 ; +0,239] |
+| Exsudats mous | 238 | 0,004 | 0,062 | 0,057 | +0,053 [+0,038 ; +0,078] | +0,058 [+0,040 ; +0,077] | −0,005 [−0,029 ; +0,026] |
+| Microanévrismes | 570 | 0,009 | 0,010 | 0,057 | +0,049 [+0,037 ; +0,064] | +0,001 [+0,000 ; +0,003] | +0,048 [+0,036 ; +0,062] |
+
+- **Critère principal atteint** : pour les exsudats durs, la borne basse de l'écart
+  Green − position (+0,396) dépasse 0,10. La segmentation apprise sur IDRiD, appliquée sans
+  réapprentissage, reste nettement au-dessus de la position seule sur un second centre.
+- **Le niveau baisse** par rapport au test IDRiD (exsudats durs, Green : 0,651 → 0,447). La
+  position seule baisse aussi (0,140 → 0,027) : DDR contient des images sans la lésion (272 sur 757
+  pour les exsudats durs) et des masques d'une autre convention ; les AP des deux bases ne se comparent pas directement.
+- **Contrôle du pré-entraînement** : DDR fait partie du pré-entraînement de Green, pas de
+  RETFound. RETFound, aveugle à DDR, dépasse aussi la position pour les exsudats durs
+  (+0,136 [+0,109 ; +0,166]) : le transfert ne s'explique pas seulement par le
+  pré-entraînement. L'écart Green − RETFound (+0,285) peut en revanche en venir en partie, et
+  aussi de la grille plus fine de Green ; ces causes restent confondues.
+- Secondaires : hémorragies nettement au-dessus de la position avec Green ; exsudats mous et
+  microanévrismes faibles (AP ≈ 0,06), comme attendu.
+
+**Limites ajoutées après calcul.**
+- Les tokens d'IDRiD (archivés, calculés le 6 novembre sur GPU avec une autre version de
+  torch) et ceux de DDR (calculés le 2 décembre sur CPU, torch 2.15) ne viennent pas du même
+  poste : de petites différences numériques sont possibles ; non mesurées.
+- **Portée** : le « Pourquoi » de ce plan rattache la segmentation aux cartes de
+  `predict.py --explain`. C'est inexact : `--explain` produit des **cartes d'occlusion** de la
+  tête de classification ; la segmentation par case mesurée ici reste un script séparé
+  (« pas de segmentation dans `predict.py` », README). Ce résultat valide donc la
+  segmentation sur tokens, **pas** les cartes d'occlusion de `--explain`, qui restent sans
+  validation externe. La conséquence prévue (« la limite du README devient validée sur un
+  second centre ») s'applique à la segmentation seulement.
