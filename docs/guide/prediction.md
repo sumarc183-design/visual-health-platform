@@ -61,8 +61,12 @@ avertit si l'image ne ressemble pas au type de la tête (`--no-modality-check` p
 désactiver) :
 
 ```bash
-python predict.py lesion.jpg --skin
+python predict.py lesion.jpg --skin --dermoscopie
 ```
+
+`--dermoscopie` est obligatoire avec `--skin` depuis le 2 décembre : il déclare que l'image a
+été prise avec un dermatoscope (seul type d'image validé) ; sans lui, la prédiction est
+refusée avec un message ([plan](../plans/declaration_dermoscopie.md)).
 
 Zone « à revoir » (option accordée le 26 novembre, désactivée par défaut, avec `--skin`
 seulement) : si le score du mélanome est proche du seuil (distance en logit inférieure à
@@ -75,7 +79,7 @@ ajouté sous `review_band` pour chaque image. La zone n'a pas été retenue pour
 rétinopathie (critère non atteint).
 
 ```bash
-python predict.py lesion.jpg --skin --review-band
+python predict.py lesion.jpg --skin --dermoscopie --review-band
 ```
 
 Localisation (`--explain DOSSIER`, 20 novembre) : pour chaque maladie positive (trois au

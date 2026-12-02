@@ -113,8 +113,13 @@ Peau, aide en dermoscopie (tête PanDerm servie depuis le 20 novembre, seuil
 « sensibilité ») :
 
 ```bash
-python predict.py ma_dermoscopie.jpg --skin
+python predict.py ma_dermoscopie.jpg --skin --dermoscopie
 ```
+
+Depuis le 2 décembre, `--skin` exige `--dermoscopie` (« image prise avec un dermatoscope ») :
+la tête n'est validée qu'en dermoscopie, et le routeur ne distingue pas une photo de peau
+ordinaire d'une dermoscopie ; sans la déclaration, la prédiction est refusée
+([plan](docs/plans/declaration_dermoscopie.md)). Dans la démo, une case à cocher joue ce rôle.
 
 Sur DERM12345 (Turquie, base externe) : 92 % des mélanomes repérés, spécificité 0,80.
 Pas un outil de dépistage : sur ISIC 2020, la moitié des mélanomes seulement.

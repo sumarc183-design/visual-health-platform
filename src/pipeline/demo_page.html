@@ -17,6 +17,7 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}.pos{color:var(--pos);
 <h1>Visual Health, démo locale</h1>
 <p class="muted">Outil de recherche, non validé cliniquement. L'image reste sur cet ordinateur et est effacée après l'analyse.</p>
 <div class="card"><form id="f">{{OPTIONS}}
+<label><input type="checkbox" id="dermoscopie"> Peau : l'image a été prise avec un dermatoscope (obligatoire pour la peau)</label>
 <p><input type="file" id="file" accept="image/*" required></p><button id="go">Analyser</button></form></div>
 <div id="out"></div>
 <script>
@@ -24,7 +25,7 @@ const f=document.getElementById('f'),out=document.getElementById('out'),go=docum
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 f.onsubmit=async e=>{e.preventDefault();const file=document.getElementById('file').files[0];if(!file)return;
 const usage=new FormData(f).get('usage');go.disabled=true;out.innerHTML='<div class="card">Analyse en cours… (premier passage : chargement des poids)</div>';
-try{const r=await fetch('/analyse?usage='+encodeURIComponent(usage),{method:'POST',body:file});const d=await r.json();
+try{const r=await fetch('/analyse?usage='+encodeURIComponent(usage)+(document.getElementById('dermoscopie').checked?'&dermoscopie=1':''),{method:'POST',body:file});const d=await r.json();
 if(!r.ok)throw new Error(d.error||r.status);out.innerHTML=render(d,URL.createObjectURL(file));}
 catch(err){out.innerHTML='<div class="card warn">'+esc(err.message)+'</div>';}finally{go.disabled=false;}};
 function render(d,src){let h='<div class="card"><img src="'+src+'" alt="image analysée"><p><b>'+esc(d.summary)+'</b></p>';

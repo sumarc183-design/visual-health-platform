@@ -30,9 +30,12 @@ compromis acceptable. Poids PanDerm sous CC BY-NC-ND 4.0 : non commercial. L'anc
 tête DINOv2-B (`heads/isic2019_dinov2b_head.pt`, `results/decision_isic2019_dinov2b.json`)
 reste utilisable avec `--head`.
 Contrôle qualité propre à la peau (flou au centre de l'image, seuil calibré sur ISIC
-2019 ; `--reject-unusable` refuse les images floues). Dermoscopie uniquement : PanDerm
-n'a pas été mesurée sur photos de smartphone ; l'ancienne tête DINOv2-B y perdait 0,21
-d'AUROC (PAD-UFES-20, docs/DERMATOLOGIE.md). Le routeur ne sait pas faire ce tri.
+2019 ; `--reject-unusable` refuse les images floues). Dermoscopie uniquement (périmètre
+décidé avec le tuteur le 2 décembre) : sur photos de smartphone, la tête repère mal les
+cancers (PAD-UFES-20 : AUROC 0,594, docs/plans/photos_cliniques.md), et le routeur ne
+distingue pas une photo de peau d'une dermoscopie (SLICE-3D : 91 % envoyées en dermoscopie).
+`--skin` exige donc `--dermoscopie` (« image prise avec un dermatoscope ») ; sans elle, la
+prédiction est refusée (plan docs/plans/declaration_dermoscopie.md).
 
 Contrôle du type d'image (actif par défaut depuis le 12 novembre, décision du tuteur) :
 le routeur de modalité vérifie que l'image ressemble au type de la tête (fond d'œil ou
@@ -81,8 +84,8 @@ Exemple :
         --checkpoint third_party/retfound_green/retfoundgreen_statedict.pth \\
         --thresholds results/decision_rfmid_green.json
     python predict.py image1.jpg --dr-screening
-    python predict.py lesion.jpg --skin
-    python predict.py lesion.jpg --skin --review-band
+    python predict.py lesion.jpg --skin --dermoscopie
+    python predict.py lesion.jpg --skin --dermoscopie --review-band
     python predict.py image1.jpg --dr-screening --explain cartes/
     python predict.py og1.jpg og2.jpg od1.jpg --dr-screening --patient-eyes G G D
 
@@ -115,7 +118,7 @@ from src.models.embedding_cache import file_fingerprint  # noqa: E402
 from src.pipeline.inference import DISCLAIMER, THRESHOLD_POLICIES, Prediction, Predictor  # noqa: E402
 from src.pipeline.patient_decision import EYES, load_patient_rule  # noqa: E402
 from src.pipeline.quality_warning import MESSAGE as QUALITY_MESSAGE  # noqa: E402
-from src.pipeline.registry import REGISTRY, SKIN_WARNING  # noqa: E402
+from src.pipeline.registry import DERMOSCOPY_REQUIRED, REGISTRY, SKIN_WARNING  # noqa: E402
 from src.pipeline.review_band import MESSAGE as REVIEW_MESSAGE  # noqa: E402
 from src.pipeline.review_band import load_review_band  # noqa: E402
 
@@ -219,6 +222,11 @@ def main() -> None:
         action="store_true",
         help="Tête peau servie (PanDerm, ISIC 2019, seuil sensibilité) : aide en dermoscopie",
     )
+    parser.add_argument(
+        "--dermoscopie",
+        action="store_true",
+        help="Avec --skin, obligatoire : déclare que l'image a été prise avec un dermatoscope",
+    )
     parser.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     parser.add_argument("--trust-checkpoint", action="store_true", help="Voir run_baseline.py --trust-checkpoint")
     parser.add_argument(
@@ -270,6 +278,10 @@ def main() -> None:
         parser.error("--explain-max doit valoir au moins 1")
     if args.dr_screening and args.skin:
         parser.error("--dr-screening et --skin s'excluent")
+    if args.dermoscopie and not args.skin:
+        parser.error("--dermoscopie : avec --skin seulement")
+    if args.skin and not args.dermoscopie:
+        parser.error(DERMOSCOPY_REQUIRED)
     for flag, preset in (("dr_screening", DR_SCREENING), ("skin", SKIN)):
         if not getattr(args, flag):
             continue
@@ -305,6 +317,7 @@ def main() -> None:
         "router_head_sha256": None,
         "quality_warning": None,
         "reject_unusable": args.reject_unusable,
+        "declared_image_type": "dermoscopie" if args.skin else None,
         "run": run_info(),
     }
     if args.modality_check:

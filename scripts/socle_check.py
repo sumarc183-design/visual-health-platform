@@ -74,7 +74,8 @@ def compare(archived: np.ndarray, predictions: list[dict], classes: list[str]) -
 
 
 def run_predict(images: list[Path], preset: str, out: Path) -> list[dict]:
-    cmd = [sys.executable, "-X", "utf8", str(ROOT / "predict.py"), *map(str, images), preset, "--out", str(out)]
+    options = preset.split()
+    cmd = [sys.executable, "-X", "utf8", str(ROOT / "predict.py"), *map(str, images), *options, "--out", str(out)]
     done = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
     if done.returncode != 0:
         raise RuntimeError(f"predict.py {preset} a échoué :\n{done.stderr[-2000:]}")
@@ -115,7 +116,7 @@ def main() -> None:
         idx = sample(len(m["keys"]))
         files = by_name(args.milk_root / "images", (".jpg", ".jpeg", ".png"))
         images = [files[k.split("/", 1)[1].lower() + ".jpg"] for k in m["keys"][idx]]
-        preds = run_predict(images, "--skin", Path(tmp) / "skin.json")
+        preds = run_predict(images, "--skin --dermoscopie", Path(tmp) / "skin.json")
         report["heads"]["skin"] = {
             "base": "MILK10k (dermoscopie)",
             "snapshot": str(args.milk_snapshot),

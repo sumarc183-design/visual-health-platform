@@ -23,6 +23,10 @@ selon [SemVer](https://semver.org/lang/fr/).
   (`malignancy(malig=1)`, sous-dossier `images/`).
 
 ### Ajouté
+- `predict.py --skin` exige `--dermoscopie` (plan `docs/plans/declaration_dermoscopie.md`,
+  validé le 2 déc.) : sans cette déclaration, la prédiction est refusée avec un message ; la
+  démo demande de cocher « dermatoscope ». **Changement incompatible** : ajouter
+  `--dermoscopie` aux appels de `--skin`. Tête, seuil et scores inchangés.
 - Routeur sur photos de peau (plan `docs/plans/routeur_photos_peau.md`, passage unique du
   2 déc.) : critère non atteint, comme attendu après SLICE-3D ; le routeur envoie à la
   dermoscopie 99,3 % des photos PAD-UFES-20, 99,6 % des photos cliniques MILK10k et 86,9 %

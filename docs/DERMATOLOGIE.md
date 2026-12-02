@@ -233,7 +233,9 @@ centre (validation croisée optimiste).
 
 **Décision du tuteur (20 nov.)** : servir P, PanDerm-Large appris sur ISIC 2019 seul,
 avec le seuil « sensibilité » choisi sur la validation ISIC 2019, et la présenter comme
-**aide en dermoscopie**, pas comme outil de dépistage. `predict.py --skin` la charge.
+**aide en dermoscopie**, pas comme outil de dépistage. `predict.py --skin --dermoscopie` la
+charge : depuis le 2 décembre, la déclaration `--dermoscopie` est obligatoire (périmètre
+limité à la dermoscopie, [plan](plans/declaration_dermoscopie.md)).
 
 `heads/isic2019_panderm_head.pt` (`scripts/save_panderm_skin_head.py`) : la tête est
 réapprise comme dans les études (graine 42). Son empreinte est celle de la tête archivée,

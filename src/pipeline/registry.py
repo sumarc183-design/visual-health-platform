@@ -37,6 +37,12 @@ class ServedHead:
         return {"head": self.head, "checkpoint": self.checkpoint, "thresholds": self.thresholds, "policy": self.policy}
 
 
+DERMOSCOPY_REQUIRED = (
+    "Le modèle de peau n'est validé que sur des images de dermoscopie (dermatoscope, y compris "
+    "fixé au téléphone). Sur des photos ordinaires, ses résultats ne sont pas fiables. Si l'image "
+    "a été prise avec un dermatoscope, relancez avec --dermoscopie."
+)
+
 SKIN_WARNING = (
     "Aide en dermoscopie seulement : tête apprise sur des images de dermoscopie (ISIC 2019), "
     "non validée sur des photos de téléphone ni cliniquement."

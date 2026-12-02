@@ -36,7 +36,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
 import src.pipeline.registry as registry  # noqa: E402
-from src.pipeline.registry import REGISTRY  # noqa: E402
+from src.pipeline.registry import DERMOSCOPY_REQUIRED, REGISTRY  # noqa: E402
 
 USAGES = {name: entry for name, entry in REGISTRY.items() if entry.flag}
 MAX_BYTES = 20 * 1024 * 1024
@@ -150,6 +150,9 @@ def make_handler(analyze):
             usage = parse_qs(url.query).get("usage", [""])[0]
             if url.path != "/analyse" or usage not in USAGES:
                 return self._json(400, {"error": "usage inconnu"})
+            if usage == "skin" and parse_qs(url.query).get("dermoscopie") != ["1"]:
+                message = DERMOSCOPY_REQUIRED.replace("relancez avec --dermoscopie", "cochez la case « dermatoscope »")
+                return self._json(400, {"error": message})
             length = int(self.headers.get("Content-Length") or 0)
             if length > MAX_BYTES:
                 return self._json(413, {"error": "image trop lourde"})

@@ -54,7 +54,7 @@ def test_page_lists_registered_usages(server):
 
 def test_image_is_analysed_then_deleted(server):
     url, seen = server
-    status, body = post(url + "/analyse?usage=skin", png_bytes())
+    status, body = post(url + "/analyse?usage=skin&dermoscopie=1", png_bytes())
     assert status == 200
     usage, path, existed = seen[0]
     assert usage == "skin" and existed and path.suffix == ".png"
@@ -64,9 +64,18 @@ def test_image_is_analysed_then_deleted(server):
 
 def test_rejects_non_image_and_unknown_usage(server):
     url, seen = server
-    assert post(url + "/analyse?usage=skin", b"pas une image")[0] == 400
+    assert post(url + "/analyse?usage=skin&dermoscopie=1", b"pas une image")[0] == 400
     assert post(url + "/analyse?usage=inconnu", png_bytes())[0] == 400
     assert seen == []
+
+
+def test_skin_needs_the_dermoscopy_declaration(server):
+    url, seen = server
+    status, body = post(url + "/analyse?usage=skin", png_bytes())
+    assert status == 400 and "dermatoscope" in body["error"]
+    assert seen == []
+    html = urllib.request.urlopen(url + "/").read().decode("utf-8")
+    assert 'id="dermoscopie"' in html
 
 
 def test_listens_only_locally():
