@@ -1,0 +1,61 @@
+# Plan : le routeur reconnaît-il une photo de peau qui n'est pas une dermoscopie ?
+
+**Statut : proposé le 2 décembre 2026, à valider par le tuteur (point du 2 décembre, question
+2) avant tout calcul.**
+
+## Pourquoi
+
+La [proposition de périmètre](perimetre_peau.md) limite la peau à la dermoscopie : sur photos
+cliniques et de smartphone, aucune tête n'atteint ses critères. Pour que l'outil applique ce
+périmètre, il doit reconnaître une photo de peau ordinaire. Le routeur de modalité
+(`heads/modality_router_v2.pt`, DINOv2-B figé et tête linéaire, classes fond d'œil,
+dermoscopie, type non reconnu) n'a **jamais été testé sur ces photos** (réserve écrite dans
+`scripts/train_modality_router_v2.py`). Question : quelle part de ces photos le routeur
+envoie-t-il à la tête de dermoscopie ?
+
+## Données (toutes sur le poste, aucune demande d'accès)
+
+| Source | Photos | Type |
+|---|---|---|
+| PAD-UFES-20 | 2 298 | smartphone, Brésil |
+| MILK10k | 5 240 | photos cliniques en gros plan |
+| DDI | 656 | photos cliniques, États-Unis, tous phototypes |
+| Contrôle : ISIC 2019, test | 500 tirées au hasard (graine 0) | dermoscopie |
+
+Aucune de ces photos n'a servi à apprendre le routeur (ISIC : images de test, groupes
+disjoints de l'apprentissage, comme le 10 novembre).
+
+## Méthode (fixée avant calcul)
+
+1. Représentations DINOv2-B de chaque photo, avec le prétraitement du routeur (petit côté 256,
+   recadrage central 224) ; environ 40 minutes de calcul.
+2. Routeur servi appliqué tel quel, seuil de confiance 0,9 (en dessous : « type non
+   reconnu »), sans réglage.
+3. Par source : part envoyée à la dermoscopie, au fond d'œil et à « type non reconnu », IC à
+   95 % par bootstrap sur les groupes (patient pour PAD-UFES-20, lésion pour MILK10k, image
+   pour DDI ; 1 000 tirages, graine 42). DDI : aussi par phototype, descriptif.
+
+## Critère (fixé avant calcul)
+
+Le routeur est jugé **capable de faire respecter le périmètre** si, **pour chacune des trois
+sources de photos**, la borne haute de l'IC de la part envoyée à la dermoscopie est au plus
+**10 %**, et si le contrôle ISIC garde un rappel de la dermoscopie d'au moins 0,95.
+
+## Conséquences prévues
+
+- **Critère atteint** : un second plan (court) fera passer `predict.py --skin` d'un simple
+  avertissement à un refus quand le routeur ne voit pas de dermoscopie, avec le message à
+  valider.
+- **Critère non atteint** : le routeur confond photos et dermoscopie ; l'outil ne peut pas
+  appliquer le périmètre seul. Pistes, chacune avec un nouveau plan : une classe « photo de
+  peau » apprise sur une partie de ces photos et testée sur une autre source, ou une
+  déclaration obligatoire du type d'image par l'utilisateur.
+- Aucune image n'est versionnée ; seuls des totaux sont publiés.
+
+## Biais et limites déclarés à l'avance
+
+- Certaines photos cliniques très rapprochées peuvent ressembler à de la dermoscopie : un
+  routeur « parfait » n'est pas attendu, d'où une borne à 10 %.
+- MILK10k pèse plus que les deux autres sources ; le critère est appliqué source par source.
+- Le contrôle ISIC vient de la même archive que l'apprentissage du routeur ; il vérifie
+  seulement qu'il n'y a pas de régression.
