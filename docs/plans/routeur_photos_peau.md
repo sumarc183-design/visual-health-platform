@@ -1,7 +1,17 @@
 # Plan : le routeur reconnaît-il une photo de peau qui n'est pas une dermoscopie ?
 
-**Statut : proposé le 2 décembre 2026, à valider par le tuteur (point du 2 décembre, question
-2) avant tout calcul.**
+**Statut : proposé le 2 décembre 2026 ; validé par le tuteur au point du 2 décembre
+(question 2), avant tout calcul.** Script : `scripts/routeur_photos_peau.py`, commité avant
+le calcul ; passage unique.
+
+**Précision du 2 décembre, avant calcul** : la phrase « jamais testé sur ces photos »
+ci-dessous est inexacte. Le routeur a été testé le 12 novembre sur 6 294 recadrages de
+photos du corps entier de SLICE-3D (ISIC 2024, caméra 3D en cabinet, sans dermatoscope ;
+`scripts/modality_router_skin_photo_stress.py`) : le routeur servi en envoie **91 %
+[90,6 ; 92,0] à la dermoscopie**, aucune au fond d'œil. La conclusion d'alors : le type de
+photo doit rester déclaré. Ce plan reste utile, car SLICE-3D n'était ni de vraies photos de
+téléphone ni des photos cliniques ; mais **un échec du critère est attendu**. Erreur vue par
+le tuteur ; critère et méthode inchangés.
 
 ## Pourquoi
 
