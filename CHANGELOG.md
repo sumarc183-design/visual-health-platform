@@ -23,6 +23,9 @@ selon [SemVer](https://semver.org/lang/fr/).
   (`malignancy(malig=1)`, sous-dossier `images/`).
 
 ### Ajouté
+- Fiche partenaires en anglais (`docs/PARTNERS.md`) : section sur la peau limitée à la
+  dermoscopie (déclaration obligatoire, seuil figé, ce qu'un partenaire fournirait) et
+  résultat de la localisation sur DDR.
 - `predict.py --skin` exige `--dermoscopie` (plan `docs/plans/declaration_dermoscopie.md`,
   validé le 2 déc.) : sans cette déclaration, la prédiction est refusée avec un message ; la
   démo demande de cocher « dermatoscope ». **Changement incompatible** : ajouter

@@ -1,6 +1,6 @@
 # Visual Health — summary for research partners
 
-*Status on 30 November 2026. Research prototype by Marc Su (M2 MMMEF, Université Paris 1
+*Status on 2 December 2026. Research prototype by Marc Su (M2 MMMEF, Université Paris 1
 Panthéon-Sorbonne). Not a medical device, no clinical validation, non-commercial use only.*
 
 ## In one sentence
@@ -38,6 +38,7 @@ All results come from public datasets. "External" means a dataset not used for t
 | Multiple retinal diseases (fundus) | Mean AUROC 0.846 on RFMiD (28 diseases), 0.848 on ODIR | Rare diseases have too few cases for a decision threshold |
 | Glaucoma (fundus) | AUROC 0.849 [0.818; 0.880] on ODIR; 0.828 [0.770; 0.886] on PAPILA | The decision threshold does not transfer to another cohort (PAPILA differs in camera, population and glaucoma definition; sensitivity 0.29) |
 | Melanoma (dermoscopy) | AUROC 0.947 [0.930; 0.962] on DERM12345 (Turkey); sensitivity 0.92, specificity 0.80 | Lower on screening-type data (ISIC 2020, AUROC 0.811); does not work on phone photographs (cancer AUROC 0.594 on PAD-UFES-20, against 0.924 for a classifier trained on those photos), nor on clinical photographs (DDI: AUROC 0.583, close to chance for every skin type); dermoscopy on very dark skin not yet evaluated |
+| Lesion localisation (fundus) | A lesion map learned on IDRiD (India), applied unchanged to 757 images from DDR (China): hard exudates AP 0.447 against 0.027 for a position-only baseline | Weak for microaneurysms and soft exudates (AP about 0.06); DDR was part of RETFound-Green's pre-training (RETFound, which never saw it, also beats the baseline); the occlusion maps shown by the tool are not yet externally validated |
 | Image quality (fundus) | Flags 67% of the images that graders could not read (DDR) | 17% of readable images also trigger a warning |
 
 **What does not transfer well:** decision thresholds. A threshold chosen on one dataset often
@@ -47,6 +48,26 @@ on the partner's own images.
 
 Prediction runs on an ordinary laptop without a graphics card: about half a second per image
 after a start-up of about ten seconds (Intel Core i9 laptop processor, 32 GB of memory).
+
+## Skin images: dermoscopy only
+
+Since 2 December 2026, the skin model is restricted to **dermoscopy images** (taken with a
+dermatoscope, including one clipped onto a phone). Four analyses on ordinary photographs
+(phone and clinical pictures, very dark skin, classifiers trained on one or several photo
+sources) showed that the model is not reliable on them, and that a decision threshold set on
+one photo source does not carry over to another.
+
+- **The user must declare dermoscopy.** The software cannot tell an ordinary skin photograph
+  from a dermoscopy image by itself (an image-type checker sent 91% of photographs taken
+  without a dermatoscope to dermoscopy). The skin model therefore refuses to give a score
+  unless the user states that the image was taken with a dermatoscope.
+- **The decision threshold is frozen.** It was chosen once on the ISIC 2019 validation set
+  and is not changed afterwards. It can only be adjusted for a new site through a written
+  plan, on that site's own images, and the new value is then frozen again.
+- **What this means for a collaboration:** a partner site would use a dermatoscope (a
+  phone-mounted one costs a few tens to a few hundred euros). Dermoscopy on very dark skin has
+  not been evaluated, because no public dataset allows it; a partner's images would be the
+  first test. Ordinary photographs would only be studied again with new data and a new plan.
 
 ## What we bring to a collaboration
 
@@ -68,7 +89,9 @@ after a start-up of about ten seconds (Intel Core i9 laptop processor, 32 GB of 
 ## What a collaboration would involve
 
 - **From the clinical team:** de-identified images with their labels (diagnosis, eye, device,
-  age band, sex), the clinical interpretation, and the lead on any clinical claim.
+  age band, sex), the clinical interpretation, and the lead on any clinical claim. For skin,
+  images must be dermoscopy images, with the dermatoscope model and the patient's skin type
+  when available.
 - **Data handling:** data stay on a single access-controlled computer, are never uploaded to
   cloud services and are never redistributed. Nothing is transferred before a written
   collaboration agreement approved by both institutions.
