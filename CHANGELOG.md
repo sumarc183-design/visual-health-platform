@@ -23,6 +23,9 @@ selon [SemVer](https://semver.org/lang/fr/).
   (`malignancy(malig=1)`, sous-dossier `images/`).
 
 ### Ajouté
+- Périmètre peau décidé avec le tuteur le 2 déc. (`docs/plans/perimetre_peau.md`) :
+  dermoscopie seulement ; seuil de la tête de dermoscopie figé (0,0612, choisi le 13 nov. sur
+  la validation ISIC 2019), modifiable seulement par un plan avec les données d'un site.
 - Localisation externe sur DDR (plan `docs/plans/localisation_externe.md`, passage unique du
   2 déc.) : la segmentation par case apprise sur IDRiD, sans réapprentissage, atteint son
   critère sur 757 images d'un second centre (exsudats durs, Green : AP 0,447 contre 0,027
