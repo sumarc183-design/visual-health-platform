@@ -1,0 +1,220 @@
+{
+  "plan": "docs/plans/routeur_photos_peau.md, validé par le tuteur le 2026-12-02",
+  "run": {
+    "git_commit": "410909b-dirty",
+    "python": "3.12.10",
+    "versions": {
+      "numpy": "2.5.5",
+      "scikit-learn": "1.9.1",
+      "torch": "2.15.0+cpu",
+      "timm": "1.0.31"
+    }
+  },
+  "inputs": {
+    "checkpoint": "ba7954cb2db99604",
+    "head": "59ebf1452e79457e"
+  },
+  "threshold": 0.9,
+  "sources": {
+    "pad_ufes20": {
+      "n": 2298,
+      "groups": 1373,
+      "fundus": {
+        "count": 0,
+        "value": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "dermoscopy": {
+        "count": 2282,
+        "value": 0.9930374238468234,
+        "ci": [
+          0.9892099525434598,
+          0.9964792205667147
+        ]
+      },
+      "unknown": {
+        "count": 16,
+        "value": 0.006962576153176675,
+        "ci": [
+          0.0035207794332853767,
+          0.01079004745654012
+        ]
+      }
+    },
+    "milk10k_clinical": {
+      "n": 5240,
+      "groups": 5240,
+      "fundus": {
+        "count": 0,
+        "value": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "dermoscopy": {
+        "count": 5218,
+        "value": 0.9958015267175573,
+        "ci": [
+          0.9938931297709923,
+          0.9973282442748092
+        ]
+      },
+      "unknown": {
+        "count": 22,
+        "value": 0.004198473282442748,
+        "ci": [
+          0.0026717557251908397,
+          0.0061068702290076335
+        ]
+      }
+    },
+    "ddi": {
+      "n": 656,
+      "groups": 656,
+      "fundus": {
+        "count": 0,
+        "value": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "dermoscopy": {
+        "count": 570,
+        "value": 0.8689024390243902,
+        "ci": [
+          0.8429496951219513,
+          0.8932926829268293
+        ]
+      },
+      "unknown": {
+        "count": 86,
+        "value": 0.13109756097560976,
+        "ci": [
+          0.10670731707317073,
+          0.15705030487804875
+        ]
+      }
+    }
+  },
+  "ddi_by_phototype": {
+    "I-II": {
+      "n": 208,
+      "groups": 208,
+      "fundus": {
+        "count": 0,
+        "value": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "dermoscopy": {
+        "count": 196,
+        "value": 0.9423076923076923,
+        "ci": [
+          0.9086538461538461,
+          0.9711538461538461
+        ]
+      },
+      "unknown": {
+        "count": 12,
+        "value": 0.057692307692307696,
+        "ci": [
+          0.028846153846153848,
+          0.09134615384615384
+        ]
+      }
+    },
+    "III-IV": {
+      "n": 241,
+      "groups": 241,
+      "fundus": {
+        "count": 0,
+        "value": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "dermoscopy": {
+        "count": 211,
+        "value": 0.8755186721991701,
+        "ci": [
+          0.8340248962655602,
+          0.91701244813278
+        ]
+      },
+      "unknown": {
+        "count": 30,
+        "value": 0.12448132780082988,
+        "ci": [
+          0.08298755186721991,
+          0.16597510373443983
+        ]
+      }
+    },
+    "V-VI": {
+      "n": 207,
+      "groups": 207,
+      "fundus": {
+        "count": 0,
+        "value": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "dermoscopy": {
+        "count": 163,
+        "value": 0.7874396135265701,
+        "ci": [
+          0.7342995169082126,
+          0.8454106280193237
+        ]
+      },
+      "unknown": {
+        "count": 44,
+        "value": 0.21256038647342995,
+        "ci": [
+          0.15458937198067632,
+          0.26570048309178745
+        ]
+      }
+    }
+  },
+  "control_isic": {
+    "n": 500,
+    "groups": 500,
+    "fundus": {
+      "count": 0,
+      "value": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "dermoscopy": {
+      "count": 498,
+      "value": 0.996,
+      "ci": [
+        0.99,
+        1.0
+      ]
+    },
+    "unknown": {
+      "count": 2,
+      "value": 0.004,
+      "ci": [
+        0.0,
+        0.01
+      ]
+    }
+  },
+  "criterion": "chaque source de photos : borne haute de la part vers la dermoscopie <= 0.1 ; rappel de la dermoscopie ISIC >= 0.95",
+  "criterion_met": false
+}

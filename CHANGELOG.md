@@ -23,6 +23,10 @@ selon [SemVer](https://semver.org/lang/fr/).
   (`malignancy(malig=1)`, sous-dossier `images/`).
 
 ### Ajouté
+- Routeur sur photos de peau (plan `docs/plans/routeur_photos_peau.md`, passage unique du
+  2 déc.) : critère non atteint, comme attendu après SLICE-3D ; le routeur envoie à la
+  dermoscopie 99,3 % des photos PAD-UFES-20, 99,6 % des photos cliniques MILK10k et 86,9 %
+  de DDI (contrôle ISIC : rappel 0,996). Il reconnaît la peau, pas le dermatoscope.
 - Périmètre peau décidé avec le tuteur le 2 déc. (`docs/plans/perimetre_peau.md`) :
   dermoscopie seulement ; seuil de la tête de dermoscopie figé (0,0612, choisi le 13 nov. sur
   la validation ISIC 2019), modifiable seulement par un plan avec les données d'un site.

@@ -69,3 +69,28 @@ sources de photos**, la borne haute de l'IC de la part envoyée à la dermoscopi
 - MILK10k pèse plus que les deux autres sources ; le critère est appliqué source par source.
 - Le contrôle ISIC vient de la même archive que l'apprentissage du routeur ; il vérifie
   seulement qu'il n'y a pas de régression.
+
+## Résultat (passage unique du 2 décembre 2026)
+
+Calculé une seule fois le 2 décembre après-midi, juste après le commit du script
+(`410909b`). Le rapport note `410909b-dirty` : d'autres fichiers non commités étaient en cours
+de modification (déclaration de la dermoscopie dans `predict.py`), le script du routeur était
+identique au commit (vérifié avant le lancement). Rapport :
+[`results/routeur_photos_peau.json`](../../results/routeur_photos_peau.json).
+
+| Source | Images (groupes) | Vers la dermoscopie [IC 95 %] | « Type non reconnu » | Fond d'œil |
+|---|---|---|---|---|
+| PAD-UFES-20 | 2 298 (1 373 patients) | **0,993** [0,989 ; 0,996] | 0,007 | 0 |
+| MILK10k, photos cliniques | 5 240 (lésions) | **0,996** [0,994 ; 0,997] | 0,004 | 0 |
+| DDI | 656 (images) | **0,869** [0,843 ; 0,893] | 0,131 | 0 |
+| Contrôle ISIC 2019, dermoscopie | 500 | rappel 0,996 [0,990 ; 1,000] | 0,004 | 0 |
+
+DDI par phototype (descriptif) : I-II 0,942, III-IV 0,876, V-VI 0,787 [0,734 ; 0,845] vers la
+dermoscopie.
+
+- **Critère non atteint**, comme attendu après SLICE-3D : le routeur envoie presque toutes
+  les photos de peau à la dermoscopie (borne haute exigée ≤ 0,10 ; observé 0,87 à 0,996). Le
+  contrôle ISIC est bon (rappel 0,996) : le routeur reconnaît « peau », pas « dermoscopie ».
+- **Conséquence prévue** : l'outil ne peut pas appliquer le périmètre seul. La piste
+  « déclaration obligatoire du type d'image » est retenue ([plan](declaration_dermoscopie.md),
+  validé par le tuteur le 2 décembre). Aucune image ne part au fond d'œil.
