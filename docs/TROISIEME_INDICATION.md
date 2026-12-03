@@ -1,6 +1,7 @@
 # Note de synthèse : arbitrage de la 3e indication (J90)
 
-**Brouillon du 26 novembre 2026**, état des demandes d'accès mis à jour le 30 novembre. Le
+**Brouillon du 26 novembre 2026**, état des demandes d'accès mis à jour le 30 novembre ;
+décisions du tuteur des 2 et 3 décembre ajoutées. Le
 tuteur a validé les trois critères d'arbitrage le 26 novembre. La décision revient au tuteur
 à J90 (30 janvier 2027).
 
@@ -44,6 +45,18 @@ tuteur a validé les trois critères d'arbitrage le 26 novembre. La décision re
   l'ajout d'une tête sur le socle rétine. Sa différenciation est faible, et la note J90 le
   dira clairement.
 - Le choix final de la 3e indication reste à faire à J90.
+
+## Décisions du tuteur (2 et 3 décembre 2026)
+
+- **Date butoir (2 déc.)** : les collaborations en attente (Fabry, CUHK, Sun Yat-sen) ont
+  jusqu'au **15 décembre** pour donner une 3e indication. Sans données accordées à cette
+  date, la note d'arbitrage est rédigée pour J90.
+- **Candidate principale de la note (3 déc.)** : sans réponse au 15 décembre, la note
+  présente le **glaucome** comme candidate principale, avec ses limites : seuil non
+  transposable à PAPILA (sensibilité 0,29), critère secondaire non atteint, tête non publiable
+  tant que la clause ND d'AIROGS n'est pas tranchée, différenciation faible. Les pistes en
+  attente y figurent comme suites possibles.
+- Le choix final reste celui du tuteur à J90.
 
 ## Ce qui reste à faire
 
