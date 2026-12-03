@@ -25,7 +25,7 @@ confirmation suit un plan fixé avant calcul, avec des intervalles de confiance 
 
 ## En bref
 
-État au 3 décembre 2026 (version 1.3.0).
+État au 3 décembre 2026 (version 1.4.0).
 
 - **Dépistage de la rétinopathie diabétique** (`--dr-screening`, Green). Sur trois bases
   jamais vues par les modèles, il repère 83 % (Messidor-2), 96 % (IDRiD) et 95 % (DeepDRiD)

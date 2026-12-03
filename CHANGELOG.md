@@ -5,6 +5,8 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+## [1.4.0] — 2026-12-03
+
 ### Corrigé
 - Audit du 1er déc. : le plan photos cliniques ne relie plus l'absence d'écart démontré sur
   DDI à la faible performance générale ; les deux observations sont données côte à côte. Les
