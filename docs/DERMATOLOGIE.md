@@ -263,7 +263,7 @@ dermatologue du 30 novembre ([plan](plans/relecture_dermatologue.md#résultat-le
 
 **Zone « à revoir » (26 nov., plan validé avant calcul,
 [résultat](plans/score_de_confiance.md#résultat-passage-unique-du-26-novembre-2026))** :
-`predict.py --skin --review-band` (désactivée par défaut) signale un score de mélanome
+`predict.py --skin --dermoscopie --review-band` (désactivée par défaut) signale un score de mélanome
 proche du seuil. Sur MILK10k, 6,4 % des lésions (336 sur 5 240, score à moins de 0,2524 du seuil en logit) sont signalées, dont 19 mélanomes que le
 seuil seul aurait manqués ; hors de cette zone, sensibilité 0,829 contre 0,802 et
 spécificité 0,863 contre 0,843. La décision affichée ne change pas. Calibration du

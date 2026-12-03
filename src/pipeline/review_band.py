@@ -1,4 +1,4 @@
-"""Zone « à revoir » autour du seuil du mélanome (`predict.py --skin --review-band`).
+"""Zone « à revoir » autour du seuil du mélanome (`predict.py --skin --dermoscopie --review-band`).
 
 Plan `docs/plans/score_de_confiance.md`, validé par le tuteur le 26 novembre 2026 ; passage
 unique (`results/confidence_band.json`). Un score de mélanome dont la distance au seuil,
