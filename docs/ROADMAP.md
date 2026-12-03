@@ -1,6 +1,6 @@
 # Roadmap Visual Health
 
-État au 23 novembre 2026. Échéances fixes : J30 le 1er décembre 2026,
+État au 3 décembre 2026. Échéances fixes : J30 le 1er décembre 2026,
 J60 le 31 décembre 2026 et J90 le 30 janvier 2027.
 
 ## J30 — Socle (1er décembre 2026)
@@ -65,9 +65,10 @@ J60 le 31 décembre 2026 et J90 le 30 janvier 2027.
   Photos de peau sans dermatoscope (12 nov., SLICE-3D, 6 294 images) : aucune envoyée en
   fond d'œil, mais 91-92 % prises pour des dermoscopies : le type de photo doit rester déclaré.
   Décision du tuteur (12 nov.) : avertir. Actif par défaut dans `predict.py` (`--no-modality-check` pour le désactiver). Fait sous cette forme : avertissement, jamais de blocage ; le critère « aucune erreur croisée » reste non atteint.
+  2 déc. (plan validé, passage unique, [résultat](plans/routeur_photos_peau.md)) : sur PAD-UFES-20, les photos cliniques de MILK10k et DDI, 99,3 %, 99,6 % et 86,9 % des photos envoyées à la dermoscopie ; critère non atteint. Le routeur reconnaît la peau, pas le dermatoscope : `predict.py --skin` exige donc la déclaration `--dermoscopie` (plan validé le 2 déc.).
 
 ## J60 — Localisation (31 décembre 2026)
-- [x] Localisation/segmentation des zones suspectes (6 nov., première mesure sur IDRiD) : occlusion contre masques d'experts, segmentation par case sur tokens de patch, RETFound et Green ; disque optique AP 0,919, exsudats durs 0,651 (Green, 27 images de test). Intégrée à `predict.py --explain` le 20 nov. (mêmes cartes que la mesure) ; pas de validation externe.
+- [x] Localisation/segmentation des zones suspectes (6 nov., première mesure sur IDRiD) : occlusion contre masques d'experts, segmentation par case sur tokens de patch, RETFound et Green ; disque optique AP 0,919, exsudats durs 0,651 (Green, 27 images de test). Intégrée à `predict.py --explain` le 20 nov. (mêmes cartes que la mesure). Validation externe sur DDR (2 déc., plan validé, passage unique, 757 images, [résultat](plans/localisation_externe.md)) : segmentation par case des exsudats durs, Green AP 0,447 contre 0,027 pour la position, critère atteint ; valide la segmentation par case, pas encore les cartes d'occlusion de `--explain`.
 - [x] Seconde indication amorcée (9 nov., dermatologie sur ISIC 2019) : PanDerm,
   DINOv2-L et DINOv2-B figés ; gain principal d'AUROC macro de PanDerm sur
   DINOv2-L +0,037 [+0,030 ; +0,043] sur le test officiel. Sonde linéaire uniquement,
@@ -86,7 +87,8 @@ J60 le 31 décembre 2026 et J90 le 30 janvier 2027.
   Sous-groupes (plan validé le 26 nov., [résultats](plans/sous_groupes_phototypes.md#résultat-passage-unique-du-26-novembre-2026)) : tête peau moins fiable pour le mélanome chez les 40 ans ou moins (ISIC −0,043, MILK10k −0,136) et sur peau plus foncée (MILK10k −0,103) ; peau très foncée : sur photos cliniques (DDI, 30 nov.), sans écart démontré mais tête proche du hasard partout, dermoscopie non évaluée ; rétine ODIR sans écart net ; rétinopathie non découpable (pas d'âge ni de sexe).
   PAD-UFES-20 (photos de smartphone) : l'ancienne tête DINOv2-B ne transfère pas (−0,214 d'AUROC macro face à une tête apprise sur place) ; PanDerm mesurée le 30 nov. (plan validé, [résultat](plans/photos_cliniques.md#résultat-passage-unique-du-30-novembre-2026)) : AUROC « cancer » 0,594 contre 0,924 pour une tête apprise sur place, critère non atteint ; usage réservé à la dermoscopie.
   Relecture dermatologue (30 nov., 20 cas en aveugle, [résultat](plans/relecture_dermatologue.md#résultat-lecture-du-30-novembre-2026)) : mélanome envisagé pour 9 mélanomes sur 10 et 5 autres lésions sur 10, aucune conclusion sur l'image seule ; relecture exploratoire d'un seul lecteur ; message de la zone « à revoir » et limite d'usage réécrits.
+  Périmètre peau décidé avec le tuteur (2 déc., [décision](plans/perimetre_peau.md)) : dermoscopie seulement, seuil du mélanome figé (0,0612) ; `predict.py --skin` exige `--dermoscopie` ([plan](plans/declaration_dermoscopie.md)), scores inchangés (contrôle de bout en bout, écart ≤ 1,6×10⁻⁶).
 - [ ] Dossier d'accès AI-Hub (étude TSA/rétine) avancé
   AI-Hub réservé aux demandeurs coréens : l'équipe de Yonsei, sollicitée comme partenaire et pour ses propres données, a refusé le 30 nov. (pas de consentement au transfert hors de Corée). Reste CUHK (ARIA), relancé le 30 nov., sans réponse.
 - [ ] Note de synthèse pour arbitrage de la 3e indication (brouillon du 26 nov., critères validés par le tuteur : [TROISIEME_INDICATION.md](TROISIEME_INDICATION.md))
-  Glaucome évalué le 27 nov. (critère principal atteint sur ODIR, [plan](plans/glaucome.md)) ; Fabry : réponse et protocole envoyés le 30 nov. ; choix final à J90.
+  Glaucome évalué le 27 nov. (critère principal atteint sur ODIR, [plan](plans/glaucome.md)) ; Fabry : réponse et protocole envoyés le 30 nov. ; échéance du 15 déc. pour une 3e indication (décision du tuteur, 2 déc.), sinon note d'arbitrage à J90.

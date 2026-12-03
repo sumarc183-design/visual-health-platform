@@ -25,7 +25,7 @@ confirmation suit un plan fixé avant calcul, avec des intervalles de confiance 
 
 ## En bref
 
-État au 30 novembre 2026 (version 1.3.0).
+État au 3 décembre 2026 (version 1.3.0).
 
 - **Dépistage de la rétinopathie diabétique** (`--dr-screening`, Green). Sur trois bases
   jamais vues par les modèles, il repère 83 % (Messidor-2), 96 % (IDRiD) et 95 % (DeepDRiD)
@@ -42,8 +42,10 @@ confirmation suit un plan fixé avant calcul, avec des intervalles de confiance 
   - **0,947 [0,930 ; 0,962]** sur DERM12345 (Turquie, base externe) ;
   - 0,811 sur ISIC 2020, sous le critère fixé (≥ 0,80 pour la borne basse).
 
-  PanDerm n'a pas été validée sur des photos de téléphone : usage limité à la dermoscopie
-  (l'ancienne tête DINOv2-B y perdait 0,21 d'AUROC sur PAD-UFES-20). L'option
+  Usage limité à la dermoscopie (décision du 2 décembre) : sur des photos de smartphone
+  (PAD-UFES-20), l'AUROC « cancer » tombe à 0,594, et le routeur ne sait pas les distinguer
+  d'une dermoscopie. `--skin` exige donc la déclaration `--dermoscopie` ; le seuil du
+  mélanome est figé. L'option
   `--review-band` signale les scores de mélanome proches du seuil, « à revoir » : sur
   MILK10k, 6,4 % des lésions (336 sur 5 240, score à moins de 0,2524 du seuil en logit), et hors de cette zone sensibilité 0,829 contre 0,802.
 - **Multi-pathologies** : AUROC macro de **0,846 sur RFMiD** (28 maladies) et **0,848 sur
@@ -57,6 +59,10 @@ confirmation suit un plan fixé avant calcul, avec des intervalles de confiance 
   l'image seule pour les 20 cas. Relecture exploratoire d'un seul lecteur, qui sert à la
   formulation des messages, pas à mesurer le modèle ni la zone « à revoir » ; message de la zone « à revoir » et limite d'usage réécrits d'après ses
   remarques ([résultat](docs/plans/relecture_dermatologue.md#résultat-lecture-du-30-novembre-2026)).
+- **Localisation hors IDRiD** (2 décembre, passage unique) : sur 757 images de DDR, la
+  segmentation par case de Green repère les exsudats durs (AP **0,447** contre 0,027 pour la
+  position seule), critère atteint ; les cartes d'occlusion de `--explain` restent sans
+  validation externe ([plan et résultat](docs/plans/localisation_externe.md)).
 - **Qualité d'image** : un détecteur appris (DINOv2-B) est validé sur DDR pour les images
   non gradables (AUROC **0,803 [0,787 ; 0,820]**). Une alerte sur quatre seulement est une
   vraie image inexploitable. Depuis le 25 novembre, il est disponible dans `predict.py` en
@@ -847,7 +853,7 @@ leurs étiquettes ; choix sur la validation, mesure sur le test
 | Étape | État |
 |---|---|
 | 1. Contrôle qualité (flou, résolution) | 🟡 Seuil de flou calibré ([résultats](results/quality_calibration.json)) : détecte le flou franc, pas les autres défauts de qualité ; signale sans filtrer par défaut. Fond d'œil, depuis le 25 nov. : avertissement appris (`--quality-warning`, DeepDRiD), validé sur DDR : 67 % des images non gradables signalées, 17 % de fausses alertes ; n'avertit que. Peau : contrôle de flou propre, calibré sur ISIC 2019 (100 % du flou σ 4 repéré, 3,2 % de fausses alertes, [détails](docs/DERMATOLOGIE.md)) |
-| 2. Identification de la modalité | 🟡 Routeur entraîné et évalué (9 nov.) : 998/1 000 images bien routées sur d'autres sources ; actif par défaut dans `predict.py` en avertissement, jamais bloquant (décision du tuteur, 12 nov. ; [détails](docs/MODALITE.md)) ; ne distingue pas photo de peau et dermoscopie |
+| 2. Identification de la modalité | 🟡 Routeur entraîné et évalué (9 nov.) : 998/1 000 images bien routées sur d'autres sources ; actif par défaut dans `predict.py` en avertissement, jamais bloquant (décision du tuteur, 12 nov. ; [détails](docs/MODALITE.md)) ; ne distingue pas photo de peau et dermoscopie (2 déc. : 87 à 99,6 % des photos envoyées à la dermoscopie, [résultat](docs/plans/routeur_photos_peau.md)), d'où la déclaration `--dermoscopie` exigée par `--skin` |
 | 3. Prétraitement fond d'œil | ✅ `crop-mask` (recadrage + masque commun), normalisation ImageNet, 224×224 |
 | 4. Classification multi-label | ✅ RFMiD et ODIR, AUROC mesurée |
 | 5. Localisation des zones suspectes | 🟡 Mesurée sur IDRiD (81 images, [détails](#localisation-des-lésions)) ; dans `predict.py --explain` depuis le 20 nov. (mêmes cartes que la mesure, [contrôle](results/predict_check_explain.json)) ; segmentation par case validée sur DDR pour les exsudats durs ([détails](docs/plans/localisation_externe.md)), cartes d'occlusion de `--explain` sans validation externe |
