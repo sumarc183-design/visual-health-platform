@@ -23,6 +23,11 @@ selon [SemVer](https://semver.org/lang/fr/).
   (`malignancy(malig=1)`, sous-dossier `images/`).
 
 ### Ajouté
+- Validation externe des cartes de `predict.py --explain` (plan
+  `docs/plans/occlusion_externe.md`, validé le 3 déc.) : script `scripts/occlusion_externe.py`
+  et test écrits avant le calcul ; cartes calculées par le code de `--explain` sur les
+  757 images de DDR (Green sur le PC, RETFound sur GPU Kaggle :
+  `notebooks/kaggle_occlusion_retfound.ipynb`), analyse en passage unique.
 - Fiche partenaires en anglais (`docs/PARTNERS.md`) : section sur la peau limitée à la
   dermoscopie (déclaration obligatoire, seuil figé, ce qu'un partenaire fournirait) et
   résultat de la localisation sur DDR.
