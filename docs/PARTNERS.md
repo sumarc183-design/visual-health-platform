@@ -1,6 +1,6 @@
 # Visual Health — summary for research partners
 
-*Status on 2 December 2026. Research prototype by Marc Su (M2 MMMEF, Université Paris 1
+*Status on 4 December 2026. Research prototype by Marc Su (M2 MMMEF, Université Paris 1
 Panthéon-Sorbonne). Not a medical device, no clinical validation, non-commercial use only.*
 
 ## In one sentence
@@ -38,7 +38,7 @@ All results come from public datasets. "External" means a dataset not used for t
 | Multiple retinal diseases (fundus) | Mean AUROC 0.846 on RFMiD (28 diseases), 0.848 on ODIR | Rare diseases have too few cases for a decision threshold |
 | Glaucoma (fundus) | AUROC 0.849 [0.818; 0.880] on ODIR; 0.828 [0.770; 0.886] on PAPILA | The decision threshold does not transfer to another cohort (PAPILA differs in camera, population and glaucoma definition; sensitivity 0.29) |
 | Melanoma (dermoscopy) | AUROC 0.947 [0.930; 0.962] on DERM12345 (Turkey); sensitivity 0.92, specificity 0.80 | Lower on screening-type data (ISIC 2020, AUROC 0.811); does not work on phone photographs (cancer AUROC 0.594 on PAD-UFES-20, against 0.924 for a classifier trained on those photos), nor on clinical photographs (DDI: AUROC 0.583, close to chance for every skin type); dermoscopy on very dark skin not yet evaluated |
-| Lesion localisation (fundus) | A lesion map learned on IDRiD (India), applied unchanged to 757 images from DDR (China): hard exudates AP 0.447 against 0.027 for a position-only baseline | Weak for microaneurysms and soft exudates (AP about 0.06); DDR was part of RETFound-Green's pre-training (RETFound, which never saw it, also beats the baseline); the occlusion maps shown by the tool are not yet externally validated |
+| Lesion localisation (fundus) | A lesion map learned on IDRiD (India), applied unchanged to 757 images from DDR (China): hard exudates AP 0.447 against 0.027 for a position-only baseline | Weak for microaneurysms and soft exudates (AP about 0.06); DDR was part of RETFound-Green's pre-training (RETFound, which never saw it, also beats the baseline); the heat maps shown by the tool (occlusion) also follow lesions beyond their usual position on DDR (pixel AUROC 0.673, gap to position +0.123 [+0.111; +0.136], 4 Dec.), but this is not blind for RETFound-Green and agreement is modest: a visual aid, not a segmentation |
 | Image quality (fundus) | Flags 67% of the images that graders could not read (DDR) | 17% of readable images also trigger a warning |
 
 **What does not transfer well:** decision thresholds. A threshold chosen on one dataset often
