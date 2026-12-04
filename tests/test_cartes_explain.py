@@ -52,3 +52,11 @@ def test_criterion_not_met_when_segmentation_is_no_better():
     out = compare(blind, occlusion, masks)
     assert out["lesions"]["segmentation_minus_occlusion"]["mean"] < 0
     assert not out["criterion_met"]
+
+
+def test_tjdr_labels_follow_the_paper():
+    from scripts.cartes_explain_tjdr import label_masks
+
+    out = label_masks(np.array([[0, 1, 2], [3, 4, 0]], np.uint8))
+    assert out["EX"][0, 1] and out["HE"][0, 2] and out["MA"][1, 0] and out["SE"][1, 1]
+    assert sum(m.sum() for m in out.values()) == 4

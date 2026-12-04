@@ -76,3 +76,31 @@ premières bases.
 - La segmentation est apprise sur un seul centre (54 images, toutes malades).
 - DDR n'est pas aveugle pour Green ; les 27 images de test d'IDRiD ont déjà servi le 6 novembre.
 - Une carte de segmentation n'explique pas la décision du modèle.
+
+## Résultat du critère principal (passage unique du 4 décembre 2026)
+
+`scripts/cartes_explain.py`, résultat `results/cartes_explain.json`. AUROC au pixel, union des
+lésions, moyenne par image [IC à 95 %].
+
+| Base | Segmentation par case | Occlusion actuelle | Écart apparié | Écart à la position (segmentation) |
+|---|---|---|---|---|
+| IDRiD test (27 images, aveugle pour Green) | 0,859 [0,843 ; 0,876] | 0,657 [0,621 ; 0,694] | **+0,203 [+0,171 ; +0,236]** | +0,272 |
+| DDR (757 images, non aveugle) | 0,855 [0,847 ; 0,862] | 0,673 [0,662 ; 0,684] | **+0,182 [+0,171 ; +0,192]** | +0,308 |
+
+**Critère principal atteint** : la borne basse de l'écart dépasse 0 sur les deux bases. Par
+lésion, la segmentation fait mieux partout ; l'écart le plus faible porte sur les
+microanévrismes (IDRiD test +0,082 [+0,053 ; +0,112], DDR +0,132), le plus fort sur les
+exsudats cotonneux, que l'occlusion ne suit pas sur IDRiD test (AUROC 0,421).
+Enrichissement des 5 % de pixels les plus chauds : ×7,0 contre ×2,9 (IDRiD test), ×10,7
+contre ×4,3 (DDR).
+
+Limites : la carte de segmentation montre où sont probablement les lésions, pas ce qui fait
+monter le score ; DDR n'est pas aveugle pour Green. Critère secondaire (TJDR) : calcul en
+cours (`scripts/cartes_explain_tjdr.py`).
+
+**Suite décidée le 4 décembre** : la segmentation devient une **seconde planche** de
+`--explain` (l'occlusion reste la première), car les deux cartes ne disent pas la même chose.
+Modèle servi : `heads/lesions_green_cells.pt`, construit par `scripts/build_lesion_model.py`,
+identique case par case à la variante mesurée ; tokens du modèle servi identiques à ceux de
+la mesure (écart maximal 7×10⁻⁵ sur IDRiD_01). Affichage : les 5 % de pixels à la plus
+forte probabilité, règle de l'enrichissement mesuré.
