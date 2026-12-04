@@ -93,8 +93,10 @@ Localisation (`--explain DOSSIER`) : pour chaque maladie positive (3 au plus), u
 PNG montre en rouge les zones dont le masquage fait baisser le score (carte d'occlusion,
 mesurée sur IDRiD le 6 novembre pour la rétinopathie : avec Green, les cartes suivent les
 lésions au-delà de leur position typique et évitent le disque optique, mais l'accord reste
-modeste, AUROC au pixel 0,66 ; avec RETFound, pas mieux que la position ; pas de validation
-externe, rien de mesuré pour les autres maladies ni pour la peau). Ce n'est pas une
+modeste, AUROC au pixel 0,66 ; avec RETFound, pas mieux que la position ; retrouvé sur DDR,
+second centre, le 4 décembre : AUROC 0,67, écart à la position +0,12, mesure non aveugle car
+DDR est dans le pré-entraînement de Green ; rien de mesuré pour les autres maladies ni pour
+la peau). Ce n'est pas une
 segmentation des lésions. Durée : voir docs/guide/prediction.md.
 """
 

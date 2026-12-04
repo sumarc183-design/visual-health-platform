@@ -5,6 +5,12 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Ajouté
+- Validation externe des cartes de `predict.py --explain` sur DDR (757 images, plan validé le
+  3 déc., passage unique le 4 déc.) : Green, écart à la position +0,123 [+0,111 ; +0,136],
+  critère atteint, mesure non aveugle ; README, docstring de `predict.py`, guide et feuille de
+  route mis à jour (`results/occlusion_externe.json`).
+
 ## [1.4.0] — 2026-12-03
 
 ### Corrigé

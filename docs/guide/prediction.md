@@ -90,8 +90,11 @@ Chaque planche porte le nom de l'image, son extension et une empreinte de son ch
 images de même nom ne s'écrasent pas ; le JSON donne aussi la part de l'effet hors de la rétine (un fort pourcentage
 signale un raccourci possible). Environ 20 s par carte avec Green sur ce PC (processeur).
 Ce n'est pas une segmentation : sur IDRiD, les cartes de Green suivent les lésions mieux que
-leur seule position, mais l'accord reste modeste (AUROC au pixel 0,66) ; rien n'est mesuré
-pour les autres maladies ni pour la peau. `predict.py` redonne les cartes de cette mesure
+leur seule position, mais l'accord reste modeste (AUROC au pixel 0,66). Sur DDR, second
+centre (4 décembre), le résultat se retrouve : AUROC 0,67, écart à la position +0,12
+[+0,11 ; +0,14] ; mesure non aveugle, car DDR est dans le pré-entraînement de Green
+([plan et résultat](../plans/occlusion_externe.md)). Rien n'est mesuré pour les autres
+maladies ni pour la peau. `predict.py` redonne les cartes de cette mesure
 (écart ≤ 2×10⁻⁵ sur les 3 images disponibles sur ce PC,
 [contrôle](../../results/predict_check_explain.json)).
 
