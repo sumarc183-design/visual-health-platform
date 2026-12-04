@@ -83,5 +83,10 @@ encore les lésions au-delà de leur seule position ?
   1,9×10⁻⁵ près. Chaque fichier de cartes enregistre l'empreinte des 757 images ; l'analyse
   refuse des cartes calculées sur d'autres images. Méthode et critères inchangés ; l'analyse,
   passage unique, attend les deux modèles. Aucun commit le soir ni le week-end.
+- *Correction du 4 décembre, avant tout résultat :* le premier lancement de l'analyse s'est
+  arrêté sur une erreur, sans rien écrire ni afficher. Les masques de DDR sont des fractions de
+  couverture (0 à 1) ; le script ne les binarisait pas. Il applique désormais la règle de
+  l'analyse IDRiD (pixel de lésion si couverture > 0), comme le prévoit le point 3 de la méthode.
+  Méthode, critères et cartes sont inchangés ; l'analyse est relancée une seule fois.
 - Contrôle de reproduction refait le 3 décembre avant le calcul : `predict.py --explain`
   redonne les cartes archivées d'IDRiD (3 images, écart maximal 1,9×10⁻⁵).

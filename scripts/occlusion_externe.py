@@ -130,6 +130,11 @@ def step_maps(root: Path, models: list[str], device: str = "cpu", save_every: in
                 print(f"{name} {k + 1}/{len(ids)} en {time.time() - t0:.0f} s", flush=True)
 
 
+def binary_masks(masks: list[dict]) -> list[dict]:
+    """Pixel de lésion = couverture > 0, comme les masques IDRiD (`localization_analysis.py`)."""
+    return [{k: v > 0 for k, v in m.items()} for m in masks]
+
+
 def report_for(maps_by_model: dict[str, np.ndarray], masks: list[dict], seed: int = SEED) -> dict:
     """AUROC au pixel, référence de position et enrichissement, par modèle et par lésion."""
     retina = common_mask(SIZE)
@@ -190,7 +195,7 @@ def main() -> None:
         "run": run_info(),
         "maps": manifests,
         "ddr_images": len(ids),
-        **report_for(maps, ddr_masks(items)),
+        **report_for(maps, binary_masks(ddr_masks(items))),
     }
     RESULT.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     g = report["RETFound-Green"]["lesions"]

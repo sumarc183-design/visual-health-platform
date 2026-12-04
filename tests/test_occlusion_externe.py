@@ -3,7 +3,7 @@
 import numpy as np
 
 from scripts.localization_analysis import SIZE
-from scripts.occlusion_externe import MAP_SIZE, report_for
+from scripts.occlusion_externe import MAP_SIZE, binary_masks, report_for
 
 
 def _case(rng, n):
@@ -33,3 +33,13 @@ def test_maps_that_follow_lesions_meet_the_criterion_and_blind_maps_do_not():
 
     swapped = report_for({"RETFound-Green": blind, "RETFound": follow}, masks)
     assert not swapped["criterion_met"]
+
+
+def test_coverage_masks_are_binarized_like_idrid():
+    """Masques DDR en fraction de couverture (0 à 1) : lésion dès que la couverture est > 0."""
+    masks, follow, blind = _case(np.random.default_rng(1), 10)
+    partial = [{k: v.astype(np.float32) * 0.3 for k, v in m.items()} for m in masks]
+    binary = binary_masks(partial)
+    assert all(b[k].dtype == bool and (b[k] == m[k]).all() for b, m in zip(binary, masks, strict=True) for k in m)
+    out = report_for({"RETFound-Green": follow, "RETFound": blind}, binary)
+    assert out["RETFound-Green"]["MA"]["auroc"]["images"] == 8
