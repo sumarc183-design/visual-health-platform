@@ -90,3 +90,32 @@ encore les lésions au-delà de leur seule position ?
   Méthode, critères et cartes sont inchangés ; l'analyse est relancée une seule fois.
 - Contrôle de reproduction refait le 3 décembre avant le calcul : `predict.py --explain`
   redonne les cartes archivées d'IDRiD (3 images, écart maximal 1,9×10⁻⁵).
+
+## Résultat (passage unique du 4 décembre 2026)
+
+Calculé une seule fois le 4 décembre, après la correction déclarée plus haut (code au commit
+46f4ce5 ; [rapport](../../results/occlusion_externe.json)). Cartes : Green sur ce PC (CPU),
+RETFound sur GPU Kaggle ; empreinte des 757 images vérifiée pour les deux. Aucune image sans
+lésion : les 757 images entrent dans le critère principal.
+
+| Union des lésions (757 images) | AUROC au pixel | Écart à la position | Enrichissement 5 % |
+|---|---|---|---|
+| **Green** | **0,673** [0,662 ; 0,685] | **+0,123 [+0,111 ; +0,136]** | ×4,3 [4,0 ; 4,7] |
+| RETFound (contrôle) | 0,553 [0,543 ; 0,565] | +0,016 [+0,005 ; +0,026] | ×1,2 [1,1 ; 1,4] |
+
+Écart apparié Green − RETFound : +0,120 [+0,105 ; +0,134].
+
+Par type de lésion (descriptif), écart Green − position : microanévrismes +0,064
+[+0,050 ; +0,079] (570 images), hémorragies +0,169 [+0,154 ; +0,186] (601), exsudats durs
++0,139 [+0,120 ; +0,159] (485), exsudats mous +0,181 [+0,148 ; +0,216] (238). RETFound :
+−0,015 à +0,036 selon la lésion, sauf exsudats mous (+0,135).
+
+- **Critère principal atteint** : borne basse +0,111 > 0. Sur un second centre, les cartes de
+  `--explain` (Green) suivent les lésions au-delà de leur seule position, avec un accord
+  modeste (AUROC 0,67), du même ordre que sur IDRiD (0,657, écart +0,083).
+- **Lecture limitée par le pré-entraînement** : DDR fait partie du pré-entraînement de Green.
+  RETFound, aveugle à DDR, ne dépasse presque pas la position ; il ne permet donc pas de
+  séparer ce que Green localise de ce qu'il a vu en pré-entraînement. La seule mesure aveugle
+  pour Green reste IDRiD.
+- Conséquence appliquée comme prévu : README, docstring de `predict.py` et guide mis à jour ;
+  les cartes restent une aide visuelle, pas une segmentation.
