@@ -20,6 +20,10 @@ selon [SemVer](https://semver.org/lang/fr/).
   insuffisante, type d'image non pris en charge selon le routeur, à revoir, scores sans
   décision, analysée. Un refus ou une absence de décision n'est jamais présenté comme un
   négatif. Champs ajoutés sans changer le schéma `predictions-v2`.
+- Validation externe du dépistage sur FDR26 (Maroc, 2 999 images, 1 918 patients ; plan validé
+  et passage unique le 7 déc.) : sensibilité 0,621 [0,598 ; 0,644], critère (≥ 0,80) non
+  atteint, seuil inchangé ; Green − RETFound +0,073 [+0,046 ; +0,101], Green confirmé sur
+  trois bases indépendantes sur quatre (`results/confirmation_fdr26.json`).
 - Chiffres du dépistage pour 100 examens (alertes, cas ratés, décision par patient) sur
   Messidor-2 et DeepDRiD, tirés des résultats publiés (README, fiche partenaires).
 

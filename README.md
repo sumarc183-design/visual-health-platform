@@ -33,8 +33,12 @@ confirmation suit un plan fixé avant calcul, avec des intervalles de confiance 
   déclenche une fausse alerte** (spécificité par image 0,41 à 0,48). L'option
   `--patient-eyes` décide par patient (deux yeux) : sur DeepDRiD, spécificité 0,577 contre
   0,239 et sensibilité 0,917 ; sur Messidor-2, borne basse de la sensibilité 0,779.
-- **Green ou RETFound** : Green est meilleur sur deux bases indépendantes sur trois
-  (Messidor-2 **+0,080 [+0,048 ; +0,111]**, DeepDRiD **+0,035 [+0,017 ; +0,056]** d'AUROC)
+  **Sur FDR26 (Maroc, 7 décembre, quatrième base), le seuil ne se transpose pas** :
+  sensibilité 0,621 [0,598 ; 0,644], spécificité 0,82, critère non atteint. Le seuil doit
+  être vérifié sur chaque nouveau site ([plan et résultat](docs/plans/fdr26.md)).
+- **Green ou RETFound** : Green est meilleur sur trois bases indépendantes sur quatre
+  (Messidor-2 **+0,080 [+0,048 ; +0,111]**, DeepDRiD **+0,035 [+0,017 ; +0,056]**, FDR26
+  **+0,073 [+0,046 ; +0,101]** d'AUROC)
   et sans gain démontré sur IDRiD (intervalle incluant zéro, ce qui ne prouve pas une
   égalité). DDR n'est pas retenu comme preuve, car il fait partie du pré-entraînement de
   Green.
@@ -932,6 +936,7 @@ leurs étiquettes ; choix sur la validation, mesure sur le test
 | IDRiD | Localisation : 81 images avec masques d'experts ; gradation (516 images) : confirmation externe, base vue par aucun des deux modèles |
 | Messidor-2 | Confirmation externe principale (1 744 images, 874 examens), base vue par aucun des deux modèles |
 | DeepDRiD | Qualité d'image (notes d'experts) ; troisième confirmation externe (2 000 images, 500 patients), base vue par aucun des deux modèles |
+| FDR26 | Quatrième confirmation externe (Maroc, 2 999 images, 1 918 patients), *externe indépendant* : Green − RETFound +0,073 [+0,046 ; +0,101] ; dépistage, sensibilité 0,621, seuil non transposé ([plan et résultat](docs/plans/fdr26.md)) |
 | DDR | Rétinopathie diabétique (12 522 images) et réglage `--dr-screening` : *externe exposé* pour Green (dans son pré-entraînement), ne compte pas comme confirmation indépendante ; localisation (757 images avec masques) |
 | TJDR | Localisation : seconde planche de `--explain` (113 images de test, Tongji, Shanghai), *externe indépendant* |
 | ISIC 2019 | Dermatologie, seconde indication : tête peau servie depuis le 20 nov. (PanDerm P, `predict.py --skin` ; DINOv2-B avant), seuils et contrôle qualité ; PanDerm − DINOv2-L, AUROC macro +0,037 [+0,030 ; +0,043] sur le test ([résultats](docs/DERMATOLOGIE.md#résultats)) |

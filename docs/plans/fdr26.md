@@ -71,3 +71,39 @@ ALFEDIAM en cinq stades (0 : pas de rétinopathie ; 1 : minime ; 2 : modérée ;
 - Pas de latéralité : pas de décision par patient à deux yeux (`--patient-eyes`).
 - Calcul : embeddings Green et RETFound des 3 000 images sur le processeur du PC (durée à
   chronométrer avant le lancement, déclarée ici si elle change le calendrier).
+
+## Résultat (passage unique du 7 décembre 2026)
+
+`scripts/confirmation_fdr26.py`, rapport `results/confirmation_fdr26.json`. 2 999 images,
+1 918 patients ; aucune image presque identique à une image d'apprentissage des têtes ;
+`2T2SALA702` absente de l'archive. IC à 95 % par bootstrap sur les patients.
+
+| Mesure | Résultat | Critère |
+|---|---|---|
+| **Dépistage : sensibilité « toute rétinopathie »** (seuil servi, inchangé) | **0,621 [0,598 ; 0,644]** | borne basse ≥ 0,80 : **non atteint** |
+| Spécificité (504 images sans rétinopathie) | 0,821 [0,785 ; 0,854] | rapportée |
+| Sensibilité « à adresser » (stade ≥ 2) | 0,755 | rapportée |
+| VPP | 0,945 | non interprétable (prévalence enrichie) |
+| AUROC « toute rétinopathie », Green / RETFound (tête RFMiD) | 0,778 / 0,705 | — |
+| **Green − RETFound** | **+0,073 [+0,046 ; +0,101]** | borne basse > 0 : **atteint** |
+| AUROC « à adresser », Green / RETFound | 0,848 / 0,797 | — |
+
+**Lecture.** Le seuil choisi sur EyePACS ne se transpose pas à FDR26 : la sensibilité chute
+(0,62 contre 0,83 à 0,96 sur les trois autres bases) et la spécificité monte (0,82 contre
+0,41 à 0,48). Les scores sont décalés vers le bas sur cette base, ce qui est le défaut connu
+des seuils transportés d'un site à l'autre. Green reste meilleur que RETFound : il est confirmé
+sur **trois bases indépendantes sur quatre** (Messidor-2, DeepDRiD, FDR26 ; pas d'écart sur
+IDRiD).
+
+Descriptifs (sans critère) : sensibilité par type de diabète 0,60 (type 1, 206 images) et
+0,62 (type 2) ; par sexe 0,62 et 0,62 ; par âge 0,57 (< 50 ans), 0,59 (50-64) et 0,67
+(≥ 65). Aucun sous-groupe n'explique la baisse à lui seul.
+
+**Conséquences, comme prévu.** Seuil inchangé (aucun réglage sur FDR26). Limite ajoutée au
+README, à la fiche partenaires et à la note J90 : sur un nouveau site, le seuil du dépistage
+doit être vérifié et, si besoin, fixé de nouveau sur les images du site, selon un plan écrit
+(`docs/ADAPTATION_SITE.md`).
+
+Réserve sur la mesure secondaire : le cache RETFound de RFMiD n'a pas pu vérifier
+l'empreinte du checkpoint sur ce poste (avertissement du script : « valeur inconnue
+sur cette machine ») ; les embeddings FDR26, eux, sont calculés et vérifiés sur ce poste.

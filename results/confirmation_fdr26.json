@@ -1,0 +1,294 @@
+{
+ "run": {
+  "git_commit": "7a9e431-dirty",
+  "python": "3.12.10",
+  "versions": {
+   "numpy": "1.26.4",
+   "scikit-learn": "1.9.1",
+   "torch": "2.15.0",
+   "timm": "1.0.31"
+  }
+ },
+ "plan": "docs/plans/fdr26.md, validé par le tuteur le 2026-12-07",
+ "dataset": "fdr26 (zenodo 10.5281/zenodo.23101200, v3)",
+ "labelled_images_missing_from_archive": [
+  "2T2SALA702"
+ ],
+ "removed_near_duplicates_of_training": [],
+ "all_images": {
+  "images": 2999,
+  "groups": 1918,
+  "by_grade": {
+   "0": 504,
+   "1": 701,
+   "2": 583,
+   "3": 632,
+   "4": 579
+  },
+  "auroc_any_dr": {
+   "retfound": {
+    "auroc": 0.7050501797245284,
+    "ci": [
+     0.6776135021908322,
+     0.7331864411452397
+    ]
+   },
+   "green": {
+    "auroc": 0.7781889175175749,
+    "ci": [
+     0.7567053028816593,
+     0.7983045165470285
+    ]
+   }
+  },
+  "auroc_referable": {
+   "retfound": {
+    "auroc": 0.7969682251118296,
+    "ci": [
+     0.7780387235230769,
+     0.8145277857239941
+    ]
+   },
+   "green": {
+    "auroc": 0.8477069716019743,
+    "ci": [
+     0.8319102631785095,
+     0.8623141759729167
+    ]
+   }
+  },
+  "green_minus_retfound": {
+   "diff": 0.07313873779304636,
+   "ci": [
+    0.046016762447262376,
+    0.10071316733696634
+   ]
+  },
+  "dr_screening": {
+   "threshold": 0.12375830113887787,
+   "tp": 1550,
+   "fp": 90,
+   "fn": 945,
+   "tn": 414,
+   "sensitivity": 0.6212424849699398,
+   "specificity": 0.8214285714285714,
+   "ppv": 0.9451219512195121,
+   "npv": 0.304635761589404,
+   "f1": 0.7496977025392986,
+   "sensitivity_ci": [
+    0.5981290794444607,
+    0.643606032864501
+   ],
+   "specificity_ci": [
+    0.7848296764060816,
+    0.854216914363618
+   ],
+   "referable_sensitivity": 0.7547380156075808
+  }
+ },
+ "subgroups_dr_screening": {
+  "type_diabete": {
+   "1": {
+    "images": 206,
+    "threshold": 0.12375830113887787,
+    "tp": 103,
+    "fp": 4,
+    "fn": 70,
+    "tn": 29,
+    "sensitivity": 0.5953757225433526,
+    "specificity": 0.8787878787878788,
+    "ppv": 0.9626168224299065,
+    "npv": 0.29292929292929293,
+    "f1": 0.7357142857142858,
+    "sensitivity_ci": [
+     0.5117612859097127,
+     0.6741916686588573
+    ],
+    "specificity_ci": [
+     0.7565878378378379,
+     0.9729907539118066
+    ],
+    "referable_sensitivity": 0.7226890756302521
+   },
+   "2": {
+    "images": 2793,
+    "threshold": 0.12375830113887787,
+    "tp": 1447,
+    "fp": 86,
+    "fn": 875,
+    "tn": 385,
+    "sensitivity": 0.6231696813092162,
+    "specificity": 0.8174097664543525,
+    "ppv": 0.943900848010437,
+    "npv": 0.3055555555555556,
+    "f1": 0.7507133592736706,
+    "sensitivity_ci": [
+     0.601049747741495,
+     0.6466846221516658
+    ],
+    "specificity_ci": [
+     0.7789642547922504,
+     0.8509608133492383
+    ],
+    "referable_sensitivity": 0.7570149253731343
+   }
+  },
+  "sexe": {
+   "F": {
+    "images": 1538,
+    "threshold": 0.12375830113887787,
+    "tp": 786,
+    "fp": 50,
+    "fn": 481,
+    "tn": 221,
+    "sensitivity": 0.6203630623520127,
+    "specificity": 0.8154981549815498,
+    "ppv": 0.9401913875598086,
+    "npv": 0.3148148148148148,
+    "f1": 0.7475035663338088,
+    "sensitivity_ci": [
+     0.5874806546522372,
+     0.6525581786386871
+    ],
+    "specificity_ci": [
+     0.7646893588896232,
+     0.8653917910447761
+    ],
+    "referable_sensitivity": 0.7508232711306256
+   },
+   "M": {
+    "images": 1461,
+    "threshold": 0.12375830113887787,
+    "tp": 764,
+    "fp": 40,
+    "fn": 464,
+    "tn": 193,
+    "sensitivity": 0.6221498371335505,
+    "specificity": 0.8283261802575107,
+    "ppv": 0.9502487562189055,
+    "npv": 0.2937595129375951,
+    "f1": 0.7519685039370079,
+    "sensitivity_ci": [
+     0.5913167991202674,
+     0.6536090686274509
+    ],
+    "specificity_ci": [
+     0.7799767441860466,
+     0.8735256362897565
+    ],
+    "referable_sensitivity": 0.7587768969422424
+   }
+  },
+  "age_band": {
+   "50-64": {
+    "images": 1292,
+    "threshold": 0.12375830113887787,
+    "tp": 628,
+    "fp": 51,
+    "fn": 433,
+    "tn": 180,
+    "sensitivity": 0.5918944392082941,
+    "specificity": 0.7792207792207793,
+    "ppv": 0.9248895434462445,
+    "npv": 0.2936378466557912,
+    "f1": 0.7218390804597701,
+    "sensitivity_ci": [
+     0.5556595222862017,
+     0.6291114137656125
+    ],
+    "specificity_ci": [
+     0.7188780081925243,
+     0.8353950617283951
+    ],
+    "referable_sensitivity": 0.7562674094707521
+   },
+   "<50": {
+    "images": 418,
+    "threshold": 0.12375830113887787,
+    "tp": 184,
+    "fp": 16,
+    "fn": 140,
+    "tn": 78,
+    "sensitivity": 0.5679012345679012,
+    "specificity": 0.8297872340425532,
+    "ppv": 0.92,
+    "npv": 0.3577981651376147,
+    "f1": 0.7022900763358778,
+    "sensitivity_ci": [
+     0.5060688843274571,
+     0.6298962472858373
+    ],
+    "specificity_ci": [
+     0.7438442038914771,
+     0.908277731442869
+    ],
+    "referable_sensitivity": 0.7018348623853211
+   },
+   ">=65": {
+    "images": 1289,
+    "threshold": 0.12375830113887787,
+    "tp": 738,
+    "fp": 23,
+    "fn": 372,
+    "tn": 156,
+    "sensitivity": 0.6648648648648648,
+    "specificity": 0.8715083798882681,
+    "ppv": 0.9697766097240473,
+    "npv": 0.29545454545454547,
+    "f1": 0.7888829502939605,
+    "sensitivity_ci": [
+     0.6309163296945279,
+     0.6989427789809644
+    ],
+    "specificity_ci": [
+     0.8219803311164569,
+     0.9175824175824175
+    ],
+    "referable_sensitivity": 0.7668997668997669
+   }
+  }
+ },
+ "dr_screening_threshold": 0.12375830113887787,
+ "dr_screening_identity": {
+  "head_file": "dr_screening_green_head.pt",
+  "head_sha256": "99ffd6c6b739a059b11b8cb99c19113aee2216a2933cd417ebbb59788ff7f4e5",
+  "head_contract": {
+   "backbone": "green",
+   "checkpoint_sha256": "431de5dbc1bebbb3",
+   "preprocess": "crop-mask",
+   "preprocess_version": 1,
+   "image_size": 392,
+   "class_names": [
+    "DR"
+   ],
+   "modality": "fundus",
+   "transform": null
+  },
+  "checkpoint_sha256": "431de5dbc1bebbb3",
+  "thresholds_file": "decision_dr_screening.json",
+  "thresholds_fingerprint": "eae50efc4d35443a"
+ },
+ "criteria": {
+  "screening": {
+   "sensitivity": 0.6212424849699398,
+   "lower_bound": 0.5981290794444607,
+   "threshold": 0.8,
+   "met": false
+  },
+  "default_model": {
+   "diff": {
+    "diff": 0.07313873779304636,
+    "ci": [
+     0.046016762447262376,
+     0.10071316733696634
+    ]
+   },
+   "confirmed": true
+  }
+ },
+ "inputs": {
+  "labels_fingerprint": "54083bc9bccf55f4",
+  "images_list_fingerprint": "911e5122aa654ea2"
+ },
+ "local_snapshot": "confirmation_fdr26.npz (clés, groupes, stades, scores ; local, non versionné)"
+}
