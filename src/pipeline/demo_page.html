@@ -30,13 +30,14 @@ if(!r.ok)throw new Error(d.error||r.status);out.innerHTML=render(d,URL.createObj
 catch(err){out.innerHTML='<div class="card warn">'+esc(err.message)+'</div>';}finally{go.disabled=false;}};
 function render(d,src){let h='<div class="card"><img src="'+src+'" alt="image analysée"><p><b>'+esc(d.summary)+'</b></p>';
 const q=d.quality||{};h+='<p>Qualité : '+(q.usable?'utilisable':'<span class="warn">insuffisante</span>')+(q.reasons&&q.reasons.length?' ('+esc(q.reasons.join(' ; '))+')':'')+'</p>';
+if(d.status)h+='<p>Statut : <b>'+esc(d.status)+'</b></p>';
 for(const w of d.warnings||[])h+='<p class="warn">⚠ '+esc(w)+'</p>';
 if(d.rejected){h+='<p>Image refusée par le contrôle qualité : pas de prédiction.</p>';}
 else{if(d.policy_note)h+='<p class="muted">'+esc(d.policy_note)+'</p>';
 const rows=Object.entries(d.findings||{}).sort((a,b)=>b[1].probability-a[1].probability);
-h+='<table><tr><th>Classe</th><th class="num">Probabilité</th><th class="num">Seuil</th><th>Décision</th></tr>';
+h+='<table><tr><th>Classe</th><th class="num">Score du modèle</th><th class="num">Seuil</th><th>Décision</th></tr>';
 for(const [n,x] of rows){const dec=x.decision==='positif'?'<span class="pos">positif, à examiner</span>':x.decision==='négatif'?'<span class="neg">négatif</span>':'pas de décision';
 h+='<tr><td>'+esc(n)+'</td><td class="num">'+x.probability.toFixed(3)+'</td><td class="num">'+(x.threshold==null?'—':x.threshold.toFixed(3))+'</td><td>'+dec+'</td></tr>';}
-h+='</table>';}
+h+='</table>';if(d.score_note)h+='<p class="muted">'+esc(d.score_note)+'</p>';}
 return h+'<p class="muted">'+esc(d.disclaimer)+'</p></div>';}
 </script></main></body></html>

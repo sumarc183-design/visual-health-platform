@@ -17,6 +17,14 @@ et le commit ; chaque prédiction porte l'empreinte du contenu de son image (`im
 Deux runs sur des chaînes différentes, ou une image remplacée au même chemin, se
 distinguent ainsi sur l'export seul.
 
+**Lire un résultat** (7 décembre, audit P1). Le champ `probability` est le **score du
+modèle** : il n'est pas calibré sur votre site et ce n'est pas un risque individuel
+(`score_note` dans le JSON, rappelé à l'écran et dans la démo). Chaque prédiction porte un
+`status` : « qualité insuffisante : image refusée, aucun score », « type d'image non pris en
+charge selon le routeur », « à revoir » (zone proche du seuil), « scores seuls, sans
+décision » ou « analysée ». Un refus ou une absence de décision n'est jamais un négatif.
+Champs ajoutés sans changer le schéma `predictions-v2` (rien n'est retiré).
+
 **Choisir le modèle** : la tête indique le sien. RETFound est l'exemple
 ci-dessus ; pour RETFound-Green (tête RFMiD uniquement) :
 
@@ -124,7 +132,7 @@ figé, tête, puis décision par maladie.
   `scripts/decision_metrics.py`. `--policy f1` : compromis entre maladies
   ratées et fausses alertes ; `--policy sensitivity` : dépistage
   (sensibilité ≥ 0,90 visée), beaucoup plus de fausses alertes. Sans
-  fichier de seuils : probabilités seules. Les seuils publiés valent pour
+  fichier de seuils : scores seuls. Les seuils publiés valent pour
   les têtes du run publié (crop-mask, 30 epochs, graine 42).
 - Maladies en preuve insuffisante (moins de 10 cas) : probabilité sans
   décision.

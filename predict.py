@@ -122,7 +122,7 @@ from src.eval.provenance import run_info  # noqa: E402
 from src.explainability.lesion_cells import LESION_MODEL, LesionCells, lesion_overlay  # noqa: E402
 from src.explainability.occlusion import overlay  # noqa: E402
 from src.models.embedding_cache import file_fingerprint  # noqa: E402
-from src.pipeline.inference import DISCLAIMER, THRESHOLD_POLICIES, Prediction, Predictor  # noqa: E402
+from src.pipeline.inference import DISCLAIMER, SCORE_NOTE, THRESHOLD_POLICIES, Prediction, Predictor  # noqa: E402
 from src.pipeline.patient_decision import EYES, load_patient_rule  # noqa: E402
 from src.pipeline.quality_warning import MESSAGE as QUALITY_MESSAGE  # noqa: E402
 from src.pipeline.registry import DERMOSCOPY_REQUIRED, REGISTRY, SKIN_WARNING  # noqa: E402
@@ -418,10 +418,8 @@ def main() -> None:
                 prediction.warnings.append(REVIEW_MESSAGE)
         if args.explain is not None:
             prediction.explanations = explain(predictor, prediction, image, args.explain, args.explain_max, lesions)
-        results.append(prediction.to_dict())
-        if band is not None:
-            results[-1]["review_band"] = band
-        print(f"\n{image}")
+        results.append(prediction.to_dict(review_band=band))
+        print(f"\n{image} : {results[-1]['status']}")
         for warning in prediction.warnings:
             print(f"  ⚠ {warning}")
         for item in prediction.explanations or []:
@@ -430,9 +428,8 @@ def main() -> None:
             print(f"  Carte {item['class']} ({item['why']}{outside}) : {item['file']}")
         if args.thresholds is not None and args.policy in POLICY_NOTES:
             print(f"  {POLICY_NOTES[args.policy]}")
-        missing = (
-            "probabilité seule (pas de seuil)" if args.thresholds is None else "pas de décision (preuve insuffisante)"
-        )
+        missing = "score seul (pas de seuil)" if args.thresholds is None else "pas de décision (preuve insuffisante)"
+        print(f"  {SCORE_NOTE}")
         for name, finding in sorted(prediction.findings.items(), key=lambda kv: -kv[1]["probability"]):
             print(finding_line(name, finding, missing))
     patient = None

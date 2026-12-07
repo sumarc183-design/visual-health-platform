@@ -91,7 +91,7 @@ def test_cli_prints_probabilities_without_thresholds(skin, monkeypatch, capsys, 
     argv += ["--checkpoint", str(skin["checkpoint"]), "--router-checkpoint", str(absent), "--out", str(out)]
     monkeypatch.setattr(sys, "argv", argv)
     predict.main()
-    assert "probabilité seule (pas de seuil)" in capsys.readouterr().out
+    assert "score seul (pas de seuil)" in capsys.readouterr().out
     result = json.loads(out.read_text(encoding="utf-8"))["predictions"][0]
     assert result["quality"]["usable"]
     assert any("Type d'image non vérifié" in w for w in result["warnings"])  # contrôle actif par défaut

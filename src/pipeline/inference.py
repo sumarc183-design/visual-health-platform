@@ -59,6 +59,17 @@ from src.pipeline.quality_control import (
 THRESHOLD_POLICIES = ("f1", "sensitivity")
 BACKBONES = ("retfound", "green", "dinov2", "panderm")
 DISCLAIMER = "Outil de recherche, non validé cliniquement : ces décisions ne sont pas un diagnostic."
+# Audit du 7 déc. 2026 (P1) : la sortie de la tête n'est pas calibrée sur le site qui l'utilise.
+SCORE_NOTE = (
+    "Score du modèle (champ « probability » du JSON), non calibré sur ce site : ce n'est pas un risque individuel."
+)
+STATUSES = {
+    "rejected": "qualité insuffisante : image refusée, aucun score (ce n'est pas un négatif)",
+    "modality": "type d'image non pris en charge selon le routeur : à vérifier avant lecture",
+    "review": "à revoir : score proche du seuil",
+    "no_decision": "scores seuls, sans décision (ce n'est pas un négatif)",
+    "analysed": "analysée",
+}
 
 
 @dataclass
@@ -72,10 +83,24 @@ class Prediction:
     explanations: list[dict] | None = None  # cartes d'occlusion (predict.py --explain)
     image_sha256: str | None = None  # empreinte du contenu (predict.py), pas seulement le chemin
 
-    def to_dict(self) -> dict:
+    def status(self, review_band: dict | None = None) -> str:
+        """Statut lisible : un refus ou une absence de décision n'est jamais un négatif."""
+        if self.rejected:
+            return STATUSES["rejected"]
+        if self.modality is not None and not self.modality.get("agrees", True):
+            return STATUSES["modality"]
+        if review_band is not None and review_band.get("to_review"):
+            return STATUSES["review"]
+        if all(f.get("decision") is None for f in self.findings.values()):
+            return STATUSES["no_decision"]
+        return STATUSES["analysed"]
+
+    def to_dict(self, review_band: dict | None = None) -> dict:
         out = {
             "image": self.image,
             "image_sha256": self.image_sha256,
+            "status": self.status(review_band),
+            "score_note": SCORE_NOTE,
             "rejected": self.rejected,
             "quality": self.quality,
             "findings": self.findings,
@@ -86,6 +111,8 @@ class Prediction:
             out["modality"] = self.modality
         if self.explanations is not None:
             out["explanations"] = self.explanations
+        if review_band is not None:
+            out["review_band"] = review_band
         return out
 
 
@@ -239,7 +266,7 @@ class Predictor:
                 self.warnings.append("Seuils non liés à cette tête (fichier historique) : compatibilité non vérifiée.")
         else:
             self.thresholds = dict.fromkeys(self.class_names)
-            self.warnings.append("Aucun fichier de seuils : probabilités seules, sans décision.")
+            self.warnings.append("Aucun fichier de seuils : scores seuls, sans décision.")
 
         if self.backbone_name == "green":
             backbone = RETFoundGreenBackbone(checkpoint_path, img_size=self.image_size)
