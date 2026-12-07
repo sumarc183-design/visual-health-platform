@@ -76,6 +76,19 @@ python predict.py lesion.jpg --skin --dermoscopie
 été prise avec un dermatoscope (seul type d'image validé) ; sans lui, la prédiction est
 refusée avec un message ([plan](../plans/declaration_dermoscopie.md)).
 
+Glaucome (7 décembre, démonstration locale) :
+
+```bash
+python scripts/save_glaucoma_head.py --odir-images "data/raw/odir/ODIR-5K/ODIR-5K/Training Images"
+python predict.py mon_fond_d_oeil.jpg --glaucoma --trust-checkpoint
+```
+
+La tête glaucome (RETFound, apprise sur AIROGS, [plan et résultat](../plans/glaucome.md)) n'est
+pas distribuée (clause « pas de modification » d'AIROGS) : le premier script la met au format
+servi sur le poste qui possède la tête du 27 novembre, sans la réentraîner, et vérifie que
+`predict.py` redonne le score de la mesure. Validée sur ODIR (AUROC 0,849), mais le seuil ne se
+transpose pas à PAPILA (sensibilité 0,29) : il doit être vérifié sur les images du site.
+
 Zone « à revoir » (option accordée le 26 novembre, désactivée par défaut, avec `--skin`
 seulement) : si le score du mélanome est proche du seuil (distance en logit inférieure à
 0,2524, largeur qui place 10 % de la validation ISIC 2019 dans la zone), un avertissement

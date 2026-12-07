@@ -28,7 +28,7 @@ class ServedHead:
     flag: str | None  # option de predict.py qui la sert (None : --head explicite)
     summary: str
     warning: str | None = None  # message affiché avec chaque prédiction
-    status: str = "servi"  # "servi" (défaut d'une option) ou "sur demande"
+    status: str = "servi"  # "servi" (défaut d'une option), "sur demande" ou "local" (fichiers hors du dépôt)
     decided: str = ""  # décision ou plan qui l'a retenue
     extra: dict = field(default_factory=dict)
 
@@ -46,6 +46,17 @@ DERMOSCOPY_REQUIRED = (
 SKIN_WARNING = (
     "Aide en dermoscopie seulement : tête apprise sur des images de dermoscopie (ISIC 2019), "
     "non validée sur des photos de téléphone ni cliniquement."
+)
+
+GLAUCOMA_WARNING = (
+    "Démonstration locale : tête glaucome apprise sur AIROGS (RETFound), non distribuée. Validée "
+    "sur ODIR (AUROC 0,849), mais son seuil ne se transpose pas à une autre cohorte (PAPILA : "
+    "sensibilité 0,29) : à vérifier sur les images du site avant toute lecture."
+)
+
+LOCAL_ONLY = (
+    "--glaucoma : tête locale, non distribuée (clause « pas de modification » d'AIROGS). La "
+    "construire sur ce poste avec scripts/save_glaucoma_head.py (tête et contrat du 27 nov. requis)."
 )
 
 REGISTRY: dict[str, ServedHead] = {
@@ -79,6 +90,23 @@ REGISTRY: dict[str, ServedHead] = {
             decided=(
                 "décision du tuteur du 20 nov. 2026 (scripts/save_panderm_skin_head.py) : PanDerm-Large "
                 "appris sur ISIC 2019 seul (« P »), seuil « sensibilité » de la validation ISIC 2019"
+            ),
+        ),
+        ServedHead(
+            name="glaucoma",
+            modality="fundus",
+            head=Path("heads/glaucoma_retfound_head.pt"),
+            checkpoint=RETFOUND_CHECKPOINT,
+            thresholds=Path("results/decision_glaucoma.json"),
+            policy="sensitivity",
+            flag="--glaucoma",
+            summary="Glaucome (RETFound, AIROGS) : 3e indication, démonstration locale",
+            warning=GLAUCOMA_WARNING,
+            status="local",
+            decided=(
+                "plan docs/plans/glaucome.md validé le 27 nov. 2026 : ODIR 0,849 [0,818 ; 0,880], critère "
+                "atteint ; PAPILA 0,828, seuil non transposable ; présenté comme démonstration locale "
+                "(décision du 7 déc.) tant que la clause ND d'AIROGS n'est pas tranchée"
             ),
         ),
         ServedHead(

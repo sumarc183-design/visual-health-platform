@@ -26,6 +26,8 @@ def test_flags_are_unique():
 @pytest.mark.parametrize("name", sorted(REGISTRY))
 def test_registered_head_matches_its_declaration(name):
     entry = REGISTRY[name]
+    if entry.status == "local" and not (ROOT / entry.head).exists():
+        pytest.skip(f"{entry.head} : tête locale, non distribuée")
     assert entry.modality in MODALITIES
     assert entry.policy in THRESHOLD_POLICIES
     head = torch.load(ROOT / entry.head, map_location="cpu", weights_only=True)
@@ -33,3 +35,25 @@ def test_registered_head_matches_its_declaration(name):
     assert (head.get("modality") or "fundus") == entry.modality
     _, verified = load_thresholds(ROOT / entry.thresholds, list(head["class_names"]), entry.policy, head=head)
     assert verified, f"{entry.thresholds} n'est pas lié à {entry.head}"
+
+
+def test_glaucoma_is_a_local_demo_and_refused_clearly_without_its_files(monkeypatch, capsys, tmp_path):
+    import sys
+
+    entry = by_flag("--glaucoma")
+    assert entry.status == "local" and entry.warning and "PAPILA" in entry.warning
+    missing = {**predict.GLAUCOMA, "head": tmp_path / "absente.pt", "thresholds": tmp_path / "absent.json"}
+    monkeypatch.setattr(predict, "GLAUCOMA", missing)
+    monkeypatch.setattr(sys, "argv", ["predict.py", "x.jpg", "--glaucoma"])
+    with pytest.raises(SystemExit):
+        predict.main()
+    assert "save_glaucoma_head.py" in capsys.readouterr().err
+
+
+def test_glaucoma_excludes_the_other_presets(monkeypatch, capsys):
+    import sys
+
+    monkeypatch.setattr(sys, "argv", ["predict.py", "x.jpg", "--glaucoma", "--dr-screening"])
+    with pytest.raises(SystemExit):
+        predict.main()
+    assert "s'excluent" in capsys.readouterr().err

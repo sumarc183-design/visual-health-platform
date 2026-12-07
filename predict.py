@@ -85,6 +85,7 @@ Exemple :
         --thresholds results/decision_rfmid_green.json
     python predict.py image1.jpg --dr-screening
     python predict.py lesion.jpg --skin --dermoscopie
+    python predict.py image1.jpg --glaucoma   # démonstration locale (tête non distribuée)
     python predict.py lesion.jpg --skin --dermoscopie --review-band
     python predict.py image1.jpg --dr-screening --explain cartes/
     python predict.py og1.jpg og2.jpg od1.jpg --dr-screening --patient-eyes G G D
@@ -125,7 +126,7 @@ from src.models.embedding_cache import file_fingerprint  # noqa: E402
 from src.pipeline.inference import DISCLAIMER, SCORE_NOTE, THRESHOLD_POLICIES, Prediction, Predictor  # noqa: E402
 from src.pipeline.patient_decision import EYES, load_patient_rule  # noqa: E402
 from src.pipeline.quality_warning import MESSAGE as QUALITY_MESSAGE  # noqa: E402
-from src.pipeline.registry import DERMOSCOPY_REQUIRED, REGISTRY, SKIN_WARNING  # noqa: E402
+from src.pipeline.registry import DERMOSCOPY_REQUIRED, LOCAL_ONLY, REGISTRY, SKIN_WARNING  # noqa: E402
 from src.pipeline.review_band import MESSAGE as REVIEW_MESSAGE  # noqa: E402
 from src.pipeline.review_band import load_review_band  # noqa: E402
 
@@ -137,6 +138,7 @@ OUTPUT_SCHEMA = "visual-health/predictions-v2"
 # (src/pipeline/registry.py, origine et décision de chaque tête).
 DR_SCREENING = REGISTRY["dr_screening"].preset()
 SKIN = REGISTRY["skin"].preset()
+GLAUCOMA = REGISTRY["glaucoma"].preset()
 POLICY_NOTES = {
     "sensitivity": (
         "Seuils « sensibilité » : réglés bas pour ne pas manquer de cas. Positif = à examiner, "
@@ -256,6 +258,11 @@ def main() -> None:
         help="Tête peau servie (PanDerm, ISIC 2019, seuil sensibilité) : aide en dermoscopie",
     )
     parser.add_argument(
+        "--glaucoma",
+        action="store_true",
+        help="Glaucome (RETFound, AIROGS, seuil sensibilité) : démonstration locale, tête non distribuée",
+    )
+    parser.add_argument(
         "--dermoscopie",
         action="store_true",
         help="Avec --skin, obligatoire : déclare que l'image a été prise avec un dermatoscope",
@@ -309,13 +316,15 @@ def main() -> None:
     args = parser.parse_args()
     if args.explain_max < 1:
         parser.error("--explain-max doit valoir au moins 1")
-    if args.dr_screening and args.skin:
-        parser.error("--dr-screening et --skin s'excluent")
+    if sum((args.dr_screening, args.skin, args.glaucoma)) > 1:
+        parser.error("--dr-screening, --skin et --glaucoma s'excluent")
+    if args.glaucoma and not all(Path(p).exists() for p in (GLAUCOMA["head"], GLAUCOMA["thresholds"])):
+        parser.error(LOCAL_ONLY)
     if args.dermoscopie and not args.skin:
         parser.error("--dermoscopie : avec --skin seulement")
     if args.skin and not args.dermoscopie:
         parser.error(DERMOSCOPY_REQUIRED)
-    for flag, preset in (("dr_screening", DR_SCREENING), ("skin", SKIN)):
+    for flag, preset in (("dr_screening", DR_SCREENING), ("skin", SKIN), ("glaucoma", GLAUCOMA)):
         if not getattr(args, flag):
             continue
         if args.policy == "f1":
@@ -332,7 +341,7 @@ def main() -> None:
     if args.review_band and not args.skin:
         parser.error("--review-band : avec --skin seulement (zone mesurée pour le mélanome de cette tête)")
     if args.head is None or args.checkpoint is None:
-        parser.error("--head et --checkpoint sont requis (ou --dr-screening, ou --skin)")
+        parser.error("--head et --checkpoint sont requis (ou --dr-screening, --skin, --glaucoma)")
 
     predictor = Predictor(
         args.head,
@@ -394,6 +403,8 @@ def main() -> None:
         prediction.warnings.extend(extra)
         if args.skin:
             prediction.warnings.append(SKIN_WARNING)
+        if args.glaucoma:
+            prediction.warnings.append(REGISTRY["glaucoma"].warning)
         if check is not None:
             seen = check(image, declared=predictor.modality)
             prediction.modality = seen.to_dict()

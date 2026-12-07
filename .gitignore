@@ -51,5 +51,8 @@ dist/
 *.egg-info/
 # Contrat local de la tête glaucome (reste avec la tête, hors du dépôt)
 /results/glaucoma_head_contract.json
+# Tête glaucome au format servi et ses seuils (démonstration locale, scripts/save_glaucoma_head.py)
+/heads/glaucoma_retfound_head.pt
+/results/decision_glaucoma.json
 # Originaux reçus des relecteurs et notes de provenance (jamais publiés)
 /prive/

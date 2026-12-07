@@ -60,8 +60,11 @@ confirmation suit un plan fixé avant calcul, avec des intervalles de confiance 
   *test interne* (même cohorte ; hold-out ODIR constitué après les premières explorations).
 - **Glaucome** (27 novembre, passage unique, tête apprise sur AIROGS) : AUROC **0,849
   [0,818 ; 0,880]** sur ODIR, critère atteint ; 0,828 [0,770 ; 0,886] sur PAPILA, critère
-  secondaire non atteint, et le seuil ne s'y transpose pas (sensibilité 0,29). Tête gardée en
-  local, sans option dans `predict.py` ([plan et résultat](docs/plans/glaucome.md)).
+  secondaire non atteint, et le seuil ne s'y transpose pas (sensibilité 0,29). Depuis le 7 décembre,
+  **3e indication branchée sur le socle** : `predict.py --glaucoma` (démonstration locale) sert
+  la tête du 27 novembre telle quelle, sans réentraînement ; elle n'est pas distribuée (clause
+  « pas de modification » d'AIROGS) et se construit sur le poste avec
+  `scripts/save_glaucoma_head.py` ([plan et résultat](docs/plans/glaucome.md)).
 - **Relecture par un dermatologue** (30 novembre, 20 cas en aveugle) : mélanome envisagé pour
   9 mélanomes sur 10, mais aussi pour 5 autres lésions sur 10, et aucune conclusion possible sur
   l'image seule pour les 20 cas. Relecture exploratoire d'un seul lecteur, qui sert à la
@@ -923,7 +926,7 @@ leurs étiquettes ; choix sur la validation, mesure sur le test
 | 2. Identification de la modalité | 🟡 Routeur entraîné et évalué (9 nov.) : 998/1 000 images bien routées sur d'autres sources ; actif par défaut dans `predict.py` en avertissement, jamais bloquant (décision du tuteur, 12 nov. ; [détails](docs/MODALITE.md)) ; ne distingue pas photo de peau et dermoscopie (2 déc. : 87 à 99,6 % des photos envoyées à la dermoscopie, [résultat](docs/plans/routeur_photos_peau.md)), d'où la déclaration `--dermoscopie` exigée par `--skin` |
 | 3. Prétraitement fond d'œil | ✅ `crop-mask` (recadrage + masque commun), normalisation ImageNet, 224×224 |
 | 4. Classification multi-label | ✅ RFMiD et ODIR, AUROC mesurée |
-| 5. Localisation des zones suspectes | 🟡 Mesurée sur IDRiD (81 images, [détails](#localisation-des-lésions)) ; dans `predict.py --explain` depuis le 20 nov. (mêmes cartes que la mesure, [contrôle](results/predict_check_explain.json)) ; segmentation par case validée sur DDR pour les exsudats durs ([détails](docs/plans/localisation_externe.md)) ; cartes d'occlusion de `--explain` au-delà de la position sur DDR (écart +0,123, mesure non aveugle, [détails](docs/plans/occlusion_externe.md)) ; seconde planche (segmentation par case) : AUROC 0,86 sur IDRiD test et DDR contre 0,66-0,67 pour l'occlusion ([détails](docs/plans/cartes_explain.md)) |
+| 5. Localisation des zones suspectes | ✅ Seconde carte de `predict.py --explain` (où sont probablement les lésions, 7 déc.) validée sur trois bases contre l'occlusion : TJDR, *externe indépendant*, AUROC au pixel 0,835 contre 0,741 ; IDRiD test, aveugle pour Green, 0,859 contre 0,657 ; DDR, *externe exposé*, 0,855 contre 0,673 ([plan et résultats](docs/plans/cartes_explain.md)). Réserves : microanévrismes non tranchés sur TJDR ; la carte montre où sont les lésions, pas ce qui fait monter le score ; pas de mesure sur images sans lésion. Première carte (occlusion) gardée ([détails](docs/plans/occlusion_externe.md)) |
 | 6. Explicabilité | 🟡 Grad-CAM peu fiable sur ce ViT (chaleur sur le fond) ; l'occlusion le remplace. Voir [Explicabilité](#explicabilité) |
 | 7. Score de confiance calibré | ✅ Seuils par maladie choisis sur la validation ; ECE ≈ 0,02-0,03 sur RFMiD et ODIR. 26 nov. (plan validé, [résultat](docs/plans/score_de_confiance.md#résultat-passage-unique-du-26-novembre-2026)) : zone « à revoir » utile pour le mélanome (`--skin --review-band`), pas pour la rétinopathie ; score de rétinopathie mal calibré hors site (ECE ≈ 0,11). Le compromis par maladie reste une décision médicale |
 | 8. Prédiction sur image nouvelle | ✅ `predict.py` ; avec les vrais poids, mêmes probabilités que l'entraînement (écart ≤ 10⁻⁶ sur 20 images, [contrôle](results/predict_check_odir.json)) |

@@ -15,12 +15,23 @@ ligne de commande, avertissement et décision qui l'a retenue.
 |---|---|---|---|
 | `dr_screening` | fond d'œil | `--dr-screening` | servi |
 | `skin` | dermoscopie | `--skin` | servi |
+| `glaucoma` | fond d'œil | `--glaucoma` | local (tête non distribuée, 7 déc.) |
 | `retina_rfmid` | fond d'œil | `--head` explicite | sur demande |
 | `retina_odir` | fond d'œil | `--head` explicite | sur demande |
 
 `tests/test_registry.py` vérifie pour chaque entrée que la tête existe, que son type d'image
 est celui déclaré, qu'elle correspond au prétraitement exécuté et que ses seuils lui sont
-liés (`head_sha256`).
+liés (`head_sha256`). Une entrée « local » (tête hors du dépôt pour une raison de licence)
+est contrôlée sur le poste qui la possède et sautée ailleurs ; sans ses fichiers, son option
+s'arrête avec un message qui dit comment les construire.
+
+**Troisième indication ajoutée sans toucher au code d'inférence (7 décembre 2026).** Le glaucome
+(tête RETFound apprise sur AIROGS, plan `plans/glaucome.md`) passe par le même chemin que les
+deux premières : une entrée du registre, son contrat, ses seuils liés, une option de
+`predict.py`. Chargement, prétraitement, inférence et contrôles n'ont pas changé ; seuls le
+registre (une entrée et le statut « local ») et les options de `predict.py` ont été modifiés. La tête du 27 novembre est recopiée telle
+quelle (`scripts/save_glaucoma_head.py`), et `predict.py` redonne le score de la mesure sur
+20 images d'ODIR (écart maximal 1,2×10⁻⁵).
 
 ## Ajouter une tête sur une modalité existante
 

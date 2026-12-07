@@ -11,6 +11,16 @@ selon [SemVer](https://semver.org/lang/fr/).
   l'autre moitié (0,621 au seuil servi), spécificité 0,37 ; 100 patients annotés suffisent dans
   99 % des tirages (`results/adaptation_fdr26.json`, `docs/ADAPTATION_SITE.md`). Seuil servi inchangé.
 
+- `predict.py --glaucoma` : 3e indication branchée sur le socle par le registre des têtes
+  (démonstration locale). La tête glaucome du 27 nov. (RETFound, AIROGS) est recopiée telle
+  quelle au format servi par `scripts/save_glaucoma_head.py` et reste hors du dépôt (clause
+  « pas de modification » d'AIROGS) ; sans elle, l'option s'arrête avec un message clair.
+  Score de la mesure redonné sur 20 images d'ODIR (écart 1,2×10⁻⁵). Seuil gelé, non
+  transposable à PAPILA (avertissement affiché).
+
+### Modifié
+- README : localisation des zones suspectes marquée atteinte (seconde carte de `--explain`
+  validée sur TJDR, IDRiD test et DDR), avec ses réserves.
 
 ## [1.5.0] — 2026-12-07
 
