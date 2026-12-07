@@ -66,6 +66,9 @@ confirmation suit un plan fixé avant calcul, avec des intervalles de confiance 
   lésions au-delà de leur position sur DDR : AUROC au pixel **0,673**, écart à la position
   **+0,123 [+0,111 ; +0,136]**, critère atteint. Mesure non aveugle (DDR est dans le
   pré-entraînement de Green), accord modeste ([plan et résultat](docs/plans/occlusion_externe.md)).
+  Une seconde planche de `--explain` (segmentation par case) suit beaucoup mieux les lésions :
+  AUROC au pixel **0,859** sur IDRiD test et **0,855** sur DDR, contre 0,657 et 0,673 pour
+  l'occlusion, critère atteint ([plan et résultat](docs/plans/cartes_explain.md)).
 - **Qualité d'image** : un détecteur appris (DINOv2-B) est validé sur DDR pour les images
   non gradables (AUROC **0,803 [0,787 ; 0,820]**). Une alerte sur quatre seulement est une
   vraie image inexploitable. Depuis le 25 novembre, il est disponible dans `predict.py` en
@@ -152,7 +155,7 @@ flowchart LR
 
 `predict.py` choisit le backbone et le prétraitement enregistrés dans la tête.
 Le contrôle qualité peut signaler ou refuser une image. `--explain` enregistre la carte
-d'occlusion des maladies positives ; la mesure de localisation sur IDRiD reste un script
+d'occlusion des maladies positives et, avec Green, une seconde planche des lésions probables ; la mesure de localisation sur IDRiD reste un script
 séparé. La peau suit le même parcours avec PanDerm (`--skin`). Le fine-tuning est
 un parcours expérimental séparé. Grad-CAM reste disponible pour comparaison.
 
@@ -582,6 +585,18 @@ de pixels les plus marqués contiennent 4,3 fois plus de lésions que le hasard.
 IDRiD reste la seule mesure aveugle. Les cartes restent une aide visuelle, pas une
 segmentation.
 
+**Seconde planche de `--explain`** (4 décembre, passage unique, plan validé par le tuteur
+avant calcul, [plan et résultat](docs/plans/cartes_explain.md),
+[rapport](results/cartes_explain.json)) : segmentation par case sur les tokens de Green,
+apprise sur les 54 images d'apprentissage d'IDRiD, comparée à l'occlusion sur les mêmes
+images. AUROC au pixel (union des lésions) 0,859 contre 0,657 sur IDRiD test (27 images,
+aveugle), écart apparié +0,203 [+0,171 ; +0,236] ; 0,855 contre 0,673 sur DDR (757 images,
+non aveugle), +0,182 [+0,171 ; +0,192]. Critère atteint ; mieux pour chaque lésion, le
+moins pour les microanévrismes (+0,08 sur IDRiD test). La planche montre où sont
+probablement les lésions, pas ce qui fait monter le score. Sur TJDR (hôpital Tongji,
+104 images, base aveugle d'un autre centre, critère secondaire) : 0,835 contre 0,741, écart
++0,093 [+0,044 ; +0,138], critère atteint ; microanévrismes non tranchés.
+
 ## Décisions et calibration
 
 L'AUROC mesure le classement ; un outil de dépistage décide oui/non. Seuils
@@ -869,7 +884,7 @@ leurs étiquettes ; choix sur la validation, mesure sur le test
 | 2. Identification de la modalité | 🟡 Routeur entraîné et évalué (9 nov.) : 998/1 000 images bien routées sur d'autres sources ; actif par défaut dans `predict.py` en avertissement, jamais bloquant (décision du tuteur, 12 nov. ; [détails](docs/MODALITE.md)) ; ne distingue pas photo de peau et dermoscopie (2 déc. : 87 à 99,6 % des photos envoyées à la dermoscopie, [résultat](docs/plans/routeur_photos_peau.md)), d'où la déclaration `--dermoscopie` exigée par `--skin` |
 | 3. Prétraitement fond d'œil | ✅ `crop-mask` (recadrage + masque commun), normalisation ImageNet, 224×224 |
 | 4. Classification multi-label | ✅ RFMiD et ODIR, AUROC mesurée |
-| 5. Localisation des zones suspectes | 🟡 Mesurée sur IDRiD (81 images, [détails](#localisation-des-lésions)) ; dans `predict.py --explain` depuis le 20 nov. (mêmes cartes que la mesure, [contrôle](results/predict_check_explain.json)) ; segmentation par case validée sur DDR pour les exsudats durs ([détails](docs/plans/localisation_externe.md)) ; cartes d'occlusion de `--explain` au-delà de la position sur DDR (écart +0,123, mesure non aveugle, [détails](docs/plans/occlusion_externe.md)) |
+| 5. Localisation des zones suspectes | 🟡 Mesurée sur IDRiD (81 images, [détails](#localisation-des-lésions)) ; dans `predict.py --explain` depuis le 20 nov. (mêmes cartes que la mesure, [contrôle](results/predict_check_explain.json)) ; segmentation par case validée sur DDR pour les exsudats durs ([détails](docs/plans/localisation_externe.md)) ; cartes d'occlusion de `--explain` au-delà de la position sur DDR (écart +0,123, mesure non aveugle, [détails](docs/plans/occlusion_externe.md)) ; seconde planche (segmentation par case) : AUROC 0,86 sur IDRiD test et DDR contre 0,66-0,67 pour l'occlusion ([détails](docs/plans/cartes_explain.md)) |
 | 6. Explicabilité | 🟡 Grad-CAM peu fiable sur ce ViT (chaleur sur le fond) ; l'occlusion le remplace. Voir [Explicabilité](#explicabilité) |
 | 7. Score de confiance calibré | ✅ Seuils par maladie choisis sur la validation ; ECE ≈ 0,02-0,03 sur RFMiD et ODIR. 26 nov. (plan validé, [résultat](docs/plans/score_de_confiance.md#résultat-passage-unique-du-26-novembre-2026)) : zone « à revoir » utile pour le mélanome (`--skin --review-band`), pas pour la rétinopathie ; score de rétinopathie mal calibré hors site (ECE ≈ 0,11). Le compromis par maladie reste une décision médicale |
 | 8. Prédiction sur image nouvelle | ✅ `predict.py` ; avec les vrais poids, mêmes probabilités que l'entraînement (écart ≤ 10⁻⁶ sur 20 images, [contrôle](results/predict_check_odir.json)) |

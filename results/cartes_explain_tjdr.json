@@ -1,0 +1,352 @@
+{
+  "plan": "docs/plans/cartes_explain.md (critère secondaire, TJDR déclaré le 2026-12-04), validé par le tuteur le 2026-12-04",
+  "run": {
+    "git_commit": "22366fe-dirty",
+    "python": "3.12.10",
+    "versions": {
+      "numpy": "1.26.4",
+      "scikit-learn": "1.9.1",
+      "torch": "2.15.0",
+      "timm": "1.0.31"
+    }
+  },
+  "maps": {
+    "model": "RETFound-Green",
+    "images_sha256": "da146a41005402d8544355145b610778664b5e6621d88090e7271155312ae74f",
+    "checkpoint_sha256": "431de5dbc1bebbb3",
+    "inputs": {
+      "checkpoint": "431de5dbc1bebbb3",
+      "head": "6cd7eb821bcd6042"
+    },
+    "run": {
+      "git_commit": "22366fe-dirty",
+      "python": "3.12.10",
+      "versions": {
+        "numpy": "1.26.4",
+        "scikit-learn": "1.9.1",
+        "torch": "2.15.0",
+        "timm": "1.0.31"
+      }
+    }
+  },
+  "images": 113,
+  "removed_near_duplicates_of_ddr_or_idrid": [],
+  "images_analysed": 113,
+  "lesions": {
+    "images_without_lesion": 9,
+    "segmentation": {
+      "auroc": {
+        "mean": 0.8345243238893262,
+        "ci": [
+          0.7975854288943457,
+          0.8666046980244333
+        ],
+        "images": 104
+      },
+      "auroc_minus_other_images": {
+        "mean": 0.2267826316068023,
+        "ci": [
+          0.17805769960275433,
+          0.27556241384733876
+        ],
+        "images": 104
+      },
+      "top5pct_enrichment": {
+        "mean": 11.64075615394821,
+        "ci": [
+          10.400751821405608,
+          12.823329903006
+        ],
+        "images": 104
+      }
+    },
+    "occlusion": {
+      "auroc": {
+        "mean": 0.7414633010233689,
+        "ci": [
+          0.7119248838702206,
+          0.7724711951739613
+        ],
+        "images": 104
+      },
+      "auroc_minus_other_images": {
+        "mean": 0.08454020765025662,
+        "ci": [
+          0.04503281117102142,
+          0.127808424746178
+        ],
+        "images": 104
+      },
+      "top5pct_enrichment": {
+        "mean": 4.155184499927716,
+        "ci": [
+          3.102529461045917,
+          5.205849666735363
+        ],
+        "images": 104
+      }
+    },
+    "segmentation_minus_occlusion": {
+      "mean": 0.09306102286595747,
+      "ci": [
+        0.043980678871217406,
+        0.1381348084709625
+      ],
+      "images": 104
+    }
+  },
+  "MA": {
+    "images_without_lesion": 76,
+    "segmentation": {
+      "auroc": {
+        "mean": 0.7141198957004206,
+        "ci": [
+          0.6435720949794014,
+          0.7805828244577838
+        ],
+        "images": 37
+      },
+      "auroc_minus_other_images": {
+        "mean": 0.19851553518061565,
+        "ci": [
+          0.11557666795885178,
+          0.2868354072479879
+        ],
+        "images": 37
+      },
+      "top5pct_enrichment": {
+        "mean": 6.587498905811726,
+        "ci": [
+          4.4128078191897595,
+          8.740002556032202
+        ],
+        "images": 37
+      }
+    },
+    "occlusion": {
+      "auroc": {
+        "mean": 0.6521837096369694,
+        "ci": [
+          0.5909703574795147,
+          0.7109762159441559
+        ],
+        "images": 37
+      },
+      "auroc_minus_other_images": {
+        "mean": 0.10872477222828889,
+        "ci": [
+          0.03199232324906131,
+          0.19622831577716804
+        ],
+        "images": 37
+      },
+      "top5pct_enrichment": {
+        "mean": 2.4051587347128205,
+        "ci": [
+          0.9674324284131011,
+          4.2339697591261345
+        ],
+        "images": 37
+      }
+    },
+    "segmentation_minus_occlusion": {
+      "mean": 0.061936186063451276,
+      "ci": [
+        -0.018533437035522245,
+        0.13733034967374144
+      ],
+      "images": 37
+    }
+  },
+  "HE": {
+    "images_without_lesion": 44,
+    "segmentation": {
+      "auroc": {
+        "mean": 0.8365122324519728,
+        "ci": [
+          0.7938570212986057,
+          0.8758785208265244
+        ],
+        "images": 69
+      },
+      "auroc_minus_other_images": {
+        "mean": 0.2940586977750621,
+        "ci": [
+          0.22113113181966693,
+          0.36248595148899465
+        ],
+        "images": 69
+      },
+      "top5pct_enrichment": {
+        "mean": 10.890708089461985,
+        "ci": [
+          9.296502316520764,
+          12.483364824460672
+        ],
+        "images": 69
+      }
+    },
+    "occlusion": {
+      "auroc": {
+        "mean": 0.7564384043984295,
+        "ci": [
+          0.7087435625314283,
+          0.8003957912412757
+        ],
+        "images": 69
+      },
+      "auroc_minus_other_images": {
+        "mean": 0.16791341486133987,
+        "ci": [
+          0.09820028836617367,
+          0.23759984186223881
+        ],
+        "images": 69
+      },
+      "top5pct_enrichment": {
+        "mean": 5.502090162492397,
+        "ci": [
+          3.7534073048464274,
+          7.189976553371886
+        ],
+        "images": 69
+      }
+    },
+    "segmentation_minus_occlusion": {
+      "mean": 0.08007382805354339,
+      "ci": [
+        0.014481715800714442,
+        0.13980529011115275
+      ],
+      "images": 69
+    }
+  },
+  "EX": {
+    "images_without_lesion": 46,
+    "segmentation": {
+      "auroc": {
+        "mean": 0.858584700199156,
+        "ci": [
+          0.8152417630241582,
+          0.8960610964035194
+        ],
+        "images": 67
+      },
+      "auroc_minus_other_images": {
+        "mean": 0.2130832087552268,
+        "ci": [
+          0.15186043329370597,
+          0.27600978821021216
+        ],
+        "images": 67
+      },
+      "top5pct_enrichment": {
+        "mean": 12.14842778577317,
+        "ci": [
+          10.369543612579987,
+          14.014652047446965
+        ],
+        "images": 67
+      }
+    },
+    "occlusion": {
+      "auroc": {
+        "mean": 0.7654655276034887,
+        "ci": [
+          0.7166876774799661,
+          0.8116642879839395
+        ],
+        "images": 67
+      },
+      "auroc_minus_other_images": {
+        "mean": 0.03409492053898381,
+        "ci": [
+          -0.008522653395465707,
+          0.0742822330910603
+        ],
+        "images": 67
+      },
+      "top5pct_enrichment": {
+        "mean": 5.1425617218015525,
+        "ci": [
+          3.7419010559922996,
+          6.669807622362482
+        ],
+        "images": 67
+      }
+    },
+    "segmentation_minus_occlusion": {
+      "mean": 0.09311917259566713,
+      "ci": [
+        0.0399396113914653,
+        0.14346452065551085
+      ],
+      "images": 67
+    }
+  },
+  "SE": {
+    "images_without_lesion": 72,
+    "segmentation": {
+      "auroc": {
+        "mean": 0.8811796688037615,
+        "ci": [
+          0.8313273587354649,
+          0.9256420715857239
+        ],
+        "images": 41
+      },
+      "auroc_minus_other_images": {
+        "mean": 0.23660521085541095,
+        "ci": [
+          0.15407965965002582,
+          0.3210035686141108
+        ],
+        "images": 41
+      },
+      "top5pct_enrichment": {
+        "mean": 13.668463640330701,
+        "ci": [
+          11.469550832944275,
+          15.728422573454948
+        ],
+        "images": 41
+      }
+    },
+    "occlusion": {
+      "auroc": {
+        "mean": 0.7431484961474595,
+        "ci": [
+          0.667982422234375,
+          0.8099484147506375
+        ],
+        "images": 41
+      },
+      "auroc_minus_other_images": {
+        "mean": 0.07215158751906009,
+        "ci": [
+          -0.016463481168945374,
+          0.15049338389172984
+        ],
+        "images": 41
+      },
+      "top5pct_enrichment": {
+        "mean": 4.034599945318233,
+        "ci": [
+          1.8296572380132945,
+          6.578912293278863
+        ],
+        "images": 41
+      }
+    },
+    "segmentation_minus_occlusion": {
+      "mean": 0.138031172656302,
+      "ci": [
+        0.056327624120057776,
+        0.21221119508486888
+      ],
+      "images": 41
+    }
+  },
+  "criterion_met": true,
+  "criterion": "secondaire : borne basse de l'écart segmentation − occlusion > 0 sur TJDR"
+}

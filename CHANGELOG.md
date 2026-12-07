@@ -10,6 +10,12 @@ selon [SemVer](https://semver.org/lang/fr/).
   3 déc., passage unique le 4 déc.) : Green, écart à la position +0,123 [+0,111 ; +0,136],
   critère atteint, mesure non aveugle ; README, docstring de `predict.py`, guide et feuille de
   route mis à jour (`results/occlusion_externe.json`).
+- Seconde planche de `predict.py --explain` (RETFound-Green, fond d'œil) : lésions de
+  rétinopathie probables, segmentation par case apprise sur IDRiD
+  (`heads/lesions_green_cells.pt`, `scripts/build_lesion_model.py`). Plan validé le 4 déc.,
+  passage unique : AUROC au pixel 0,859 (IDRiD test) et 0,855 (DDR) contre 0,657 et 0,673
+  pour l'occlusion (`results/cartes_explain.json`) ; sur TJDR, base aveugle d'un autre
+  centre, 0,835 contre 0,741, écart +0,093 [+0,044 ; +0,138] (`results/cartes_explain_tjdr.json`).
 
 ## [1.4.0] — 2026-12-03
 

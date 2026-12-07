@@ -95,8 +95,23 @@ Enrichissement des 5 % de pixels les plus chauds : ×7,0 contre ×2,9 (IDRiD tes
 contre ×4,3 (DDR).
 
 Limites : la carte de segmentation montre où sont probablement les lésions, pas ce qui fait
-monter le score ; DDR n'est pas aveugle pour Green. Critère secondaire (TJDR) : calcul en
-cours (`scripts/cartes_explain_tjdr.py`).
+monter le score ; DDR n'est pas aveugle pour Green.
+
+## Résultat du critère secondaire (TJDR, passage unique du 4 décembre 2026)
+
+`scripts/cartes_explain_tjdr.py`, résultat `results/cartes_explain_tjdr.json`. 113 images de
+test, aucune presque identique à une image de DDR ou d'IDRiD ; 9 sans lésion (AUROC non
+définie), 104 analysées.
+
+| Union des lésions | Segmentation par case | Occlusion actuelle | Écart apparié |
+|---|---|---|---|
+| TJDR (104 images, aveugle, autre centre) | 0,835 [0,798 ; 0,867] | 0,741 [0,712 ; 0,772] | **+0,093 [+0,044 ; +0,138]** |
+
+**Critère secondaire atteint.** Écart à la position : +0,227 pour la segmentation, +0,085
+pour l'occlusion. Enrichissement 5 % : ×11,6 contre ×4,2. Par lésion, écart positif partout,
+IC au-dessus de 0 pour HE (+0,080), EX (+0,093) et SE (+0,138) ; microanévrismes +0,062
+[−0,019 ; +0,137], non tranché (37 images seulement en ont). L'écart est plus petit que sur
+IDRiD test et DDR : sur TJDR, l'occlusion fait mieux qu'ailleurs (0,741).
 
 **Suite décidée le 4 décembre** : la segmentation devient une **seconde planche** de
 `--explain` (l'occlusion reste la première), car les deux cartes ne disent pas la même chose.
