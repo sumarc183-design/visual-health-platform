@@ -322,6 +322,75 @@ def test_cli_explain_writes_one_map_per_positive_finding(setup, green_head, monk
     assert image.size == (2 * GREEN_SIZE + 4, GREEN_SIZE)  # image | zones fortes
 
 
+def _lesion_model(path, checkpoint, rng):
+    """Seconde planche pour le modèle de test : grille et dimension de ses tokens."""
+    from types import SimpleNamespace
+
+    from src.explainability.lesion_cells import save_lesion_model
+
+    grid = GREEN_SIZE // 14
+    scaler = SimpleNamespace(mean_=rng.normal(size=GREEN_EMBEDDING_DIM), scale_=np.ones(GREEN_EMBEDDING_DIM))
+    clf = SimpleNamespace(coef_=rng.normal(size=(1, GREEN_EMBEDDING_DIM)), intercept_=np.array([0.1]))
+    save_lesion_model(path, scaler, clf, grid, GREEN_SIZE, {"checkpoint_sha256": file_fingerprint(checkpoint)})
+
+
+def test_cli_explain_adds_the_lesion_panel_for_its_own_model_only(setup, green_head, monkeypatch, tmp_path):
+    import predict
+
+    path, checkpoint, _ = green_head
+    model = tmp_path / "lesions.pt"
+    _lesion_model(model, checkpoint, np.random.default_rng(0))
+    monkeypatch.setattr(predict, "LESION_MODEL", model)
+    out, maps = tmp_path / "predictions.json", tmp_path / "cartes"
+    argv = ["predict.py", str(setup["image"]), "--head", str(path), "--checkpoint", str(checkpoint)]
+    argv += ["--no-modality-check", "--device", "cpu", "--out", str(out), "--explain", str(maps), "--explain-max", "1"]
+    monkeypatch.setattr(sys, "argv", argv)
+    predict.main()
+    saved = json.loads(out.read_text(encoding="utf-8"))
+    panels = [e for e in saved["predictions"][0]["explanations"] if e["kind"] == "segmentation"]
+    assert len(panels) == 1 and 0.0 <= panels[0]["max_probability"] <= 1.0
+    assert Image.open(panels[0]["file"]).size == (2 * GREEN_SIZE + 4, GREEN_SIZE)
+    assert saved["provenance"]["lesion_model_sha256"] == file_fingerprint(model)
+
+    # Une autre tête (RETFound) : pas de seconde planche.
+    argv = [
+        "predict.py",
+        str(setup["image"]),
+        "--head",
+        str(setup["head_path"]),
+        "--checkpoint",
+        str(setup["checkpoint"]),
+    ]
+    argv += ["--no-modality-check", "--device", "cpu", "--out", str(out), "--explain", str(maps), "--explain-max", "1"]
+    monkeypatch.setattr(sys, "argv", argv)
+    predict.main()
+    saved = json.loads(out.read_text(encoding="utf-8"))
+    assert all(e["kind"] == "occlusion" for e in saved["predictions"][0]["explanations"])
+    assert saved["provenance"]["lesion_model"] is None
+
+
+def test_lesion_cells_refuse_other_models_and_wrong_tokens(green_head, tmp_path):
+    from src.explainability.lesion_cells import LesionCells
+
+    _, checkpoint, _ = green_head
+    model = tmp_path / "lesions.pt"
+    _lesion_model(model, checkpoint, np.random.default_rng(1))
+    cells = LesionCells(model)
+    ok = {
+        "backbone": "green",
+        "modality": "fundus",
+        "image_size": GREEN_SIZE,
+        "checkpoint_sha256": file_fingerprint(checkpoint),
+    }
+    assert cells.incompatibility(ok) is None
+    assert "RETFound-Green" in cells.incompatibility({**ok, "backbone": "retfound"})
+    assert "checkpoint" in cells.incompatibility({**ok, "checkpoint_sha256": "autre"})
+    probs = cells.probabilities(np.zeros(((GREEN_SIZE // 14) ** 2, GREEN_EMBEDDING_DIM), np.float32))
+    assert probs.shape == (GREEN_SIZE // 14,) * 2 and ((probs > 0) & (probs < 1)).all()
+    with pytest.raises(ValueError, match="tokens"):
+        cells.probabilities(np.zeros((3, GREEN_EMBEDDING_DIM), np.float32))
+
+
 def test_cli_quality_warning_only_warns(setup, monkeypatch):
     """--quality-warning ajoute un avertissement et le score, sans bloquer ni changer les résultats."""
     import predict

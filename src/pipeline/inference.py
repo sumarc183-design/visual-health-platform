@@ -302,6 +302,16 @@ class Predictor:
         return out
 
     @torch.no_grad()
+    def patch_tokens(self, image_path: str | Path) -> tuple[np.ndarray, torch.Tensor]:
+        """Tokens de patch (T, D) du modèle servi (RETFound-Green seulement) et image préparée."""
+        if self.backbone_name != "green":
+            raise ValueError("tokens de patch : RETFound-Green seulement")
+        image = self.image_tensor(image_path)
+        x = (image.unsqueeze(0).to(self.device) - self.input_mean) / self.input_std
+        vit = self.backbone.backbone
+        return vit.forward_features(x)[0, vit.num_prefix_tokens :].cpu().numpy(), image
+
+    @torch.no_grad()
     def probabilities(self, image_path: str | Path) -> torch.Tensor:
         image = self.image_tensor(image_path).unsqueeze(0).to(self.device)
         image = (image - self.input_mean) / self.input_std

@@ -97,7 +97,11 @@ modeste, AUROC au pixel 0,66 ; avec RETFound, pas mieux que la position ; retrou
 second centre, le 4 décembre : AUROC 0,67, écart à la position +0,12, mesure non aveugle car
 DDR est dans le pré-entraînement de Green ; rien de mesuré pour les autres maladies ni pour
 la peau). Ce n'est pas une
-segmentation des lésions. Durée : voir docs/guide/prediction.md.
+segmentation des lésions. Seconde planche, une par image (RETFound-Green, fond d'œil) : où
+sont probablement les lésions de rétinopathie (segmentation par case apprise sur IDRiD) ;
+AUROC au pixel 0,86 sur IDRiD test et sur DDR, contre 0,66 et 0,67 pour l'occlusion
+(4 décembre, docs/plans/cartes_explain.md). Elle ne dit pas ce qui fait monter le score.
+Durée : voir docs/guide/prediction.md.
 """
 
 from __future__ import annotations
@@ -115,6 +119,7 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from src.eval.provenance import run_info  # noqa: E402
+from src.explainability.lesion_cells import LESION_MODEL, LesionCells, lesion_overlay  # noqa: E402
 from src.explainability.occlusion import overlay  # noqa: E402
 from src.models.embedding_cache import file_fingerprint  # noqa: E402
 from src.pipeline.inference import DISCLAIMER, THRESHOLD_POLICIES, Prediction, Predictor  # noqa: E402
@@ -159,9 +164,18 @@ def map_name(image: Path, name: str) -> str:
     return f"{image.stem}_{ext}_{tag}_{name}.png"
 
 
-def explain(predictor: Predictor, prediction: Prediction, image: Path, out_dir: Path, limit: int) -> list[dict]:
+def explain(
+    predictor: Predictor,
+    prediction: Prediction,
+    image: Path,
+    out_dir: Path,
+    limit: int,
+    lesions: LesionCells | None = None,
+) -> list[dict]:
     """Cartes d'occlusion des maladies positives (les plus probables d'abord, `limit` au plus) ;
-    sans maladie positive, celle de la maladie la plus probable, signalée comme telle."""
+    sans maladie positive, celle de la maladie la plus probable, signalée comme telle. Avec
+    `lesions` (RETFound-Green, fond d'œil), une seconde planche : où sont probablement les
+    lésions de rétinopathie (segmentation par case), une par image."""
     ranked = sorted(prediction.findings.items(), key=lambda kv: -kv[1]["probability"])
     chosen = [(name, "positif") for name, f in ranked if f["decision"] == "positif"][:limit]
     if not chosen:
@@ -175,6 +189,7 @@ def explain(predictor: Predictor, prediction: Prediction, image: Path, out_dir: 
         share = result.get("outside_retina_share")
         items.append(
             {
+                "kind": "occlusion",
                 "class": name,
                 "why": why,
                 "file": str(path),
@@ -182,6 +197,22 @@ def explain(predictor: Predictor, prediction: Prediction, image: Path, out_dir: 
                 "patch": result["patch"],
                 "stride": result["stride"],
                 "outside_retina_share": None if share is None or math.isnan(share) else share,
+            }
+        )
+    if lesions is not None:
+        tokens, prepared = predictor.patch_tokens(image)
+        probabilities = lesions.probabilities(tokens)
+        path = out_dir / map_name(image, "lesions")
+        Image.fromarray(lesion_overlay(prepared, probabilities)).save(path)
+        items.append(
+            {
+                "kind": "segmentation",
+                "class": "lésions de rétinopathie",
+                "why": "où sont probablement les lésions (pas ce qui fait monter le score)",
+                "file": str(path),
+                "model": str(lesions.path),
+                "max_probability": float(probabilities.max()),
+                "outside_retina_share": None,
             }
         )
     return items
@@ -312,6 +343,12 @@ def main() -> None:
         trust_checkpoint=True if args.trust_checkpoint else None,
         allow_unverified_thresholds=args.allow_unverified_thresholds,
     )
+    lesions = None
+    if args.explain is not None and LESION_MODEL.exists():
+        lesions = LesionCells(LESION_MODEL)
+        if (reason := lesions.incompatibility(predictor.provenance)) is not None:
+            print(f"Seconde planche de --explain non produite : {reason}.")
+            lesions = None
     check, extra = None, []
     provenance = {
         **predictor.provenance,
@@ -320,6 +357,8 @@ def main() -> None:
         "quality_warning": None,
         "reject_unusable": args.reject_unusable,
         "declared_image_type": "dermoscopie" if args.skin else None,
+        "lesion_model": None if lesions is None else str(lesions.path),
+        "lesion_model_sha256": None if lesions is None else file_fingerprint(lesions.path),
         "run": run_info(),
     }
     if args.modality_check:
@@ -378,7 +417,7 @@ def main() -> None:
             if band["to_review"]:
                 prediction.warnings.append(REVIEW_MESSAGE)
         if args.explain is not None:
-            prediction.explanations = explain(predictor, prediction, image, args.explain, args.explain_max)
+            prediction.explanations = explain(predictor, prediction, image, args.explain, args.explain_max, lesions)
         results.append(prediction.to_dict())
         if band is not None:
             results[-1]["review_band"] = band

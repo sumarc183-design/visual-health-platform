@@ -98,6 +98,17 @@ maladies ni pour la peau. `predict.py` redonne les cartes de cette mesure
 (écart ≤ 2×10⁻⁵ sur les 3 images disponibles sur ce PC,
 [contrôle](../../results/predict_check_explain.json)).
 
+Seconde planche (4 décembre, RETFound-Green et fond d'œil seulement, une par image) : en
+cyan, les 5 % de pixels à la plus forte probabilité de lésion de rétinopathie, d'après une
+segmentation par case apprise sur les 54 images d'apprentissage d'IDRiD
+(`heads/lesions_green_cells.pt`, construit par `scripts/build_lesion_model.py`). Mesurée en
+passage unique contre l'union des lésions : AUROC au pixel 0,859 sur IDRiD test (aveugle)
+et 0,855 sur DDR (non aveugle), contre 0,657 et 0,673 pour l'occlusion ; écart apparié
++0,20 [+0,17 ; +0,24] et +0,18 [+0,17 ; +0,19] ([plan et résultat](../plans/cartes_explain.md)).
+Elle montre où sont probablement les lésions, pas ce qui fait monter le score ; probabilité
+non calibrée (`max_probability` dans le JSON). Quelques secondes de plus par image. Avec une
+autre tête (RETFound, peau), elle n'est pas produite et un message le dit.
+
 ```bash
 python predict.py mon_fond_d_oeil.jpg --dr-screening --explain cartes/
 ```
