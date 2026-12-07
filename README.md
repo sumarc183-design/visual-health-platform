@@ -35,7 +35,10 @@ confirmation suit un plan fixé avant calcul, avec des intervalles de confiance 
   0,239 et sensibilité 0,917 ; sur Messidor-2, borne basse de la sensibilité 0,779.
   **Sur FDR26 (Maroc, 7 décembre, quatrième base), le seuil ne se transpose pas** :
   sensibilité 0,621 [0,598 ; 0,644], spécificité 0,82, critère non atteint. Le seuil doit
-  être vérifié sur chaque nouveau site ([plan et résultat](docs/plans/fdr26.md)).
+  être vérifié sur chaque nouveau site ([plan et résultat](docs/plans/fdr26.md)). **Recalé sur
+  la moitié des patients de FDR26, il tient sur l'autre moitié** : sensibilité 0,874
+  [0,853 ; 0,895], spécificité 0,37 ; une centaine de patients annotés suffit
+  ([adaptation au site](docs/plans/adaptation_fdr26.md)).
 - **Green ou RETFound** : Green est meilleur sur trois bases indépendantes sur quatre
   (Messidor-2 **+0,080 [+0,048 ; +0,111]**, DeepDRiD **+0,035 [+0,017 ; +0,056]**, FDR26
   **+0,073 [+0,046 ; +0,101]** d'AUROC)

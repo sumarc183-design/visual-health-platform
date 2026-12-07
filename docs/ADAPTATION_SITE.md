@@ -1,8 +1,9 @@
 # Adapter Visual Health à un nouveau site
 
-*État au 2 décembre 2026. Projet de recherche, pas un dispositif médical. Les temps de calcul
+*État au 7 décembre 2026. Projet de recherche, pas un dispositif médical. Les temps de calcul
 ont été mesurés le 30 novembre sur le PC du projet (Intel Core i9-13900H, 32 Go, sans carte
-graphique). Les effectifs conseillés sont un calcul, pas une mesure.*
+graphique). Les effectifs conseillés sont un calcul, complété le 7 décembre par une mesure
+sur une base publique (FDR26, ci-dessous).*
 
 ## Pourquoi adapter
 
@@ -18,6 +19,14 @@ mesure, la tête linéaire. Trois constats du projet le montrent :
 
 Conclusion : sur un nouveau site, on **vérifie** le seuil sur ses propres images avant tout
 usage, et on le **recale** si la sensibilité visée n'est pas tenue.
+
+**Mesuré sur FDR26 (Maroc, 7 décembre 2026,** [plan et résultat](plans/adaptation_fdr26.md)**).**
+Au seuil servi, le dépistage ne repérait que 62 % des rétinopathies. Seuil recalé sur la moitié
+des patients (même règle : sensibilité visée 0,90), testé sur l'autre moitié : sensibilité
+**0,874 [0,853 ; 0,895]** (critère ≥ 0,80 atteint), spécificité 0,37, sensibilité « à
+adresser » 0,93. Avec **100 patients annotés**, 99 % des tirages tiennent une sensibilité d'au
+moins 0,80 (95,5 % avec 50 patients, 100 % à partir de 200). Seule la valeur du seuil change :
+ni le modèle ni la tête.
 
 ## Ce que le site doit fournir
 
@@ -75,8 +84,8 @@ données, le calcul peut être fait chez lui, sur un ordinateur portable ordinai
 
 ## Ce qui reste incertain
 
-- Les effectifs ci-dessus sont un calcul pour une sensibilité de 0,90, pas une mesure faite
-  sur un site partenaire : aucun site n'a encore été adapté.
+- La procédure est mesurée sur une base publique (FDR26, un seul centre, prévalence enrichie),
+  pas encore chez un site partenaire.
 - Un seuil recalé sur un site ne vaut que pour ses appareils et sa population.
 - Les licences des modèles (RETFound, PanDerm) et de plusieurs bases d'apprentissage limitent
   l'usage à la recherche non commerciale.

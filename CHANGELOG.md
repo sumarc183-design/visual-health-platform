@@ -5,6 +5,13 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Ajouté
+- Adaptation du seuil du dépistage à un site, mesurée sur FDR26 (plan validé et passage unique
+  le 7 déc.) : seuil recalé sur la moitié des patients, sensibilité 0,874 [0,853 ; 0,895] sur
+  l'autre moitié (0,621 au seuil servi), spécificité 0,37 ; 100 patients annotés suffisent dans
+  99 % des tirages (`results/adaptation_fdr26.json`, `docs/ADAPTATION_SITE.md`). Seuil servi inchangé.
+
+
 ## [1.5.0] — 2026-12-07
 
 ### Ajouté

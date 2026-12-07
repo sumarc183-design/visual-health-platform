@@ -59,3 +59,30 @@ nouveau calcul d'embedding.
 - Choisir le seuil par image (comme le seuil servi), pas par patient : pas de latéralité dans
   FDR26, donc pas de décision à deux yeux.
 - Passage unique : le rapport `results/adaptation_fdr26.json` n'est jamais réécrit.
+
+## Résultat (passage unique du 7 décembre 2026)
+
+`scripts/adaptation_fdr26.py`, rapport `results/adaptation_fdr26.json`. Moitié « réglage » :
+959 patients (1 486 images) ; moitié « test » : 959 patients (1 513 images).
+
+| Moitié « test » | Seuil adapté (0,041) | Seuil servi (0,124) |
+|---|---|---|
+| **Sensibilité « toute rétinopathie »** | **0,874 [0,853 ; 0,895]** | 0,621 [0,588 ; 0,651] |
+| Spécificité | 0,369 [0,303 ; 0,436] | 0,828 [0,774 ; 0,876] |
+| Sensibilité « à adresser » | 0,933 | 0,757 |
+
+**Critère atteint** : borne basse 0,853 ≥ 0,80. Le prix est le même compromis que sur les
+autres bases : la spécificité redescend à 0,37 (0,41 à 0,48 ailleurs).
+
+**Combien de patients annotés faut-il ?** Seuil choisi sur un sous-échantillon de la moitié
+« réglage », 200 tirages :
+
+| Patients annotés | Sensibilité médiane sur « test » | Tirages ≥ 0,80 |
+|---|---|---|
+| 50 | 0,866 | 95,5 % |
+| 100 | 0,863 | 99 % |
+| 200 | 0,875 | 100 % |
+| 400 | 0,872 | 100 % |
+
+Lecture : sur ce site, une centaine de patients annotés suffit à recaler le seuil de façon
+fiable. Le seuil servi par `predict.py` ne change pas ; le seuil adapté vaut pour FDR26.
