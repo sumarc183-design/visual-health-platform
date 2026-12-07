@@ -48,8 +48,9 @@ confirmation suit un plan fixé avant calcul, avec des intervalles de confiance 
   mélanome est figé. L'option
   `--review-band` signale les scores de mélanome proches du seuil, « à revoir » : sur
   MILK10k, 6,4 % des lésions (336 sur 5 240, score à moins de 0,2524 du seuil en logit), et hors de cette zone sensibilité 0,829 contre 0,802.
-- **Multi-pathologies** : AUROC macro de **0,846 sur RFMiD** (28 maladies) et **0,848 sur
-  ODIR**, avec une tête linéaire sur RETFound figé.
+- **Multi-pathologies** : AUROC macro de **0,846 sur RFMiD** (27 maladies scorées sur 28, une
+  absente du test) et **0,848 sur ODIR**, avec une tête linéaire sur RETFound figé. Statut :
+  *test interne* (même cohorte ; hold-out ODIR constitué après les premières explorations).
 - **Glaucome** (27 novembre, passage unique, tête apprise sur AIROGS) : AUROC **0,849
   [0,818 ; 0,880]** sur ODIR, critère atteint ; 0,828 [0,770 ; 0,886] sur PAPILA, critère
   secondaire non atteint, et le seuil ne s'y transpose pas (sensibilité 0,29). Tête gardée en
@@ -137,8 +138,11 @@ Sur DERM12345 (Turquie, base externe) : 92 % des mélanomes repérés, spécific
 Pas un outil de dépistage : sur ISIC 2020, la moitié des mélanomes seulement.
 
 Installation, préparation des données, entraînement des têtes et exemple Green :
-[guide d'utilisation](docs/GUIDE.md). Les poids et les têtes sont à préparer
-séparément ; ils ne sont pas inclus dans le dépôt.
+[guide d'utilisation](docs/GUIDE.md). Deux niveaux : les tests (scénarios synthétiques) tournent et la page
+de démo se charge sans aucun poids ; une prédiction réelle demande les poids des modèles
+figés (RETFound, RETFound-Green, PanDerm), **non inclus** dans le dépôt (licences de leurs
+auteurs), à placer sous `third_party/`. Les têtes servies (`heads/*.pt`) et leurs seuils
+(`results/decision_*.json`) **sont** dans Git, avec leurs empreintes vérifiées au chargement.
 
 ## Parcours actuel
 
@@ -148,7 +152,7 @@ flowchart LR
     B --> C[Recadrage et masque<br/>selon la tête]
     C --> D[RETFound ou RETFound-Green<br/>modèle figé]
     D --> E[Tête multi-label]
-    E --> F[Probabilités et seuils<br/>par maladie]
+    E --> F[Scores du modèle et seuils<br/>par maladie]
     F --> G[Résultat de recherche]
     E -.-> H[Analyses séparées<br/>occlusion et localisation IDRiD]
 ```
@@ -160,6 +164,15 @@ séparé. La peau suit le même parcours avec PanDerm (`--skin`). Le fine-tuning
 un parcours expérimental séparé. Grad-CAM reste disponible pour comparaison.
 
 ## Résultats
+
+**Statut de preuve** (audit du 7 décembre) : chaque résultat est l'un des quatre.
+*Développement* : a servi à choisir modèles ou seuils. *Test interne* : partie réservée de
+la même cohorte. *Externe exposé* : autre cohorte, mais vue en pré-entraînement par le
+modèle figé ou lors de réglages antérieurs (DDR pour Green). *Externe indépendant* : autre
+cohorte, provenance vérifiée (Messidor-2, IDRiD gradation, DeepDRiD, TJDR). S'y ajoute
+*exploratoire* quand la mesure ou le sous-groupe a été choisi après lecture. Le score affiché
+par `predict.py` et la démo est la sortie du modèle, non calibrée sur un nouveau site : ce
+n'est pas un risque individuel.
 
 Backbone `RETFound_mae_natureCFP` figé, tête linéaire multi-label (30 epochs,
 graine 42), images 224×224, prétraitement `crop-mask` (recadrage sur la
@@ -254,7 +267,8 @@ EyePACS 0,680 contre 0,661, soit +0,019 [−0,001 ; +0,038] ; APTOS à format é
 l'avantage observé à 392 px tient donc en grande partie à la résolution, ou à une
 perte due à l'adaptation, Green n'ayant pas été entraîné à 224 px.
 
-**Confirmation sur DDR** (12 novembre ; plan fixé le 11 avant tout calcul,
+**Confirmation sur DDR** (statut : *externe exposé* pour Green, qui l'a vue en
+pré-entraînement, voir la correction du 13 novembre ci-dessous ; 12 novembre ; plan fixé le 11 avant tout calcul,
 [script](scripts/confirmation_ddr.py), [résultats](results/confirmation_ddr.json)).
 12 522 images gradables de DDR (Chine), jamais vues par le projet, chaque modèle à sa
 résolution d'origine, têtes et seuils RFMiD inchangés :
@@ -332,6 +346,22 @@ trois** (Messidor-2, DeepDRiD ; pas de gain démontré sur IDRiD). Secondaire, s
 (53 % de la base). Le dépistage garde sa sensibilité (0,950) avec la même spécificité
 faible (0,45).
 
+**Ce que coûte le dépistage, pour 100 examens** (7 décembre, présentation dérivée des
+résultats déjà publiés, [rapport](results/dr_screening_patient.json) ; décision par patient,
+deux yeux, `--patient-eyes` ; statut *externe indépendant*, unité : l'examen = un patient) :
+
+| Base | Examens (prévalence) | Alertes | dont fausses alertes | Rétinopathies ratées | dont à adresser ratées |
+|---|---|---|---|---|---|
+| Messidor-2 (France) | 874 (48 %) | 68 | 29 | 9,0 | 1,9 |
+| DeepDRiD (Chine) | 500 (67 %) | 76 | 14 | 5,6 | 1,0 |
+
+Ces nombres dépendent de la prévalence de chaque base, bien plus forte qu'en dépistage réel.
+Indépendants de la prévalence : sur 100 examens **sans** rétinopathie, 56 (Messidor-2) et
+42 (DeepDRiD) déclenchent une fausse alerte ; sur 100 examens **avec** rétinopathie, 19 et
+8 sont ratés. Images non évaluables : non mesurées par notre contrôle qualité sur ces bases
+(Messidor-2 : 4 images non gradables écartées par les experts ; DeepDRiD : 53 % d'images
+jugées de qualité insuffisante par les experts, gardées dans la mesure).
+
 *Contrôle exploratoire des formats* (16 nov., sans critère, plan écrit avant le calcul,
 [script](scripts/messidor_format_check.py), [résultats](results/messidor_format_check.json)) :
 Messidor-2 mêle cinq formats d'image dont la prévalence va de 17 % à 62 %. À format égal,
@@ -342,7 +372,8 @@ dans les formats eux-mêmes (Green de 0,68 en 2304×1536 jpg à 0,90 en 2240×14
 Avec des prévalences si différentes, un recentrage par appareil effacerait du vrai
 signal ; il n'est pas testé.
 
-**DDR (12 nov.) : critère confirmé** (borne basse > 0 avec les deux regroupements). Le schéma
+**DDR (12 nov.) : critère confirmé** (borne basse > 0 avec les deux regroupements ; *externe
+exposé* pour Green, ne compte pas comme confirmation indépendante). Le schéma
 d'EyePACS se reproduit : Green transfère bien mieux la tête RFMiD, mais, entraînés
 dans la base, les deux modèles se valent ; les seuils RFMiD ne se transposent pas.
 Conséquence prévue au plan : Green devient le meilleur candidat « modèle par défaut »
@@ -363,7 +394,8 @@ Scores RETFound recalculés identiques à ceux de la confirmation.
 (12 novembre, après la décision du tuteur ; plan fixé avant calcul,
 [script](scripts/dr_screening_sensitivity.py), [résultats](results/dr_screening_sensitivity.json)).
 Tête Green « rétinopathie » apprise sur RFMiD et 80 % d'EyePACS (par patient), seuil
-choisi sur les 20 % restants d'EyePACS pour 90 % de sensibilité, mesure unique sur DDR :
+choisi sur les 20 % restants d'EyePACS pour 90 % de sensibilité, mesure unique sur DDR
+(*externe exposé* pour Green ; mesures indépendantes : Messidor-2, IDRiD, DeepDRiD) :
 
 | DDR, toute rétinopathie | Seuil choisi sur | Sensibilité [IC 95 %] | Spécificité | VPP | AUROC |
 |---|---|---|---|---|---|
@@ -900,14 +932,15 @@ leurs étiquettes ; choix sur la validation, mesure sur le test
 | IDRiD | Localisation : 81 images avec masques d'experts ; gradation (516 images) : confirmation externe, base vue par aucun des deux modèles |
 | Messidor-2 | Confirmation externe principale (1 744 images, 874 examens), base vue par aucun des deux modèles |
 | DeepDRiD | Qualité d'image (notes d'experts) ; troisième confirmation externe (2 000 images, 500 patients), base vue par aucun des deux modèles |
-| DDR | Confirmation externe de la rétinopathie diabétique (12 522 images) et mesure du réglage `--dr-screening` |
+| DDR | Rétinopathie diabétique (12 522 images) et réglage `--dr-screening` : *externe exposé* pour Green (dans son pré-entraînement), ne compte pas comme confirmation indépendante ; localisation (757 images avec masques) |
+| TJDR | Localisation : seconde planche de `--explain` (113 images de test, Tongji, Shanghai), *externe indépendant* |
 | ISIC 2019 | Dermatologie, seconde indication : tête peau servie depuis le 20 nov. (PanDerm P, `predict.py --skin` ; DINOv2-B avant), seuils et contrôle qualité ; PanDerm − DINOv2-L, AUROC macro +0,037 [+0,030 ; +0,043] sur le test ([résultats](docs/DERMATOLOGIE.md#résultats)) |
 | ISIC 2020 | Validation externe de la tête peau : AUROC mélanome 0,788 [0,765 ; 0,808] (DINOv2-B), 0,811 [0,788 ; 0,829] (PanDerm), critère (≥ 0,80) non atteint |
 | MILK10k | Confirmation externe : PanDerm − tête DINOv2-B, mélanome +0,044 [+0,029 ; +0,058] |
 | DERM12345 | Validation externe de la tête servie P : AUROC mélanome 0,947 [0,930 ; 0,962], critère J90 atteint |
 | PAD-UFES-20 | Photos de smartphone : la tête peau ne s'y transpose pas, ni DINOv2-B (AUROC macro −0,21) ni PanDerm (AUROC cancer 0,594 contre 0,924 en place, critère non atteint) |
 | DDI | Photos cliniques par phototype : AUROC malin contre bénin 0,570 en V-VI contre 0,543 en I-II, sans écart démontré (+0,028 [−0,110 ; +0,162]) ; images non versionnées |
-| AI-Hub | Dépistage TSA depuis la rétine (à venir, accès à négocier) |
+| AI-Hub | Dépistage TSA depuis la rétine : piste fermée pour l'instant (30 nov., les auteurs de Yonsei indiquent que les données ne peuvent pas sortir de Corée) |
 
 Arbitrage des cas d'usage : [docs/USE_CASES.md](docs/USE_CASES.md).
 

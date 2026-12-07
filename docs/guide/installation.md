@@ -177,3 +177,12 @@ interpolation des position embeddings (224 → 256), tête multi-label, Grad-CAM
 
 `configs/config.yaml` est un fichier de référence, non lu par les scripts :
 les runs réels utilisent les arguments de `run_baseline.py`.
+
+**Ce que `predict.py` et la démo chargent réellement** (aucun YAML) : la tête
+`heads/*.pt`, qui embarque son contrat (modèle figé, taille d'image, prétraitement et sa
+version, empreinte du checkpoint attendu) ; le fichier de seuils `results/decision_*.json`,
+lié à la tête par empreinte ; les poids du modèle figé sous `third_party/`, refusés si leur
+empreinte ne correspond pas au contrat ; et les options de la ligne de commande.
+`--dr-screening` et `--skin` choisissent tête et seuils dans le registre
+(`src/pipeline/registry.py`). La provenance de chaque export (`--out`) donne les fichiers
+effectivement chargés et leurs empreintes.

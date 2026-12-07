@@ -16,6 +16,21 @@ selon [SemVer](https://semver.org/lang/fr/).
   passage unique : AUROC au pixel 0,859 (IDRiD test) et 0,855 (DDR) contre 0,657 et 0,673
   pour l'occlusion (`results/cartes_explain.json`) ; sur TJDR, base aveugle d'un autre
   centre, 0,835 contre 0,741, écart +0,093 [+0,044 ; +0,138] (`results/cartes_explain_tjdr.json`).
+- Chaque prédiction (JSON, `predict.py`, démo) porte un `status` : refus pour qualité
+  insuffisante, type d'image non pris en charge selon le routeur, à revoir, scores sans
+  décision, analysée. Un refus ou une absence de décision n'est jamais présenté comme un
+  négatif. Champs ajoutés sans changer le schéma `predictions-v2`.
+- Chiffres du dépistage pour 100 examens (alertes, cas ratés, décision par patient) sur
+  Messidor-2 et DeepDRiD, tirés des résultats publiés (README, fiche partenaires).
+
+### Modifié
+- Suite de l'audit du 7 décembre : le score est présenté comme « score du modèle, non
+  calibré sur ce site » et non comme une probabilité individuelle (démo, `predict.py`,
+  `score_note` dans le JSON) ; chaque résultat du README et de la fiche partenaires porte un
+  statut de preuve (développement, test interne, externe exposé, externe indépendant) ;
+  DDR est partout présenté comme *externe exposé* pour Green ; RFMiD : 27 maladies scorées
+  sur 28 ; le README distingue ce qui marche sans poids de ce qui demande les poids des
+  modèles figés, et le guide d'installation ce que `predict.py` charge réellement.
 
 ## [1.4.0] — 2026-12-03
 

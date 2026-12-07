@@ -1,6 +1,6 @@
 # Visual Health — summary for research partners
 
-*Status on 4 December 2026. Research prototype by Marc Su (M2 MMMEF, Université Paris 1
+*Status on 7 December 2026. Research prototype by Marc Su (M2 MMMEF, Université Paris 1
 Panthéon-Sorbonne). Not a medical device, no clinical validation, non-commercial use only.*
 
 ## In one sentence
@@ -30,16 +30,20 @@ foundation models' documented pre-training data.
 
 ## What we have measured
 
-All results come from public datasets. "External" means a dataset not used for training.
+All results come from public datasets. Each line gives its **evidence status**:
+*development* (used to choose models or thresholds), *internal test* (held-out part of the
+same cohort), *external, exposed* (another cohort, but seen during the foundation model's
+pre-training or earlier tuning), *external, independent* (another cohort, provenance checked).
+The unit (image, eye, exam = patient) and the number analysed are given for each figure.
 
-| Task | Main result (external data) | Main limitation |
-|---|---|---|
-| Diabetic retinopathy screening (fundus) | Detects 83% (Messidor-2), 96% (IDRiD) and 95% (DeepDRiD) of retinopathy cases | About one image without retinopathy in two triggers a false alert (specificity 0.41 to 0.48 per image; 0.58 per patient on DeepDRiD) |
-| Multiple retinal diseases (fundus) | Mean AUROC 0.846 on RFMiD (28 diseases), 0.848 on ODIR | Rare diseases have too few cases for a decision threshold |
-| Glaucoma (fundus) | AUROC 0.849 [0.818; 0.880] on ODIR; 0.828 [0.770; 0.886] on PAPILA | The decision threshold does not transfer to another cohort (PAPILA differs in camera, population and glaucoma definition; sensitivity 0.29) |
-| Melanoma (dermoscopy) | AUROC 0.947 [0.930; 0.962] on DERM12345 (Turkey); sensitivity 0.92, specificity 0.80 | Lower on screening-type data (ISIC 2020, AUROC 0.811); does not work on phone photographs (cancer AUROC 0.594 on PAD-UFES-20, against 0.924 for a classifier trained on those photos), nor on clinical photographs (DDI: AUROC 0.583, close to chance for every skin type); dermoscopy on very dark skin not yet evaluated |
-| Lesion localisation (fundus) | A lesion map learned on IDRiD (India), applied unchanged to 757 images from DDR (China): hard exudates AP 0.447 against 0.027 for a position-only baseline | Weak for microaneurysms and soft exudates (AP about 0.06); DDR was part of RETFound-Green's pre-training (RETFound, which never saw it, also beats the baseline); the heat maps shown by the tool (occlusion) also follow lesions beyond their usual position on DDR (pixel AUROC 0.673, gap to position +0.123 [+0.111; +0.136], 4 Dec.), but this is not blind for RETFound-Green and agreement is modest: a visual aid, not a segmentation |
-| Image quality (fundus) | Flags 67% of the images that graders could not read (DDR) | 17% of readable images also trigger a warning |
+| Task | Result | Evidence status (unit, n) | Main limitation |
+|---|---|---|---|
+| Diabetic retinopathy screening (fundus) | Detects 83% (Messidor-2), 96% (IDRiD) and 95% (DeepDRiD) of retinopathy cases | External, independent (images: 1,744 / 516 / 2,000) | About one image without retinopathy in two triggers a false alert (specificity 0.41 to 0.48 per image). Per 100 exams, deciding per patient (two eyes): 68 alerts and 9 missed cases on Messidor-2 (874 exams), 76 alerts and 5.6 missed on DeepDRiD (500 exams); these depend on each dataset's high prevalence (48% and 67%) |
+| Multiple retinal diseases (fundus) | Mean AUROC 0.846 on RFMiD (27 diseases scored out of 28; one is absent from the test set), 0.848 on ODIR | Internal test (images: RFMiD official test, 640; ODIR hold-out, formed after early explorations) | Not an external confirmation; rare diseases have too few cases for a decision threshold |
+| Glaucoma (fundus) | AUROC 0.849 [0.818; 0.880] on ODIR; 0.828 [0.770; 0.886] on PAPILA | External, independent for RETFound (eyes; PAPILA was a test set in RETFound's own article) | The decision threshold does not transfer to another cohort (PAPILA differs in camera, population and glaucoma definition; sensitivity 0.29) |
+| Melanoma (dermoscopy) | AUROC 0.947 [0.930; 0.962] on DERM12345 (Turkey); sensitivity 0.92, specificity 0.80 | External (images) | Lower on screening-type data (ISIC 2020, AUROC 0.811); does not work on phone photographs (cancer AUROC 0.594 on PAD-UFES-20, against 0.924 for a classifier trained on those photos), nor on clinical photographs (DDI: AUROC 0.583, close to chance for every skin type; both datasets were used by PanDerm's authors for evaluation); dermoscopy on very dark skin not yet evaluated |
+| Lesion localisation (fundus) | Lesion map shown by the tool (second panel, 7 Dec.): pixel AUROC 0.835 on TJDR (China, Tongji hospital) against 0.741 for the occlusion map; 0.859 against 0.657 on IDRiD test; 0.855 against 0.673 on DDR | TJDR: external, independent (images with lesions, 104). IDRiD test: internal test, blind for RETFound-Green (27). DDR: external, exposed, as DDR was in RETFound-Green's pre-training (757) | Shows where lesions probably are, not what drives the score; microaneurysms not settled on TJDR (+0.06 [-0.02; +0.14]); not measured on images without lesions; not a contour segmentation |
+| Image quality (fundus) | Flags 67% of the images that graders could not read (DDR) | External (images) | 17% of readable images also trigger a warning |
 
 **What does not transfer well:** decision thresholds. A threshold chosen on one dataset often
 gives a different sensitivity on another camera or population. This is the main reason why
