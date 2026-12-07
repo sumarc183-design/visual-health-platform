@@ -1,6 +1,6 @@
 [project]
 name = "visual-health-platform"
-version = "1.4.0"
+version = "1.5.0"
 description = "Socle modulaire d'analyse d'images médicales (recherche, non clinique) : fond d'œil (RETFound-Green, RETFound ; multi-pathologies et dépistage de la rétinopathie diabétique), dermoscopie (PanDerm), routeur de modalité, contrôle qualité, localisation par occlusion."
 readme = "README.md"
 requires-python = ">=3.10"
