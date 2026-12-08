@@ -4,8 +4,9 @@
     vh-demo --root <dépôt>    # après installation (pip install -e . ou wheel)
 
 Sert les entrées du registre qui ont une option dans `predict.py` (`--dr-screening`,
-`--skin` : voir `src/pipeline/registry.py`), avec le même `Predictor`, le même contrôle
-qualité, le même routeur de modalité et les mêmes avertissements. Écoute seulement sur la
+`--skin` : voir `src/pipeline/registry.py`), sauf les têtes locales (`--glaucoma`),
+avec le même `Predictor`, le même contrôle qualité, le même routeur de modalité et les
+mêmes avertissements. Écoute seulement sur la
 machine locale ; l'image déposée est écrite dans un fichier temporaire, analysée puis
 supprimée ; rien n'est conservé ni envoyé ailleurs.
 
@@ -38,7 +39,8 @@ sys.path.insert(0, str(ROOT))
 import src.pipeline.registry as registry  # noqa: E402
 from src.pipeline.registry import DERMOSCOPY_REQUIRED, REGISTRY  # noqa: E402
 
-USAGES = {name: entry for name, entry in REGISTRY.items() if entry.flag}
+# Une tête « local » (glaucome) n'est pas dans le dépôt : l'exiger empêcherait la démo de démarrer.
+USAGES = {name: entry for name, entry in REGISTRY.items() if entry.flag and entry.status != "local"}
 MAX_BYTES = 20 * 1024 * 1024
 HOST = "127.0.0.1"
 PAGE_FILE = Path(registry.__file__).with_name("demo_page.html")  # livrée avec le paquet

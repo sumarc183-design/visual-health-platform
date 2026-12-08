@@ -94,6 +94,11 @@ def test_start_refuses_a_root_without_artifacts(tmp_path, capsys):
     assert "fichiers absents" in capsys.readouterr().err
 
 
+def test_local_heads_are_not_required_by_the_demo(tmp_path):
+    assert "glaucoma" not in demo.USAGES
+    assert not [m for m in demo.missing_artifacts(tmp_path) if "glaucoma" in m]
+
+
 def test_repository_root_has_the_served_heads_and_thresholds():
     root = Path(demo.__file__).resolve().parent
     tracked = [m for m in demo.missing_artifacts(root) if not m.replace("\\", "/").startswith("third_party/")]
