@@ -113,7 +113,8 @@ des études PanDerm a changé. Garder le bilan avec les résultats de l'analyse.
 
 ### Installation sous Windows 11 (sans GPU NVIDIA)
 
-Testé par la CI depuis le 12 novembre (job `test-windows`, Python 3.12, tests rapides).
+Testé par la CI depuis le 12 novembre (job `test-windows`, Python 3.12, tests rapides) ;
+à la demande depuis le 8 décembre (`gh workflow run CI`), à lancer avant chaque version.
 Dans PowerShell, après avoir installé [Python 3.12](https://www.python.org/downloads/)
 (case « Add python.exe to PATH ») et [Git](https://git-scm.com/download/win) :
 

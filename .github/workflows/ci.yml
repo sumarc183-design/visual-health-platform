@@ -1,10 +1,15 @@
 name: CI
 
+# Minutes GitHub Actions limitées (2 000 par mois) : pas de CI pour un push qui ne touche que
+# des fichiers Markdown ; tests Windows à la demande (onglet Actions, « Run workflow », ou
+# `gh workflow run CI`), à lancer avant chaque version.
 on:
   push:
     branches: [main]
+    paths-ignore: ["**.md"]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 jobs:
   lint:
@@ -73,6 +78,7 @@ jobs:
 
   test-windows:
     # Nouvel ordinateur de Marc : Windows 11, sans GPU NVIDIA. Tests rapides seulement.
+    if: github.event_name == 'workflow_dispatch'
     runs-on: windows-latest
     needs: lint
     defaults:
