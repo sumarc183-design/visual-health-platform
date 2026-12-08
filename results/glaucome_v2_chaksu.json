@@ -1,0 +1,94 @@
+{
+ "plan": "docs/plans/glaucome_v2.md, validé par Marc le 2026-12-08, avant tout calcul",
+ "run": {
+  "git_commit": "68bace4-dirty",
+  "python": "3.12.10",
+  "versions": {
+   "numpy": "1.26.4",
+   "scikit-learn": "1.9.1",
+   "torch": "2.15.0",
+   "timm": "1.0.31"
+  }
+ },
+ "chosen": "retfound/reunies",
+ "excluded_duplicates_with_development": 0,
+ "near_duplicate_pairs_grouped": 8,
+ "v2": {
+  "n_eyes": 1345,
+  "n_glaucoma": 188,
+  "n_patients": 1307,
+  "auroc": 0.6504395078982695,
+  "ci": [
+   0.6120741017640443,
+   0.6947340871100475
+  ],
+  "sensitivity": 0.32978723404255317,
+  "sensitivity_ci": [
+   0.2578583933086948,
+   0.3935626185958254
+  ],
+  "specificity": 0.8089887640449438,
+  "specificity_ci": [
+   0.7862007709316919,
+   0.8320215060326761
+  ]
+ },
+ "v1": {
+  "n_eyes": 1345,
+  "n_glaucoma": 188,
+  "n_patients": 1307,
+  "auroc": 0.6499292006105298,
+  "ci": [
+   0.6043081026794372,
+   0.6937911077744681
+  ],
+  "sensitivity": 0.24468085106382978,
+  "sensitivity_ci": [
+   0.1856130239520958,
+   0.31250958588957056
+  ],
+  "specificity": 0.8876404494382022,
+  "specificity_ci": [
+   0.8681888286347111,
+   0.9055710201341269
+  ]
+ },
+ "gain_v2_minus_v1": {
+  "diff": 0.0005103072877397086,
+  "ci": [
+   -0.02279407601015606,
+   0.025627332299137506
+  ]
+ },
+ "by_device": {
+  "Bosch": {
+   "images": 145,
+   "glaucoma": 20
+  },
+  "Forus": {
+   "images": 126,
+   "glaucoma": 18
+  },
+  "Remidio": {
+   "images": 1074,
+   "glaucoma": 150,
+   "v1": {
+    "auroc": 0.6682323232323231,
+    "ci": [
+     0.6222401343785913,
+     0.7143014524118438
+    ]
+   },
+   "v2": {
+    "auroc": 0.6792784992784993,
+    "ci": [
+     0.6336958978309529,
+     0.7212199813439059
+    ]
+   }
+  }
+ },
+ "milestone_0_75_met": false,
+ "goal_0_80_met": false,
+ "v2_replaces_v1": false
+}

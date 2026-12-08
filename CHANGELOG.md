@@ -23,6 +23,10 @@ selon [SemVer](https://semver.org/lang/fr/).
 - Adaptation du seuil du glaucome sur PAPILA (passage unique du 8 déc.) : sensibilité
   0,874 [0,802 ; 0,941] contre 0,287 au seuil gelé, critère atteint de justesse, spécificité 0,44
   (`results/adaptation_papila.json`). Seuil servi inchangé.
+- Tête glaucome v2 apprise sur quatre bases (AIROGS, ODIR, PAPILA, HYGD), testée une seule fois sur
+  Chákṣu (Inde, 1 345 images, 8 déc.) : AUROC 0,650 [0,612 ; 0,695], **palier 0,75 non atteint**,
+  gain sur la v1 +0,001 [−0,023 ; +0,026]. La v1 reste en place
+  (`results/glaucome_v2_selection.json`, `results/glaucome_v2_chaksu.json`).
 
 ### Modifié
 - README : localisation des zones suspectes marquée atteinte (seconde carte de `--explain`

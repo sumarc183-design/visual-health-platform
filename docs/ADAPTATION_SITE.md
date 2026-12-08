@@ -38,7 +38,9 @@ et appliqué à l'autre, dans les deux sens :
 
 Critère (borne basse ≥ 0,80) atteint sur les deux sites, de justesse sur PAPILA. **Limite** :
 recaler le seuil rend la sensibilité, pas la qualité du classement. Sur HYGD, l'AUROC n'est que
-de 0,764 : la spécificité reste basse, et seule une meilleure tête pourrait la relever.
+de 0,764 : la spécificité reste basse, et seule une meilleure tête pourrait la relever. Une tête apprise
+sur quatre bases a été essayée : aucun gain sur un site neuf, Chákṣu (AUROC 0,650 pour les deux
+têtes, [plan et résultat](plans/glaucome_v2.md)).
 
 ## Ce que le site doit fournir
 

@@ -88,7 +88,8 @@ pas distribuée (clause « pas de modification » d'AIROGS) : le premier script 
 servi sur le poste qui possède la tête du 27 novembre, sans la réentraîner, et vérifie que
 `predict.py` redonne le score de la mesure. Validée sur ODIR (AUROC 0,849), mais le seuil ne se
 transpose pas à PAPILA (sensibilité 0,29) : il doit être vérifié sur les images du site. Sur un
-autre site, HYGD, la tête classe moins bien (AUROC 0,764, critère non atteint).
+autre site, HYGD, la tête classe moins bien (AUROC 0,764, critère non atteint), et encore moins bien sur
+Chákṣu (Inde, appareils portables surtout : AUROC 0,650, sensibilité 0,24 au seuil gelé).
 
 Zone « à revoir » (option accordée le 26 novembre, désactivée par défaut, avec `--skin`
 seulement) : si le score du mélanome est proche du seuil (distance en logit inférieure à

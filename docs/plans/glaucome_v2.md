@@ -97,3 +97,31 @@ AUROC de chaque site laissé de côté ([résultat](../../results/glaucome_v2_se
 non interprétable) ; la règle fixée est appliquée telle quelle. Seuil 0,0445. Empreinte de la
 tête : `e2e018c434a895e44cb6d70a7a272b6f28aa166b9501733e24b706ec89266e3c`. Ces AUROC ont servi à
 choisir : elles ne sont pas une preuve.
+
+## Étape 2 : résultat sur Chákṣu (passage unique du 8 décembre 2026)
+
+1 345 images, 188 « glaucome suspecté » ; aucun quasi-doublon avec le développement, 8 paires
+internes regroupées ([résultat](../../results/glaucome_v2_chaksu.json)).
+
+| | v2 (bases réunies) | v1 (AIROGS seule) |
+|---|---|---|
+| **AUROC** | **0,650 [0,612 ; 0,695]** | 0,650 [0,604 ; 0,694] |
+| Sensibilité au seuil fixé | 0,330 [0,258 ; 0,394] | 0,245 [0,186 ; 0,313] |
+| Spécificité au seuil fixé | 0,809 [0,786 ; 0,832] | 0,888 [0,868 ; 0,906] |
+| AUROC, appareil Remidio (1 074 images) | 0,679 [0,634 ; 0,721] | 0,668 [0,622 ; 0,714] |
+
+- **Palier 0,75 : non atteint** (borne basse 0,612). **Objectif 0,80 : non atteint.**
+- **Gain de la v2 : +0,001 [−0,023 ; +0,026]**, aucun gain démontré. **La v1 reste en place.**
+- Bosch et Forus ont moins de 30 glaucomes chacun : pas d'AUROC par appareil, comme prévu.
+
+**Vérifications faites après lecture, sans nouveau score** : les étiquettes reprennent exactement
+la décision majoritaire des auteurs, chaque image a la sienne, et le rapport excavation/papille
+mesuré par les experts est bien plus grand chez les « suspects » (médiane 0,60 à 0,65 contre
+0,49 à 0,51). Le résultat ne vient donc pas d'un mauvais appariement.
+
+**Lecture** : le gain vu à l'étape 1 sur PAPILA et HYGD ne se retrouve pas sur un site neuf.
+L'étiquette est elle-même incertaine : les cinq experts s'accordent peu (kappa par paire de 0,18
+à 0,50) et déclarent de 8 à 33 % d'images suspectes. Cela peut expliquer une partie de la baisse,
+comme les appareils portables, mais aucune de ces causes n'a été mesurée : le critère reste non
+atteint. Comme prévu, aucun réglage n'est essayé sur Chákṣu ; un nouvel essai demanderait un
+autre plan et une autre base de test.
