@@ -60,7 +60,10 @@ confirmation suit un plan fixé avant calcul, avec des intervalles de confiance 
   *test interne* (même cohorte ; hold-out ODIR constitué après les premières explorations).
 - **Glaucome** (27 novembre, passage unique, tête apprise sur AIROGS) : AUROC **0,849
   [0,818 ; 0,880]** sur ODIR, critère atteint ; 0,828 [0,770 ; 0,886] sur PAPILA, critère
-  secondaire non atteint, et le seuil ne s'y transpose pas (sensibilité 0,29). Depuis le 7 décembre,
+  secondaire non atteint, et le seuil ne s'y transpose pas (sensibilité 0,29). **Sur un second
+  site, HYGD (Israël, 8 décembre), AUROC 0,764 [0,711 ; 0,813], critère non atteint**. Seuil
+  recalé sur le site : sensibilité 0,87 sur PAPILA et 0,90 sur HYGD, mais spécificité 0,44 et 0,36
+  ([PAPILA](docs/plans/adaptation_papila.md), [HYGD](docs/plans/glaucome_hygd.md)). Depuis le 7 décembre,
   **3e indication branchée sur le socle** : `predict.py --glaucoma` (démonstration locale) sert
   la tête du 27 novembre telle quelle, sans réentraînement ; elle n'est pas distribuée (clause
   « pas de modification » d'AIROGS) et se construit sur le poste avec

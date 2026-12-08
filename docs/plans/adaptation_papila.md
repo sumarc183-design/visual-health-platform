@@ -62,3 +62,26 @@ choisi sur PAPILA.
 - Un seul centre et un seul appareil ; suspects exclus, alors qu'un usage réel en verrait.
 - Les résultats au seuil gelé étaient connus avant ce plan.
 - Passage unique : le rapport `results/adaptation_papila.json` n'est jamais réécrit.
+
+## Résultat (passage unique du 8 décembre 2026)
+
+`scripts/adaptation_papila.py`, rapport `results/adaptation_papila.json`. Chiffres du
+27 novembre retrouvés au seuil gelé. Deux moitiés de 105 patients (42 et 45 glaucomes).
+
+| 420 yeux, 87 glaucomes | Seuils adaptés (0,0018 et 0,0005) | Seuil gelé (0,0626) |
+|---|---|---|
+| **Sensibilité** | **0,874 [0,802 ; 0,941]** | 0,287 [0,185 ; 0,409] |
+| Spécificité | 0,435 [0,371 ; 0,500] | 0,991 [0,981 ; 1,000] |
+
+**Critère atteint, de justesse** : borne basse 0,802 ≥ 0,80. Plus d'un œil sain sur deux est
+alors signalé. Les seuils choisis sur les deux moitiés diffèrent d'un facteur 3,5 : avec une
+quarantaine de glaucomes, le seuil reste instable.
+
+| Patients annotés | Sensibilité médiane [5 % ; 95 %] | Spécificité médiane | Tirages ≥ 0,80 |
+|---|---|---|---|
+| 25 | 0,879 [0,598 ; 0,988] | 0,47 | 73 % |
+| 50 | 0,887 [0,698 ; 0,985] | 0,42 | 81 % |
+| 100 | 0,904 [0,756 ; 0,980] | 0,41 | 89 % |
+
+Lecture : 100 patients ne suffisent pas toujours ici, contre 99 % des tirages sur FDR26. Ce qui
+compte est le nombre de cas positifs, plus rares sur PAPILA.

@@ -1,0 +1,90 @@
+{
+ "plan": "docs/plans/adaptation_papila.md, validé par Marc le 2026-12-08, avant tout calcul",
+ "run": {
+  "git_commit": "81d10a3-dirty",
+  "python": "3.12.10",
+  "versions": {
+   "numpy": "1.26.4",
+   "scikit-learn": "1.9.1",
+   "torch": "2.15.0",
+   "timm": "1.0.31"
+  }
+ },
+ "inputs": {
+  "head_sha256": "e4d123f4a16a34c7",
+  "published_result_sha256": "1a5a9bc3e91d55bb"
+ },
+ "halves": {
+  "a": {
+   "patients": 105,
+   "eyes": 210,
+   "glaucoma": 42,
+   "threshold_chosen_here": 0.0018264689715579152
+  },
+  "b": {
+   "patients": 105,
+   "eyes": 210,
+   "glaucoma": 45,
+   "threshold_chosen_here": 0.0005204619374126196
+  }
+ },
+ "frozen_threshold": 0.06255622208118439,
+ "at_adapted_threshold": {
+  "sensitivity": 0.8735632183908046,
+  "sensitivity_ci": [
+   0.8021923620933522,
+   0.9411935704514364
+  ],
+  "specificity": 0.43543543543543545,
+  "specificity_ci": [
+   0.3708148578580368,
+   0.5
+  ]
+ },
+ "at_frozen_threshold": {
+  "sensitivity": 0.28735632183908044,
+  "sensitivity_ci": [
+   0.18516081871345028,
+   0.4091376089663761
+  ],
+  "specificity": 0.990990990990991,
+  "specificity_ci": [
+   0.9811882558863958,
+   1.0
+  ]
+ },
+ "sample_size_curve": {
+  "25": {
+   "median_sensitivity": 0.8785831285831286,
+   "sensitivity_p5_p95": [
+    0.598481012658228,
+    0.9876691952997173
+   ],
+   "median_specificity": 0.4735107079397737,
+   "share_at_least_0_80": 0.726,
+   "draws_without_glaucoma": 0
+  },
+  "50": {
+   "median_sensitivity": 0.8873239436619719,
+   "sensitivity_p5_p95": [
+    0.6982142857142857,
+    0.9848484848484849
+   ],
+   "median_specificity": 0.41779653407560385,
+   "share_at_least_0_80": 0.812,
+   "draws_without_glaucoma": 0
+  },
+  "100": {
+   "median_sensitivity": 0.9038461538461539,
+   "sensitivity_p5_p95": [
+    0.7557926829268293,
+    0.9796122448979592
+   ],
+   "median_specificity": 0.4111111111111111,
+   "share_at_least_0_80": 0.89,
+   "draws_without_glaucoma": 0
+  }
+ },
+ "criterion": "borne basse de la sensibilité au seuil adapté >= 0.8",
+ "criterion_met": true
+}

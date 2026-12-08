@@ -1,0 +1,115 @@
+{
+ "plan": "docs/plans/glaucome_hygd.md, validé par Marc le 2026-12-08, avant tout calcul",
+ "run": {
+  "git_commit": "81d10a3-dirty",
+  "python": "3.12.10",
+  "versions": {
+   "numpy": "1.26.4",
+   "scikit-learn": "1.9.1",
+   "torch": "2.15.0",
+   "timm": "1.0.31"
+  }
+ },
+ "inputs": {
+  "head_sha256": "e4d123f4a16a34c7",
+  "labels_sha256": "c2f4e6e756f6f5f9"
+ },
+ "excluded_duplicates_with_airogs": 0,
+ "frozen": {
+  "n_eyes": 747,
+  "n_glaucoma": 548,
+  "n_patients": 288,
+  "auroc": 0.7644151414004328,
+  "ci": [
+   0.7106654916796391,
+   0.8133503663321916
+  ],
+  "sensitivity": 0.7390510948905109,
+  "sensitivity_ci": [
+   0.6861676329318174,
+   0.7908384643245201
+  ],
+  "specificity": 0.6633165829145728,
+  "specificity_ci": [
+   0.5879817542648866,
+   0.7437642045454546
+  ],
+  "criterion": "borne basse de l'IC à 95 % de l'AUROC >= 0.8",
+  "criterion_met": false
+ },
+ "adaptation": {
+  "halves": {
+   "a": {
+    "patients": 144,
+    "eyes": 383,
+    "glaucoma": 287,
+    "threshold_chosen_here": 0.025305043905973434
+   },
+   "b": {
+    "patients": 144,
+    "eyes": 364,
+    "glaucoma": 261,
+    "threshold_chosen_here": 0.016465812921524048
+   }
+  },
+  "frozen_threshold": 0.06255622208118439,
+  "at_adapted_threshold": {
+   "sensitivity": 0.8978102189781022,
+   "sensitivity_ci": [
+    0.8683154695473337,
+    0.9282243551717451
+   ],
+   "specificity": 0.36180904522613067,
+   "specificity_ci": [
+    0.27894483805668013,
+    0.45165070564516124
+   ]
+  },
+  "at_frozen_threshold": {
+   "sensitivity": 0.7390510948905109,
+   "sensitivity_ci": [
+    0.6861676329318174,
+    0.7908384643245201
+   ],
+   "specificity": 0.6633165829145728,
+   "specificity_ci": [
+    0.5879817542648866,
+    0.7437642045454546
+   ]
+  },
+  "sample_size_curve": {
+   "25": {
+    "median_sensitivity": 0.8932588372772422,
+    "sensitivity_p5_p95": [
+     0.7640969000809955,
+     0.9590785907859078
+    ],
+    "median_specificity": 0.3567567567567568,
+    "share_at_least_0_80": 0.898,
+    "draws_without_glaucoma": 0
+   },
+   "50": {
+    "median_sensitivity": 0.8951606480080284,
+    "sensitivity_p5_p95": [
+     0.8078297930283225,
+     0.9491729854296759
+    ],
+    "median_specificity": 0.35603911042944786,
+    "share_at_least_0_80": 0.96,
+    "draws_without_glaucoma": 0
+   },
+   "100": {
+    "median_sensitivity": 0.9010318457992876,
+    "sensitivity_p5_p95": [
+     0.8445002963748675,
+     0.9448003475300543
+    ],
+    "median_specificity": 0.3476719087264878,
+    "share_at_least_0_80": 0.998,
+    "draws_without_glaucoma": 0
+   }
+  },
+  "criterion": "borne basse de la sensibilité au seuil adapté >= 0.8",
+  "criterion_met": true
+ }
+}

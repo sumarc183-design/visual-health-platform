@@ -17,6 +17,12 @@ selon [SemVer](https://semver.org/lang/fr/).
   « pas de modification » d'AIROGS) ; sans elle, l'option s'arrête avec un message clair.
   Score de la mesure redonné sur 20 images d'ODIR (écart 1,2×10⁻⁵). Seuil gelé, non
   transposable à PAPILA (avertissement affiché).
+- Glaucome sur un second site, HYGD (Israël, 747 images, 288 patients ; passage unique du 8 déc.) :
+  AUROC 0,764 [0,711 ; 0,813], **critère non atteint**. Seuil adapté au site : sensibilité
+  0,898 [0,868 ; 0,928], spécificité 0,36 (`results/glaucome_hygd.json`).
+- Adaptation du seuil du glaucome sur PAPILA (passage unique du 8 déc.) : sensibilité
+  0,874 [0,802 ; 0,941] contre 0,287 au seuil gelé, critère atteint de justesse, spécificité 0,44
+  (`results/adaptation_papila.json`). Seuil servi inchangé.
 
 ### Modifié
 - README : localisation des zones suspectes marquée atteinte (seconde carte de `--explain`
