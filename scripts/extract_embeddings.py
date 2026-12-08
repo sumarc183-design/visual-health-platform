@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extrait les embeddings d'un jeu (AIROGS, APTOS, DDR, EyePACS, RFMiD, ODIR, PAPILA, ISIC 2019) dans le cache.
+"""Extrait les embeddings d'un jeu (AIROGS, APTOS, DDR, EyePACS, HYGD, RFMiD, ODIR, PAPILA, ISIC 2019) dans le cache.
 
 Même extraction que run_baseline.py (`dataset_embeddings`, backbone figé) et
 même cache avec empreinte
@@ -41,6 +41,7 @@ from src.data.aptos_dataset import APTOSDataset  # noqa: E402
 from src.data.ddr_dataset import DDRDataset  # noqa: E402
 from src.data.eyepacs_dataset import EyePACSDataset  # noqa: E402
 from src.data.fundus_preprocess import PREPROCESS_CHOICES, PREPROCESS_VERSION  # noqa: E402
+from src.data.hygd_dataset import HYGDDataset  # noqa: E402
 from src.data.isic_dataset import ISIC2019Dataset  # noqa: E402
 from src.data.odir_dataset import ODIRDataset  # noqa: E402
 from src.data.papila_dataset import PAPILADataset  # noqa: E402
@@ -61,6 +62,7 @@ DATASETS = {
     "aptos": APTOSDataset,
     "ddr": DDRDataset,
     "eyepacs": EyePACSDataset,
+    "hygd": HYGDDataset,
     "rfmid": RFMiDDataset,
     "odir": ODIRDataset,
     "papila": PAPILADataset,
