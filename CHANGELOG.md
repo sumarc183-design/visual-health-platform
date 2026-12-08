@@ -18,6 +18,10 @@ selon [SemVer](https://semver.org/lang/fr/).
   Score de la mesure redonné sur 20 images d'ODIR (écart 1,2×10⁻⁵). Seuil gelé, non
   transposable à PAPILA (avertissement affiché).
 
+### Modifié
+- README : localisation des zones suspectes marquée atteinte (seconde carte de `--explain`
+  validée sur TJDR, IDRiD test et DDR), avec ses réserves.
+
 ## [1.5.0] — 2026-12-07
 
 ### Ajouté
