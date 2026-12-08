@@ -79,3 +79,21 @@ IC à 95 % par bootstrap (1 000 tirages, graine 42), différence appariée.
 - Un seul pays et surtout un appareil (Remidio, 80 % des images).
 - Passages uniques : `results/glaucome_v2_selection.json` et `results/glaucome_v2_chaksu.json` ne
   sont jamais réécrits.
+
+## Étape 1 : variante retenue (8 décembre 2026, avant toute lecture de Chákṣu)
+
+AUROC de chaque site laissé de côté ([résultat](../../results/glaucome_v2_selection.json)) :
+
+| Variante | PAPILA | HYGD | **Moyenne (règle de choix)** | ODIR (pour information) |
+|---|---|---|---|---|
+| RETFound, AIROGS seule | 0,844 | 0,773 | 0,809 | 0,853 |
+| **RETFound, bases réunies** | 0,878 | 0,793 | **0,836** | 0,858 |
+| RETFound, bases équilibrées | 0,824 | 0,846 | 0,835 | 0,783 |
+| Green, AIROGS seule | 0,829 | 0,602 | 0,715 | 0,882 |
+| Green, bases réunies | 0,840 | 0,663 | 0,752 | 0,880 |
+| Green, bases équilibrées | 0,807 | 0,714 | 0,760 | 0,854 |
+
+**Retenue : RETFound, bases réunies**, de très peu devant les bases équilibrées (0,001 d'écart,
+non interprétable) ; la règle fixée est appliquée telle quelle. Seuil 0,0445. Empreinte de la
+tête : `e2e018c434a895e44cb6d70a7a272b6f28aa166b9501733e24b706ec89266e3c`. Ces AUROC ont servi à
+choisir : elles ne sont pas une preuve.
