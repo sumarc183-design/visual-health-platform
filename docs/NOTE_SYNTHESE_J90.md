@@ -1,0 +1,143 @@
+# Visual Health : note de synthèse J90 (30 janvier 2027)
+
+**Brouillon du 7 décembre 2026, complété le 8 (glaucome).** Toutes les parties sont écrites à partir de résultats déjà
+obtenus, sauf la section 5 (choix de la 3e indication), à compléter après le 15 décembre.
+Projet de recherche : pas un dispositif médical, aucune validation clinique.
+
+## 1. Ce que J90 demande
+
+J90 demande de **démontrer la modularité** : un même socle (modèles de fondation figés, têtes
+linéaires, contrôles, sorties) qui accueille plusieurs indications sans être réécrit, chacune
+avec des preuves sur des données externes et des limites écrites. Les jalons précédents :
+J30, socle (1er décembre) ; J60, localisation des zones suspectes et score de confiance
+(31 décembre).
+
+## 2. Ce qui est livré (version 1.5.0, 7 décembre 2026)
+
+| Usage de `predict.py` | Modèle figé | Statut | Ce que l'option sert |
+|---|---|---|---|
+| `--dr-screening` | RETFound-Green | servi | dépistage de la rétinopathie diabétique, seuil « sensibilité » |
+| `--skin --dermoscopie` | PanDerm | servi | lésions de la peau en dermoscopie (8 classes), seuil figé |
+| `--glaucoma` | RETFound | démonstration locale | glaucome, tête apprise sur AIROGS, non distribuée |
+| `--explain` | selon la tête | servi | carte d'occlusion ; avec Green, seconde carte des lésions probables |
+
+Les trois indications passent par le même chemin : une entrée du registre des têtes
+(`src/pipeline/registry.py`), un contrat (modèle, prétraitement, taille, empreinte du
+checkpoint), des seuils liés à la tête par empreinte, le même format de sortie. **La
+troisième (glaucome) a été ajoutée le 7 décembre sans modifier le code d'inférence** : seuls le
+registre (une entrée, le statut « local ») et les options de `predict.py` ont changé
+([MODULARITE.md](MODULARITE.md)).
+
+Chaque prédiction porte un statut (refus pour qualité, type d'image non pris en charge, à
+revoir, scores sans décision, analysée) ; le score est présenté comme une sortie du modèle,
+non calibrée sur le site, et non comme un risque individuel.
+
+## 3. Les preuves, indication par indication
+
+Statut de preuve : *test interne* (même cohorte), *externe exposé* (autre cohorte vue en
+pré-entraînement), *externe indépendant* (autre cohorte, provenance vérifiée). Tous les
+résultats viennent de plans fixés avant calcul et de passages uniques ; ceux du 8 décembre
+(PAPILA recalé, HYGD, tête v2 sur Chákṣu) ont été validés par Marc, sans passer par le tuteur avant le calcul.
+
+### Rétinopathie diabétique (dépistage)
+
+| Base (pays) | Statut | Sensibilité au seuil servi | Spécificité |
+|---|---|---|---|
+| Messidor-2 (France), 1 744 images | externe indépendant | 0,832 [0,802 ; 0,859] | 0,41 |
+| IDRiD (Inde), 516 images | externe indépendant | 0,957 [0,934 ; 0,976] | 0,48 |
+| DeepDRiD (Chine), 2 000 images | externe indépendant | 0,946 [0,928 ; 0,961] | 0,47 |
+| **FDR26 (Maroc), 2 999 images** | externe indépendant | **0,621 [0,598 ; 0,644]** | 0,82 |
+| FDR26, seuil recalé sur la moitié des patients | externe indépendant | **0,874 [0,853 ; 0,895]** | 0,37 |
+
+- **Choix du modèle** : RETFound-Green bat RETFound sur trois bases indépendantes sur quatre
+  (Messidor-2 +0,080, DeepDRiD +0,035, FDR26 +0,073 d'AUROC ; pas d'écart sur IDRiD).
+- **Le seuil ne se transporte pas toujours** : il tient sur trois bases, pas au Maroc. Recalé
+  sur les images du site (même règle, sans toucher au modèle), il retrouve la sensibilité
+  visée ; **une centaine de patients annotés suffit** (99 % des tirages ≥ 0,80)
+  ([adaptation](plans/adaptation_fdr26.md)).
+- **Coût des alertes**, décision par patient (deux yeux) : pour 100 examens, 68 alertes et
+  9 cas ratés sur Messidor-2, 76 et 5,6 sur DeepDRiD, à la prévalence de ces bases.
+- **Calibration** : le score recalé par site passe sous 0,05 d'ECE sur DeepDRiD et IDRiD,
+  pas sur Messidor-2 (0,075).
+
+### Peau (dermoscopie)
+
+- DERM12345 (Turquie, externe) : AUROC mélanome **0,947 [0,930 ; 0,962]**, sensibilité 0,92,
+  spécificité 0,80.
+- ISIC 2020 (population de dépistage) : AUROC 0,811, sensibilité 0,49 au seuil figé.
+- Hors dermoscopie, le modèle ne marche pas : photos de téléphone (PAD-UFES-20) 0,594 ;
+  photos cliniques (DDI) 0,583. L'usage est donc limité à la dermoscopie, déclarée par
+  l'utilisateur. La dermoscopie sur peau très foncée n'a pas pu être évaluée.
+
+### Glaucome (3e indication démontrée)
+
+- ODIR (Chine, externe indépendant pour RETFound) : AUROC **0,849 [0,818 ; 0,880]**, critère
+  atteint ; sensibilité 0,86 au seuil gelé.
+- PAPILA (Espagne) : 0,828 [0,770 ; 0,886], critère secondaire non atteint ; seuil non
+  transposable (sensibilité 0,29).
+- **HYGD (Israël, 747 images, externe indépendant) : 0,764 [0,711 ; 0,813], critère non
+  atteint** ; sensibilité 0,74 et spécificité 0,66 au seuil gelé.
+- Seuil recalé sur le site : sensibilité 0,874 [0,802 ; 0,941] sur PAPILA et 0,898
+  [0,868 ; 0,928] sur HYGD, critère atteint sur les deux, mais spécificité de 0,44 et 0,36.
+- **Chákṣu (Inde, 1 345 images, avis d'experts sur photo) : 0,650 [0,604 ; 0,694]**, sensibilité
+  0,24 au seuil gelé.
+- **Essai d'amélioration sans succès** : une tête v2, apprise sur quatre bases (AIROGS, ODIR, PAPILA,
+  HYGD) et choisie avant d'ouvrir Chákṣu, y obtient 0,650 [0,612 ; 0,695], soit un gain de +0,001
+  [−0,023 ; +0,026]. Elle n'est pas retenue ([plan et résultat](plans/glaucome_v2.md)).
+- **Lecture : le glaucome démontre la modularité du socle, pas une performance transférable.**
+  Le critère (borne basse de l'AUROC ≥ 0,80) est atteint sur ODIR seulement, une base sur quatre. Un
+  premier palier à 0,75, ajouté le 8 décembre après lecture des résultats de HYGD, est passé par
+  ODIR et PAPILA, pas par HYGD (0,711) ni par Chákṣu (0,604) ; l'objectif reste 0,80.
+- Tête non distribuée (clause « pas de modification » d'AIROGS, question posée aux auteurs le
+  3 décembre) : démonstration locale.
+
+### Localisation des zones suspectes (`--explain`)
+
+| Base | Statut | Seconde carte (lésions probables) | Carte d'occlusion |
+|---|---|---|---|
+| TJDR (Chine), 104 images | externe indépendant | **0,835** | 0,741 |
+| IDRiD test (Inde), 27 images | test interne, aveugle pour Green | **0,859** | 0,657 |
+| DDR (Chine), 757 images | externe exposé | **0,855** | 0,673 |
+
+AUROC au pixel contre l'union des lésions. La seconde carte montre où sont probablement les
+lésions, pas ce qui fait monter le score ; les microanévrismes ne sont pas tranchés sur TJDR.
+
+### Qualité d'image
+
+Détecteur appris (DeepDRiD) validé sur DDR : 67 % des images illisibles signalées, 17 % de
+fausses alertes ; il avertit, ne bloque pas.
+
+## 4. Ce qui ne se transfère pas, et ce que cela implique
+
+- **Les seuils** : FDR26 (dépistage), PAPILA (glaucome), ISIC 2020 (mélanome). D'où la
+  procédure d'adaptation au site, mesurée sur FDR26, PAPILA et HYGD ([ADAPTATION_SITE.md](ADAPTATION_SITE.md)).
+- **Le classement lui-même, pour le glaucome** : l'AUROC va de 0,849 (ODIR) à 0,650 (Chákṣu).
+  Recaler le seuil ne corrige pas cela, et apprendre sur plus de bases n'a pas suffi.
+- **La calibration** : un score n'est pas une probabilité sur un nouveau site.
+- **Le type d'image** : la peau hors dermoscopie ; le logiciel ne sait pas reconnaître seul
+  une dermoscopie d'une photo ordinaire.
+- **Les licences** : modèles et plusieurs bases limitent l'usage à la recherche non
+  commerciale ; la tête glaucome reste locale.
+
+## 5. Choix de la 3e indication
+
+*[À compléter après le 15 décembre 2026, voir [TROISIEME_INDICATION.md](TROISIEME_INDICATION.md).]*
+Sans données accordées à cette date, la candidate principale est le **glaucome**, désormais
+branché dans l'outil, présenté comme une **démonstration de modularité** et non comme un
+dépistage performant (section 3). Les pistes en attente (Fabry, anémie,
+prééclampsie, TSA) figureront comme suites possibles, avec l'état de leurs demandes d'accès.
+
+## 6. Suites proposées après J90
+
+- **Pilote rétrospectif sur un site partenaire** : vérifier puis recaler le seuil du dépistage
+  sur ses images (une centaine de patients annotés), et mesurer alertes et cas ratés pour
+  100 examens.
+- **Une indication différenciante** si une collaboration aboutit, par le même chemin que le
+  glaucome (plan validé, passage unique, entrée du registre).
+
+- **Glaucome** : pas de nouvel essai sans une autre base de test, jamais lue, et un nouveau plan.
+
+## 7. Ce que la note ne revendique pas
+
+Aucun usage clinique, aucun diagnostic, aucun seuil universel ; aucune performance du glaucome
+garantie sur un nouveau site, aucune tête glaucome distribuée ; aucune évaluation de la dermoscopie sur peau très foncée.

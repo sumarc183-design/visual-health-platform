@@ -1,7 +1,8 @@
 # Note de synthèse : arbitrage de la 3e indication (J90)
 
 **Brouillon du 26 novembre 2026**, état des demandes d'accès mis à jour le 30 novembre ;
-décisions du tuteur des 2 et 3 décembre ajoutées. Le
+décisions du tuteur des 2 et 3 décembre ajoutées ; état du 7 décembre (nouvelles demandes,
+glaucome dans l'outil). Synthèse J90 : [NOTE_SYNTHESE_J90.md](NOTE_SYNTHESE_J90.md). Le
 tuteur a validé les trois critères d'arbitrage le 26 novembre. La décision revient au tuteur
 à J90 (30 janvier 2027).
 
@@ -21,8 +22,10 @@ tuteur a validé les trois critères d'arbitrage le 26 novembre. La décision re
 |---|---|---|---|---|
 | **TSA depuis la rétine** | **Yonsei : refus le 30 nov.** (études TSA et TDAH sur rétinographies) : les participants n'ont pas consenti au transfert de leurs données hors de Corée ; la voie AI-Hub, réservée aux demandeurs coréens, passait par cette équipe. Reste CUHK (ARIA), sollicitée le 18 nov. et relancée le 30, sans réponse | oui : RETFound, Green (fond d'œil) | à établir : dépend des bases obtenues | très forte |
 | **Maladie de Fabry (OCT, équipe de Wu Yuan, Université de Pékin)** | collaboration acceptée ; réponse et protocole d'une page envoyés le 30 nov. (OCT de plus de 30 patients ; témoins sains à confirmer) ; données chez le partenaire, rien transféré avant l'accord | oui : modèle de fondation OCT (nouvelle modalité pour le socle) | faible : un seul centre ; à prévoir dans le protocole (découpage par patient, puis cohorte distincte si possible) | forte (maladie rare) |
-| **Glaucome sur fond d'œil** | oui : AIROGS Lite (CC BY-NC-ND 4.0) et PAPILA (CC BY 4.0) sur le poste, ODIR déjà utilisée | oui : RETFound (Green a vu une partie d'AIROGS en pré-entraînement) | **faite le 27 nov.** : ODIR, AUROC 0,849 [0,818 ; 0,880], critère atteint ; PAPILA, 0,828 [0,770 ; 0,886], critère secondaire non atteint ; seuil non transposable à PAPILA | faible (sujet très étudié) ; extension directe du socle rétine |
+| **Glaucome sur fond d'œil** | oui : AIROGS Lite (CC BY-NC-ND 4.0) et PAPILA (CC BY 4.0) sur le poste, ODIR déjà utilisée | oui : RETFound (Green a vu une partie d'AIROGS en pré-entraînement) | **faite le 27 nov.** : ODIR, AUROC 0,849 [0,818 ; 0,880], critère atteint ; PAPILA, 0,828 [0,770 ; 0,886], critère secondaire non atteint ; seuil non transposable à PAPILA | faible (sujet très étudié) ; extension directe du socle rétine ; **dans l'outil depuis le 7 déc.** (`predict.py --glaucoma`, démonstration locale) |
 | ~~Pré-éclampsie (OCTA, Zenodo)~~ | base sur le poste, mais **sans images** : seulement des mesures (vitesses, densités vasculaires) | non applicable | – | écartée : un modèle d'image n'a rien à y apprendre |
+| **Pré-éclampsie (cohortes avec rétinographies)** | demandes envoyées le 7 déc. : Retina-PE (8 616 grossesses), Visionary AI (Columbia/NYU), PROMPT (Sun Yat-sen, relancé le 30 nov.) ; aucune accordée | oui : RETFound, Green | possible si deux cohortes sont obtenues | forte |
+| **Anémie (fond d'œil + hémoglobine)** | demandes envoyées le 7 déc. : Nuri / Chungnam (39 036 images), PUMCH et SNUH (relancés), AI-READI ; aucune accordée | oui : RETFound, Green | possible si deux cohortes sont obtenues | forte |
 
 ## Lecture provisoire
 
@@ -57,6 +60,38 @@ tuteur a validé les trois critères d'arbitrage le 26 novembre. La décision re
   tant que la clause ND d'AIROGS n'est pas tranchée, différenciation faible. Les pistes en
   attente y figurent comme suites possibles.
 - Le choix final reste celui du tuteur à J90.
+
+## État au 7 décembre 2026
+
+- 17 demandes et 3 relances envoyées, à partir de la cartographie des données du tuteur
+  (rétine et diabète, anémie, prééclampsie, Marfan, démence). Réponses du jour : AlzEye
+  refuse pour l'instant, VASCERN (Marfan) a transmis aux responsables du registre ; Yonsei
+  avait refusé le 30 novembre.
+- **Glaucome dans l'outil** (7 déc.) : `predict.py --glaucoma` sert la tête du 27 novembre
+  par le registre, sans modifier le code d'inférence ; démonstration locale (tête non distribuée).
+- Priorité décidée le 7 décembre : les réponses qui servent la 3e indication avant J90.
+
+## État au 8 décembre 2026
+
+- **ADNI (démence)** : un étudiant en master est éligible, mais le dictionnaire de données
+  public ne contient aucune variable d'imagerie de la rétine (« fundus », « retina »,
+  « optical coherence ») : la base ne sert pas au socle rétine.
+- **NDA (TSA, TDAH)** : la demande doit venir d'un encadrant permanent de l'université ; aucune
+  collection avec images de rétine confirmée par l'équipe.
+- **DASH (prééclampsie)** : plateforme en migration, réouverture annoncée pour début décembre ;
+  l'équipe recontactera les demandeurs.
+- **Duke/UNC (Alzheimer, OCT et OCTA)** : première adresse inexistante, demande renvoyée le
+  8 décembre au centre de recherche et à l'équipe d'imagerie de la rétine.
+- Aucune donnée accordée à ce jour.
+- **Glaucome, second site (HYGD, 747 images)** : AUROC 0,764 [0,711 ; 0,813], critère non
+  atteint. Le seuil se recale (sensibilité 0,87 sur PAPILA, 0,90 sur HYGD), au prix d'une
+  spécificité de 0,44 et 0,36. Le glaucome reste la seule candidate avec des données, mais sa
+  preuve externe est plus faible qu'au 27 novembre : critère atteint sur ODIR seulement.
+  Pour la suite : premier palier à 0,75 (borne basse de l'AUROC), fixé après lecture ; objectif 0,80.
+- **Glaucome, tête v2 sur quatre bases, testée sur Chákṣu (Inde, 1 345 images)** : AUROC 0,650
+  [0,612 ; 0,695], palier non atteint, aucun gain sur la v1 (0,650 aussi) ; la v1 reste en place
+  ([plan et résultat](plans/glaucome_v2.md)). Le glaucome est donc présenté comme une
+  **démonstration de modularité**, pas comme un dépistage performant hors de ses sources.
 
 ## Ce qui reste à faire
 
