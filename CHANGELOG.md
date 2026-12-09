@@ -32,6 +32,12 @@ selon [SemVer](https://semver.org/lang/fr/).
   grade ≥ 2 contre grade 0, AUROC 0,813 [0,784 ; 0,839], **critère ≥ 0,80 non atteint** ; aucune
   séparation pour le grade 1 ; une image saine sur deux a au moins une case ≥ 0,5. La carte
   localise, elle ne détecte pas ; `predict.py` inchangé (`results/carte_lesions_saines.json`).
+- Carte de lésions v2, apprise aussi sur 134 rétines saines d'IDRiD (plan validé, variante figée
+  avant test, passage unique du 9 déc.) : détection sur DeepDRiD, grade ≥ 2 contre 0, AUROC
+  0,894 [0,874 ; 0,912], **critère atteint** ; localisation sur TJDR, écart v2 − v1 −0,014
+  [−0,023 ; −0,005], **non-régression non atteinte** (borne < −0,02). La v2 n'est pas servie ;
+  `predict.py` inchangé (`results/carte_lesions_v2_test.json`). Le descriptif « plancher + tête »
+  de ce fichier est faux (décision de la tête lue comme toujours positive) ; correction à part.
 
 ### Modifié
 - README : localisation des zones suspectes marquée atteinte (seconde carte de `--explain`

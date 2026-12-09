@@ -106,3 +106,26 @@ règle figurait dans le script commité ; seul le nombre du plan était faux. 13
 - La tête de dépistage a une spécificité basse (0,41 à 0,48 par image) : le signal de la tête
   seul laisserait la carte sur environ une image saine sur deux, d'où le plancher.
 - DeepDRiD a déjà servi au dépistage (score de la tête), jamais à la carte.
+
+## Résultat (passage unique du 9 décembre)
+
+Fichier : `results/carte_lesions_v2_test.json` (jamais réécrit).
+
+- **Principal 1, détection (DeepDRiD, 2 000 images, 864 de grade ≥ 2, 914 de grade 0)** :
+  AUROC v2 **0,894 [0,874 ; 0,912]**, borne basse ≥ 0,80 : **critère atteint**.
+- **Principal 2, localisation (TJDR, 104 images)** : AUROC pixel v1 0,835, v2 0,821 ; écart
+  apparié **−0,014 [−0,023 ; −0,005]**, borne basse sous −0,02 : **critère non atteint**.
+- Descriptifs (DeepDRiD, plancher seul) : cases colorées sur 33 % des images de grade 0 (au lieu
+  d'environ 5 % visés sur IDRiD : le plancher ne se transpose pas d'un centre à l'autre), 50 %
+  de grade 1, 91 % de grade ≥ 2. Grade 1 contre 0 : AUROC v2 0,597, v1 0,638.
+- Comparaison calculée par le script, hors critère : la v1 avec le même score (maximum des
+  cases) obtient 0,866 [0,844 ; 0,887] sur DeepDRiD.
+- **Erreur dans un descriptif** : la part « plancher + signal de la tête » est fausse. Le script
+  teste `any(decision)` alors que la décision est le texte « positif » ou « négatif », toujours
+  vrai : la tête est comptée positive sur les 2 000 images. Les deux critères n'en dépendent pas.
+  La correction sera faite par un petit script commité avant calcul, sans réécrire ce fichier.
+
+**Conséquence prévue appliquée** (détection atteinte, localisation non) : la v2 n'est pas
+servie, `predict.py` ne change pas. L'affichage absolu sur la v1 ne peut être proposé qu'avec
+une nouvelle mesure ; la comparaison v1 ci-dessus est lue après coup et reste exploratoire,
+elle sera soumise au tuteur avant toute conclusion.

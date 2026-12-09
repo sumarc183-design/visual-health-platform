@@ -1,0 +1,107 @@
+{
+  "plan": "docs/plans/carte_lesions_v2.md (validé par le tuteur le 2026-12-09)",
+  "run": {
+    "git_commit": "028fc94",
+    "python": "3.12.10",
+    "versions": {
+      "numpy": "1.26.4",
+      "scikit-learn": "1.9.1",
+      "torch": "2.15.0",
+      "timm": "1.0.31"
+    }
+  },
+  "selection": {
+    "n_healthy": 134,
+    "weight": "1"
+  },
+  "floor": 0.47251051664352384,
+  "v2_model_sha256": "d75e4e519033a752",
+  "deepdrid_images": 2000,
+  "detection_deepdrid": {
+    "grade_ge2_vs_0": {
+      "v1": {
+        "auroc": 0.8661459599643409,
+        "ci": [
+          0.8444144982533128,
+          0.8866915762064946
+        ],
+        "n_pos": 864,
+        "n_neg": 914
+      },
+      "v2": {
+        "auroc": 0.8938844821298322,
+        "ci": [
+          0.8738538495719219,
+          0.9120577813975536
+        ],
+        "n_pos": 864,
+        "n_neg": 914
+      }
+    },
+    "grade1_vs_0": {
+      "v1": {
+        "auroc": 0.6381315670155933,
+        "ci": [
+          0.5923246376420422,
+          0.6844136742972127
+        ],
+        "n_pos": 222,
+        "n_neg": 914
+      },
+      "v2": {
+        "auroc": 0.5966792832219528,
+        "ci": [
+          0.5498132099983887,
+          0.6455670580993941
+        ],
+        "n_pos": 222,
+        "n_neg": 914
+      }
+    }
+  },
+  "display_deepdrid": {
+    "grade0": {
+      "images": 914,
+      "share_with_coloured_cells_floor_only": 0.3282275711159737,
+      "share_with_coloured_cells_floor_and_head": 0.3282275711159737
+    },
+    "grade1": {
+      "images": 222,
+      "share_with_coloured_cells_floor_only": 0.5045045045045045,
+      "share_with_coloured_cells_floor_and_head": 0.5045045045045045
+    },
+    "grade_ge2": {
+      "images": 864,
+      "share_with_coloured_cells_floor_only": 0.9108796296296297,
+      "share_with_coloured_cells_floor_and_head": 0.9108796296296297
+    }
+  },
+  "localisation_tjdr": {
+    "v1": {
+      "mean": 0.8345243238893262,
+      "ci": [
+        0.7975854288943457,
+        0.8666046980244333
+      ],
+      "images": 104
+    },
+    "v2": {
+      "mean": 0.8208654499787679,
+      "ci": [
+        0.7832162924214687,
+        0.8553066399713829
+      ],
+      "images": 104
+    },
+    "v2_minus_v1": {
+      "mean": -0.013658873910558426,
+      "ci": [
+        -0.023189631063209905,
+        -0.0048043523679451245
+      ],
+      "images": 104
+    }
+  },
+  "criterion_1_met": true,
+  "criterion_2_met": false
+}
