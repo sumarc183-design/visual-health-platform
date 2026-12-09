@@ -72,3 +72,29 @@ réécrit.
 - Messidor-2 vient d'un seul pays et de trois services ; un seul appareil par service.
 - Le score de dépistage de la tête est déjà connu sur Messidor-2 ; la carte, elle, n'y a
   jamais été calculée.
+
+## Résultat (passage unique du 9 décembre 2026)
+
+`scripts/carte_lesions_saines.py`, résultat `results/carte_lesions_saines.json`. 1 744 images,
+aucune presque identique à une image d'IDRiD.
+
+| Comparaison | Score « 5 % en cyan » (principal) | Probabilité maximale (descriptif) | Part des cases ≥ 0,5 (descriptif) |
+|---|---|---|---|
+| Grade ≥ 2 (457) contre grade 0 (1 017) | **0,813 [0,784 ; 0,839]** | 0,846 [0,819 ; 0,869] | 0,815 [0,787 ; 0,840] |
+| Grade 1 (270) contre grade 0, sans critère | 0,506 [0,464 ; 0,547] | 0,511 [0,471 ; 0,553] | 0,498 [0,460 ; 0,536] |
+
+**Critère principal non atteint** (borne basse 0,784 < 0,80).
+
+- Score médian par grade : 0,18 (grade 0), 0,19 (grade 1), 0,47 (grade 2), 0,97 (grade 3),
+  0,90 (grade 4). 5 % des images de grade 0 dépassent 0,67.
+- **53 % des images sans rétinopathie** ont au moins une case à probabilité ≥ 0,5.
+- Grade 1 (microanévrismes seuls) : aucune séparation d'avec le grade 0, comme sur TJDR où les
+  microanévrismes n'étaient pas tranchés.
+- La probabilité maximale fait un peu mieux (borne basse 0,819), mais c'était un descriptif :
+  la retenir après lecture serait un changement de méthode, à soumettre au tuteur avant toute
+  conclusion. Elle n'est pas retenue.
+
+**Conséquence prévue (critère non atteint)** : la carte ne dit pas si une image contient des
+lésions ; elle sert à localiser sur une image déjà jugée malade. Elle s'allume nettement sur les
+rétinopathies sévères et proliférantes, mais une image saine sur deux a au moins une case à 0,5
+ou plus. Rien ne change dans `predict.py` ; README, guide et carte du modèle le disent.

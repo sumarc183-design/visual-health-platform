@@ -129,7 +129,10 @@ passage unique contre l'union des lésions : AUROC au pixel 0,859 sur IDRiD test
 et 0,855 sur DDR (non aveugle), contre 0,657 et 0,673 pour l'occlusion ; écart apparié
 +0,20 [+0,17 ; +0,24] et +0,18 [+0,17 ; +0,19] ([plan et résultat](../plans/cartes_explain.md)).
 Elle montre où sont probablement les lésions, pas ce qui fait monter le score ; probabilité
-non calibrée (`max_probability` dans le JSON). Quelques secondes de plus par image. Avec une
+non calibrée (`max_probability` dans le JSON). Elle met toujours 5 % de l'image en cyan, même
+sur un fond d'œil sain : une image sans rétinopathie sur deux a au moins une case à 0,5 ou plus
+(Messidor-2, [résultat du 9 décembre](../plans/carte_lesions_images_saines.md)). Elle ne dit donc
+pas si l'image contient des lésions ; elle localise sur une image déjà jugée malade. Quelques secondes de plus par image. Avec une
 autre tête (RETFound, peau), elle n'est pas produite et un message le dit.
 
 ```bash

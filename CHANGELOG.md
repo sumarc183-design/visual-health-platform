@@ -27,6 +27,11 @@ selon [SemVer](https://semver.org/lang/fr/).
   Chákṣu (Inde, 1 345 images, 8 déc.) : AUROC 0,650 [0,612 ; 0,695], **palier 0,75 non atteint**,
   gain sur la v1 +0,001 [−0,023 ; +0,026]. La v1 reste en place
   (`results/glaucome_v2_selection.json`, `results/glaucome_v2_chaksu.json`).
+- Seconde carte de `--explain` sur images sans rétinopathie (Messidor-2, 1 744 images ; analyse
+  courte, plan et script commités avant calcul, passage unique du 9 déc.) : score « 5 % en cyan »,
+  grade ≥ 2 contre grade 0, AUROC 0,813 [0,784 ; 0,839], **critère ≥ 0,80 non atteint** ; aucune
+  séparation pour le grade 1 ; une image saine sur deux a au moins une case ≥ 0,5. La carte
+  localise, elle ne détecte pas ; `predict.py` inchangé (`results/carte_lesions_saines.json`).
 
 ### Modifié
 - README : localisation des zones suspectes marquée atteinte (seconde carte de `--explain`

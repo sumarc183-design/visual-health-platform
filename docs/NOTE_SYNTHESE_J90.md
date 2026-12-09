@@ -106,6 +106,11 @@ cette mention (accord du tuteur le 9 décembre).
 
 AUROC au pixel contre l'union des lésions. La seconde carte montre où sont probablement les
 lésions, pas ce qui fait monter le score ; les microanévrismes ne sont pas tranchés sur TJDR.
+Elle localise mais ne détecte pas : sur des images sans rétinopathie (Messidor-2, 9 décembre,
+analyse courte), une image saine sur deux a au moins une case à 0,5 ou plus, et son score sépare
+images saines et rétinopathies modérées ou plus avec une AUROC de 0,813 [0,784 ; 0,839], critère
+≥ 0,80 non atteint ([résultat](plans/carte_lesions_images_saines.md)). Une version apprise aussi
+sur des rétines saines est en test ([plan validé](plans/carte_lesions_v2.md)).
 
 ### Qualité d'image
 

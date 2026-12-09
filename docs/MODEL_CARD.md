@@ -168,6 +168,12 @@ avec Green. Résultats détaillés :
   mieux (0,657, +0,083 [+0,055 ; +0,110]) et évite le disque. L'accord reste
   modeste : ces cartes ne sont pas une preuve clinique et ne doivent pas guider une
   lecture.
+- **Seconde carte de `--explain` (segmentation par case, 7 déc.)** : localise mieux les lésions
+  que l'occlusion sur TJDR, IDRiD test et DDR, mais ne détecte pas : sur Messidor-2 (9 déc.),
+  son score sépare images saines et rétinopathies modérées ou plus avec une AUROC de 0,813
+  [0,784 ; 0,839] (critère ≥ 0,80 non atteint), aucune séparation pour les microanévrismes
+  seuls, et une image saine sur deux a au moins une case à 0,5 ou plus. La planche met toujours
+  5 % de l'image en cyan ([résultat](plans/carte_lesions_images_saines.md)).
 - **Contrôle qualité** : seuil de flou calibré le 5 nov. (4,16 ; détecte
   79 à 90 % des images franchement floutées, signale ~2 % d'ODIR). Il ne
   détecte pas les images « mauvaise qualité » annotées dans ODIR (AUROC
