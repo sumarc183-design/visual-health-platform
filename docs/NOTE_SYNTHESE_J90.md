@@ -37,7 +37,8 @@ non calibrée sur le site, et non comme un risque individuel.
 Statut de preuve : *test interne* (même cohorte), *externe exposé* (autre cohorte vue en
 pré-entraînement), *externe indépendant* (autre cohorte, provenance vérifiée). Tous les
 résultats viennent de plans fixés avant calcul et de passages uniques ; ceux du 8 décembre
-(PAPILA recalé, HYGD, tête v2 sur Chákṣu) ont été validés par Marc, sans passer par le tuteur avant le calcul.
+(PAPILA recalé, HYGD, tête v2 sur Chákṣu) ont été validés par Marc, sans passer par le tuteur avant le calcul ; ils sont gardés avec
+cette mention (accord du tuteur le 9 décembre).
 
 ### Rétinopathie diabétique (dépistage)
 
@@ -84,10 +85,14 @@ résultats viennent de plans fixés avant calcul et de passages uniques ; ceux d
 - **Essai d'amélioration sans succès** : une tête v2, apprise sur quatre bases (AIROGS, ODIR, PAPILA,
   HYGD) et choisie avant d'ouvrir Chákṣu, y obtient 0,650 [0,612 ; 0,695], soit un gain de +0,001
   [−0,023 ; +0,026]. Elle n'est pas retenue ([plan et résultat](plans/glaucome_v2.md)).
-- **Lecture : le glaucome démontre la modularité du socle, pas une performance transférable.**
-  Le critère (borne basse de l'AUROC ≥ 0,80) est atteint sur ODIR seulement, une base sur quatre. Un
-  premier palier à 0,75, ajouté le 8 décembre après lecture des résultats de HYGD, est passé par
-  ODIR et PAPILA, pas par HYGD (0,711) ni par Chákṣu (0,604) ; l'objectif reste 0,80.
+- **Lecture : le glaucome démontre la modularité technique du socle, pas une généralisation
+  externe robuste.** Une nouvelle tête s'ajoute sans modifier le socle d'inférence. Mais le critère
+  (borne basse de l'AUROC ≥ 0,80, fixé avant calcul) est atteint sur ODIR seulement : HYGD (0,711)
+  et Chákṣu (0,604) restent en dessous, et la tête v2 n'améliore pas Chákṣu. Le palier à 0,75,
+  ajouté le 8 décembre après lecture des résultats de HYGD, n'est rapporté qu'à titre indicatif et
+  n'appuie aucune conclusion.
+- **Suite** : plus d'essai d'amélioration sur les bases déjà consultées ; reprise seulement avec
+  un jeu de test indépendant jamais lu et un plan figé avant calcul.
 - Tête non distribuée (clause « pas de modification » d'AIROGS, question posée aux auteurs le
   3 décembre) : démonstration locale.
 
@@ -123,8 +128,8 @@ fausses alertes ; il avertit, ne bloque pas.
 
 *[À compléter après le 15 décembre 2026, voir [TROISIEME_INDICATION.md](TROISIEME_INDICATION.md).]*
 Sans données accordées à cette date, la candidate principale est le **glaucome**, désormais
-branché dans l'outil, présenté comme une **démonstration de modularité** et non comme un
-dépistage performant (section 3). Les pistes en attente (Fabry, anémie,
+branché dans l'outil, présenté comme une **démonstration de modularité technique** et non comme une
+généralisation externe robuste (section 3). Les pistes en attente (Fabry, anémie,
 prééclampsie, TSA) figureront comme suites possibles, avec l'état de leurs demandes d'accès.
 
 ## 6. Suites proposées après J90

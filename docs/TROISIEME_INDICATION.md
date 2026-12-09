@@ -87,11 +87,14 @@ tuteur a validé les trois critères d'arbitrage le 26 novembre. La décision re
   atteint. Le seuil se recale (sensibilité 0,87 sur PAPILA, 0,90 sur HYGD), au prix d'une
   spécificité de 0,44 et 0,36. Le glaucome reste la seule candidate avec des données, mais sa
   preuve externe est plus faible qu'au 27 novembre : critère atteint sur ODIR seulement.
-  Pour la suite : premier palier à 0,75 (borne basse de l'AUROC), fixé après lecture ; objectif 0,80.
+  Pour la suite : premier palier à 0,75 (borne basse de l'AUROC), fixé après lecture, donc
+  indicatif seulement ; le critère reste 0,80.
 - **Glaucome, tête v2 sur quatre bases, testée sur Chákṣu (Inde, 1 345 images)** : AUROC 0,650
   [0,612 ; 0,695], palier non atteint, aucun gain sur la v1 (0,650 aussi) ; la v1 reste en place
   ([plan et résultat](plans/glaucome_v2.md)). Le glaucome est donc présenté comme une
-  **démonstration de modularité**, pas comme un dépistage performant hors de ses sources.
+  **démonstration de modularité technique**, pas comme une généralisation externe robuste
+  (décision du 9 décembre). Plus d'essai d'amélioration sur les bases déjà consultées ; reprise
+  avec un jeu de test indépendant jamais lu et un plan figé avant calcul.
 
 ## Ce qui reste à faire
 

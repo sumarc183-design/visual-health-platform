@@ -239,8 +239,9 @@ Outil de recherche, pas de tri clinique.
 et tête linéaire apprise sur AIROGS (plan validé, passage unique du 27 novembre), seuil
 « sensibilité 0,90 » choisi sur la validation AIROGS (0,0626). Elle n'est pas distribuée
 (clause « pas de modification » d'AIROGS) : `scripts/save_glaucoma_head.py` la met au format
-servi sur le poste qui la possède, sans réentraînement. Elle sert à montrer qu'une indication
-s'ajoute au socle sans changer le code d'inférence, pas à dépister le glaucome. Détails :
+servi sur le poste qui la possède, sans réentraînement. Elle montre une modularité technique
+(une nouvelle tête s'ajoute sans modifier le socle d'inférence), pas une généralisation externe
+robuste, et ne sert pas à dépister le glaucome. Détails :
 [plans/glaucome.md](plans/glaucome.md).
 
 | Base | AUROC [IC 95 %] | Au seuil gelé | Statut |
@@ -248,13 +249,14 @@ s'ajoute au socle sans changer le code d'inférence, pas à dépister le glaucom
 | ODIR (principale) | **0,849 [0,818 ; 0,880]** | sensibilité 0,86, spécificité 0,64 | critère atteint |
 | PAPILA (Espagne) | 0,828 [0,770 ; 0,886] | sensibilité 0,29, spécificité 0,99 | critère non atteint |
 | HYGD (Israël, 8 déc.) | 0,764 [0,711 ; 0,813] | — | critère non atteint ([plan](plans/glaucome_hygd.md)) |
-| Chákṣu (Inde, 8 déc.) | 0,650 [0,604 ; 0,694] | sensibilité 0,24, spécificité 0,89 | palier 0,75 non atteint ([plan](plans/glaucome_v2.md)) |
+| Chákṣu (Inde, 8 déc.) | 0,650 [0,604 ; 0,694] | sensibilité 0,24, spécificité 0,89 | critère non atteint ([plan](plans/glaucome_v2.md)) |
 
 Limites : le classement lui-même baisse d'un site à l'autre, pas seulement le seuil. Recaler
 le seuil sur le site rend la sensibilité (0,87 sur PAPILA, 0,90 sur HYGD) au prix d'une
 spécificité basse (0,44 et 0,36 ; [ADAPTATION_SITE.md](ADAPTATION_SITE.md)). Une tête v2
 apprise sur quatre bases n'apporte aucun gain sur Chákṣu (+0,001 [−0,023 ; +0,026]) et n'est
-pas retenue. Aucun nouvel essai sans une autre base de test, jamais lue, et un nouveau plan.
+pas retenue. Plus d'essai d'amélioration sur les bases déjà consultées : reprise seulement
+avec un jeu de test indépendant jamais lu et un plan figé avant calcul.
 
 ## Considérations éthiques
 
