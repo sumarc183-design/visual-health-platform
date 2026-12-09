@@ -1,0 +1,316 @@
+{
+  "plan": "docs/plans/carte_lesions_v2.md (validé par le tuteur le 2026-12-09)",
+  "run": {
+    "git_commit": "bb3b45d-dirty",
+    "python": "3.12.10",
+    "versions": {
+      "numpy": "1.26.4",
+      "scikit-learn": "1.9.1",
+      "torch": "2.15.0",
+      "timm": "1.0.31"
+    }
+  },
+  "removed_near_duplicates_of_segmentation": [
+    "IDRiD_012",
+    "IDRiD_020",
+    "IDRiD_027",
+    "IDRiD_028",
+    "IDRiD_029",
+    "IDRiD_048",
+    "IDRiD_053",
+    "IDRiD_057",
+    "IDRiD_058",
+    "IDRiD_059",
+    "IDRiD_064",
+    "IDRiD_066",
+    "IDRiD_073",
+    "IDRiD_082",
+    "IDRiD_102",
+    "IDRiD_128",
+    "IDRiD_132",
+    "IDRiD_185",
+    "IDRiD_186",
+    "IDRiD_196",
+    "IDRiD_207",
+    "IDRiD_224",
+    "IDRiD_231",
+    "IDRiD_232",
+    "IDRiD_236",
+    "IDRiD_237",
+    "IDRiD_239",
+    "IDRiD_242",
+    "IDRiD_245",
+    "IDRiD_246",
+    "IDRiD_247",
+    "IDRiD_248",
+    "IDRiD_254",
+    "IDRiD_261",
+    "IDRiD_263",
+    "IDRiD_272",
+    "IDRiD_277",
+    "IDRiD_278",
+    "IDRiD_280",
+    "IDRiD_281",
+    "IDRiD_282",
+    "IDRiD_283",
+    "IDRiD_284",
+    "IDRiD_294",
+    "IDRiD_300",
+    "IDRiD_306",
+    "IDRiD_308",
+    "IDRiD_309",
+    "IDRiD_310",
+    "IDRiD_311",
+    "IDRiD_313",
+    "IDRiD_314",
+    "IDRiD_327",
+    "IDRiD_328",
+    "IDRiD_329",
+    "IDRiD_356",
+    "IDRiD_366",
+    "IDRiD_369",
+    "IDRiD_375"
+  ],
+  "healthy_images": 134,
+  "positive_images_grade_ge2": 200,
+  "variants": [
+    {
+      "n_healthy": 0,
+      "weight": "1",
+      "pixel_auroc": {
+        "mean": 0.8397873331854796,
+        "ci": [
+          0.8189896146503242,
+          0.8581857189269683
+        ],
+        "images": 54
+      },
+      "image_auroc": {
+        "auroc": 0.9490298507462687,
+        "ci": [
+          0.9260398473903118,
+          0.9667979447879088
+        ]
+      }
+    },
+    {
+      "n_healthy": 50,
+      "weight": "1",
+      "pixel_auroc": {
+        "mean": 0.8354779878164691,
+        "ci": [
+          0.8145715528408902,
+          0.8547599840061284
+        ],
+        "images": 54
+      },
+      "image_auroc": {
+        "auroc": 0.9801865671641792,
+        "ci": [
+          0.9674646754264197,
+          0.989640940029039
+        ]
+      }
+    },
+    {
+      "n_healthy": 50,
+      "weight": "equilibre",
+      "pixel_auroc": {
+        "mean": 0.8356816724413934,
+        "ci": [
+          0.8148010528589972,
+          0.8548852183883059
+        ],
+        "images": 54
+      },
+      "image_auroc": {
+        "auroc": 0.979776119402985,
+        "ci": [
+          0.9670325564796298,
+          0.9892723546526492
+        ]
+      }
+    },
+    {
+      "n_healthy": 134,
+      "weight": "equilibre",
+      "pixel_auroc": {
+        "mean": 0.8352688540872953,
+        "ci": [
+          0.8144790485787888,
+          0.8542978527848817
+        ],
+        "images": 54
+      },
+      "image_auroc": {
+        "auroc": 0.9804477611940299,
+        "ci": [
+          0.9681887354477646,
+          0.989527663392556
+        ]
+      }
+    },
+    {
+      "n_healthy": 134,
+      "weight": "1",
+      "pixel_auroc": {
+        "mean": 0.8335561545165353,
+        "ci": [
+          0.812687699286278,
+          0.8528705505421142
+        ],
+        "images": 54
+      },
+      "image_auroc": {
+        "auroc": 0.9809701492537313,
+        "ci": [
+          0.9686530136252794,
+          0.9901861907566288
+        ]
+      }
+    }
+  ],
+  "chosen": {
+    "n_healthy": 134,
+    "weight": "1"
+  },
+  "floor": 0.47251051664352384,
+  "train_healthy_ids": [
+    "IDRiD_396",
+    "IDRiD_345",
+    "IDRiD_318",
+    "IDRiD_162",
+    "IDRiD_297",
+    "IDRiD_161",
+    "IDRiD_141",
+    "IDRiD_359",
+    "IDRiD_243",
+    "IDRiD_118",
+    "IDRiD_251",
+    "IDRiD_225",
+    "IDRiD_258",
+    "IDRiD_157",
+    "IDRiD_221",
+    "IDRiD_139",
+    "IDRiD_268",
+    "IDRiD_200",
+    "IDRiD_165",
+    "IDRiD_170",
+    "IDRiD_150",
+    "IDRiD_230",
+    "IDRiD_140",
+    "IDRiD_346",
+    "IDRiD_335",
+    "IDRiD_406",
+    "IDRiD_204",
+    "IDRiD_229",
+    "IDRiD_222",
+    "IDRiD_149",
+    "IDRiD_393",
+    "IDRiD_244",
+    "IDRiD_174",
+    "IDRiD_386",
+    "IDRiD_213",
+    "IDRiD_210",
+    "IDRiD_155",
+    "IDRiD_228",
+    "IDRiD_193",
+    "IDRiD_355",
+    "IDRiD_175",
+    "IDRiD_145",
+    "IDRiD_259",
+    "IDRiD_164",
+    "IDRiD_292",
+    "IDRiD_307",
+    "IDRiD_331",
+    "IDRiD_158",
+    "IDRiD_202",
+    "IDRiD_264",
+    "IDRiD_249",
+    "IDRiD_353",
+    "IDRiD_190",
+    "IDRiD_227",
+    "IDRiD_305",
+    "IDRiD_352",
+    "IDRiD_144",
+    "IDRiD_287",
+    "IDRiD_142",
+    "IDRiD_163",
+    "IDRiD_365",
+    "IDRiD_275",
+    "IDRiD_358",
+    "IDRiD_274",
+    "IDRiD_382",
+    "IDRiD_147",
+    "IDRiD_234",
+    "IDRiD_166",
+    "IDRiD_219",
+    "IDRiD_209",
+    "IDRiD_250",
+    "IDRiD_181",
+    "IDRiD_154",
+    "IDRiD_176",
+    "IDRiD_373",
+    "IDRiD_205",
+    "IDRiD_235",
+    "IDRiD_276",
+    "IDRiD_177",
+    "IDRiD_226",
+    "IDRiD_315",
+    "IDRiD_138",
+    "IDRiD_267",
+    "IDRiD_273",
+    "IDRiD_316",
+    "IDRiD_370",
+    "IDRiD_399",
+    "IDRiD_257",
+    "IDRiD_255",
+    "IDRiD_182",
+    "IDRiD_381",
+    "IDRiD_169",
+    "IDRiD_217",
+    "IDRiD_211",
+    "IDRiD_288",
+    "IDRiD_160",
+    "IDRiD_400",
+    "IDRiD_317",
+    "IDRiD_152",
+    "IDRiD_197",
+    "IDRiD_214",
+    "IDRiD_146",
+    "IDRiD_218",
+    "IDRiD_168",
+    "IDRiD_336",
+    "IDRiD_153",
+    "IDRiD_184",
+    "IDRiD_298",
+    "IDRiD_367",
+    "IDRiD_223",
+    "IDRiD_171",
+    "IDRiD_167",
+    "IDRiD_212",
+    "IDRiD_233",
+    "IDRiD_387",
+    "IDRiD_238",
+    "IDRiD_206",
+    "IDRiD_199",
+    "IDRiD_143",
+    "IDRiD_312",
+    "IDRiD_395",
+    "IDRiD_148",
+    "IDRiD_378",
+    "IDRiD_179",
+    "IDRiD_342",
+    "IDRiD_159",
+    "IDRiD_156",
+    "IDRiD_172",
+    "IDRiD_220",
+    "IDRiD_195",
+    "IDRiD_351",
+    "IDRiD_151",
+    "IDRiD_173",
+    "IDRiD_295"
+  ],
+  "v2_model": "heads\\lesions_green_cells_v2.pt",
+  "v2_model_sha256": "d75e4e519033a752"
+}

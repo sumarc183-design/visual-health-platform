@@ -149,7 +149,7 @@ def step_tokens() -> None:
     GRADING_CACHE.parent.mkdir(parents=True, exist_ok=True)
     np.savez(
         GRADING_CACHE,
-        ids=np.array(items["Image name"]),
+        ids=np.array(items["Image name"].astype(str).tolist()),
         grades=items["Retinopathy grade"].to_numpy(),
         tokens=np.stack(tokens),
         inside=np.stack(inside),

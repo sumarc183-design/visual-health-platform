@@ -55,6 +55,29 @@ d'IDRiD (plis retenus), soit environ 5 % d'images saines avec au moins une case 
 
 Variante, empreinte et plancher sont écrits dans ce plan et commités **avant** le test.
 
+## Variante figée (9 décembre, avant le test)
+
+Réglage exécuté par `scripts/carte_lesions_v2.py selection` (commité avant calcul). Le script
+écarte des positifs les images du *grading* quasi identiques (cosinus ≥ 0,999) à une image de
+segmentation : 59 retirées, il reste **200 positifs** au lieu des 259 annoncés plus haut. Cette
+règle figurait dans le script commité ; seul le nombre du plan était faux. 134 images saines.
+
+| Images saines | Poids | AUROC pixel (plis retenus) | AUROC image grade ≥ 2 contre 0 |
+|---|---|---|---|
+| 0 (v1) | 1 | 0,840 [0,819 ; 0,858] | 0,949 [0,926 ; 0,967] |
+| 50 | 1 | 0,835 [0,815 ; 0,855] | 0,980 [0,967 ; 0,990] |
+| 50 | équilibré | 0,836 [0,815 ; 0,855] | 0,980 [0,967 ; 0,989] |
+| 134 | équilibré | 0,835 [0,814 ; 0,854] | 0,980 [0,968 ; 0,990] |
+| **134** | **1** | 0,834 [0,813 ; 0,853] | **0,981 [0,969 ; 0,990]** |
+
+- **Variante retenue** : 134 images saines, poids 1 (meilleure borne basse ; perte au pixel
+  0,006, sous la limite de 0,02). Les quatre variantes avec images saines sont très proches.
+- **Plancher** : 0,4725 (95e centile des images saines, plis retenus).
+- **Modèle v2** : `heads/lesions_green_cells_v2.pt`, sha256
+  `d75e4e519033a752666561c1dbac2aa8fe3b7ebd275ac5badc2b9c3088dbf228`.
+- Ces chiffres sont du **développement** sur un seul centre (IDRiD), optimistes par
+  construction : seul le test DeepDRiD compte pour le critère.
+
 ## Critères (fixés avant calcul)
 
 - **Principal 1, détection** (DeepDRiD) : AUROC du score de l'image, grade ≥ 2 contre grade 0,
