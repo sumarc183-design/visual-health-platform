@@ -1,0 +1,85 @@
+# Plan : seconde carte de `--explain`, version 2 (apprise aussi sur des rétines saines)
+
+**Statut : proposé et validé par le tuteur le 9 décembre 2026, avant tout calcul.** C'est un
+changement de méthode décidé après lecture d'un résultat ([images saines](carte_lesions_images_saines.md)) :
+selon la règle du 9 décembre, il lui a été soumis avant tout calcul, même sur données publiques.
+
+## Pourquoi
+
+La carte servie (`heads/lesions_green_cells.pt`) a été apprise sur 54 images d'IDRiD, **toutes
+malades**. Elle n'a jamais vu de rétine saine. Sur Messidor-2 (9 décembre), son score ne
+sépare pas assez images saines et rétinopathies modérées ou plus (AUROC 0,813 [0,784 ; 0,839],
+critère ≥ 0,80 non atteint), et une image saine sur deux a au moins une case à 0,5 ou plus. De
+plus, la planche met toujours 5 % de l'image en cyan, quelle que soit l'image.
+
+Deux changements, mesurés séparément :
+
+1. **Carte v2** : même méthode (régression logistique par case sur les tokens de Green, grille
+   28 × 28), apprise sur les 54 images malades **et** sur des images sans rétinopathie, avec
+   un masque vide.
+2. **Affichage absolu** : la planche ne colore que les cases au-dessus d'un plancher fixé sur
+   les données de développement, et seulement si la tête de dépistage signale l'image. Sinon,
+   elle l'écrit (« aucune zone au-dessus du plancher »).
+
+## Données
+
+- **Développement (réglage et choix)** : IDRiD seulement.
+  - 54 images de segmentation d'apprentissage (lésions annotées au pixel) ;
+  - images de grade 0 du jeu de *grading* d'apprentissage d'IDRiD (134 images, masque vide).
+    Images presque identiques à une image de segmentation (cosinus des tokens moyens ≥ 0,999)
+    retirées avant tout réglage.
+- **Test unique de la détection** : **DeepDRiD** (photos classiques, Chine), grades d'experts,
+  jamais utilisée pour la carte. Grade 0 contre grade ≥ 2 ; bootstrap par patient.
+- **Contrôle de la localisation** (non-régression) : **TJDR test** (104 images avec lésions),
+  déjà lue pour la carte v1 le 4 décembre : contrôle déclaré comme tel, pas une base aveugle.
+- **Messidor-2** n'est plus utilisée pour la carte : elle a été lue le 9 décembre.
+
+## Réglage (développement, IDRiD seulement)
+
+Validation croisée en 5 plis par image sur IDRiD (malades et saines mélangées) :
+
+- nombre d'images saines ajoutées : 0 (v1), 50, 134 ;
+- poids des cases saines : 1, ou équilibré (les images saines pèsent ensemble autant que les
+  images malades de l'apprentissage).
+
+Plis : 5 plis sur les 54 images malades et 5 plis sur les images saines (graine 42). Les images
+de grade ≥ 2 du *grading* d'apprentissage d'IDRiD (259, jamais apprises) servent de positifs
+pour l'AUROC image : chacune est notée par les 5 modèles de plis, score moyen. Avec 50 images
+saines, au plus 50 sont tirées dans les plis d'apprentissage.
+
+Choix : la variante dont la borne basse de l'AUROC image (grade ≥ 2 contre grade 0, plis
+retenus) est la plus haute, à condition que l'AUROC au pixel sur les lésions (plis retenus) ne
+perde pas plus de 0,02 par rapport à la v1. Score de l'image : probabilité maximale des cases
+de rétine (fixé ici, avant le test). **Plancher** : 95e centile du score des images saines
+d'IDRiD (plis retenus), soit environ 5 % d'images saines avec au moins une case colorée.
+
+Variante, empreinte et plancher sont écrits dans ce plan et commités **avant** le test.
+
+## Critères (fixés avant calcul)
+
+- **Principal 1, détection** (DeepDRiD) : AUROC du score de l'image, grade ≥ 2 contre grade 0,
+  borne basse de l'IC à 95 % ≥ 0,80.
+- **Principal 2, localisation** (TJDR, non-régression) : écart apparié d'AUROC au pixel
+  « v2 − v1 », borne basse ≥ −0,02.
+- Descriptifs (DeepDRiD) : part des images de grade 0 sans aucune case colorée, avec le
+  plancher seul et avec plancher + signal de la tête ; part des images de grade ≥ 2 avec au
+  moins une case colorée ; grade 1 à part.
+- IC à 95 % par bootstrap (patients pour DeepDRiD, images pour TJDR ; 1 000 tirages, graine 42).
+  Passage unique, résultats jamais réécrits.
+
+## Conséquences prévues
+
+- **Les deux critères atteints** : je propose au tuteur de servir la v2 avec l'affichage
+  absolu ; rien ne change dans `predict.py` avant son accord.
+- **Détection atteinte, localisation non** : la v2 n'est pas servie ; l'affichage absolu seul
+  peut être proposé sur la v1, avec une nouvelle mesure.
+- **Détection non atteinte** : la carte reste un outil de localisation sur image déjà jugée
+  malade ; la limite est déjà écrite.
+
+## Biais et limites déclarés
+
+- Réglage sur un seul centre (IDRiD) ; le grade 0 n'exclut pas d'autres anomalies.
+- TJDR a déjà servi pour la v1 : la non-régression n'y est pas une confirmation aveugle.
+- La tête de dépistage a une spécificité basse (0,41 à 0,48 par image) : le signal de la tête
+  seul laisserait la carte sur environ une image saine sur deux, d'où le plancher.
+- DeepDRiD a déjà servi au dépistage (score de la tête), jamais à la carte.
