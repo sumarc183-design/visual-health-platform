@@ -22,17 +22,20 @@ tuteur a validé les trois critères d'arbitrage le 26 novembre. La décision re
 |---|---|---|---|---|
 | **TSA depuis la rétine** | **Yonsei : refus le 30 nov.** (études TSA et TDAH sur rétinographies) : les participants n'ont pas consenti au transfert de leurs données hors de Corée ; la voie AI-Hub, réservée aux demandeurs coréens, passait par cette équipe. Reste CUHK (ARIA), sollicitée le 18 nov. et relancée le 30, sans réponse | oui : RETFound, Green (fond d'œil) | à établir : dépend des bases obtenues | très forte |
 | **Maladie de Fabry (OCT, équipe de Wu Yuan, Université de Pékin)** | collaboration acceptée ; réponse et protocole d'une page envoyés le 30 nov. (OCT de plus de 30 patients ; témoins sains à confirmer) ; données chez le partenaire, rien transféré avant l'accord | oui : modèle de fondation OCT (nouvelle modalité pour le socle) | faible : un seul centre ; à prévoir dans le protocole (découpage par patient, puis cohorte distincte si possible) | forte (maladie rare) |
-| **Glaucome sur fond d'œil** | oui : AIROGS Lite (CC BY-NC-ND 4.0) et PAPILA (CC BY 4.0) sur le poste, ODIR déjà utilisée | oui : RETFound (Green a vu une partie d'AIROGS en pré-entraînement) | **faite le 27 nov.** : ODIR, AUROC 0,849 [0,818 ; 0,880], critère atteint ; PAPILA, 0,828 [0,770 ; 0,886], critère secondaire non atteint ; seuil non transposable à PAPILA | faible (sujet très étudié) ; extension directe du socle rétine ; **dans l'outil depuis le 7 déc.** (`predict.py --glaucoma`, démonstration locale) |
+| **Glaucome sur fond d'œil** | oui : AIROGS Lite (CC BY-NC-ND 4.0) et PAPILA (CC BY 4.0) sur le poste, ODIR déjà utilisée | oui : RETFound (Green a vu une partie d'AIROGS en pré-entraînement) | **faite le 27 nov.** : ODIR, AUROC 0,849 [0,818 ; 0,880], critère atteint ; PAPILA, 0,828 [0,770 ; 0,886], critère secondaire non atteint ; seuil non transposable à PAPILA. **8 déc. : HYGD 0,764 [0,711 ; 0,813] et Chákṣu 0,650 [0,604 ; 0,694], critère non atteint** ; tête v2 sans gain. Critère atteint sur une base sur quatre | faible (sujet très étudié) ; extension directe du socle rétine ; **dans l'outil depuis le 7 déc.** (`predict.py --glaucoma`, démonstration locale) |
 | ~~Pré-éclampsie (OCTA, Zenodo)~~ | base sur le poste, mais **sans images** : seulement des mesures (vitesses, densités vasculaires) | non applicable | – | écartée : un modèle d'image n'a rien à y apprendre |
-| **Pré-éclampsie (cohortes avec rétinographies)** | demandes envoyées le 7 déc. : Retina-PE (8 616 grossesses), Visionary AI (Columbia/NYU), PROMPT (Sun Yat-sen, relancé le 30 nov.) ; aucune accordée | oui : RETFound, Green | possible si deux cohortes sont obtenues | forte |
+| **Pré-éclampsie (cohortes avec rétinographies)** | demandes envoyées le 7 déc. : Retina-PE (8 616 grossesses), Visionary AI (Columbia/NYU), PROMPT (Sun Yat-sen, relancé le 30 nov.) ; aucune accordée. Preeclampsia Foundation (8 déc.) : pas d'images de rétine, oriente vers le Pr Nicolaides (King's College London) et l'équipe Whisner / Wright (Arizona State University), écrits le 9 déc. ; NIH DASH en migration, recontactera | oui : RETFound, Green | possible si deux cohortes sont obtenues | forte |
 | **Anémie (fond d'œil + hémoglobine)** | demandes envoyées le 7 déc. : Nuri / Chungnam (39 036 images), PUMCH et SNUH (relancés), AI-READI ; aucune accordée | oui : RETFound, Green | possible si deux cohortes sont obtenues | forte |
 
 ## Lecture provisoire
 
-- **Le glaucome est la seule candidate qui remplit les trois critères** (27 nov. : critère
-  principal atteint sur ODIR, voir [`plans/glaucome.md`](plans/glaucome.md)). C'est aussi la
-  moins différenciante, et deux limites restent : seuil non transposable à PAPILA, tête
-  non publiable tant que la clause ND d'AIROGS n'est pas tranchée.
+- **Le glaucome est la seule candidate avec des données et une tête branchée**, mais sa
+  validation externe est faible : critère atteint sur ODIR seulement, pas sur PAPILA, HYGD ni
+  Chákṣu (mise à jour du 9 décembre ; [`plans/glaucome.md`](plans/glaucome.md),
+  [`plans/glaucome_v2.md`](plans/glaucome_v2.md)). Il est présenté comme une démonstration de
+  modularité technique, pas comme une généralisation externe robuste. C'est aussi la candidate
+  la moins différenciante, et sa tête n'est pas publiable tant que la clause ND d'AIROGS n'est
+  pas tranchée.
 - **Fabry** est la plus avancée parmi les pistes différenciantes : l'équipe a accepté. Tout
   dépend de la date de réception des données et de la possibilité d'une validation externe.
 - **TSA** : Yonsei a refusé le 30 novembre (données sans consentement au transfert hors de
