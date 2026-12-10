@@ -140,3 +140,21 @@ est servie à partir du 10 décembre avec l'affichage du plan (plancher 0,4725, 
 La conséquence prévue plus haut pour ce cas (« la v2 n'est pas servie ») est donc remplacée par
 cette décision, déclarée comme telle. Le plancher reste mal transposé (33 % des images saines de
 DeepDRiD avec une case colorée).
+
+## Correction du descriptif « plancher + tête » (plan du 10 décembre, avant calcul)
+
+Le descriptif « part des images avec au moins une case colorée, plancher + signal de la tête »
+de `results/carte_lesions_v2_test.json` est faux : la tête y est comptée positive sur les
+2 000 images. Ce fichier n'est pas réécrit. Le descriptif est recalculé à part par
+`scripts/carte_lesions_v2_correction.py`, commité avant le calcul :
+
+- cases colorées : celles déjà enregistrées pendant le test (`embeddings/deepdrid_lesion_cells_v2.npz`) ;
+- décision de la tête : probabilités de la tête servie sur DeepDRiD, déjà calculées le
+  30 novembre (`results/confirmation_deepdrid.npz`), au seuil de la politique servie
+  (« sensibilité », 0,1238) ; le script s'arrête si la tête, le checkpoint ou les seuils servis
+  ont changé depuis, ou si les effectifs par grade diffèrent de ceux du test ;
+- sortie : part de têtes positives et part d'images colorées (plancher seul, plancher + tête)
+  pour les grades 0, 1 et ≥ 2, dans `results/carte_lesions_v2_correction.json`.
+
+Descriptif seulement : aucun critère, aucune décision n'en dépend. Il dira combien d'images
+saines de DeepDRiD l'utilisateur voit réellement colorées avec l'affichage servi.
