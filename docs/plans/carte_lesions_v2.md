@@ -129,3 +129,14 @@ Fichier : `results/carte_lesions_v2_test.json` (jamais réécrit).
 servie, `predict.py` ne change pas. L'affichage absolu sur la v1 ne peut être proposé qu'avec
 une nouvelle mesure ; la comparaison v1 ci-dessus est lue après coup et reste exploratoire,
 elle sera soumise au tuteur avant toute conclusion.
+
+## Décision après lecture (9 décembre au soir)
+
+La non-régression sur TJDR est manquée de 0,003 (borne basse −0,023 pour une limite de −0,02).
+Servir la v2 malgré tout est une décision prise **après lecture du résultat** : elle a été
+soumise au tuteur, qui l'a acceptée parce que la perte au pixel est très faible (0,835 → 0,821)
+et que la détection progresse (0,866 → 0,894 sur DeepDRiD, comparaison v1 hors critère). La v2
+est servie à partir du 10 décembre avec l'affichage du plan (plancher 0,4725, tête positive).
+La conséquence prévue plus haut pour ce cas (« la v2 n'est pas servie ») est donc remplacée par
+cette décision, déclarée comme telle. Le plancher reste mal transposé (33 % des images saines de
+DeepDRiD avec une case colorée).

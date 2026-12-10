@@ -391,6 +391,23 @@ def test_lesion_cells_refuse_other_models_and_wrong_tokens(green_head, tmp_path)
         cells.probabilities(np.zeros((3, GREEN_EMBEDDING_DIM), np.float32))
 
 
+def test_lesion_overlay_with_floor_colours_only_retina_cells_above_it_when_shown():
+    import torch
+
+    from src.explainability.lesion_cells import coloured_cells, lesion_overlay
+
+    image = torch.zeros(3, 8, 8)
+    image[:, :, :4] = 0.5  # rétine à gauche seulement
+    probs = np.array([[0.9, 0.1], [0.5, 0.9]])
+    cells = coloured_cells(image, probs, 0.5, show=True)
+    assert cells.tolist() == [[True, False], [True, False]]  # (1, 1) hors rétine
+    assert not coloured_cells(image, probs, 0.5, show=False).any()
+    board = lesion_overlay(image, probs, floor=0.5, show=True)
+    right = board[:, 12:]
+    assert right[0, 0, 1] > right[0, 0, 0] and (right[:4, 4:] == 0).all()
+    assert (lesion_overlay(image, probs, floor=0.5, show=False)[:, 12:, 1] < 50).all()
+
+
 def test_cli_quality_warning_only_warns(setup, monkeypatch):
     """--quality-warning ajoute un avertissement et le score, sans bloquer ni changer les résultats."""
     import predict

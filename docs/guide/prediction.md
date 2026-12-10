@@ -132,7 +132,17 @@ Elle montre où sont probablement les lésions, pas ce qui fait monter le score 
 non calibrée (`max_probability` dans le JSON). Elle met toujours 5 % de l'image en cyan, même
 sur un fond d'œil sain : une image sans rétinopathie sur deux a au moins une case à 0,5 ou plus
 (Messidor-2, [résultat du 9 décembre](../plans/carte_lesions_images_saines.md)). Elle ne dit donc
-pas si l'image contient des lésions ; elle localise sur une image déjà jugée malade. Quelques secondes de plus par image. Avec une
+pas si l'image contient des lésions ; elle localise sur une image déjà jugée malade.
+
+Depuis le 10 décembre, la planche servie est la **v2** (`heads/lesions_green_cells_v2.pt`,
+[plan et résultat](../plans/carte_lesions_v2.md)) : même méthode, apprise aussi sur 134 rétines
+saines d'IDRiD. Une case n'est colorée que si sa probabilité atteint le plancher 0,4725 et si
+la tête de dépistage est positive ; sinon la planche droite reste assombrie (`floor`,
+`coloured_cells` et `shown` dans le JSON). Test unique du 9 décembre : détection sur DeepDRiD
+0,894 [0,874 ; 0,912] ; localisation sur TJDR 0,821 contre 0,835 pour la v1, écart −0,014
+[−0,023 ; −0,005], limite de −0,02 manquée de 0,003 : servie avec l'accord du tuteur, la perte
+étant très faible. Le plancher ne se transpose pas d'un centre à l'autre : sur DeepDRiD, 33 %
+des images saines ont encore au moins une case colorée. Quelques secondes de plus par image. Avec une
 autre tête (RETFound, peau), elle n'est pas produite et un message le dit.
 
 ```bash

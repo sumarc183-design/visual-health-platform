@@ -40,6 +40,11 @@ selon [SemVer](https://semver.org/lang/fr/).
   de ce fichier est faux (décision de la tête lue comme toujours positive) ; correction à part.
 
 ### Modifié
+- `predict.py --explain` sert la carte de lésions **v2** (`heads/lesions_green_cells_v2.pt`) :
+  cases colorées au-dessus du plancher 0,4725, seulement si la tête de dépistage est positive
+  (`floor`, `coloured_cells`, `shown` dans le JSON). Décision prise après lecture du test du
+  9 déc. (non-régression TJDR manquée de 0,003), avec l'accord du tuteur ; la v1 reste dans
+  `heads/` et garde l'affichage « 5 % en cyan » si on la recharge.
 - README : localisation des zones suspectes marquée atteinte (seconde carte de `--explain`
   validée sur TJDR, IDRiD test et DDR), avec ses réserves.
 

@@ -120,7 +120,7 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from src.eval.provenance import run_info  # noqa: E402
-from src.explainability.lesion_cells import LESION_MODEL, LesionCells, lesion_overlay  # noqa: E402
+from src.explainability.lesion_cells import LESION_MODEL, LesionCells, coloured_cells, lesion_overlay  # noqa: E402
 from src.explainability.occlusion import overlay  # noqa: E402
 from src.models.embedding_cache import file_fingerprint  # noqa: E402
 from src.pipeline.inference import DISCLAIMER, SCORE_NOTE, THRESHOLD_POLICIES, Prediction, Predictor  # noqa: E402
@@ -204,8 +204,9 @@ def explain(
     if lesions is not None:
         tokens, prepared = predictor.patch_tokens(image)
         probabilities = lesions.probabilities(tokens)
+        show = any(f["decision"] == "positif" for f in prediction.findings.values())
         path = out_dir / map_name(image, "lesions")
-        Image.fromarray(lesion_overlay(prepared, probabilities)).save(path)
+        Image.fromarray(lesion_overlay(prepared, probabilities, lesions.floor, show)).save(path)
         items.append(
             {
                 "kind": "segmentation",
@@ -214,6 +215,11 @@ def explain(
                 "file": str(path),
                 "model": str(lesions.path),
                 "max_probability": float(probabilities.max()),
+                "floor": lesions.floor,
+                "coloured_cells": None
+                if lesions.floor is None
+                else int(coloured_cells(prepared, probabilities, lesions.floor, show).sum()),
+                "shown": show if lesions.floor is not None else None,
                 "outside_retina_share": None,
             }
         )

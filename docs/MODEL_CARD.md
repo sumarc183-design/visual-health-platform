@@ -173,7 +173,12 @@ avec Green. Résultats détaillés :
   son score sépare images saines et rétinopathies modérées ou plus avec une AUROC de 0,813
   [0,784 ; 0,839] (critère ≥ 0,80 non atteint), aucune séparation pour les microanévrismes
   seuls, et une image saine sur deux a au moins une case à 0,5 ou plus. La planche met toujours
-  5 % de l'image en cyan ([résultat](plans/carte_lesions_images_saines.md)).
+  5 % de l'image en cyan ([résultat](plans/carte_lesions_images_saines.md)). Servie depuis le
+  10 déc. : la **v2**, apprise aussi sur 134 rétines saines, colore les cases au-dessus d'un
+  plancher (0,4725) si la tête est positive. Détection sur DeepDRiD 0,894 [0,874 ; 0,912] ;
+  localisation sur TJDR −0,014 [−0,023 ; −0,005] contre la v1, limite de −0,02 manquée de
+  0,003, servie avec l'accord du tuteur. Sur DeepDRiD, 33 % des images saines gardent au moins
+  une case colorée ([plan et résultat](plans/carte_lesions_v2.md)).
 - **Contrôle qualité** : seuil de flou calibré le 5 nov. (4,16 ; détecte
   79 à 90 % des images franchement floutées, signale ~2 % d'ODIR). Il ne
   détecte pas les images « mauvaise qualité » annotées dans ODIR (AUROC
