@@ -38,6 +38,9 @@ selon [SemVer](https://semver.org/lang/fr/).
   [−0,023 ; −0,005], **non-régression non atteinte** (borne < −0,02). La v2 n'est pas servie ;
   `predict.py` inchangé (`results/carte_lesions_v2_test.json`). Le descriptif « plancher + tête »
   de ce fichier est faux (décision de la tête lue comme toujours positive) ; correction à part.
+- Correction de ce descriptif (10 déc., plan et script commités avant calcul) : avec
+  l'affichage servi, 25,6 % des images saines de DeepDRiD ont au moins une case colorée, contre
+  90,2 % des rétinopathies modérées ou plus (`results/carte_lesions_v2_correction.json`).
 
 ### Modifié
 - `predict.py --explain` sert la carte de lésions **v2** (`heads/lesions_green_cells_v2.pt`) :

@@ -19,7 +19,7 @@ J30, socle (1er décembre) ; J60, localisation des zones suspectes et score de c
 | `--dr-screening` | RETFound-Green | servi | dépistage de la rétinopathie diabétique, seuil « sensibilité » |
 | `--skin --dermoscopie` | PanDerm | servi | lésions de la peau en dermoscopie (8 classes), seuil figé |
 | `--glaucoma` | RETFound | démonstration locale | glaucome, tête apprise sur AIROGS, non distribuée |
-| `--explain` | selon la tête | servi | carte d'occlusion ; avec Green, seconde carte des lésions probables |
+| `--explain` | selon la tête | servi | carte d'occlusion ; avec Green, seconde carte des lésions probables (v2 depuis le 10 déc.) |
 
 Les trois indications passent par le même chemin : une entrée du registre des têtes
 (`src/pipeline/registry.py`), un contrat (modèle, prétraitement, taille, empreinte du
@@ -109,8 +109,17 @@ lésions, pas ce qui fait monter le score ; les microanévrismes ne sont pas tra
 Elle localise mais ne détecte pas : sur des images sans rétinopathie (Messidor-2, 9 décembre,
 analyse courte), une image saine sur deux a au moins une case à 0,5 ou plus, et son score sépare
 images saines et rétinopathies modérées ou plus avec une AUROC de 0,813 [0,784 ; 0,839], critère
-≥ 0,80 non atteint ([résultat](plans/carte_lesions_images_saines.md)). Une version apprise aussi
-sur des rétines saines est en test ([plan validé](plans/carte_lesions_v2.md)).
+≥ 0,80 non atteint ([résultat](plans/carte_lesions_images_saines.md)).
+
+Depuis le 10 décembre, la seconde carte servie est une **v2**, apprise aussi sur 134 rétines
+saines d'IDRiD : une case n'est colorée qu'au-dessus d'un plancher (0,4725) et seulement si la
+tête de dépistage est positive ([plan et résultat](plans/carte_lesions_v2.md)). Test unique :
+détection sur DeepDRiD 0,894 [0,874 ; 0,912], critère atteint ; localisation sur TJDR 0,821
+contre 0,835 pour la v1, écart −0,014 [−0,023 ; −0,005], limite de −0,02 manquée de 0,003. La
+servir est une décision prise après lecture du résultat, soumise et acceptée, la perte étant très
+faible. Le plancher ne se transpose pas : sur DeepDRiD, avec l'affichage servi (plancher et tête
+positive), 26 % des images saines ont au moins une case colorée, contre 90 % des rétinopathies
+modérées ou plus.
 
 ### Qualité d'image
 

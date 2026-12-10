@@ -1,0 +1,58 @@
+{
+  "plan": "docs/plans/carte_lesions_v2.md (Correction du descriptif)",
+  "run": {
+    "git_commit": "65f5075-dirty",
+    "python": "3.12.10",
+    "versions": {
+      "numpy": "1.26.4",
+      "scikit-learn": "1.9.1",
+      "torch": "2.15.0",
+      "timm": "1.0.31"
+    }
+  },
+  "inputs": {
+    "embeddings\\deepdrid_lesion_cells_v2.npz": "3e5aef4d182f05f0",
+    "results\\confirmation_deepdrid.npz": "0b0d2a889a80e91b",
+    "results\\carte_lesions_v2_test.json": "5ec9c67927384e06"
+  },
+  "dr_screening_identity": {
+    "head_file": "dr_screening_green_head.pt",
+    "head_sha256": "99ffd6c6b739a059b11b8cb99c19113aee2216a2933cd417ebbb59788ff7f4e5",
+    "head_contract": {
+      "backbone": "green",
+      "checkpoint_sha256": "431de5dbc1bebbb3",
+      "preprocess": "crop-mask",
+      "preprocess_version": 1,
+      "image_size": 392,
+      "class_names": [
+        "DR"
+      ],
+      "modality": "fundus",
+      "transform": null
+    },
+    "checkpoint_sha256": "431de5dbc1bebbb3",
+    "thresholds_file": "decision_dr_screening.json",
+    "thresholds_fingerprint": "eae50efc4d35443a"
+  },
+  "threshold": 0.12375830113887787,
+  "display_deepdrid": {
+    "grade0": {
+      "images": 914,
+      "head_positive_share": 0.526258205689278,
+      "share_with_coloured_cells_floor_only": 0.3282275711159737,
+      "share_with_coloured_cells_floor_and_head": 0.25601750547045954
+    },
+    "grade1": {
+      "images": 222,
+      "head_positive_share": 0.8063063063063063,
+      "share_with_coloured_cells_floor_only": 0.5045045045045045,
+      "share_with_coloured_cells_floor_and_head": 0.47297297297297297
+    },
+    "grade_ge2": {
+      "images": 864,
+      "head_positive_share": 0.9814814814814815,
+      "share_with_coloured_cells_floor_only": 0.9108796296296297,
+      "share_with_coloured_cells_floor_and_head": 0.9016203703703703
+    }
+  }
+}

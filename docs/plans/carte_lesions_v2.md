@@ -139,7 +139,7 @@ et que la détection progresse (0,866 → 0,894 sur DeepDRiD, comparaison v1 hor
 est servie à partir du 10 décembre avec l'affichage du plan (plancher 0,4725, tête positive).
 La conséquence prévue plus haut pour ce cas (« la v2 n'est pas servie ») est donc remplacée par
 cette décision, déclarée comme telle. Le plancher reste mal transposé (33 % des images saines de
-DeepDRiD avec une case colorée).
+DeepDRiD avec une case au-dessus, 26 % avec l'affichage servi, voir la correction ci-dessous).
 
 ## Correction du descriptif « plancher + tête » (plan du 10 décembre, avant calcul)
 
@@ -158,3 +158,20 @@ de `results/carte_lesions_v2_test.json` est faux : la tête y est comptée posit
 
 Descriptif seulement : aucun critère, aucune décision n'en dépend. Il dira combien d'images
 saines de DeepDRiD l'utilisateur voit réellement colorées avec l'affichage servi.
+
+### Résultat de la correction (10 décembre, passage unique)
+
+Fichier : `results/carte_lesions_v2_correction.json`. Tête servie identique à celle du
+30 novembre (empreintes vérifiées), seuil 0,1238, effectifs identiques à ceux du test.
+
+| DeepDRiD | Images | Tête positive | Case colorée, plancher seul | **Case colorée, affichage servi** |
+|---|---|---|---|---|
+| Grade 0 | 914 | 52,6 % | 32,8 % | **25,6 %** |
+| Grade 1 | 222 | 80,6 % | 50,5 % | **47,3 %** |
+| Grade ≥ 2 | 864 | 98,1 % | 91,1 % | **90,2 %** |
+
+Avec l'affichage servi, une image saine sur quatre montre au moins une case colorée (contre
+toutes avec la v1, qui colore toujours 5 % de l'image), et neuf rétinopathies modérées ou plus
+sur dix. Descriptif seulement, aucune décision n'en dépend. La valeur « plancher + tête » de
+`results/carte_lesions_v2_test.json` (identique au plancher seul) est fausse et remplacée par
+celle-ci.

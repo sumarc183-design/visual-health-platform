@@ -141,8 +141,9 @@ la tête de dépistage est positive ; sinon la planche droite reste assombrie (`
 `coloured_cells` et `shown` dans le JSON). Test unique du 9 décembre : détection sur DeepDRiD
 0,894 [0,874 ; 0,912] ; localisation sur TJDR 0,821 contre 0,835 pour la v1, écart −0,014
 [−0,023 ; −0,005], limite de −0,02 manquée de 0,003 : servie avec l'accord du tuteur, la perte
-étant très faible. Le plancher ne se transpose pas d'un centre à l'autre : sur DeepDRiD, 33 %
-des images saines ont encore au moins une case colorée. Quelques secondes de plus par image. Avec une
+étant très faible. Le plancher ne se transpose pas d'un centre à l'autre : sur DeepDRiD, avec
+cet affichage, 26 % des images saines ont encore au moins une case colorée (90 % des
+rétinopathies modérées ou plus). Quelques secondes de plus par image. Avec une
 autre tête (RETFound, peau), elle n'est pas produite et un message le dit.
 
 ```bash
