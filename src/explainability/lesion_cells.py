@@ -24,7 +24,9 @@ import torch
 
 from src.explainability.occlusion import overlay
 
-LESION_MODEL = Path("heads/lesions_green_cells_v2.pt")
+LESION_MODEL = Path("heads/lesions_green_cells_v2.pt")  # servie
+# v1 (4 décembre) : référence des analyses publiées, à ne pas confondre avec la carte servie.
+LESION_MODEL_V1 = Path("heads/lesions_green_cells.pt")
 BACKBONE, MODALITY = "green", "fundus"
 
 

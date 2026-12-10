@@ -33,7 +33,7 @@ from scripts.occlusion_externe import MODELS, images_digest  # noqa: E402
 from src.eval.duplicates import NEAR_DUPLICATE_COSINE  # noqa: E402
 from src.eval.metrics import auroc_ci  # noqa: E402
 from src.eval.provenance import run_info  # noqa: E402
-from src.explainability.lesion_cells import LESION_MODEL, LesionCells  # noqa: E402
+from src.explainability.lesion_cells import LESION_MODEL_V1, LesionCells  # noqa: E402
 from src.models.embedding_cache import file_fingerprint  # noqa: E402
 
 PLAN = "docs/plans/carte_lesions_images_saines.md"
@@ -68,7 +68,7 @@ def step_maps(root: Path, save_every: int = 50) -> None:
 
     table = messidor_table(root)  # seuls les chemins servent ici
     ids, paths = list(table["key"]), list(table["path"])
-    lesions = LesionCells(LESION_MODEL)
+    lesions = LesionCells(LESION_MODEL_V1)
     head, checkpoint = MODELS[NAME]
     predictor = Predictor(head, checkpoint, device="cpu")
     if (reason := lesions.incompatibility(predictor.provenance)) is not None:
@@ -81,7 +81,7 @@ def step_maps(root: Path, save_every: int = 50) -> None:
             raise ValueError(f"{CACHE} : non aligné sur les images de Messidor-2")
     manifest = {
         "images_sha256": images_digest(list(zip(ids, paths, strict=True))),
-        "lesion_model_sha256": file_fingerprint(LESION_MODEL),
+        "lesion_model_sha256": file_fingerprint(LESION_MODEL_V1),
         "checkpoint_sha256": file_fingerprint(checkpoint),
     }
     t0 = time.time()
@@ -134,7 +134,7 @@ def step_analysis(root: Path) -> None:
         probabilities, inside, mean_tokens = z["probabilities"], z["inside"], z["mean_tokens"]
     if manifest["images_sha256"] != images_digest(list(zip(table["key"], table["path"], strict=True))):
         raise ValueError("cartes calculées sur d'autres images de Messidor-2")
-    if manifest["lesion_model_sha256"] != file_fingerprint(LESION_MODEL):
+    if manifest["lesion_model_sha256"] != file_fingerprint(LESION_MODEL_V1):
         raise ValueError("carte de lésions différente de celle servie")
     with np.load(IDRID_ARCHIVE, allow_pickle=False) as z:
         idrid_mean = z["tokens"].mean(axis=1)

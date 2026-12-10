@@ -44,7 +44,7 @@ from src.data.fundus_preprocess import common_mask  # noqa: E402
 from src.eval.duplicates import NEAR_DUPLICATE_COSINE  # noqa: E402
 from src.eval.metrics import auroc_ci  # noqa: E402
 from src.eval.provenance import run_info  # noqa: E402
-from src.explainability.lesion_cells import LESION_MODEL, LesionCells, save_lesion_model  # noqa: E402
+from src.explainability.lesion_cells import LESION_MODEL_V1, LesionCells, save_lesion_model  # noqa: E402
 from src.explainability.localization import MODELS, cell_targets, resize_map  # noqa: E402
 from src.models.embedding_cache import file_fingerprint  # noqa: E402
 from src.pipeline.registry import REGISTRY  # noqa: E402
@@ -127,7 +127,7 @@ def served_predictor():
 
     preset = REGISTRY["dr_screening"].preset()
     predictor = Predictor(preset["head"], preset["checkpoint"], preset["thresholds"], policy=preset["policy"])
-    if (reason := LesionCells(LESION_MODEL).incompatibility(predictor.provenance)) is not None:
+    if (reason := LesionCells(LESION_MODEL_V1).incompatibility(predictor.provenance)) is not None:
         raise ValueError(reason)
     return predictor
 
@@ -294,7 +294,7 @@ def step_test() -> None:
     selection = json.loads(SELECTION.read_text(encoding="utf-8"))
     if file_fingerprint(V2_MODEL) != selection["v2_model_sha256"]:
         raise ValueError("carte v2 différente de celle figée à la sélection")
-    v1, v2 = LesionCells(LESION_MODEL), LesionCells(V2_MODEL)
+    v1, v2 = LesionCells(LESION_MODEL_V1), LesionCells(V2_MODEL)
     d = step_deepdrid_maps(v1, v2)
     grade, groups = d["table"]["grade"].to_numpy(), d["table"]["group"].to_numpy()
     detection = {}

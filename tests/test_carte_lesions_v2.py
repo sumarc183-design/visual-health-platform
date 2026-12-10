@@ -40,3 +40,11 @@ def test_image_score_is_max_inside_retina():
     p = np.array([[0.9, 0.1], [0.2, 0.3]])
     inside = np.array([[False, True], [True, True]])
     assert image_score(p, inside) == 0.3
+
+
+def test_served_map_is_v2_and_published_analyses_keep_v1():
+    from src.explainability.lesion_cells import LESION_MODEL, LESION_MODEL_V1, LesionCells
+
+    assert LESION_MODEL != LESION_MODEL_V1
+    assert LesionCells(LESION_MODEL_V1).floor is None  # v1 : 5 % en cyan
+    assert abs(LesionCells(LESION_MODEL).floor - 0.4725) < 1e-4  # v2 servie : plancher
