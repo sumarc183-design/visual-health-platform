@@ -99,6 +99,21 @@ tuteur a validé les trois critères d'arbitrage le 26 novembre. La décision re
   (décision du 9 décembre). Plus d'essai d'amélioration sur les bases déjà consultées ; reprise
   avec un jeu de test indépendant jamais lu et un plan figé avant calcul.
 
+## État au 10 décembre 2026
+
+- **Marfan (OCTA, Université Semmelweis, Budapest)** : l'équipe est ouverte à une
+  collaboration de long terme, à condition de rencontrer aussi le directeur du département
+  du master, de rédiger une nouvelle autorisation éthique et un accord de partage de données.
+  D'après elle, un partage international, même anonymisé, prend **au moins un an et demi**.
+  La piste ne peut donc pas fournir de données avant J90 ; elle figurera parmi les suites
+  possibles. Réponse à l'équipe à décider par Marc.
+- **Prééclampsie, Arizona State University** : projet sur la santé bucco-dentaire, sans
+  rétine ; piste fermée (réponse du 9 décembre).
+- **EyePACS** : pas d'autres données que celles de Kaggle ; piste fermée (réponse du
+  8 décembre).
+- Toujours sans réponse : Fabry (Dr Zhou), CUHK, Sun Yat-sen, Pr Nicolaides, DASH.
+  Aucune donnée accordée à ce jour.
+
 ## Ce qui reste à faire
 
 - Marc : attendre les réponses de CUHK et Sun Yat-sen (relancées le 30 nov.) et du
