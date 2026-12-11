@@ -49,9 +49,10 @@ SKIN_WARNING = (
 )
 
 GLAUCOMA_WARNING = (
-    "Démonstration locale : tête glaucome apprise sur AIROGS (RETFound), non distribuée. Validée "
-    "sur ODIR (AUROC 0,849), mais son seuil ne se transpose pas à une autre cohorte (PAPILA : "
-    "sensibilité 0,29) : à vérifier sur les images du site avant toute lecture."
+    "Démonstration locale, pas un dépistage : tête glaucome apprise sur AIROGS (RETFound), non "
+    "distribuée. Critère de validation (borne basse de l'AUROC ≥ 0,80) atteint sur une base externe "
+    "sur quatre : ODIR 0,849 ; non atteint sur PAPILA 0,828, HYGD 0,764 et Chákṣu 0,650. Le seuil ne "
+    "se transpose pas (sensibilité 0,29 sur PAPILA, 0,24 sur Chákṣu)."
 )
 
 LOCAL_ONLY = (
