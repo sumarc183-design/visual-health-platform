@@ -121,10 +121,13 @@ donnée n'étant accordée. Il est présenté comme une démonstration de modula
 ([note J90, section 5](NOTE_SYNTHESE_J90.md)). Les demandes en attente restent ouvertes : si
 l'une aboutit avant J90, le choix sera réexaminé. Confirmation finale à J90.
 
+**Marfan (Semmelweis)** : proposition déclinée le 11 décembre, en gardant le contact ; un partage
+d'au moins un an et demi dépasse la durée du master.
+
 ## Ce qui reste à faire
 
-- Marc : attendre les réponses de CUHK et Sun Yat-sen (relancées le 30 nov.) et du
-  Dr Zhou pour Fabry (accord de collaboration, témoins sains). La demande KIDS et PROMPT
+- Marc : attendre les réponses de CUHK, Sun Yat-sen (relancées le 30 nov.), du Pr Nicolaides, de
+  DASH et du Dr Zhou pour Fabry (accord de collaboration, témoins sains). La demande KIDS et PROMPT
   (Sun Yat-sen) porte sur les maladies rénales et la pré-éclampsie, pas sur le TSA.
 - Avant tout calcul sur une candidate : un plan validé par le tuteur, comme pour les autres
   analyses.

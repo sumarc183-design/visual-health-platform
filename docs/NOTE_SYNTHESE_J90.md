@@ -185,7 +185,7 @@ Les autres pistes restent des suites possibles :
 | TSA (rétine) | Yonsei a refusé ; CUHK relancée le 30 novembre, sans réponse | toutes les données |
 | Prééclampsie (rétine) | Sun Yat-sen, Pr Nicolaides et DASH sollicités, rien d'accordé ; Arizona fermée | toutes les données |
 | Anémie (rétine) | demandes envoyées le 7 décembre, rien d'accordé | toutes les données |
-| Marfan (OCTA, Semmelweis) | collaboration possible, partage d'au moins un an et demi | hors délai de J90 |
+| Marfan (OCTA, Semmelweis) | déclinée le 11 décembre : partage d'au moins un an et demi, contact gardé | hors délai de J90 |
 
 Si l'une d'elles aboutit, elle suivra le même chemin : plan validé, passage unique, entrée du
 registre.
