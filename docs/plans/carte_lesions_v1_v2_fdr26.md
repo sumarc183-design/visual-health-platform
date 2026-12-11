@@ -1,9 +1,9 @@
 # Plan : carte de lésions v1 ou v2, confirmation sur une base jamais lue (FDR26)
 
-**Statut : brouillon du 10 décembre 2026, à soumettre au tuteur avant tout calcul.** L'idée
+**Statut : validé le 11 décembre 2026, avant tout calcul** (brouillon du 10 décembre). L'idée
 vient de la lecture d'un résultat (comparaison v1 hors critère du 9 décembre) : selon la règle
-du 9 décembre, elle est soumise avant tout calcul, même sur données publiques. Le script
-n'est écrit et rien n'est calculé qu'après son accord.
+du 9 décembre, elle a été soumise avant tout calcul, même sur données publiques. Le script est
+commité avant d'être lancé.
 
 ## Pourquoi
 
