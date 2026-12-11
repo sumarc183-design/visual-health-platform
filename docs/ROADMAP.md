@@ -68,6 +68,11 @@ J60 le 31 décembre 2026 et J90 le 30 janvier 2027.
   2 déc. (plan validé, passage unique, [résultat](plans/routeur_photos_peau.md)) : sur PAD-UFES-20, les photos cliniques de MILK10k et DDI, 99,3 %, 99,6 % et 86,9 % des photos envoyées à la dermoscopie ; critère non atteint. Le routeur reconnaît la peau, pas le dermatoscope : `predict.py --skin` exige donc la déclaration `--dermoscopie` (plan validé le 2 déc.).
 
 ## J60 — Localisation (31 décembre 2026)
+**Jalon validé le 11 décembre 2026, avec une réserve** : le score de confiance reste mal calibré sur
+Messidor-2 après recalage (ECE 0,075, objectif 0,05 atteint sur DeepDRiD et IDRiD) ; il ne se lit pas
+comme une probabilité sur un nouveau site.
+
+- [x] Carte de lésions v2 servie le 10 déc., confirmée sur FDR26 le 11 déc. (écart d'AUROC v2 − v1 +0,019 [+0,009 ; +0,028], [résultat](plans/carte_lesions_v1_v2_fdr26.md)) ; les stades légers ne sont pas distingués.
 - [x] Localisation/segmentation des zones suspectes (6 nov., première mesure sur IDRiD) : occlusion contre masques d'experts, segmentation par case sur tokens de patch, RETFound et Green ; disque optique AP 0,919, exsudats durs 0,651 (Green, 27 images de test). Intégrée à `predict.py --explain` le 20 nov. (mêmes cartes que la mesure). Validation externe sur DDR (2 déc., plan validé, passage unique, 757 images, [résultat](plans/localisation_externe.md)) : segmentation par case des exsudats durs, Green AP 0,447 contre 0,027 pour la position, critère atteint ; valide la segmentation par case. Cartes d'occlusion de `--explain` sur DDR (4 déc., plan validé, passage unique, [résultat](plans/occlusion_externe.md)) : Green, écart à la position +0,123 [+0,111 ; +0,136], critère atteint, mesure non aveugle (DDR dans le pré-entraînement de Green). Seconde planche de `--explain` (4 déc., plan validé, passage unique, [résultat](plans/cartes_explain.md)) : segmentation par case, AUROC au pixel 0,859 sur IDRiD test et 0,855 sur DDR contre 0,657 et 0,673 pour l'occlusion, critère atteint ; retrouvé sur TJDR, base aveugle d'un autre centre (0,835 contre 0,741, écart +0,093 [+0,044 ; +0,138]).
 - [x] Seconde indication amorcée (9 nov., dermatologie sur ISIC 2019) : PanDerm,
   DINOv2-L et DINOv2-B figés ; gain principal d'AUROC macro de PanDerm sur
@@ -90,5 +95,5 @@ J60 le 31 décembre 2026 et J90 le 30 janvier 2027.
   Périmètre peau décidé avec le tuteur (2 déc., [décision](plans/perimetre_peau.md)) : dermoscopie seulement, seuil du mélanome figé (0,0612) ; `predict.py --skin` exige `--dermoscopie` ([plan](plans/declaration_dermoscopie.md)), scores inchangés (contrôle de bout en bout, écart ≤ 1,6×10⁻⁶).
 - [ ] Dossier d'accès AI-Hub (étude TSA/rétine) avancé
   AI-Hub réservé aux demandeurs coréens : l'équipe de Yonsei, sollicitée comme partenaire et pour ses propres données, a refusé le 30 nov. (pas de consentement au transfert hors de Corée). Reste CUHK (ARIA), relancé le 30 nov., sans réponse.
-- [ ] Note de synthèse pour arbitrage de la 3e indication (brouillon du 26 nov., critères validés par le tuteur : [TROISIEME_INDICATION.md](TROISIEME_INDICATION.md))
+- [ ] Note de synthèse pour arbitrage de la 3e indication (**glaucome retenu le 11 déc.**, confirmation à J90 ; [note J90](NOTE_SYNTHESE_J90.md) complète ; brouillon du 26 nov., critères validés par le tuteur : [TROISIEME_INDICATION.md](TROISIEME_INDICATION.md))
   Glaucome évalué le 27 nov. (critère principal atteint sur ODIR, [plan](plans/glaucome.md)) ; Fabry : réponse et protocole envoyés le 30 nov. ; échéance du 15 déc. pour une 3e indication (décision du tuteur, 2 déc.), sinon note d'arbitrage à J90.
