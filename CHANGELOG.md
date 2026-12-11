@@ -41,6 +41,11 @@ selon [SemVer](https://semver.org/lang/fr/).
 - Correction de ce descriptif (10 déc., plan et script commités avant calcul) : avec
   l'affichage servi, 25,6 % des images saines de DeepDRiD ont au moins une case colorée, contre
   90,2 % des rétinopathies modérées ou plus (`results/carte_lesions_v2_correction.json`).
+- Carte de lésions v1 ou v2, confirmation sur FDR26 (plan validé, script commité avant calcul,
+  passage unique du 11 déc.) : écart apparié d'AUROC v2 − v1 +0,019 [+0,009 ; +0,028], **gain
+  confirmé, la v2 reste servie** ; v2 0,870 [0,854 ; 0,887]. Stades légers non distingués
+  (0,507) ; aucune case colorée sur 31 % des rétinopathies modérées ou plus
+  (`results/carte_lesions_v1_v2_fdr26.json`).
 
 ### Modifié
 - `predict.py --explain` sert la carte de lésions **v2** (`heads/lesions_green_cells_v2.pt`) :

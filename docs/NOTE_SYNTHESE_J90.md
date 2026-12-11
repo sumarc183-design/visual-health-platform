@@ -136,6 +136,13 @@ faible. Le plancher ne se transpose pas : sur DeepDRiD, avec l'affichage servi (
 positive), 26 % des images saines ont au moins une case colorée, contre 90 % des rétinopathies
 modérées ou plus.
 
+**Confirmation sur FDR26 (Maroc, 11 décembre, base jamais utilisée pour la carte)** : la v2 détecte
+mieux que la v1 les rétinopathies modérées ou plus, 0,870 [0,854 ; 0,887] contre 0,851, écart
+apparié +0,019 [+0,009 ; +0,028] ; elle reste servie. Deux limites : elle ne distingue pas les
+stades légers (AUROC 0,507, moins bien que la v1), et l'affichage servi ne colore rien sur 31 %
+des rétinopathies modérées ou plus. Une planche sans couleur ne veut donc pas dire que l'œil est
+sain ([plan et résultat](plans/carte_lesions_v1_v2_fdr26.md)).
+
 ### Qualité d'image
 
 Détecteur appris (DeepDRiD) validé sur DDR : 67 % des images illisibles signalées, 17 % de

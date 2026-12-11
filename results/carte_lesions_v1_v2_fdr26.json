@@ -1,0 +1,141 @@
+{
+  "plan": "docs/plans/carte_lesions_v1_v2_fdr26.md (validé le 2026-12-11)",
+  "run": {
+    "git_commit": "ca33a9c",
+    "python": "3.12.10",
+    "versions": {
+      "numpy": "1.26.4",
+      "scikit-learn": "1.9.1",
+      "torch": "2.15.0",
+      "timm": "1.0.31"
+    }
+  },
+  "inputs": {
+    "embeddings\\fdr26_lesion_scores_v1_v2.npz": "8772bfac45a0ba73",
+    "results\\confirmation_fdr26.npz": "d0f5358aef7afd0b",
+    "results\\carte_lesions_v1_plancher.json": "2ea5c49f3b232dd6"
+  },
+  "v1_model_sha256": "0dac467a83be3c72",
+  "v2_model_sha256": "d75e4e519033a752",
+  "dr_screening_identity": {
+    "head_file": "dr_screening_green_head.pt",
+    "head_sha256": "99ffd6c6b739a059b11b8cb99c19113aee2216a2933cd417ebbb59788ff7f4e5",
+    "head_contract": {
+      "backbone": "green",
+      "checkpoint_sha256": "431de5dbc1bebbb3",
+      "preprocess": "crop-mask",
+      "preprocess_version": 1,
+      "image_size": 392,
+      "class_names": [
+        "DR"
+      ],
+      "modality": "fundus",
+      "transform": null
+    },
+    "checkpoint_sha256": "431de5dbc1bebbb3",
+    "thresholds_file": "decision_dr_screening.json",
+    "thresholds_fingerprint": "eae50efc4d35443a"
+  },
+  "images": 2999,
+  "patients": 1918,
+  "grade_ge2_vs_0": {
+    "n_pos": 1794,
+    "n_neg": 504,
+    "patients": 1515,
+    "v1": {
+      "auroc": 0.8511700155721895,
+      "ci": [
+        0.8330433168617369,
+        0.8703375303854971
+      ]
+    },
+    "v2": {
+      "auroc": 0.8698124037797951,
+      "ci": [
+        0.8540744901599862,
+        0.88728573858574
+      ]
+    },
+    "v2_minus_v1": {
+      "diff": 0.018642388207605554,
+      "ci": [
+        0.008931182417490881,
+        0.027815452925858443
+      ]
+    }
+  },
+  "grade1_vs_0": {
+    "n_pos": 701,
+    "n_neg": 504,
+    "patients": 873,
+    "v1": {
+      "auroc": 0.5596752371895026,
+      "ci": [
+        0.5257720827672739,
+        0.5936594278919946
+      ]
+    },
+    "v2": {
+      "auroc": 0.5069246314788397,
+      "ci": [
+        0.46977035887259666,
+        0.5405700651322219
+      ]
+    },
+    "v2_minus_v1": {
+      "diff": -0.05275060571066281,
+      "ci": [
+        -0.07298004488135135,
+        -0.03142101513866238
+      ]
+    }
+  },
+  "floors": {
+    "v1": 0.9500247686300333,
+    "v2": 0.47251051664352384
+  },
+  "display": {
+    "v1": {
+      "grade0": {
+        "images": 504,
+        "head_positive_share": 0.17857142857142858,
+        "share_with_coloured_cells_floor_only": 0.12301587301587301,
+        "share_with_coloured_cells_floor_and_head": 0.03968253968253968
+      },
+      "grade1": {
+        "images": 701,
+        "head_positive_share": 0.2796005706134094,
+        "share_with_coloured_cells_floor_only": 0.16833095577746077,
+        "share_with_coloured_cells_floor_and_head": 0.08131241084165478
+      },
+      "grade_ge2": {
+        "images": 1794,
+        "head_positive_share": 0.7547380156075808,
+        "share_with_coloured_cells_floor_only": 0.6477146042363434,
+        "share_with_coloured_cells_floor_and_head": 0.5824972129319955
+      }
+    },
+    "v2": {
+      "grade0": {
+        "images": 504,
+        "head_positive_share": 0.17857142857142858,
+        "share_with_coloured_cells_floor_only": 0.20238095238095238,
+        "share_with_coloured_cells_floor_and_head": 0.07936507936507936
+      },
+      "grade1": {
+        "images": 701,
+        "head_positive_share": 0.2796005706134094,
+        "share_with_coloured_cells_floor_only": 0.2253922967189729,
+        "share_with_coloured_cells_floor_and_head": 0.12125534950071326
+      },
+      "grade_ge2": {
+        "images": 1794,
+        "head_positive_share": 0.7547380156075808,
+        "share_with_coloured_cells_floor_only": 0.7870680044593088,
+        "share_with_coloured_cells_floor_and_head": 0.6911928651059086
+      }
+    }
+  },
+  "decision": "gain de la v2 confirmé : la v2 reste servie",
+  "secondary_met": true
+}

@@ -179,7 +179,11 @@ avec Green. Résultats détaillés :
   localisation sur TJDR −0,014 [−0,023 ; −0,005] contre la v1, limite de −0,02 manquée de
   0,003, servie avec l'accord du tuteur. Sur DeepDRiD, avec l'affichage servi, 26 % des images
   saines ont au moins une case colorée, contre 90 % des rétinopathies modérées ou plus
-  ([plan et résultat](plans/carte_lesions_v2.md)).
+  ([plan et résultat](plans/carte_lesions_v2.md)). **Confirmée sur FDR26 (Maroc, 11 déc.)** :
+  détection 0,870 [0,854 ; 0,887], écart v2 − v1 +0,019 [+0,009 ; +0,028]. Mais elle ne distingue
+  pas les stades légers (0,507) et, avec l'affichage servi, ne colore rien sur 31 % des
+  rétinopathies modérées ou plus : **une planche sans couleur ne veut pas dire œil sain**
+  ([plan et résultat](plans/carte_lesions_v1_v2_fdr26.md)).
 - **Contrôle qualité** : seuil de flou calibré le 5 nov. (4,16 ; détecte
   79 à 90 % des images franchement floutées, signale ~2 % d'ODIR). Il ne
   détecte pas les images « mauvaise qualité » annotées dans ODIR (AUROC

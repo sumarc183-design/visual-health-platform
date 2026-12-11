@@ -81,3 +81,28 @@ Passage unique, résultat dans `results/carte_lesions_v1_v2_fdr26.json`, jamais 
 processeur du PC : tokens de Green image par image (environ 3 h pour 3 000 images, d'après
 les 2 000 images de DeepDRiD en 2 h), cache repris en cas d'arrêt. Les fonctions du test v2
 (`image_score`, `retina_cells`, `auroc_ci`) sont réutilisées telles quelles.
+
+## Résultat (passage unique du 11 décembre 2026)
+
+Fichier : `results/carte_lesions_v1_v2_fdr26.json` (jamais réécrit). 2 999 images, 1 918 patients.
+
+- **Principal, grade ≥ 2 contre 0** (1 794 et 504 images) : AUROC v1 0,851 [0,833 ; 0,870], v2
+  0,870 [0,854 ; 0,887] ; **écart apparié v2 − v1 +0,019 [+0,009 ; +0,028]**. La borne basse est
+  au-dessus de 0 : **le gain de la v2 est confirmé, elle reste servie** (conséquence prévue).
+- **Secondaire** : borne basse de la v2 0,854 ≥ 0,80, **critère atteint**.
+- **Descriptif, grade 1 contre 0** (701 et 504 images, sans critère) : v1 0,560 [0,526 ; 0,594],
+  v2 0,507 [0,470 ; 0,541], écart −0,053 [−0,073 ; −0,031]. **La v2 ne distingue pas les stades
+  légers des yeux sains, et fait moins bien que la v1.**
+- **Images avec au moins une case colorée** :
+
+| Stade | Images | v2, plancher seul | **v2, affichage servi (plancher et tête)** | v1, plancher 0,9500 et tête |
+|---|---|---|---|---|
+| 0 | 504 | 20,2 % | **7,9 %** | 4,0 % |
+| 1 | 701 | 22,5 % | **12,1 %** | 8,1 % |
+| ≥ 2 | 1 794 | 78,7 % | **69,1 %** | 58,2 % |
+
+**Lecture.** Le gain est net mais petit, et ne vaut que pour les rétinopathies modérées ou plus.
+Au Maroc, l'affichage servi colore moins d'images saines que sur DeepDRiD (7,9 % contre 25,6 %),
+mais ne montre rien sur 31 % des rétinopathies modérées ou plus (10 % sur DeepDRiD) : 21 % à cause
+du plancher, et 10 % de plus parce que la tête de dépistage est négative à son seuil servi. Une
+planche sans couleur ne veut donc pas dire que l'œil est sain.

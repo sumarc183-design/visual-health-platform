@@ -12,7 +12,9 @@ apprise aussi sur 134 rétines saines d'IDRiD (cible vide). Une case n'est color
 probabilité atteint le plancher enregistré avec le modèle (0,4725) et si la tête de dépistage
 est positive. Test unique du 9 décembre : détection sur DeepDRiD 0,894 [0,874 ; 0,912] ;
 localisation sur TJDR 0,821 contre 0,835 pour la v1 (écart −0,014 [−0,023 ; −0,005], limite
-de −0,02 manquée de 0,003, servie avec l'accord du tuteur).
+de −0,02 manquée de 0,003, servie avec l'accord du tuteur). Confirmée sur FDR26 le 11 décembre
+(plan `docs/plans/carte_lesions_v1_v2_fdr26.md`) : détection, écart v2 − v1 +0,019
+[+0,009 ; +0,028]. Une planche sans couleur ne veut pas dire que l'œil est sain.
 """
 
 from __future__ import annotations
