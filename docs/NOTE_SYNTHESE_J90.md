@@ -1,7 +1,7 @@
 # Visual Health : note de synthèse J90 (30 janvier 2027)
 
-**Brouillon du 7 décembre 2026, complété le 8 (glaucome).** Toutes les parties sont écrites à partir de résultats déjà
-obtenus, sauf la section 5 (choix de la 3e indication), à compléter après le 15 décembre.
+**Brouillon du 7 décembre 2026, complété le 8 (glaucome) et le 11 (section 5, choix de la 3e
+indication).** Toutes les parties sont écrites à partir de résultats déjà obtenus.
 Projet de recherche : pas un dispositif médical, aucune validation clinique.
 
 ## 1. Ce que J90 demande
@@ -140,11 +140,33 @@ fausses alertes ; il avertit, ne bloque pas.
 
 ## 5. Choix de la 3e indication
 
-*[À compléter après le 15 décembre 2026, voir [TROISIEME_INDICATION.md](TROISIEME_INDICATION.md).]*
-Sans données accordées à cette date, la candidate principale est le **glaucome**, désormais
-branché dans l'outil, présenté comme une **démonstration de modularité technique** et non comme une
-généralisation externe robuste (section 3). Les pistes en attente (Fabry, anémie,
-prééclampsie, TSA) figureront comme suites possibles, avec l'état de leurs demandes d'accès.
+**Le 11 décembre 2026, on a décidé de retenir le glaucome sans attendre l'échéance du 15**, aucune
+donnée n'étant accordée à ce jour. Si une collaboration en fournit avant J90, ce choix sera
+réexaminé ; la confirmation finale se fait à J90, le 30 janvier 2027.
+
+| Critère | Glaucome | Rempli ? |
+|---|---|---|
+| Accès aux données | AIROGS Lite, ODIR, PAPILA, HYGD et Chákṣu disponibles | oui |
+| Modèle figé adapté | RETFound, déjà dans le socle | oui |
+| Validation externe possible | faite sur quatre bases ; critère d'AUROC atteint sur une seule (ODIR) | possible, mais résultat faible |
+
+Ce choix appuie une **démonstration de modularité technique** : une nouvelle tête s'ajoute sans
+modifier le code d'inférence. Il ne montre pas une généralisation externe robuste (section 3).
+Ses autres limites : seuil à recaler par site, tête non distribuée tant que la clause « pas de
+modification » d'AIROGS n'est pas tranchée, sujet déjà très étudié.
+
+Les autres pistes restent des suites possibles :
+
+| Piste | État de l'accès | Ce qui manque |
+|---|---|---|
+| Fabry (OCT, Université de Pékin) | collaboration acceptée, protocole envoyé le 30 novembre, sans réponse depuis | données, témoins sains, seconde base pour la validation |
+| TSA (rétine) | Yonsei a refusé ; CUHK relancée le 30 novembre, sans réponse | toutes les données |
+| Prééclampsie (rétine) | Sun Yat-sen, Pr Nicolaides et DASH sollicités, rien d'accordé ; Arizona fermée | toutes les données |
+| Anémie (rétine) | demandes envoyées le 7 décembre, rien d'accordé | toutes les données |
+| Marfan (OCTA, Semmelweis) | collaboration possible, partage d'au moins un an et demi | hors délai de J90 |
+
+Si l'une d'elles aboutit, elle suivra le même chemin : plan validé, passage unique, entrée du
+registre.
 
 ## 6. Suites proposées après J90
 

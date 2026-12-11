@@ -114,6 +114,13 @@ tuteur a validé les trois critères d'arbitrage le 26 novembre. La décision re
 - Toujours sans réponse : Fabry (Dr Zhou), CUHK, Sun Yat-sen, Pr Nicolaides, DASH.
   Aucune donnée accordée à ce jour.
 
+## Décision du 11 décembre 2026
+
+On a décidé de retenir le **glaucome** comme 3e indication sans attendre le 15 décembre, aucune
+donnée n'étant accordée. Il est présenté comme une démonstration de modularité technique
+([note J90, section 5](NOTE_SYNTHESE_J90.md)). Les demandes en attente restent ouvertes : si
+l'une aboutit avant J90, le choix sera réexaminé. Confirmation finale à J90.
+
 ## Ce qui reste à faire
 
 - Marc : attendre les réponses de CUHK et Sun Yat-sen (relancées le 30 nov.) et du
