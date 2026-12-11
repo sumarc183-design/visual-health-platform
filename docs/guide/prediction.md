@@ -200,13 +200,15 @@ vh-demo --root <dépôt>         # après pip install -e . (ou une wheel), depui
 ```
 
 Une page pour déposer une image et choisir l'usage : dépistage de la rétinopathie
-diabétique ou peau en dermoscopie (les entrées du registre `src/pipeline/registry.py` qui
-ont une option dans `predict.py`). Même calcul que `predict.py --dr-screening` ou `--skin` :
+diabétique, peau en dermoscopie et, si ses fichiers locaux sont sur le poste, glaucome (les entrées du registre `src/pipeline/registry.py` qui
+ont une option dans `predict.py`). Même calcul que `predict.py --dr-screening`, `--skin` ou `--glaucoma` :
 contrôle qualité, routeur de modalité, seuils « sensibilité » et avertissements ; contrôlé
 le 24 nov. sur une image ISIC 2019 (probabilités identiques à `predict.py`). La page n'écoute
 que sur la machine locale ; l'image est écrite dans un fichier temporaire puis supprimée
 après l'analyse. Premier passage plus lent (chargement des poids), puis quelques secondes
-par image sur ce PC. Pas de carte d'occlusion dans la démo (`predict.py --explain`).
+par image sur ce PC. Deux cases facultatives
+(11 déc.) ajoutent les cartes de `predict.py --explain` : les zones suspectes de la rétine
+(quelques secondes) et la carte d'occlusion (environ une minute).
 
 Le paquet contient le code et la page (`src/pipeline/demo_page.html`), pas les têtes, les
 seuils ni les poids : la démo les lit sous `--root` (par défaut le dossier courant, comme

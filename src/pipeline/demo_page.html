@@ -12,12 +12,14 @@ label{display:block;margin:6px 0}button{font:inherit;padding:8px 16px;border-rad
 background:var(--fg);color:var(--bg);cursor:pointer}button:disabled{opacity:.5}
 table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}
 td.num{text-align:right;font-variant-numeric:tabular-nums}.pos{color:var(--pos);font-weight:600}.neg{color:var(--neg)}
-.warn{color:var(--warn)}img{max-width:100%;max-height:280px;border-radius:8px}
+.warn{color:var(--warn)}img{max-width:100%;max-height:280px;border-radius:8px}img.map{max-height:none;width:100%}figure{margin:16px 0}figcaption{color:var(--muted);font-size:.9rem}
 </style></head><body><main>
 <h1>Visual Health, démo locale</h1>
 <p class="muted">Outil de recherche, non validé cliniquement. L'image reste sur cet ordinateur et est effacée après l'analyse.</p>
 <div class="card"><form id="f">{{OPTIONS}}
 <label><input type="checkbox" id="dermoscopie"> Peau : l'image a été prise avec un dermatoscope (obligatoire pour la peau)</label>
+<label><input type="checkbox" name="carte" value="zones"> Rétine : montrer les zones suspectes (quelques secondes)</label>
+<label><input type="checkbox" name="carte" value="occlusion"> Montrer ce qui compte pour le score (environ 1 minute)</label>
 <p><input type="file" id="file" accept="image/*" required></p><button id="go">Analyser</button></form></div>
 <div id="out"></div>
 <script>
@@ -25,7 +27,7 @@ const f=document.getElementById('f'),out=document.getElementById('out'),go=docum
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 f.onsubmit=async e=>{e.preventDefault();const file=document.getElementById('file').files[0];if(!file)return;
 const usage=new FormData(f).get('usage');go.disabled=true;out.innerHTML='<div class="card">Analyse en cours… (premier passage : chargement des poids)</div>';
-try{const r=await fetch('/analyse?usage='+encodeURIComponent(usage)+(document.getElementById('dermoscopie').checked?'&dermoscopie=1':''),{method:'POST',body:file});const d=await r.json();
+try{const r=await fetch('/analyse?usage='+encodeURIComponent(usage)+(document.getElementById('dermoscopie').checked?'&dermoscopie=1':'')+new FormData(f).getAll('carte').map(c=>'&carte='+c).join(''),{method:'POST',body:file});const d=await r.json();
 if(!r.ok)throw new Error(d.error||r.status);out.innerHTML=render(d,URL.createObjectURL(file));}
 catch(err){out.innerHTML='<div class="card warn">'+esc(err.message)+'</div>';}finally{go.disabled=false;}};
 function render(d,src){let h='<div class="card"><img src="'+src+'" alt="image analysée"><p><b>'+esc(d.summary)+'</b></p>';
@@ -39,5 +41,6 @@ h+='<table><tr><th>Classe</th><th class="num">Score du modèle</th><th class="nu
 for(const [n,x] of rows){const dec=x.decision==='positif'?'<span class="pos">positif, à examiner</span>':x.decision==='négatif'?'<span class="neg">négatif</span>':'pas de décision';
 h+='<tr><td>'+esc(n)+'</td><td class="num">'+x.probability.toFixed(3)+'</td><td class="num">'+(x.threshold==null?'—':x.threshold.toFixed(3))+'</td><td>'+dec+'</td></tr>';}
 h+='</table>';if(d.score_note)h+='<p class="muted">'+esc(d.score_note)+'</p>';}
+for(const m of d.maps||[])h+='<figure><img class="map" src="data:image/png;base64,'+m.png+'" alt="'+esc(m.title)+'"><figcaption>'+esc(m.title)+'</figcaption></figure>';
 return h+'<p class="muted">'+esc(d.disclaimer)+'</p></div>';}
 </script></main></body></html>

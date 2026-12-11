@@ -46,8 +46,14 @@ selon [SemVer](https://semver.org/lang/fr/).
   confirmé, la v2 reste servie** ; v2 0,870 [0,854 ; 0,887]. Stades légers non distingués
   (0,507) ; aucune case colorée sur 31 % des rétinopathies modérées ou plus
   (`results/carte_lesions_v1_v2_fdr26.json`).
+- Démo locale (`demo.py`) : glaucome proposé quand ses fichiers locaux sont sur le poste, et cartes
+  sur demande (zones suspectes de la rétine, occlusion).
+- `predict.py --explain` prévient quand la carte des lésions ne colore rien : une planche sans
+  couleur ne veut pas dire que l'œil est sain.
 
 ### Modifié
+- `predict.py --glaucoma` : l'avertissement donne les quatre bases externes (critère atteint sur
+  ODIR seulement).
 - `predict.py --explain` sert la carte de lésions **v2** (`heads/lesions_green_cells_v2.pt`) :
   cases colorées au-dessus du plancher 0,4725, seulement si la tête de dépistage est positive
   (`floor`, `coloured_cells`, `shown` dans le JSON). Décision prise après lecture du test du

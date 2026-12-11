@@ -18,8 +18,8 @@ import demo
 def server():
     seen = []
 
-    def analyze(usage, path):
-        seen.append((usage, path, path.exists()))
+    def analyze(usage, path, maps):
+        seen.append((usage, path, path.exists(), maps))
         return {"findings": {}, "warnings": [], "image": str(path)}
 
     httpd = ThreadingHTTPServer(("127.0.0.1", 0), demo.make_handler(analyze))
@@ -56,7 +56,8 @@ def test_image_is_analysed_then_deleted(server):
     url, seen = server
     status, body = post(url + "/analyse?usage=skin&dermoscopie=1", png_bytes())
     assert status == 200
-    usage, path, existed = seen[0]
+    usage, path, existed, maps = seen[0]
+    assert maps == ()
     assert usage == "skin" and existed and path.suffix == ".png"
     assert not Path(path).exists()
     assert body["image"] == "image déposée"
@@ -97,6 +98,26 @@ def test_start_refuses_a_root_without_artifacts(tmp_path, capsys):
 def test_local_heads_are_not_required_by_the_demo(tmp_path):
     assert "glaucoma" not in demo.USAGES
     assert not [m for m in demo.missing_artifacts(tmp_path) if "glaucoma" in m]
+
+
+def test_glaucoma_is_offered_only_when_its_files_are_present(tmp_path):
+    assert demo.available_usages(tmp_path) == demo.USAGES
+    entry = demo.REGISTRY["glaucoma"]
+    for file in (entry.head, entry.thresholds, entry.checkpoint):
+        assert "glaucoma" not in demo.available_usages(tmp_path)
+        (tmp_path / file).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / file).touch()
+    usages = demo.available_usages(tmp_path)
+    assert "glaucoma" in usages and 'value="glaucoma"' in demo.page(usages)
+    assert 'value="glaucoma"' not in demo.page()
+
+
+def test_only_known_maps_are_requested(server):
+    url, seen = server
+    assert post(url + "/analyse?usage=dr_screening&carte=zones&carte=autre", png_bytes())[0] == 200
+    assert seen[0][3] == ("zones",)
+    html = demo.page()
+    assert all(f'name="carte" value="{name}"' in html for name in demo.MAPS)
 
 
 def test_repository_root_has_the_served_heads_and_thresholds():

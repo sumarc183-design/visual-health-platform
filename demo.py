@@ -4,9 +4,9 @@
     vh-demo --root <dépôt>    # après installation (pip install -e . ou wheel)
 
 Sert les entrées du registre qui ont une option dans `predict.py` (`--dr-screening`,
-`--skin` : voir `src/pipeline/registry.py`), sauf les têtes locales (`--glaucoma`),
-avec le même `Predictor`, le même contrôle qualité, le même routeur de modalité et les
-mêmes avertissements. Écoute seulement sur la
+`--skin` : voir `src/pipeline/registry.py`), et les têtes locales (`--glaucoma`) quand leurs
+fichiers sont sur le poste, avec le même `Predictor`, le même contrôle qualité, le même routeur de modalité et les
+mêmes avertissements. Sur demande, les cartes de `predict.py --explain`. Écoute seulement sur la
 machine locale ; l'image déposée est écrite dans un fichier temporaire, analysée puis
 supprimée ; rien n'est conservé ni envoyé ailleurs.
 
@@ -21,6 +21,7 @@ Outil de démonstration, non validé cliniquement : les décisions ne sont pas u
 from __future__ import annotations
 
 import argparse
+import base64
 import io
 import json
 import os
@@ -47,6 +48,20 @@ PAGE_FILE = Path(registry.__file__).with_name("demo_page.html")  # livrée avec 
 ROUTER_HEAD = Path("heads/modality_router_v2.pt")
 ROUTER_CHECKPOINT = Path("third_party/dinov2/dinov2_vitb14_timm.pth")
 
+MAPS = ("zones", "occlusion")  # cartes que la page peut demander
+
+
+def available_usages(root: Path) -> dict:
+    """Usages servis, plus les têtes locales dont la tête, les seuils et les poids sont sous `root`."""
+    local = {
+        name: entry
+        for name, entry in REGISTRY.items()
+        if entry.flag
+        and entry.status == "local"
+        and all((root / p).exists() for p in (entry.head, entry.thresholds, entry.checkpoint))
+    }
+    return {**USAGES, **local}
+
 
 def missing_artifacts(root: Path) -> list[str]:
     """Fichiers du registre (têtes, seuils, poids) absents sous `root`. Le routeur est
@@ -66,7 +81,7 @@ class Analyzer:
         from src.pipeline.inference import Predictor
 
         if usage not in self._predictors:
-            entry = USAGES[usage]
+            entry = REGISTRY[usage]
             self._predictors[usage] = Predictor(
                 self.root / entry.head,
                 self.root / entry.checkpoint,
@@ -88,12 +103,49 @@ class Analyzer:
             self._router = ModalityCheck(head, checkpoint)
         return self._router, None
 
-    def __call__(self, usage: str, image_path: Path) -> dict:
+    def _maps(self, predictor, prediction, image_path: Path, maps: tuple[str, ...]) -> list[dict]:
+        """Cartes demandées, en images intégrées à la réponse ; rien n'est gardé sur le disque."""
+        from predict import explain, lesion_map, no_colour_warning
+        from src.explainability.lesion_cells import LESION_MODEL, LesionCells
+
+        items = []
+        with tempfile.TemporaryDirectory(prefix="vh-demo-") as folder:
+            out_dir = Path(folder)
+            if "zones" in maps:
+                path = self.root / LESION_MODEL
+                lesions = LesionCells(path) if path.exists() else None
+                reason = "modèle absent" if lesions is None else lesions.incompatibility(predictor.provenance)
+                if reason is None:
+                    items.append(lesion_map(predictor, prediction, image_path, out_dir, lesions))
+                else:
+                    prediction.warnings.append(
+                        "Zones suspectes : le modèle de la carte est absent de ce poste."
+                        if lesions is None
+                        else "Zones suspectes : disponibles pour la rétinopathie seulement."
+                    )
+            if "occlusion" in maps:
+                items += explain(predictor, prediction, image_path, out_dir, limit=1)
+            if (message := no_colour_warning(items)) is not None:
+                prediction.warnings.append(message)
+            titles = {
+                "segmentation": "Zones suspectes : où sont probablement les lésions, pas ce qui fait monter le score",
+                "occlusion": "Ce qui compte pour le score",
+            }
+            return [
+                {
+                    "title": titles[item["kind"]]
+                    + (f" : {item['class']} ({item['why']})" if item["kind"] == "occlusion" else ""),
+                    "png": base64.b64encode(Path(item["file"]).read_bytes()).decode("ascii"),
+                }
+                for item in items
+            ]
+
+    def __call__(self, usage: str, image_path: Path, maps: tuple[str, ...] = ()) -> dict:
         from predict import POLICY_NOTES
         from src.models.embedding_cache import file_fingerprint
         from src.pipeline.inference import DISCLAIMER
 
-        entry = USAGES[usage]
+        entry = REGISTRY[usage]
         with self._lock:  # un calcul à la fois : CPU et mémoire du poste
             predictor = self._predictor(usage)
             check, missing = self._check()
@@ -108,7 +160,9 @@ class Analyzer:
                 prediction.modality = seen.to_dict()
                 if seen.warning:
                     prediction.warnings.append(seen.warning)
+            pictures = self._maps(predictor, prediction, image_path, maps) if maps and not prediction.rejected else []
         out = prediction.to_dict()
+        out["maps"] = pictures
         out.update(usage=usage, summary=entry.summary, disclaimer=DISCLAIMER)
         out["policy_note"] = POLICY_NOTES.get(entry.policy)
         return out
@@ -129,7 +183,9 @@ def read_image(data: bytes) -> str:
     return {"jpeg": ".jpg", "png": ".png", "tiff": ".tif", "bmp": ".bmp"}.get(kind, ".img")
 
 
-def make_handler(analyze):
+def make_handler(analyze, usages: dict | None = None):
+    usages = USAGES if usages is None else usages
+
     class Handler(BaseHTTPRequestHandler):
         def _send(self, status: int, body: bytes, kind: str) -> None:
             self.send_response(status)
@@ -145,14 +201,16 @@ def make_handler(analyze):
         def do_GET(self):  # noqa: N802 (nom imposé par http.server)
             if urlparse(self.path).path != "/":
                 return self._send(404, b"", "text/plain")
-            self._send(200, page().encode(), "text/html; charset=utf-8")
+            self._send(200, page(usages).encode(), "text/html; charset=utf-8")
 
         def do_POST(self):  # noqa: N802
             url = urlparse(self.path)
-            usage = parse_qs(url.query).get("usage", [""])[0]
-            if url.path != "/analyse" or usage not in USAGES:
+            query = parse_qs(url.query)
+            usage = query.get("usage", [""])[0]
+            maps = tuple(m for m in MAPS if m in query.get("carte", []))
+            if url.path != "/analyse" or usage not in usages:
                 return self._json(400, {"error": "usage inconnu"})
-            if usage == "skin" and parse_qs(url.query).get("dermoscopie") != ["1"]:
+            if usage == "skin" and query.get("dermoscopie") != ["1"]:
                 message = DERMOSCOPY_REQUIRED.replace("relancez avec --dermoscopie", "cochez la case « dermatoscope »")
                 return self._json(400, {"error": message})
             length = int(self.headers.get("Content-Length") or 0)
@@ -167,7 +225,7 @@ def make_handler(analyze):
             try:
                 with os.fdopen(fd, "wb") as handle:
                     handle.write(data)
-                result = analyze(usage, Path(name))
+                result = analyze(usage, Path(name), maps)
             except Exception as error:  # message lisible dans la page, détail dans le terminal
                 self.log_error("analyse impossible : %r", error)
                 return self._json(500, {"error": f"analyse impossible : {error}"})
@@ -182,10 +240,10 @@ def make_handler(analyze):
     return Handler
 
 
-def page() -> str:
+def page(usages: dict | None = None) -> str:
     options = "".join(
         f'<label><input type="radio" name="usage" value="{name}"{" checked" if i == 0 else ""}> {entry.summary}</label>'
-        for i, (name, entry) in enumerate(USAGES.items())
+        for i, (name, entry) in enumerate((USAGES if usages is None else usages).items())
     )
     return PAGE_FILE.read_text(encoding="utf-8").replace("{{OPTIONS}}", options)
 
@@ -206,7 +264,7 @@ def main(argv: list[str] | None = None) -> None:
             "dépôt (têtes et seuils suivis par Git, poids dans third_party/) ou indiquer --root."
         )
     analyzer = Analyzer(args.device, args.modality_check, root=args.root)
-    server = ThreadingHTTPServer((HOST, args.port), make_handler(analyzer))
+    server = ThreadingHTTPServer((HOST, args.port), make_handler(analyzer, available_usages(args.root)))
     print(f"Démo sur http://{HOST}:{args.port} (Ctrl+C pour arrêter)")
     try:
         server.serve_forever()

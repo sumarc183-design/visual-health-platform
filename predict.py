@@ -206,28 +206,31 @@ def explain(
             }
         )
     if lesions is not None:
-        tokens, prepared = predictor.patch_tokens(image)
-        probabilities = lesions.probabilities(tokens)
-        show = any(f["decision"] == "positif" for f in prediction.findings.values())
-        path = out_dir / map_name(image, "lesions")
-        Image.fromarray(lesion_overlay(prepared, probabilities, lesions.floor, show)).save(path)
-        items.append(
-            {
-                "kind": "segmentation",
-                "class": "lésions de rétinopathie",
-                "why": "où sont probablement les lésions (pas ce qui fait monter le score)",
-                "file": str(path),
-                "model": str(lesions.path),
-                "max_probability": float(probabilities.max()),
-                "floor": lesions.floor,
-                "coloured_cells": None
-                if lesions.floor is None
-                else int(coloured_cells(prepared, probabilities, lesions.floor, show).sum()),
-                "shown": show if lesions.floor is not None else None,
-                "outside_retina_share": None,
-            }
-        )
+        items.append(lesion_map(predictor, prediction, image, out_dir, lesions))
     return items
+
+
+def lesion_map(predictor: Predictor, prediction: Prediction, image: Path, out_dir: Path, lesions: LesionCells) -> dict:
+    """Seconde planche : où sont probablement les lésions de rétinopathie."""
+    tokens, prepared = predictor.patch_tokens(image)
+    probabilities = lesions.probabilities(tokens)
+    show = any(f["decision"] == "positif" for f in prediction.findings.values())
+    path = out_dir / map_name(image, "lesions")
+    Image.fromarray(lesion_overlay(prepared, probabilities, lesions.floor, show)).save(path)
+    return {
+        "kind": "segmentation",
+        "class": "lésions de rétinopathie",
+        "why": "où sont probablement les lésions (pas ce qui fait monter le score)",
+        "file": str(path),
+        "model": str(lesions.path),
+        "max_probability": float(probabilities.max()),
+        "floor": lesions.floor,
+        "coloured_cells": None
+        if lesions.floor is None
+        else int(coloured_cells(prepared, probabilities, lesions.floor, show).sum()),
+        "shown": show if lesions.floor is not None else None,
+        "outside_retina_share": None,
+    }
 
 
 def no_colour_warning(explanations: list[dict]) -> str | None:
