@@ -4,6 +4,17 @@
 indication).** Toutes les parties sont écrites à partir de résultats déjà obtenus.
 Projet de recherche : pas un dispositif médical, aucune validation clinique.
 
+**En bref**
+
+- **La modularité est démontrée sur le plan technique** : trois maladies passent par le même
+  socle, et la troisième (glaucome) a été ajoutée sans toucher au code d'inférence.
+- **Dépistage de la rétinopathie** : sensibilité visée atteinte sur trois bases externes sur
+  quatre ; au Maroc, il faut d'abord recaler le seuil sur une centaine de patients. Prix à payer :
+  beaucoup de fausses alertes (spécificité de 0,37 à 0,48 quand la sensibilité est atteinte).
+- **Peau** : bons résultats en dermoscopie sur DERM12345, plus faibles sur une population de
+  dépistage, et pas d'usage sur des photos ordinaires.
+- **Glaucome** : démonstration seulement, critère atteint sur une base sur quatre.
+
 ## 1. Ce que J90 demande
 
 J90 demande de **démontrer la modularité** : un même socle (modèles de fondation figés, têtes
@@ -12,7 +23,7 @@ avec des preuves sur des données externes et des limites écrites. Les jalons p
 J30, socle (1er décembre) ; J60, localisation des zones suspectes et score de confiance
 (31 décembre).
 
-## 2. Ce qui est livré (version 1.5.0, 7 décembre 2026)
+## 2. Ce qui est livré (version 1.5.0 du 7 décembre 2026 et ajouts depuis)
 
 | Usage de `predict.py` | Modèle figé | Statut | Ce que l'option sert |
 |---|---|---|---|
@@ -50,6 +61,8 @@ cette mention (accord du tuteur le 9 décembre).
 | **FDR26 (Maroc), 2 999 images** | externe indépendant | **0,621 [0,598 ; 0,644]** | 0,82 |
 | FDR26, seuil recalé sur la moitié des patients | externe indépendant | **0,874 [0,853 ; 0,895]** | 0,37 |
 
+- **Critère de dépistage** (borne basse de la sensibilité ≥ 0,80) : atteint sur Messidor-2,
+  IDRiD et DeepDRiD, **non atteint sur FDR26** au seuil servi, atteint après recalage.
 - **Choix du modèle** : RETFound-Green bat RETFound sur trois bases indépendantes sur quatre
   (Messidor-2 +0,080, DeepDRiD +0,035, FDR26 +0,073 d'AUROC ; pas d'écart sur IDRiD).
 - **Le seuil ne se transporte pas toujours** : il tient sur trois bases, pas au Maroc. Recalé
@@ -65,7 +78,8 @@ cette mention (accord du tuteur le 9 décembre).
 
 - DERM12345 (Turquie, externe) : AUROC mélanome **0,947 [0,930 ; 0,962]**, sensibilité 0,92,
   spécificité 0,80.
-- ISIC 2020 (population de dépistage) : AUROC 0,811, sensibilité 0,49 au seuil figé.
+- ISIC 2020 (population de dépistage) : AUROC 0,811 [0,788 ; 0,829], **critère non atteint** ;
+  sensibilité 0,49 au seuil figé.
 - Hors dermoscopie, le modèle ne marche pas : photos de téléphone (PAD-UFES-20) 0,594 ;
   photos cliniques (DDI) 0,583. L'usage est donc limité à la dermoscopie, déclarée par
   l'utilisateur. La dermoscopie sur peau très foncée n'a pas pu être évaluée.
@@ -98,15 +112,16 @@ cette mention (accord du tuteur le 9 décembre).
 
 ### Localisation des zones suspectes (`--explain`)
 
-| Base | Statut | Seconde carte (lésions probables) | Carte d'occlusion |
+| Base | Statut | Seconde carte, v1 (lésions probables) | Carte d'occlusion |
 |---|---|---|---|
 | TJDR (Chine), 104 images | externe indépendant | **0,835** | 0,741 |
 | IDRiD test (Inde), 27 images | test interne, aveugle pour Green | **0,859** | 0,657 |
 | DDR (Chine), 757 images | externe exposé | **0,855** | 0,673 |
 
-AUROC au pixel contre l'union des lésions. La seconde carte montre où sont probablement les
+AUROC au pixel contre l'union des lésions. **La seconde carte de ce tableau est la v1, remplacée
+depuis par la v2** (voir plus bas). La seconde carte montre où sont probablement les
 lésions, pas ce qui fait monter le score ; les microanévrismes ne sont pas tranchés sur TJDR.
-Elle localise mais ne détecte pas : sur des images sans rétinopathie (Messidor-2, 9 décembre,
+La v1 localise mais ne détecte pas : sur des images sans rétinopathie (Messidor-2, 9 décembre,
 analyse courte), une image saine sur deux a au moins une case à 0,5 ou plus, et son score sépare
 images saines et rétinopathies modérées ou plus avec une AUROC de 0,813 [0,784 ; 0,839], critère
 ≥ 0,80 non atteint ([résultat](plans/carte_lesions_images_saines.md)).
@@ -175,7 +190,6 @@ registre.
   100 examens.
 - **Une indication différenciante** si une collaboration aboutit, par le même chemin que le
   glaucome (plan validé, passage unique, entrée du registre).
-
 - **Glaucome** : pas de nouvel essai sans une autre base de test, jamais lue, et un nouveau plan.
 
 ## 7. Ce que la note ne revendique pas
