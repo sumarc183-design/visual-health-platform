@@ -1,0 +1,18 @@
+{
+  "plan": "docs/plans/carte_lesions_v1_v2_fdr26.md",
+  "run": {
+    "git_commit": "8e6dc0e",
+    "python": "3.12.10",
+    "versions": {
+      "numpy": "1.26.4",
+      "scikit-learn": "1.9.1",
+      "torch": "2.15.0",
+      "timm": "1.0.31"
+    }
+  },
+  "v1_model_sha256": "0dac467a83be3c72",
+  "v2_model_sha256": "d75e4e519033a752",
+  "images": 134,
+  "rule": "95e centile du score maximum des cases",
+  "floor": 0.9500247686300333
+}

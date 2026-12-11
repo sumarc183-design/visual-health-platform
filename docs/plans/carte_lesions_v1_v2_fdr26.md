@@ -32,6 +32,7 @@ utilisée pour la carte.
   sur les 134 images saines d'IDRiD déjà utilisées pour la v2. La v1 n'a jamais appris ces
   images : pas besoin de plis. Même règle que le plancher de la v2 (0,4725). Calculé et écrit
   dans ce plan **avant** le test.
+  **Calculé le 11 décembre, avant le test : 0,9500** (`results/carte_lesions_v1_plancher.json`).
 - **Signal de la tête** : probabilités de la tête servie sur FDR26, déjà calculées le
   7 décembre (`results/confirmation_fdr26.npz`, `p_dr_screening`), au seuil servi (0,1238).
   Le script s'arrête si la tête, le checkpoint ou les seuils servis ont changé depuis.
