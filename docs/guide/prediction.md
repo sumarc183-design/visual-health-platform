@@ -145,7 +145,7 @@ la tête de dépistage est positive ; sinon la planche droite reste assombrie (`
 cet affichage, 26 % des images saines ont encore au moins une case colorée (90 % des
 rétinopathies modérées ou plus). Sur FDR26 (Maroc), aucune case n'est colorée sur 31 % des
 rétinopathies modérées ou plus : **une planche sans couleur ne veut pas dire que l'œil est sain**
-([résultat du 11 décembre](../plans/carte_lesions_v1_v2_fdr26.md)). Quelques secondes de plus par image. Avec une
+([résultat du 11 décembre](../plans/carte_lesions_v1_v2_fdr26.md)), et `predict.py` le rappelle. Quelques secondes de plus par image. Avec une
 autre tête (RETFound, peau), elle n'est pas produite et un message le dit.
 
 ```bash

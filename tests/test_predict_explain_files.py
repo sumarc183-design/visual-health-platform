@@ -5,7 +5,7 @@ from types import SimpleNamespace
 import numpy as np
 import torch
 
-from predict import explain, map_name
+from predict import NO_COLOUR_MESSAGE, explain, map_name, no_colour_warning
 
 
 class FakePredictor:
@@ -46,3 +46,11 @@ def test_map_name_is_readable_and_stable(tmp_path):
     name = map_name(tmp_path / "Photo.JPG", "MEL")
     assert name.startswith("Photo_jpg_") and name.endswith("_MEL.png")
     assert name == map_name(tmp_path / "Photo.JPG", "MEL")
+
+
+def test_warning_when_the_lesion_map_colours_nothing():
+    occlusion = {"kind": "occlusion"}
+    assert no_colour_warning([occlusion, {"kind": "segmentation", "coloured_cells": 0}]) == NO_COLOUR_MESSAGE
+    assert no_colour_warning([occlusion, {"kind": "segmentation", "coloured_cells": 3}]) is None
+    assert no_colour_warning([occlusion, {"kind": "segmentation", "coloured_cells": None}]) is None  # v1, sans plancher
+    assert no_colour_warning([occlusion]) is None

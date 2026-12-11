@@ -166,6 +166,10 @@ def map_name(image: Path, name: str) -> str:
     return f"{image.stem}_{ext}_{tag}_{name}.png"
 
 
+# Décidé le 11 décembre 2026 : sur FDR26, rien n'est coloré sur 31 % des rétinopathies modérées ou plus.
+NO_COLOUR_MESSAGE = "Carte des lésions : aucune zone colorée. Cela ne veut pas dire que l'œil est sain."
+
+
 def explain(
     predictor: Predictor,
     prediction: Prediction,
@@ -224,6 +228,13 @@ def explain(
             }
         )
     return items
+
+
+def no_colour_warning(explanations: list[dict]) -> str | None:
+    """Message si la carte des lésions ne colore aucune case (None sans plancher, comme la v1)."""
+    if any(item.get("coloured_cells") == 0 for item in explanations):
+        return NO_COLOUR_MESSAGE
+    return None
 
 
 def print_patient(patient: dict) -> None:
@@ -435,6 +446,8 @@ def main() -> None:
                 prediction.warnings.append(REVIEW_MESSAGE)
         if args.explain is not None:
             prediction.explanations = explain(predictor, prediction, image, args.explain, args.explain_max, lesions)
+            if (message := no_colour_warning(prediction.explanations)) is not None:
+                prediction.warnings.append(message)
         results.append(prediction.to_dict(review_band=band))
         print(f"\n{image} : {results[-1]['status']}")
         for warning in prediction.warnings:
