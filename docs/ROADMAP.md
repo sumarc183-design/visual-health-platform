@@ -1,6 +1,6 @@
 # Roadmap Visual Health
 
-État au 3 décembre 2026. Échéances fixes : J30 le 1er décembre 2026,
+État au 11 décembre 2026. Échéances fixes : J30 le 1er décembre 2026,
 J60 le 31 décembre 2026 et J90 le 30 janvier 2027.
 
 ## J30 — Socle (1er décembre 2026)
@@ -96,4 +96,4 @@ comme une probabilité sur un nouveau site.
 - [ ] Dossier d'accès AI-Hub (étude TSA/rétine) avancé
   AI-Hub réservé aux demandeurs coréens : l'équipe de Yonsei, sollicitée comme partenaire et pour ses propres données, a refusé le 30 nov. (pas de consentement au transfert hors de Corée). Reste CUHK (ARIA), relancé le 30 nov., sans réponse.
 - [ ] Note de synthèse pour arbitrage de la 3e indication (**glaucome retenu le 11 déc.**, confirmation à J90 ; [note J90](NOTE_SYNTHESE_J90.md) complète ; brouillon du 26 nov., critères validés par le tuteur : [TROISIEME_INDICATION.md](TROISIEME_INDICATION.md))
-  Glaucome évalué le 27 nov. (critère principal atteint sur ODIR, [plan](plans/glaucome.md)) ; Fabry : réponse et protocole envoyés le 30 nov. ; échéance du 15 déc. pour une 3e indication (décision du tuteur, 2 déc.), sinon note d'arbitrage à J90.
+  Glaucome évalué le 27 nov. (critère principal atteint sur ODIR, [plan](plans/glaucome.md)) ; Fabry : réponse et protocole envoyés le 30 nov. ; échéance du 15 déc. fixée le 2 déc., décision prise le 11 déc. sans l'attendre.
