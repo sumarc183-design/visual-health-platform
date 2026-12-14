@@ -1,6 +1,6 @@
 # Droits sur les données et les modèles
 
-Relevé du 8 novembre 2026, demandé pour un projet d'entreprise. Ce n'est pas un avis
+Relevé du 8 novembre 2026, complété le 11 décembre 2026, demandé pour un projet d'entreprise. Ce n'est pas un avis
 juridique : ce document recopie ce que disent les textes lus et liste ce qui reste à
 trancher. Une licence peut changer : vérifier à nouveau avant tout usage commercial.
 
@@ -40,6 +40,8 @@ trancher. Une licence peut changer : vérifier à nouveau avant tout usage comme
 | PAPILA (Hospital Reina Sofía, Murcie) | Plan glaucome du 27 nov. : confirmation secondaire, rien n'y est appris | CC BY 4.0 (champ « License » de la page figshare, lu par Marc le 27 nov. ; le README de l'archive n'en indique aucune) | Possible avec attribution ; les auteurs demandent de citer l'article, pas le dépôt | [figshare](https://doi.org/10.6084/m9.figshare.14798004.v1), doi:10.1038/s41597-022-01388-1 | Archive v1.1 téléchargée le 27 nov. (md5 7d73fc5157d44b221a62ed5a4baf3779), 488 images |
 | HYGD (Hillel Yaffe Medical Center, Hadera) | Plan glaucome du 8 déc. : second site de confirmation, rien n'y est appris | ODC-By 1.0 (page PhysioNet et `LICENSE.txt`, lus le 8 déc.) | Possible avec attribution | [PhysioNet](https://doi.org/10.13026/m92s-0z95), version 1.1.0 | Accès libre, téléchargée le 8 déc. ; 747 images, empreintes SHA-256 vérifiées |
 | Chákṣu IMAGE (Manipal et IISc, Inde) | Plan glaucome v2 du 8 déc. : test final, rien n'y est appris | CC BY 4.0 (métadonnées DataCite du DOI, lues le 8 déc. ; le champ licence de l'API figshare est vide) | Possible avec attribution | [figshare](https://doi.org/10.6084/m9.figshare.20123135), doi:10.1038/s41597-023-01943-4 | Accès libre ; seules les 1 345 photos d'origine et les décisions des experts ont été téléchargées le 8 déc. (1,5 Go sur 11), CRC des archives vérifiés |
+| FDR26 (Maroc) | Dépistage (7 déc.), adaptation du seuil, carte de lésions v1/v2 (11 déc.) : rien n'est appris par les modèles ; un seuil est recalé sur une moitié des patients | CC BY 4.0 et MIT (page Zenodo, v3) | Possible avec attribution | [Zenodo](https://doi.org/10.5281/zenodo.23101200) | Accès libre ; images et grades gardés en local. La fiche cite des personnes non diabétiques, les métadonnées du lot un diabète pour toutes les images : à éclaircir avant de décrire la population |
+| TJDR (Chine, hôpital Tongji) | Test de localisation des cartes de lésions : rien n'y est appris | Apache 2.0 (licence du dépôt GitHub, vue le 11 déc. ; rien de distinct pour les images) | Possible a priori ; portée sur les images à confirmer | [dépôt](https://github.com/NekoPii/TJDR) | Images gardées en local |
 
 Les pages IEEE DataPort indiquent à la fois un accès ouvert aux utilisateurs connectés et
 un abonnement requis : à vérifier sur la page de téléchargement.
@@ -99,6 +101,7 @@ chaque jeu d'origine garde ses propres conditions, non relues une à une.
 | **2024 SLICE-3D Permissive** | 217 477 entraînement | Idem | **CC BY** | Oui |
 | MILK10k (confirmation PanDerm) | 10 480 images | Diagnostics de lésions (dermoscopie et photo clinique) | Non relue : à lire sur la page du challenge avant toute diffusion | À vérifier |
 | DERM12345 (validation externe de la tête servie) | 12 345 images, 1 627 patients | 8 diagnostics utilisés | CC BY (archive ISIC, collection 399, d'après le GUIDE) | Oui |
+| DDI (Stanford AIMI, photos cliniques ; hors ISIC) | 656 images, 570 patients | Test externe seulement | Accord d'usage Stanford AIMI : recherche non commerciale ; aucune image ni étiquette publiée | Oui |
 
 Source : [ISIC Challenge Datasets](https://challenge.isic-archive.com/data/) et
 [conditions d'utilisation de l'archive](https://www.isic-archive.com/terms-conditions).
