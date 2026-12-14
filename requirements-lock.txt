@@ -16,7 +16,7 @@ cycler==0.12.1
 debugpy==1.8.22
 et_xmlfile==2.0.0
 executing==2.3.0
-filelock==4.2.10
+filelock==4.3.2
 fonttools==4.68.0
 fsspec==2026.9.0
 grad-cam==1.5.7
@@ -60,7 +60,7 @@ psutil==7.2.2
 pure_eval==0.2.4
 Pygments==2.21.0
 pyparsing==3.3.3
-pytest==8.4.2
+pytest==9.2.0
 python-dateutil==4.0.0
 PyYAML==6.0.3
 pyzmq==27.3.0

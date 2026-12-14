@@ -25,6 +25,9 @@ results/green_predictions_*.npz
 
 # Consignes locales des agents (jamais versionnées)
 /AGENTS.md
+# Rapport d'audit local et verrou uv non utilisé par le projet
+/docs/AUDIT.md
+/uv.lock
 # Données individuelles APTOS/EyePACS (règlements Kaggle) : locales, jamais versionnées
 /results/green_predictions.npz
 /results/finetune/pred_aptos_finetune.npz
