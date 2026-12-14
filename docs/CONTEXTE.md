@@ -62,8 +62,7 @@ pas un concurrent de ces produits** et ne cherche pas à l'être.
   des décisions de diagnostic relève au moins de la classe IIa (règle 11 du règlement
   2017/745, MDR), et de la classe IIb ou III si une erreur peut entraîner une dégradation
   grave ou irréversible ; un logiciel de détection du cancer peut ainsi être classé III
-  ([Johner Institute](https://www.johner-institute.com/articles/regulatory-affairs/mdr-rule-11-software/),
-  guide MDCG 2019-11). Il faut alors un organisme notifié et une évaluation clinique.
+  (règlement (UE) 2017/745, annexe VIII, règle 11, et guide MDCG 2019-11). Il faut alors un organisme notifié et une évaluation clinique.
 - **Révision en cours** : la Commission a proposé le 16 décembre 2025 une révision ciblée du
   MDR (COM(2025) 1023), où un logiciel partirait de la classe I et monterait selon la gravité
   de la situation clinique. En octobre 2026, le texte était encore discuté au Parlement

@@ -154,7 +154,8 @@ avec Green. Résultats détaillés :
   troisième base, 2 000 images, 500 patients)** : Green 0,886 contre RETFound 0,851,
   écart +0,035 [+0,017 ; +0,056], confirmé ; sur les seules images de qualité suffisante,
   +0,014 [−0,008 ; +0,039] ; dépistage : sensibilité 0,946 [0,928 ; 0,961], spécificité
-  0,47. Green est confirmé sur deux bases indépendantes sur trois.
+  0,47. Green est confirmé sur trois bases indépendantes sur quatre (FDR26 ajoutée
+  le 7 décembre ; pas de gain démontré sur IDRiD).
 - **Dépistage (12 nov.)** : une tête Green apprise sur RFMiD + EyePACS, seuil choisi sur
   une validation EyePACS, atteint une sensibilité de 0,87 [0,86 ; 0,88] sur DDR
   (spécificité 0,52), contre 0,27 avec la tête RFMiD. Servie par `predict.py --dr-screening`

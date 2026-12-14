@@ -25,7 +25,13 @@ confirmation suit un plan fixé avant calcul, avec des intervalles de confiance 
 
 ## En bref
 
-État au 7 décembre 2026 (version 1.5.0).
+État au 11 décembre 2026 (version 1.5.0 du 7 décembre, et ajouts depuis).
+
+**Accès rapide** : [résultats](#résultats) · [essayer en local](#démarrage-rapide) ·
+[fiche partenaires (*English summary*)](docs/PARTNERS.md) · [note J90](docs/NOTE_SYNTHESE_J90.md)
+
+Trois maladies passent par le même socle : rétinopathie diabétique, lésions de la peau en
+dermoscopie et glaucome (3e indication retenue le 11 décembre, en démonstration de modularité).
 
 - **Dépistage de la rétinopathie diabétique** (`--dr-screening`, Green). Sur trois bases
   jamais vues par les modèles, il repère 83 % (Messidor-2), 96 % (IDRiD) et 95 % (DeepDRiD)
@@ -37,8 +43,8 @@ confirmation suit un plan fixé avant calcul, avec des intervalles de confiance 
   sensibilité 0,621 [0,598 ; 0,644], spécificité 0,82, critère non atteint. Le seuil doit
   être vérifié sur chaque nouveau site ([plan et résultat](docs/plans/fdr26.md)). **Recalé sur
   la moitié des patients de FDR26, il tient sur l'autre moitié** : sensibilité 0,874
-  [0,853 ; 0,895], spécificité 0,37 ; une centaine de patients annotés suffit
-  ([adaptation au site](docs/plans/adaptation_fdr26.md)).
+  [0,853 ; 0,895], spécificité 0,37. Sur ce site, une centaine de patients annotés donne déjà un ordre de
+  grandeur suffisant ([adaptation au site](docs/plans/adaptation_fdr26.md)).
 - **Green ou RETFound** : Green est meilleur sur trois bases indépendantes sur quatre
   (Messidor-2 **+0,080 [+0,048 ; +0,111]**, DeepDRiD **+0,035 [+0,017 ; +0,056]**, FDR26
   **+0,073 [+0,046 ; +0,101]** d'AUROC)
@@ -84,7 +90,12 @@ confirmation suit un plan fixé avant calcul, avec des intervalles de confiance 
   pré-entraînement de Green), accord modeste ([plan et résultat](docs/plans/occlusion_externe.md)).
   Une seconde planche de `--explain` (segmentation par case) suit beaucoup mieux les lésions :
   AUROC au pixel **0,859** sur IDRiD test et **0,855** sur DDR, contre 0,657 et 0,673 pour
-  l'occlusion, critère atteint ([plan et résultat](docs/plans/cartes_explain.md)).
+  l'occlusion, critère atteint ([plan et résultat](docs/plans/cartes_explain.md)). Ces chiffres
+  sont ceux de la v1. **La carte servie depuis le 10 décembre est la v2** : elle détecte mieux les
+  rétinopathies modérées ou plus sur FDR26 (AUROC **0,870** contre 0,851, écart +0,019
+  [+0,009 ; +0,028]) et localise un peu moins bien sur TJDR (0,821 contre 0,835). Elle ne voit pas
+  les stades légers et ne colore rien sur 31 % des rétinopathies modérées ou plus : **une carte
+  sans couleur ne veut pas dire œil sain** ([résultat](docs/plans/carte_lesions_v1_v2_fdr26.md)).
 - **Qualité d'image** : un détecteur appris (DINOv2-B) est validé sur DDR pour les images
   non gradables (AUROC **0,803 [0,787 ; 0,820]**). Une alerte sur quatre seulement est une
   vraie image inexploitable. Depuis le 25 novembre, il est disponible dans `predict.py` en
@@ -98,8 +109,8 @@ score de RETFound et de RETFound-Green.*
 
 **Limites** : projet de recherche, sans validation clinique. Les seuils choisis
 sur une base se transfèrent mal à une autre ; les résultats dépendent des
-maladies, des données et du protocole. La localisation IDRiD est évaluée
-séparément et ne produit pas de segmentation dans `predict.py`. Tête peau : validée sur des images de dermoscopie seulement, pas sur des photos cliniques ou de smartphone. Sur des photos de smartphone (PAD-UFES-20, 2 298 photos), la tête peau repère mal les cancers : AUROC 0,594 [0,567 ; 0,622], contre 0,924 pour une tête apprise sur ces photos ([résultat du 30 novembre](docs/plans/photos_cliniques.md#résultat-passage-unique-du-30-novembre-2026)). Mélanome moins bien classé chez les patients de 40 ans ou moins : AUROC 0,764 contre 0,900 pour les autres patients sur MILK10k (52 mélanomes ; écart −0,136 [−0,221 ; −0,062]), 0,872 contre 0,916 sur ISIC 2019 (227 mélanomes ; −0,043 [−0,070 ; −0,017]). Sur peau plus foncée (classes 0 à 2 de `skin_tone_class`, une estimation fournie avec MILK10k, pas un phototype mesuré) : 0,793 contre 0,897 (137 mélanomes ; −0,103 [−0,149 ; −0,058]). Peau très foncée (DDI, photos cliniques, phototypes V-VI) : évaluée sur 207 images dont 48 malignes, sans écart démontré avec les phototypes I-II (AUROC malin contre bénin 0,570 [0,471 ; 0,665] contre 0,543 [0,458 ; 0,636] ; écart +0,028 [−0,110 ; +0,162], IC large). Sur ces photos cliniques, la tête classe à peine mieux que le hasard dans tous les groupes (0,583 [0,532 ; 0,634]) : la dermoscopie sur peau très foncée reste non évaluée ([résultat du 30 novembre](docs/plans/photos_cliniques.md#résultat-passage-unique-du-30-novembre-2026)) ; [sous-groupes](docs/plans/sous_groupes_phototypes.md#résultat-passage-unique-du-26-novembre-2026). Une tête apprise sur des photos de smartphone (PAD-UFES-20) ne se transpose pas non plus aux photos cliniques de DDI (AUROC 0,641 [0,593 ; 0,691], critère non atteint ; [résultat du 1er décembre](docs/plans/tete_photo.md#résultat-passage-unique-du-1er-décembre-2026)).
+maladies, des données et du protocole. La carte des lésions de
+`predict.py --explain` est approximative (cases, pas contours) et n'est pas un diagnostic. Tête peau : validée sur des images de dermoscopie seulement, pas sur des photos cliniques ou de smartphone. Sur des photos de smartphone (PAD-UFES-20, 2 298 photos), la tête peau repère mal les cancers : AUROC 0,594 [0,567 ; 0,622], contre 0,924 pour une tête apprise sur ces photos ([résultat du 30 novembre](docs/plans/photos_cliniques.md#résultat-passage-unique-du-30-novembre-2026)). Mélanome moins bien classé chez les patients de 40 ans ou moins : AUROC 0,764 contre 0,900 pour les autres patients sur MILK10k (52 mélanomes ; écart −0,136 [−0,221 ; −0,062]), 0,872 contre 0,916 sur ISIC 2019 (227 mélanomes ; −0,043 [−0,070 ; −0,017]). Sur peau plus foncée (classes 0 à 2 de `skin_tone_class`, une estimation fournie avec MILK10k, pas un phototype mesuré) : 0,793 contre 0,897 (137 mélanomes ; −0,103 [−0,149 ; −0,058]). Peau très foncée (DDI, photos cliniques, phototypes V-VI) : évaluée sur 207 images dont 48 malignes, sans écart démontré avec les phototypes I-II (AUROC malin contre bénin 0,570 [0,471 ; 0,665] contre 0,543 [0,458 ; 0,636] ; écart +0,028 [−0,110 ; +0,162], IC large). Sur ces photos cliniques, la tête classe à peine mieux que le hasard dans tous les groupes (0,583 [0,532 ; 0,634]) : la dermoscopie sur peau très foncée reste non évaluée ([résultat du 30 novembre](docs/plans/photos_cliniques.md#résultat-passage-unique-du-30-novembre-2026)) ; [sous-groupes](docs/plans/sous_groupes_phototypes.md#résultat-passage-unique-du-26-novembre-2026). Une tête apprise sur des photos de smartphone (PAD-UFES-20) ne se transpose pas non plus aux photos cliniques de DDI (AUROC 0,641 [0,593 ; 0,691], critère non atteint ; [résultat du 1er décembre](docs/plans/tete_photo.md#résultat-passage-unique-du-1er-décembre-2026)).
 Rétinopathie : hors du site d'apprentissage, le score est mal calibré (ECE 0,11 à 0,12 sur
 DeepDRiD et Messidor-2) et ne doit pas être lu comme une probabilité
 ([score de confiance](docs/plans/score_de_confiance.md#résultat-passage-unique-du-26-novembre-2026)).
@@ -110,7 +121,11 @@ DeepDRiD et Messidor-2) et ne doit pas être lu comme une probabilité
 
 ## Démarrage rapide
 
-**Sans installation** : ouvrir le [notebook Colab](https://colab.research.google.com/github/sumarc183-design/visual-health-platform/blob/main/notebooks/colab_baseline_retfound.ipynb),
+**Sans poids ni compte** : la suite de tests (images synthétiques) tourne sur un simple PC
+([guide](docs/guide/installation.md)).
+
+**Reproduction complète dans Colab** (avancé : accès Hugging Face et plusieurs Go de poids) :
+ouvrir le [notebook Colab](https://colab.research.google.com/github/sumarc183-design/visual-health-platform/blob/main/notebooks/colab_baseline_retfound.ipynb),
 choisir un GPU T4, ajouter `HF_TOKEN` aux Secrets Colab, puis exécuter les cellules.
 
 **En local, avec les poids, la tête et les seuils préparés** :
@@ -134,7 +149,7 @@ Sur des bases vues par aucun des modèles : 83 % des rétinopathies repérées s
 images sans rétinopathie (spécificité par image 0,41 à 0,48).
 
 Green est le modèle par défaut depuis le 12 novembre (décision du tuteur), confirmé sur
-deux bases indépendantes sur trois (Messidor-2, DeepDRiD) ; RETFound reste disponible
+trois bases indépendantes sur quatre (Messidor-2, DeepDRiD, FDR26) ; RETFound reste disponible
 (`heads/odir_crop-mask_head.pt`, meilleur sur la DMLA).
 
 Peau, aide en dermoscopie (tête PanDerm servie depuis le 20 novembre, seuil
@@ -354,8 +369,8 @@ pré-entraînements, jamais utilisée pour la rétinopathie dans le projet) :
 | À adresser (stade ≥ 2) | 0,852 | 0,911 | non calculée |
 | Dépistage `--dr-screening` : sensibilité | | **0,946 [0,928 ; 0,961]** | spécificité 0,47 [0,43 ; 0,52], VPP 0,68 ; à adresser 0,981 |
 
-Les deux critères sont atteints : **Green est confirmé sur deux bases indépendantes sur
-trois** (Messidor-2, DeepDRiD ; pas de gain démontré sur IDRiD). Secondaire, sans critère : sur les
+Les deux critères sont atteints : **Green est, à cette date, confirmé sur deux bases
+indépendantes sur trois** (Messidor-2, DeepDRiD ; pas de gain démontré sur IDRiD ; FDR26 fait trois sur quatre le 7 décembre). Secondaire, sans critère : sur les
 938 images jugées de qualité suffisante (327 patients), l'écart se réduit à +0,014
 [−0,008 ; +0,039] ; l'avance de Green tient donc surtout aux images de mauvaise qualité
 (53 % de la base). Le dépistage garde sa sensibilité (0,950) avec la même spécificité

@@ -9,7 +9,7 @@ Projet de recherche : pas un dispositif médical, aucune validation clinique.
 - **La modularité est démontrée sur le plan technique** : trois maladies passent par le même
   socle, et la troisième (glaucome) a été ajoutée sans toucher au code d'inférence.
 - **Dépistage de la rétinopathie** : sensibilité visée atteinte sur trois bases externes sur
-  quatre ; au Maroc, il faut d'abord recaler le seuil sur une centaine de patients. Prix à payer :
+  quatre ; au Maroc, il faut d'abord recaler le seuil (une centaine de patients y suffit). Prix à payer :
   beaucoup de fausses alertes (spécificité de 0,37 à 0,48 quand la sensibilité est atteinte).
 - **Peau** : bons résultats en dermoscopie sur DERM12345, plus faibles sur une population de
   dépistage, et pas d'usage sur des photos ordinaires.
@@ -67,7 +67,7 @@ cette mention (accord du tuteur le 9 décembre).
   (Messidor-2 +0,080, DeepDRiD +0,035, FDR26 +0,073 d'AUROC ; pas d'écart sur IDRiD).
 - **Le seuil ne se transporte pas toujours** : il tient sur trois bases, pas au Maroc. Recalé
   sur les images du site (même règle, sans toucher au modèle), il retrouve la sensibilité
-  visée ; **une centaine de patients annotés suffit** (99 % des tirages ≥ 0,80)
+  visée ; **sur ce site, une centaine de patients annotés suffit** (99 % des tirages ≥ 0,80)
   ([adaptation](plans/adaptation_fdr26.md)).
 - **Coût des alertes**, décision par patient (deux yeux) : pour 100 examens, 68 alertes et
   9 cas ratés sur Messidor-2, 76 et 5,6 sur DeepDRiD, à la prévalence de ces bases.
@@ -183,7 +183,7 @@ Les autres pistes restent des suites possibles :
 |---|---|---|
 | Fabry (OCT, Université de Pékin) | collaboration acceptée, protocole envoyé le 30 novembre, sans réponse depuis | données, témoins sains, seconde base pour la validation |
 | TSA (rétine) | Yonsei a refusé ; CUHK relancée le 30 novembre, sans réponse | toutes les données |
-| Prééclampsie (rétine) | Sun Yat-sen, Pr Nicolaides et DASH sollicités, rien d'accordé ; Arizona fermée | toutes les données |
+| Prééclampsie (rétine) | Sun Yat-sen, King's College London et DASH sollicités, rien d'accordé ; Arizona fermée | toutes les données |
 | Anémie (rétine) | demandes envoyées le 7 décembre, rien d'accordé | toutes les données |
 | Marfan (OCTA, Semmelweis) | déclinée le 11 décembre : partage d'au moins un an et demi, contact gardé | hors délai de J90 |
 
