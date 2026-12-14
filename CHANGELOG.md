@@ -52,6 +52,9 @@ selon [SemVer](https://semver.org/lang/fr/).
   couleur ne veut pas dire que l'œil est sain.
 
 ### Modifié
+- Démo locale : image démesurée, taille invalide ou requête d'un autre site refusées avec un message
+  clair ; aucune carte quand le routeur contredit l'usage choisi (le score reste donné, avec
+  l'avertissement) ; champ image et résultat lisibles par un lecteur d'écran.
 - `predict.py --glaucoma` : l'avertissement donne les quatre bases externes (critère atteint sur
   ODIR seulement).
 - `predict.py --explain` sert la carte de lésions **v2** (`heads/lesions_green_cells_v2.pt`) :

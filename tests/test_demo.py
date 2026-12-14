@@ -1,10 +1,13 @@
 """Interface de démo : page servie, image vérifiée, fichier temporaire supprimé (sans poids)."""
 
+import http.client
 import io
 import json
+import struct
 import threading
 import urllib.error
 import urllib.request
+import zlib
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 
@@ -124,3 +127,77 @@ def test_repository_root_has_the_served_heads_and_thresholds():
     root = Path(demo.__file__).resolve().parent
     tracked = [m for m in demo.missing_artifacts(root) if not m.replace("\\", "/").startswith("third_party/")]
     assert tracked == []
+
+
+def test_page_is_readable_by_assistive_tools():
+    html = demo.page()
+    assert '<label for="file">' in html and 'aria-live="polite"' in html
+
+
+def huge_png() -> bytes:
+    """PNG minuscule qui annonce 60 000 x 60 000 pixels."""
+
+    def chunk(kind, data):
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+
+    header = struct.pack(">IIBBBBB", 60000, 60000, 8, 2, 0, 0, 0)
+    return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header) + chunk(b"IDAT", zlib.compress(b"")) + chunk(b"IEND", b"")
+
+
+def test_huge_image_gets_a_clean_error(server):
+    url, seen = server
+    status, body = post(url + "/analyse?usage=dr_screening", huge_png())
+    assert status == 400 and "illisible" in body["error"] and seen == []
+
+
+@pytest.mark.parametrize("length", ["abc", "-1", ""])
+def test_invalid_length_gets_a_clean_error(server, length):
+    url, seen = server
+    connection = http.client.HTTPConnection(url.removeprefix("http://"), timeout=10)
+    connection.putrequest("POST", "/analyse?usage=dr_screening")
+    connection.putheader("Content-Length", length)
+    connection.endheaders()
+    assert connection.getresponse().status == 400
+    connection.close()
+    assert seen == []
+
+
+@pytest.mark.parametrize(
+    "headers", [{"Origin": "http://ailleurs.test"}, {"Origin": "null"}, {"Host": "ailleurs.test:8765"}]
+)
+def test_requests_from_another_site_are_refused(server, headers):
+    url, seen = server
+    request = urllib.request.Request(
+        url + "/analyse?usage=dr_screening", data=png_bytes(), method="POST", headers=headers
+    )
+    with pytest.raises(urllib.error.HTTPError) as error:
+        urllib.request.urlopen(request)
+    assert error.value.code == 403 and seen == []
+
+
+def test_the_page_itself_is_accepted(server):
+    url, seen = server
+    request = urllib.request.Request(
+        url + "/analyse?usage=dr_screening", data=png_bytes(), method="POST", headers={"Origin": url}
+    )
+    assert urllib.request.urlopen(request).status == 200 and len(seen) == 1
+
+
+@pytest.mark.parametrize("agrees", [True, False])
+def test_no_map_when_the_router_disagrees(tmp_path, monkeypatch, agrees):
+    from types import SimpleNamespace
+
+    from src.pipeline.inference import Prediction
+
+    image = tmp_path / "image.png"
+    image.write_bytes(png_bytes())
+    prediction = Prediction(image="image.png", quality={}, findings={})
+    opinion = SimpleNamespace(to_dict=lambda: {"agrees": agrees}, warning=None if agrees else "Type d'image")
+    analyzer = demo.Analyzer("cpu")
+    predictor = SimpleNamespace(predict=lambda path: prediction, modality="fundus")
+    monkeypatch.setattr(analyzer, "_predictor", lambda usage: predictor)
+    monkeypatch.setattr(analyzer, "_check", lambda: (lambda path, declared: opinion, None))
+    monkeypatch.setattr(analyzer, "_maps", lambda *args: [{"title": "carte", "png": ""}])
+    out = analyzer("dr_screening", image, ("zones",))
+    assert bool(out["maps"]) is agrees
+    assert any("Cartes non affichées" in w for w in out["warnings"]) is not agrees

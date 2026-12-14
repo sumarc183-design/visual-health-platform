@@ -160,7 +160,12 @@ class Analyzer:
                 prediction.modality = seen.to_dict()
                 if seen.warning:
                     prediction.warnings.append(seen.warning)
-            pictures = self._maps(predictor, prediction, image_path, maps) if maps and not prediction.rejected else []
+            pictures = []
+            if maps and prediction.modality is not None and not prediction.modality["agrees"]:
+                # Le routeur avertit sans bloquer (décision du 12 nov.) ; une carte, elle, tromperait.
+                prediction.warnings.append("Cartes non affichées : le type d'image ne correspond pas à l'usage choisi.")
+            elif maps and not prediction.rejected:
+                pictures = self._maps(predictor, prediction, image_path, maps)
         out = prediction.to_dict()
         out["maps"] = pictures
         out.update(usage=usage, summary=entry.summary, disclaimer=DISCLAIMER)
@@ -178,9 +183,20 @@ def read_image(data: bytes) -> str:
         with Image.open(io.BytesIO(data)) as image:
             image.verify()
             kind = (image.format or "").lower()
-    except (UnidentifiedImageError, OSError) as error:
+    except (UnidentifiedImageError, OSError, SyntaxError, ValueError, Image.DecompressionBombError) as error:
         raise ValueError("fichier illisible comme image") from error
     return {"jpeg": ".jpg", "png": ".png", "tiff": ".tif", "bmp": ".bmp"}.get(kind, ".img")
+
+
+def local_host(value: str | None) -> bool:
+    """Vrai si un en-tête Host ou Origin désigne cette machine (une page d'un autre site ne doit
+    pas pouvoir envoyer d'image à la démo)."""
+    if not value:
+        return False
+    try:
+        return urlparse(value if "://" in value else f"//{value}").hostname in (HOST, "localhost")
+    except ValueError:
+        return False
 
 
 def make_handler(analyze, usages: dict | None = None):
@@ -213,7 +229,13 @@ def make_handler(analyze, usages: dict | None = None):
             if usage == "skin" and query.get("dermoscopie") != ["1"]:
                 message = DERMOSCOPY_REQUIRED.replace("relancez avec --dermoscopie", "cochez la case « dermatoscope »")
                 return self._json(400, {"error": message})
-            length = int(self.headers.get("Content-Length") or 0)
+            origin = self.headers.get("Origin")
+            if not local_host(self.headers.get("Host")) or (origin is not None and not local_host(origin)):
+                return self._json(403, {"error": "requête d'un autre site refusée"})
+            header = self.headers.get("Content-Length", "")
+            if not header.isascii() or not header.isdigit():
+                return self._json(400, {"error": "taille de l'image absente ou invalide"})
+            length = int(header)
             if length > MAX_BYTES:
                 return self._json(413, {"error": "image trop lourde"})
             data = self.rfile.read(length)

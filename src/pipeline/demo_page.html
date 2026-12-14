@@ -20,8 +20,8 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}.pos{color:var(--pos);
 <label><input type="checkbox" id="dermoscopie"> Peau : l'image a été prise avec un dermatoscope (obligatoire pour la peau)</label>
 <label><input type="checkbox" name="carte" value="zones"> Rétine : montrer les zones suspectes (quelques secondes)</label>
 <label><input type="checkbox" name="carte" value="occlusion"> Montrer ce qui compte pour le score (environ 1 minute)</label>
-<p><input type="file" id="file" accept="image/*" required></p><button id="go">Analyser</button></form></div>
-<div id="out"></div>
+<p><label for="file">Image à analyser</label><input type="file" id="file" accept="image/*" required></p><button id="go">Analyser</button></form></div>
+<div id="out" role="status" aria-live="polite"></div>
 <script>
 const f=document.getElementById('f'),out=document.getElementById('out'),go=document.getElementById('go');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
