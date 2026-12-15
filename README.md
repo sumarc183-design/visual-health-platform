@@ -199,7 +199,9 @@ un parcours expérimental séparé. Grad-CAM reste disponible pour comparaison.
 *Développement* : a servi à choisir modèles ou seuils. *Test interne* : partie réservée de
 la même cohorte. *Externe exposé* : autre cohorte, mais vue en pré-entraînement par le
 modèle figé ou lors de réglages antérieurs (DDR pour Green). *Externe indépendant* : autre
-cohorte, provenance vérifiée (Messidor-2, IDRiD gradation, DeepDRiD, TJDR). S'y ajoute
+cohorte, provenance vérifiée (Messidor-2, IDRiD gradation, DeepDRiD, FDR26 au seuil servi, TJDR).
+Un seuil recalé sur une partie d'un site puis testé sur ses autres patients est une *adaptation
+locale*, pas une preuve externe indépendante. S'y ajoute
 *exploratoire* quand la mesure ou le sous-groupe a été choisi après lecture. Le score affiché
 par `predict.py` et la démo est la sortie du modèle, non calibrée sur un nouveau site : ce
 n'est pas un risque individuel.

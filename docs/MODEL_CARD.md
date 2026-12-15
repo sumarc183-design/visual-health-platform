@@ -13,9 +13,12 @@ RETFound est gardé tant qu'il reste meilleur sur une tâche (DMLA, tête ODIR).
 |---|---|---|
 | Architecture | ViT-Large/16, 303 millions de paramètres | ViT-Small/14 à registres, 22 millions |
 | Entrée, embedding | 224 px, 1 024 dimensions | 392 px, 384 dimensions |
-| Préentraînement | Auto-supervisé (MAE), inclut Kaggle EyePACS | Auto-supervisé, inclut ODIR |
-| Têtes disponibles | RFMiD, ODIR | RFMiD |
+| Préentraînement | Auto-supervisé (MAE), inclut Kaggle EyePACS | Auto-supervisé, inclut AIROGS (une partie), DDR et ODIR |
+| Têtes disponibles | RFMiD, ODIR ; glaucome (`--glaucoma`, locale, non distribuée) | Dépistage de la rétinopathie (`--dr-screening`, servie) ; RFMiD |
 | Lecture rapide | Référence du projet ; meilleur sur la DMLA de RFMiD | Meilleur classement externe de la rétinopathie |
+
+La peau passe par un troisième modèle figé, PanDerm-Large (`--skin`, voir
+[Tête peau](#tête-peau-dermoscopie)).
 
 - **Ce qui est entraîné** : une tête linéaire multi-label (une sortie par
   pathologie, sigmoïde) sur l'embedding. Les analyses externes réentraînent une
@@ -24,8 +27,7 @@ RETFound est gardé tant qu'il reste meilleur sur une tâche (DMLA, tête ODIR).
 - **Fine-tuning partiel** : expérience seulement, sur RETFound (4 derniers blocs) ;
   `predict.py` ne le charge pas.
 - **Tâche** : classement multi-pathologies sur photo de fond d'œil, une image
-  pouvant en porter plusieurs. Aucune variante ne fournit de décision de dépistage
-  validée.
+  pouvant en porter plusieurs. Aucune tête n'est validée cliniquement.
 - **Explicabilité** : test d'occlusion (zones dont le masquage fait chuter
   la prédiction). Grad-CAM est conservé pour comparaison mais trompeur sur
   RETFound (voir les limites).
@@ -135,16 +137,17 @@ avec Green. Résultats détaillés :
   EyePACS atteint 0,785 (performance de cette sonde linéaire, pas un plafond) :
   la tâche y reste difficile sans changement de base, cause non établie. Le pré-entraînement de RETFound inclut Kaggle
   EyePACS (sans étiquette, d'après l'article de RETFound-Green) : cette base
-  n'est pas totalement indépendante du backbone. Ce modèle ne doit pas servir à dépister la
-  rétinopathie diabétique, y compris avec les seuils fournis.
+  n'est pas totalement indépendante du backbone. La tête RFMiD ne doit pas servir à dépister la
+  rétinopathie diabétique, y compris avec ses seuils ; la tête de dépistage (`--dr-screening`,
+  plus bas) est venue ensuite.
 - **Confirmation (DDR, 12 522 images, Chine, 12 nov.) : même constat.** Tête RFMiD
   0,654 [0,644 ; 0,663] pour RETFound contre 0,794 [0,786 ; 0,802] pour RETFound-Green
   (+0,139 [+0,130 ; +0,149], critère fixé à l'avance confirmé) ; sensibilité au seuil
   « dépistage » 0,10 et 0,27. Entraînés dans DDR, les deux atteignent 0,938.
   **Correction du 13 nov. :** DDR fait partie du pré-entraînement de Green (pas de
   RETFound) ; cette confirmation est biaisée en faveur de Green et les mesures du
-  dépistage sur DDR peuvent être optimistes. Nouvelle confirmation à faire sur une base
-  vue par aucun des deux modèles. **IDRiD (13 nov., vue par aucun des deux)** : Green
+  dépistage sur DDR peuvent être optimistes. Confirmations faites depuis sur des bases
+  vues par aucun des deux modèles : **IDRiD (13 nov., vue par aucun des deux)** : Green
   0,933 contre RETFound 0,934, écart −0,001 [−0,017 ; +0,014] : pas d'avance de Green ;
   dépistage : sensibilité 0,957 [0,934 ; 0,976], spécificité 0,48. **Messidor-2 (16 nov.,
   confirmation principale, 1 744 images, 874 examens)** : Green 0,747 contre RETFound
@@ -158,7 +161,9 @@ avec Green. Résultats détaillés :
   le 7 décembre ; pas de gain démontré sur IDRiD).
 - **Dépistage (12 nov.)** : une tête Green apprise sur RFMiD + EyePACS, seuil choisi sur
   une validation EyePACS, atteint une sensibilité de 0,87 [0,86 ; 0,88] sur DDR
-  (spécificité 0,52), contre 0,27 avec la tête RFMiD. Servie par `predict.py --dr-screening`
+  (spécificité 0,52), contre 0,27 avec la tête RFMiD. Au même seuil, sur FDR26 (Maroc, 7 déc.),
+  la sensibilité tombe à 0,621 [0,598 ; 0,644] : le seuil se vérifie sur chaque site
+  ([plan et résultat](plans/fdr26.md)). Servie par `predict.py --dr-screening`
   (`heads/dr_screening_green_head.pt`, `results/decision_dr_screening.json`).
   Réduire les fausses alertes en ajoutant RETFound (fusion ou moyenne des scores) ne
   marche pas : écart de spécificité sur DDR −0,008 [−0,020 ; +0,006] pour le candidat

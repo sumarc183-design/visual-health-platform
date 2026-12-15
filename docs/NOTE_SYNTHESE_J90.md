@@ -59,7 +59,7 @@ cette mention (accord du tuteur le 9 décembre).
 | IDRiD (Inde), 516 images | externe indépendant | 0,957 [0,934 ; 0,976] | 0,48 |
 | DeepDRiD (Chine), 2 000 images | externe indépendant | 0,946 [0,928 ; 0,961] | 0,47 |
 | **FDR26 (Maroc), 2 999 images** | externe indépendant | **0,621 [0,598 ; 0,644]** | 0,82 |
-| FDR26, seuil recalé sur la moitié des patients | externe indépendant | **0,874 [0,853 ; 0,895]** | 0,37 |
+| FDR26, seuil recalé sur la moitié des patients | adaptation locale, testée sur les autres patients du même site | **0,874 [0,853 ; 0,895]** | 0,37 |
 
 - **Critère de dépistage** (borne basse de la sensibilité ≥ 0,80) : atteint sur Messidor-2,
   IDRiD et DeepDRiD, **non atteint sur FDR26** au seuil servi, atteint après recalage.
