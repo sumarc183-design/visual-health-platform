@@ -21,6 +21,11 @@ identifiants APTOS/EyePACS, `dermatology_isic2019.npz`.
 | `heads/modality_router_v2.pt`, `modality_router_v2.json` | Routeur de modalité |
 | `quality_calibration.json`, `skin_quality_calibration.json` | Seuils de flou (fond d'œil, peau) |
 | `heads/odir_crop-mask_head.pt`, `decision_odir.json` | Tête ODIR, servie sur demande (`--head`) |
+| `heads/lesions_green_cells_v2.pt` | Carte des lésions de `--explain` depuis le 10 déc. (v1, `heads/lesions_green_cells.pt` : référence des analyses publiées) |
+
+**Vérifier l'empreinte du plancher v1** : `carte_lesions_v1_v2_fdr26.json` a enregistré celle du fichier
+Windows (fins de ligne CRLF). Git le garde en LF : convertir en CRLF avant de comparer. Les prochains
+passages uniques utilisent `src/eval/single_run.py`, qui écrit toujours en LF.
 
 ## Rétine
 
