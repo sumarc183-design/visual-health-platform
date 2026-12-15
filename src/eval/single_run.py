@@ -4,8 +4,9 @@
         ...            # lecture des étiquettes et calcul
         save(report)
 
-Un second lancement est refusé, même simultané. Après une erreur, le fichier `.en_cours` reste :
-le test a peut-être été lu, c'est à l'auteur du plan de décider de le relancer, en l'écrivant.
+Un second lancement est refusé, même simultané, et un second `save` aussi. Après une erreur, le
+fichier `.en_cours` reste : le test a peut-être été lu, c'est à l'auteur du plan de décider de le
+relancer, en l'écrivant.
 """
 
 from __future__ import annotations
@@ -31,6 +32,8 @@ def single_run(result: str | Path) -> Iterator:
         raise SystemExit(f"{result} existe déjà : passage unique, rien n'est réécrit")
 
     def save(report: dict) -> None:
+        if result.exists():
+            raise RuntimeError(f"{result} est déjà écrit : un seul rapport par passage")
         text = json.dumps(report, indent=2, ensure_ascii=False) + "\n"
         draft.write_text(text, encoding="utf-8", newline="\n")  # LF partout : même empreinte sous Windows et Linux
         os.replace(draft, result)

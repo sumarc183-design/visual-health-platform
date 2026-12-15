@@ -23,6 +23,8 @@ APTOS_ID = re.compile(r'"(?:aptos/)?[0-9a-f]{12}"')
 EYEPACS_ID = re.compile(r'"(?:eyepacs/)?[0-9]+_(?:left|right)"')
 
 
+# Clés d'un NPZ, avec ou sans préfixe ni extension. ODIR nomme ses images `<n>_left.jpg` : seule l'extension .jpg passe.
+NPZ_KEY = re.compile(r"(?:aptos|eyepacs)/.*|[0-9a-f]{12}(?:\.png)?|[0-9]+_(?:left|right)(?:\.jpeg)?")
 TEXT_SUFFIXES = {".json", ".csv", ".tsv", ".txt", ".md", ".ipynb", ".py", ".yaml", ".yml", ".cff", ".toml", ".sh"}
 PREFIXED_KEY = re.compile(r"(?:aptos|eyepacs)/[0-9A-Za-z_]+")
 BARE_APTOS_ID = re.compile(r"(?<![0-9a-zA-Z_/.-])[0-9a-f]{12}(?![0-9a-zA-Z_])")
@@ -57,7 +59,10 @@ def restricted_in_npz(path: Path) -> list[str]:
             elif data[name].dtype.kind in "US":
                 values = data[name].ravel()
                 for start in range(0, len(values), CHUNK):  # tableau lu en entier
-                    if any(str(v).startswith(("aptos/", "eyepacs/")) for v in values[start : start + CHUNK]):
+                    texts = (
+                        v.decode("latin-1") if isinstance(v, bytes) else str(v) for v in values[start : start + CHUNK]
+                    )
+                    if any(NPZ_KEY.fullmatch(v) for v in texts):
                         found.append(name)
                         break
     return found
@@ -83,6 +88,18 @@ def test_detector_catches_a_restricted_archive(tmp_path):
     assert restricted_in_npz(tmp_path / "x.npz") == ["aptos_keys"]
     assert restricted_in_npz(tmp_path / "y.npz") == ["keys"]
     assert restricted_in_npz(tmp_path / "z.npz") == []
+
+
+@pytest.mark.parametrize("key", ["0a1b2c3d4e5f", "0a1b2c3d4e5f.png", "10_left", "10_right.jpeg", b"aptos/0a1b2c3d4e5f"])
+def test_detector_catches_keys_without_prefix(tmp_path, key):
+    """Audit du 15 déc. : un NPZ aux clés nues passait le contrôle."""
+    np.savez(tmp_path / "x.npz", keys=np.array([b"rfmid/1" if isinstance(key, bytes) else "rfmid/1", key]))
+    assert restricted_in_npz(tmp_path / "x.npz") == ["keys"]
+
+
+def test_detector_accepts_the_other_datasets(tmp_path):
+    np.savez(tmp_path / "x.npz", keys=np.array(["40_right.jpg", "test/1", "IDRiD_55", "ISIC_0000001"]))
+    assert restricted_in_npz(tmp_path / "x.npz") == []
 
 
 def test_no_restricted_identifier_in_other_tracked_text_files():

@@ -41,3 +41,11 @@ def test_unwritable_report_leaves_no_partial_file(tmp_path):
     with pytest.raises(TypeError), single_run(result) as save:
         save({"a": object()})
     assert not result.exists()
+
+
+def test_second_save_in_the_same_run_is_refused(tmp_path):
+    result = tmp_path / "test.json"
+    with pytest.raises(RuntimeError, match="déjà écrit"), single_run(result) as save:
+        save({"a": 1})
+        save({"a": 2})
+    assert json.loads(result.read_text(encoding="utf-8")) == {"a": 1}
