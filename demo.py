@@ -32,12 +32,13 @@ from pathlib import Path
 from threading import Lock
 from urllib.parse import parse_qs, urlparse
 
-from PIL import Image, UnidentifiedImageError
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
 import src.pipeline.registry as registry  # noqa: E402
+from src.pipeline.image_check import read_error  # noqa: E402
 from src.pipeline.registry import DERMOSCOPY_REQUIRED, REGISTRY  # noqa: E402
 
 # Une tête « local » (glaucome) n'est pas dans le dépôt : l'exiger empêcherait la démo de démarrer.
@@ -141,7 +142,7 @@ class Analyzer:
             ]
 
     def __call__(self, usage: str, image_path: Path, maps: tuple[str, ...] = ()) -> dict:
-        from predict import POLICY_NOTES
+        from predict import MAPS_HIDDEN, POLICY_NOTES
         from src.models.embedding_cache import file_fingerprint
         from src.pipeline.inference import DISCLAIMER
 
@@ -162,8 +163,7 @@ class Analyzer:
                     prediction.warnings.append(seen.warning)
             pictures = []
             if maps and prediction.modality is not None and not prediction.modality["agrees"]:
-                # Le routeur avertit sans bloquer (décision du 12 nov.) ; une carte, elle, tromperait.
-                prediction.warnings.append("Cartes non affichées : le type d'image ne correspond pas à l'usage choisi.")
+                prediction.warnings.append(MAPS_HIDDEN)
             elif maps and not prediction.rejected:
                 pictures = self._maps(predictor, prediction, image_path, maps)
         out = prediction.to_dict()
@@ -179,12 +179,10 @@ def read_image(data: bytes) -> str:
         raise ValueError("aucune image reçue")
     if len(data) > MAX_BYTES:
         raise ValueError(f"image trop lourde (plus de {MAX_BYTES // (1024 * 1024)} Mo)")
-    try:
-        with Image.open(io.BytesIO(data)) as image:
-            image.verify()
-            kind = (image.format or "").lower()
-    except (UnidentifiedImageError, OSError, SyntaxError, ValueError, Image.DecompressionBombError) as error:
-        raise ValueError("fichier illisible comme image") from error
+    if (error := read_error(io.BytesIO(data))) is not None:
+        raise ValueError(error)
+    with Image.open(io.BytesIO(data)) as image:
+        kind = (image.format or "").lower()
     return {"jpeg": ".jpg", "png": ".png", "tiff": ".tif", "bmp": ".bmp"}.get(kind, ".img")
 
 

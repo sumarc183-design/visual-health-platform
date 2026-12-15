@@ -34,8 +34,11 @@ Contrôle qualité propre à la peau (flou au centre de l'image, seuil calibré 
 décidé avec le tuteur le 2 décembre) : sur photos de smartphone, la tête repère mal les
 cancers (PAD-UFES-20 : AUROC 0,594, docs/plans/photos_cliniques.md), et le routeur ne
 distingue pas une photo de peau d'une dermoscopie (SLICE-3D : 91 % envoyées en dermoscopie).
-`--skin` exige donc `--dermoscopie` (« image prise avec un dermatoscope ») ; sans elle, la
-prédiction est refusée (plan docs/plans/declaration_dermoscopie.md).
+Toute tête peau, par `--skin` ou `--head`, exige donc `--dermoscopie` (« image prise avec un
+dermatoscope ») ; sans elle, la prédiction est refusée (plan docs/plans/declaration_dermoscopie.md).
+
+Image non lue (absente, illisible, gris à plus de 8 bits) : signalée avec sa raison, sans score ;
+les autres images du lot sont analysées, le JSON est écrit et le code de sortie vaut 1.
 
 Contrôle du type d'image (actif par défaut depuis le 12 novembre, décision du tuteur) :
 le routeur de modalité vérifie que l'image ressemble au type de la tête (fond d'œil ou
@@ -123,10 +126,11 @@ from src.eval.provenance import run_info  # noqa: E402
 from src.explainability.lesion_cells import LESION_MODEL, LesionCells, coloured_cells, lesion_overlay  # noqa: E402
 from src.explainability.occlusion import overlay  # noqa: E402
 from src.models.embedding_cache import file_fingerprint  # noqa: E402
+from src.pipeline.image_check import read_error  # noqa: E402
 from src.pipeline.inference import DISCLAIMER, SCORE_NOTE, THRESHOLD_POLICIES, Prediction, Predictor  # noqa: E402
 from src.pipeline.patient_decision import EYES, load_patient_rule  # noqa: E402
 from src.pipeline.quality_warning import MESSAGE as QUALITY_MESSAGE  # noqa: E402
-from src.pipeline.registry import DERMOSCOPY_REQUIRED, LOCAL_ONLY, REGISTRY, SKIN_WARNING  # noqa: E402
+from src.pipeline.registry import DERMOSCOPY_REQUIRED, LOCAL_ONLY, REGISTRY, head_warning  # noqa: E402
 from src.pipeline.review_band import MESSAGE as REVIEW_MESSAGE  # noqa: E402
 from src.pipeline.review_band import load_review_band  # noqa: E402
 
@@ -168,6 +172,9 @@ def map_name(image: Path, name: str) -> str:
 
 # Décidé le 11 décembre 2026 : sur FDR26, rien n'est coloré sur 31 % des rétinopathies modérées ou plus.
 NO_COLOUR_MESSAGE = "Carte des lésions : aucune zone colorée. Cela ne veut pas dire que l'œil est sain."
+
+# Le routeur avertit sans bloquer (décision du 12 nov.) ; une carte, elle, tromperait. Règle de la démo aussi.
+MAPS_HIDDEN = "Cartes non affichées : le type d'image ne correspond pas à l'usage choisi."
 
 
 def explain(
@@ -285,7 +292,7 @@ def main() -> None:
     parser.add_argument(
         "--dermoscopie",
         action="store_true",
-        help="Avec --skin, obligatoire : déclare que l'image a été prise avec un dermatoscope",
+        help="Tête peau (--skin ou --head), obligatoire : déclare que l'image a été prise avec un dermatoscope",
     )
     parser.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     parser.add_argument("--trust-checkpoint", action="store_true", help="Voir run_baseline.py --trust-checkpoint")
@@ -340,8 +347,8 @@ def main() -> None:
         parser.error("--dr-screening, --skin et --glaucoma s'excluent")
     if args.glaucoma and not all(Path(p).exists() for p in (GLAUCOMA["head"], GLAUCOMA["thresholds"])):
         parser.error(LOCAL_ONLY)
-    if args.dermoscopie and not args.skin:
-        parser.error("--dermoscopie : avec --skin seulement")
+    if args.dermoscopie and not args.skin and (args.head is None or args.dr_screening or args.glaucoma):
+        parser.error("--dermoscopie : avec une tête peau seulement (--skin ou --head)")
     if args.skin and not args.dermoscopie:
         parser.error(DERMOSCOPY_REQUIRED)
     for flag, preset in (("dr_screening", DR_SCREENING), ("skin", SKIN), ("glaucoma", GLAUCOMA)):
@@ -372,6 +379,12 @@ def main() -> None:
         trust_checkpoint=True if args.trust_checkpoint else None,
         allow_unverified_thresholds=args.allow_unverified_thresholds,
     )
+    # La déclaration et l'avertissement suivent la tête chargée, pas l'option qui l'a choisie.
+    if predictor.modality == "dermoscopy" and not args.dermoscopie:
+        parser.error(DERMOSCOPY_REQUIRED)
+    if predictor.modality != "dermoscopy" and args.dermoscopie:
+        parser.error("--dermoscopie : la tête chargée n'est pas une tête peau")
+    caution = head_warning(args.head, predictor.modality)
     lesions = None
     if args.explain is not None and LESION_MODEL.exists():
         lesions = LesionCells(LESION_MODEL)
@@ -385,7 +398,7 @@ def main() -> None:
         "router_head_sha256": None,
         "quality_warning": None,
         "reject_unusable": args.reject_unusable,
-        "declared_image_type": "dermoscopie" if args.skin else None,
+        "declared_image_type": "dermoscopie" if args.dermoscopie else None,
         "lesion_model": None if lesions is None else str(lesions.path),
         "lesion_model_sha256": None if lesions is None else file_fingerprint(lesions.path),
         "run": run_info(),
@@ -418,13 +431,17 @@ def main() -> None:
         provenance["review_band"] = review.provenance
     results = []
     for image in args.images:
+        if (error := read_error(image)) is not None:
+            quality_report = {"usable": False, "blur_score": None, "reasons": [error]}
+            unread = Prediction(image=str(image), quality=quality_report, findings={}, rejected=True, error=error)
+            print(f"\n{image} : non lue ({error}), aucun score")
+            results.append(unread.to_dict())
+            continue
         prediction = predictor.predict(image, reject_unusable=args.reject_unusable)
         prediction.image_sha256 = file_fingerprint(image)
         prediction.warnings.extend(extra)
-        if args.skin:
-            prediction.warnings.append(SKIN_WARNING)
-        if args.glaucoma:
-            prediction.warnings.append(REGISTRY["glaucoma"].warning)
+        if caution is not None:
+            prediction.warnings.append(caution)
         if check is not None:
             seen = check(image, declared=predictor.modality)
             prediction.modality = seen.to_dict()
@@ -447,7 +464,9 @@ def main() -> None:
             band = review.check(melanoma["probability"])
             if band["to_review"]:
                 prediction.warnings.append(REVIEW_MESSAGE)
-        if args.explain is not None:
+        if args.explain is not None and prediction.modality is not None and not prediction.modality["agrees"]:
+            prediction.warnings.append(MAPS_HIDDEN)
+        elif args.explain is not None:
             prediction.explanations = explain(predictor, prediction, image, args.explain, args.explain_max, lesions)
             if (message := no_colour_warning(prediction.explanations)) is not None:
                 prediction.warnings.append(message)
@@ -478,6 +497,8 @@ def main() -> None:
             export["patient_decision"] = patient
         args.out.write_text(json.dumps(export, indent=2, ensure_ascii=False, allow_nan=False), encoding="utf-8")
         print(f"Résultats : {args.out}")
+    if unreadable := sum("error" in r for r in results):
+        raise SystemExit(f"{unreadable} image(s) non lue(s) sur {len(results)}")  # code de sortie 1
 
 
 if __name__ == "__main__":

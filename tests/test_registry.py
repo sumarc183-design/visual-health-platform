@@ -7,7 +7,7 @@ import torch
 
 import predict
 from src.pipeline.inference import MODALITIES, THRESHOLD_POLICIES, check_head_pipeline, load_thresholds
-from src.pipeline.registry import REGISTRY, by_flag
+from src.pipeline.registry import GLAUCOMA_WARNING, REGISTRY, SKIN_WARNING, by_flag, head_warning
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -15,7 +15,6 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_predict_presets_come_from_registry():
     assert predict.DR_SCREENING == by_flag("--dr-screening").preset()
     assert predict.SKIN == by_flag("--skin").preset()
-    assert predict.SKIN_WARNING == REGISTRY["skin"].warning
 
 
 def test_flags_are_unique():
@@ -57,3 +56,17 @@ def test_glaucoma_excludes_the_other_presets(monkeypatch, capsys):
     with pytest.raises(SystemExit):
         predict.main()
     assert "s'excluent" in capsys.readouterr().err
+
+
+def test_warning_follows_the_loaded_head_not_the_option(tmp_path, monkeypatch):
+    """Audit du 15 déc. : `--head` contournait l'avertissement de `--skin` et de `--glaucoma`."""
+    monkeypatch.chdir(ROOT)
+    copy = tmp_path / "copie.pt"
+    copy.write_bytes((ROOT / REGISTRY["skin"].head).read_bytes())
+    assert head_warning(copy, "dermoscopy") == SKIN_WARNING
+    other = tmp_path / "autre.pt"
+    other.write_bytes(b"autre tete")
+    assert head_warning(other, "dermoscopy") == SKIN_WARNING
+    assert head_warning(other, "fundus") is None
+    if (glaucoma := ROOT / REGISTRY["glaucoma"].head).exists():
+        assert head_warning(glaucoma, "fundus") == GLAUCOMA_WARNING

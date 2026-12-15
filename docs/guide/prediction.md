@@ -64,7 +64,7 @@ calibré par `scripts/calibrate_skin_quality.py`). Tête servie depuis le 20 nov
 PanDerm-Large appris sur ISIC 2019 (« P »), seuil « sensibilité » de la validation ISIC
 2019, enregistrée et vérifiée par `scripts/save_panderm_skin_head.py` ; poids PanDerm
 dans `third_party/panderm/panderm_large.pth`. L'ancienne tête DINOv2-B
-(`heads/isic2019_dinov2b_head.pt`) reste utilisable avec `--head`. Le routeur, actif par défaut,
+(`heads/isic2019_dinov2b_head.pt`) reste utilisable avec `--head` et `--dermoscopie`. Le routeur, actif par défaut,
 avertit si l'image ne ressemble pas au type de la tête (`--no-modality-check` pour le
 désactiver) :
 
@@ -72,7 +72,8 @@ désactiver) :
 python predict.py lesion.jpg --skin --dermoscopie
 ```
 
-`--dermoscopie` est obligatoire avec `--skin` depuis le 2 décembre : il déclare que l'image a
+`--dermoscopie` est obligatoire avec `--skin` depuis le 2 décembre, et avec toute tête peau
+chargée par `--head` depuis le 15 : il déclare que l'image a
 été prise avec un dermatoscope (seul type d'image validé) ; sans lui, la prédiction est
 refusée avec un message ([plan](../plans/declaration_dermoscopie.md)).
 
@@ -177,6 +178,9 @@ figé, tête, puis décision par maladie.
   Les deux empreintes sont vérifiées au chargement (détecteur `950776ad28b4342c`,
   checkpoint `ba7954cb2db99604`) ; sans le fichier, l'option s'arrête avec un message
   explicite et le test d'empreinte locale est sauté.
+- Image non lue (absente, illisible, ou en niveaux de gris à plus de 8 bits) : signalée avec sa
+  raison (`error` dans le JSON), sans score ; les autres images du lot sont analysées et le code
+  de sortie vaut 1.
 - Les seuils sont **liés à la tête** : `scripts/decision_metrics.py --head
   <tête> --embeddings embeddings` enregistre l'identité exacte de ses poids et ce
   qu'elle suppose (modèle, prétraitement, taille, classes), après avoir vérifié

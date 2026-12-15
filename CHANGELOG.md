@@ -52,6 +52,12 @@ selon [SemVer](https://semver.org/lang/fr/).
   couleur ne veut pas dire que l'œil est sain.
 
 ### Modifié
+- `predict.py` : une tête peau chargée par `--head` exige `--dermoscopie`, comme `--skin`, et les
+  avertissements de la peau et du glaucome suivent la tête chargée. Une image non lue n'arrête plus
+  le lot (raison dans le JSON, code de sortie 1). Pas de carte `--explain` quand le routeur contredit
+  l'usage choisi, comme dans la démo. Scores inchangés.
+- `predict.py` et démo : images en niveaux de gris à plus de 8 bits refusées (elles étaient lues
+  presque toutes blanches).
 - Démo locale : image démesurée, taille invalide ou requête d'un autre site refusées avec un message
   clair ; aucune carte quand le routeur contredit l'usage choisi (le score reste donné, avec
   l'avertissement) ; champ image et résultat lisibles par un lecteur d'écran.

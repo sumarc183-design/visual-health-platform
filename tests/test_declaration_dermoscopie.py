@@ -32,7 +32,7 @@ def test_skin_without_declaration_is_refused_before_any_score(monkeypatch, capsy
 def test_declaration_alone_is_a_usage_error(monkeypatch, capsys):
     with pytest.raises(SystemExit):
         _run(monkeypatch, "--dr-screening", "--dermoscopie")
-    assert "avec --skin seulement" in capsys.readouterr().err
+    assert "tête peau seulement" in capsys.readouterr().err
 
 
 def test_skin_with_declaration_goes_on_to_the_model(monkeypatch):

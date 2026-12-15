@@ -89,6 +89,7 @@ def test_cli_prints_probabilities_without_thresholds(skin, monkeypatch, capsys, 
     argv = ["predict.py", str(skin["image"]), "--head", str(skin["head_path"])]
     absent = tmp_path / "absent.pth"
     argv += ["--checkpoint", str(skin["checkpoint"]), "--router-checkpoint", str(absent), "--out", str(out)]
+    argv.append("--dermoscopie")
     monkeypatch.setattr(sys, "argv", argv)
     predict.main()
     assert "score seul (pas de seuil)" in capsys.readouterr().out
@@ -136,3 +137,60 @@ def test_quality_warning_is_refused_for_skin(skin, monkeypatch, tmp_path):
     monkeypatch.setattr(sys, "argv", argv)
     with pytest.raises(SystemExit):
         predict.main()
+
+
+def _argv(skin, tmp_path, *more):
+    argv = ["predict.py", *more, "--head", str(skin["head_path"]), "--checkpoint", str(skin["checkpoint"])]
+    return [*argv, "--router-checkpoint", str(tmp_path / "absent.pth")]
+
+
+def test_skin_head_given_by_path_still_needs_the_declaration(skin, monkeypatch, capsys, tmp_path):
+    """Audit du 15 déc. : `--head` contournait `--dermoscopie`."""
+    import predict
+
+    monkeypatch.setattr(sys, "argv", _argv(skin, tmp_path, str(skin["image"])))
+    with pytest.raises(SystemExit) as stop:
+        predict.main()
+    captured = capsys.readouterr()
+    assert stop.value.code == 2 and "dermatoscope" in captured.err and "score" not in captured.out
+
+
+def test_unreadable_image_does_not_lose_the_batch(skin, monkeypatch, capsys, tmp_path):
+    import predict
+    from src.pipeline.registry import SKIN_WARNING
+
+    broken, out = tmp_path / "cassee.jpg", tmp_path / "pred.json"
+    broken.write_bytes(b"pas une image")
+    images = [str(broken), str(skin["image"]), str(tmp_path / "absente.jpg")]
+    monkeypatch.setattr(sys, "argv", _argv(skin, tmp_path, *images, "--dermoscopie", "--out", str(out)))
+    with pytest.raises(SystemExit, match="2 image"):
+        predict.main()
+    first, second, third = json.loads(out.read_text(encoding="utf-8"))["predictions"]
+    assert "illisible" in first["error"] and first["findings"] == {} and "non lue" in first["status"]
+    assert "introuvable" in third["error"]
+    assert "error" not in second and len(second["findings"]) == len(CLASS_NAMES)
+    assert SKIN_WARNING in second["warnings"]
+
+
+@pytest.mark.parametrize("agrees", [True, False])
+def test_no_map_when_the_router_disagrees(skin, monkeypatch, tmp_path, agrees):
+    import predict
+    import src.pipeline.modality_check as modality_check
+
+    class FakeRouter:
+        def __init__(self, head, checkpoint):
+            pass
+
+        def __call__(self, image, declared):
+            report = {"declared": declared, "agrees": agrees}
+            return type("Seen", (), {"to_dict": lambda self: report, "warning": None})()
+
+    monkeypatch.setattr(modality_check, "ModalityCheck", FakeRouter)
+    present, out, maps = tmp_path / "routeur.pt", tmp_path / "pred.json", tmp_path / "cartes"
+    present.write_bytes(b"x")
+    argv = _argv(skin, tmp_path, str(skin["image"]), "--dermoscopie", "--explain", str(maps), "--out", str(out))
+    argv += ["--router-checkpoint", str(present), "--router-head", str(present)]
+    monkeypatch.setattr(sys, "argv", argv)
+    predict.main()
+    result = json.loads(out.read_text(encoding="utf-8"))["predictions"][0]
+    assert ("explanations" in result) is agrees and (predict.MAPS_HIDDEN in result["warnings"]) is not agrees

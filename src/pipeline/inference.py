@@ -64,6 +64,7 @@ SCORE_NOTE = (
     "Score du modèle (champ « probability » du JSON), non calibré sur ce site : ce n'est pas un risque individuel."
 )
 STATUSES = {
+    "unreadable": "image non lue : aucun score (ce n'est pas un négatif)",
     "rejected": "qualité insuffisante : image refusée, aucun score (ce n'est pas un négatif)",
     "modality": "type d'image non pris en charge selon le routeur : à vérifier avant lecture",
     "review": "à revoir : score proche du seuil",
@@ -82,9 +83,12 @@ class Prediction:
     modality: dict | None = None  # avis du routeur (predict.py --modality-check)
     explanations: list[dict] | None = None  # cartes d'occlusion (predict.py --explain)
     image_sha256: str | None = None  # empreinte du contenu (predict.py), pas seulement le chemin
+    error: str | None = None  # image non lue (predict.py) : raison, aucun score
 
     def status(self, review_band: dict | None = None) -> str:
         """Statut lisible : un refus ou une absence de décision n'est jamais un négatif."""
+        if self.error is not None:
+            return STATUSES["unreadable"]
         if self.rejected:
             return STATUSES["rejected"]
         if self.modality is not None and not self.modality.get("agrees", True):
@@ -107,6 +111,8 @@ class Prediction:
             "warnings": self.warnings,
             "disclaimer": DISCLAIMER,
         }
+        if self.error is not None:
+            out["error"] = self.error
         if self.modality is not None:
             out["modality"] = self.modality
         if self.explanations is not None:

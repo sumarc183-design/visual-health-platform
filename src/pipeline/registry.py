@@ -137,6 +137,18 @@ REGISTRY: dict[str, ServedHead] = {
 }
 
 
+def head_warning(head: Path, modality: str) -> str | None:
+    """Avertissement attaché à la tête chargée, qu'elle vienne d'une option ou de `--head` : celui
+    de l'entrée du registre de même contenu ; à défaut, celui de la peau pour toute tête de dermoscopie."""
+    from src.models.embedding_cache import file_fingerprint  # import local : la démo se charge sans torch
+
+    loaded = file_fingerprint(head)
+    for entry in REGISTRY.values():
+        if entry.warning and entry.head.exists() and file_fingerprint(entry.head) == loaded:
+            return entry.warning
+    return SKIN_WARNING if modality == "dermoscopy" else None
+
+
 def by_flag(flag: str) -> ServedHead:
     for entry in REGISTRY.values():
         if entry.flag == flag:

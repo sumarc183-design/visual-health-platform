@@ -5,6 +5,7 @@ from pathlib import Path
 import torch
 
 from src.pipeline.inference import load_thresholds
+from src.pipeline.registry import SKIN_WARNING
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -50,5 +51,5 @@ def test_finding_line_shows_threshold_and_decision():
 def test_skin_output_explains_sensitivity_policy_and_scope():
     import predict
 
-    assert "dermoscopie" in predict.SKIN_WARNING
+    assert "dermoscopie" in SKIN_WARNING
     assert "plusieurs classes" in predict.POLICY_NOTES[predict.SKIN["policy"]]
