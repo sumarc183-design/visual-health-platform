@@ -270,7 +270,7 @@ robuste, et ne sert pas à dépister le glaucome. Détails :
 |---|---|---|---|
 | ODIR (principale) | **0,849 [0,818 ; 0,880]** | sensibilité 0,86, spécificité 0,64 | critère atteint |
 | PAPILA (Espagne) | 0,828 [0,770 ; 0,886] | sensibilité 0,29, spécificité 0,99 | critère non atteint |
-| HYGD (Israël, 8 déc.) | 0,764 [0,711 ; 0,813] | — | critère non atteint ([plan](plans/glaucome_hygd.md)) |
+| HYGD (Israël, 8 déc.) | 0,764 [0,711 ; 0,813] | sensibilité 0,74, spécificité 0,66 | critère non atteint ([plan](plans/glaucome_hygd.md)) |
 | Chákṣu (Inde, 8 déc.) | 0,650 [0,604 ; 0,694] | sensibilité 0,24, spécificité 0,89 | critère non atteint ([plan](plans/glaucome_v2.md)) |
 
 Limites : le classement lui-même baisse d'un site à l'autre, pas seulement le seuil. Recaler
