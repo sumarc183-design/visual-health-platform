@@ -6,6 +6,11 @@ selon [SemVer](https://semver.org/lang/fr/).
 ## [Non publié]
 
 ### Ajouté
+- Tête de dépistage apprise sur plusieurs sites (exploratoire, passage unique du 16 déc.) : chaque
+  site laissé de côté à son tour, **critères non atteints**. Gain moyen d'AUROC −0,003
+  [−0,010 ; +0,003] ; mieux sur Messidor-2 (+0,029), moins bien sur DeepDRiD (−0,018) et FDR26
+  (−0,033). La tête servie reste en place (`docs/plans/depistage_multi_sites.md`,
+  `results/depistage_multi_sites.json`).
 - Adaptation du seuil du dépistage à un site, mesurée sur FDR26 (plan validé et passage unique
   le 7 déc.) : seuil recalé sur la moitié des patients, sensibilité 0,874 [0,853 ; 0,895] sur
   l'autre moitié (0,621 au seuil servi), spécificité 0,37 ; 100 patients annotés suffisent dans

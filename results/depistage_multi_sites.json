@@ -1,0 +1,648 @@
+{
+  "status": "exploratoire : bases déjà lues",
+  "plan": "docs/plans/depistage_multi_sites.md, validé par Marc le 2026-12-16, avant tout calcul",
+  "run": {
+    "git_commit": "d8d2183",
+    "python": "3.12.10",
+    "versions": {
+      "numpy": "2.5.5",
+      "scikit-learn": "1.9.1",
+      "torch": "2.15.0+cpu",
+      "timm": "1.0.31"
+    }
+  },
+  "dr_screening_identity": {
+    "head_file": "dr_screening_green_head.pt",
+    "head_sha256": "99ffd6c6b739a059b11b8cb99c19113aee2216a2933cd417ebbb59788ff7f4e5",
+    "head_contract": {
+      "backbone": "green",
+      "checkpoint_sha256": "431de5dbc1bebbb3",
+      "preprocess": "crop-mask",
+      "preprocess_version": 1,
+      "image_size": 392,
+      "class_names": [
+        "DR"
+      ],
+      "modality": "fundus",
+      "transform": null
+    },
+    "checkpoint_sha256": "431de5dbc1bebbb3",
+    "thresholds_file": "decision_dr_screening.json",
+    "thresholds_fingerprint": "eae50efc4d35443a"
+  },
+  "chosen": "equilibrees",
+  "criteria": {
+    "A_mean_auroc_gain": false,
+    "B_no_site_loses": false,
+    "C_mean_specificity_gain": false,
+    "D_transported_threshold": true
+  },
+  "all_met": false,
+  "training_images_removed_as_duplicates": {
+    "messidor2": {
+      "rfmid": 0,
+      "eyepacs": 0,
+      "idrid": 0,
+      "deepdrid": 0,
+      "fdr26": 0,
+      "ddr": 0
+    },
+    "idrid": {
+      "rfmid": 47,
+      "eyepacs": 0,
+      "messidor2": 0,
+      "deepdrid": 0,
+      "fdr26": 0,
+      "ddr": 0
+    },
+    "deepdrid": {
+      "rfmid": 0,
+      "eyepacs": 0,
+      "messidor2": 0,
+      "idrid": 0,
+      "fdr26": 0,
+      "ddr": 0
+    },
+    "fdr26": {
+      "rfmid": 0,
+      "eyepacs": 0,
+      "messidor2": 0,
+      "idrid": 0,
+      "deepdrid": 0,
+      "ddr": 0
+    },
+    "ddr": {
+      "rfmid": 0,
+      "eyepacs": 0,
+      "messidor2": 0,
+      "idrid": 0,
+      "deepdrid": 0,
+      "fdr26": 0
+    }
+  },
+  "variants": {
+    "reunies": {
+      "mean_auroc": 0.8305323047269382,
+      "mean_auroc_served": 0.8400381289147866,
+      "mean_auroc_gain": {
+        "diff": -0.009505824187848316,
+        "ci": [
+          -0.018097861948876557,
+          -0.001194462848031772
+        ]
+      },
+      "mean_specificity_gain": {
+        "diff": -0.06677552066571935,
+        "ci": [
+          -0.10463293724359132,
+          -0.023448880681732818
+        ]
+      },
+      "sites_with_transported_threshold": [
+        "idrid",
+        "deepdrid"
+      ],
+      "criteria": {
+        "A_mean_auroc_gain": false,
+        "B_no_site_loses": false,
+        "C_mean_specificity_gain": false,
+        "D_transported_threshold": false
+      },
+      "all_met": false,
+      "by_site": {
+        "messidor2": {
+          "images": 1744,
+          "groups": 872,
+          "multi_sites": {
+            "auroc": 0.7831797543547857,
+            "specificity_at_sensitivity_0_90": 0.3697148475909538,
+            "threshold": 0.20126833021640778,
+            "sensitivity": 0.8156808803301238,
+            "sensitivity_ci": [
+              0.7860064935064934,
+              0.8470992494637015
+            ],
+            "specificity": 0.5240904621435595,
+            "specificity_ci": [
+              0.48971546012635536,
+              0.5592241092399418
+            ],
+            "referable_sensitivity": 0.925601750547046
+          },
+          "served": {
+            "auroc": 0.7518945464922994,
+            "specificity_at_sensitivity_0_90": 0.25467059980334317,
+            "threshold": 0.12375830113887787,
+            "sensitivity": 0.8321870701513068,
+            "sensitivity_ci": [
+              0.8036613743100781,
+              0.8603440592089556
+            ],
+            "specificity": 0.40904621435594885,
+            "specificity_ci": [
+              0.3718362156361131,
+              0.44366646441027463
+            ],
+            "referable_sensitivity": 0.936542669584245
+          },
+          "auroc_gain": {
+            "diff": 0.03128520786248634,
+            "ci": [
+              0.013647751637508115,
+              0.04994512528129006
+            ]
+          },
+          "specificity_gain": {
+            "diff": 0.11504424778761063,
+            "ci": [
+              0.03903296703296704,
+              0.1758964992660645
+            ]
+          }
+        },
+        "idrid": {
+          "images": 516,
+          "groups": 510,
+          "multi_sites": {
+            "auroc": 0.9379019567597153,
+            "specificity_at_sensitivity_0_90": 0.8035714285714286,
+            "threshold": 0.3062538504600525,
+            "sensitivity": 0.9339080459770115,
+            "sensitivity_ci": [
+              0.9083088197894237,
+              0.9590689105208161
+            ],
+            "specificity": 0.6369047619047619,
+            "specificity_ci": [
+              0.5670630081300813,
+              0.7085714285714285
+            ],
+            "referable_sensitivity": 0.9597523219814241
+          },
+          "served": {
+            "auroc": 0.9344126299945266,
+            "specificity_at_sensitivity_0_90": 0.8035714285714286,
+            "threshold": 0.12375830113887787,
+            "sensitivity": 0.9568965517241379,
+            "sensitivity_ci": [
+              0.9369582221783092,
+              0.9772727272727273
+            ],
+            "specificity": 0.47619047619047616,
+            "specificity_ci": [
+              0.3999378881987578,
+              0.5477812523981275
+            ],
+            "referable_sensitivity": 0.9845201238390093
+          },
+          "auroc_gain": {
+            "diff": 0.0034893267651887605,
+            "ci": [
+              -0.008443048359754032,
+              0.016424989287853287
+            ]
+          },
+          "specificity_gain": {
+            "diff": 0.0,
+            "ci": [
+              -0.09090909090909094,
+              0.08791554357592084
+            ]
+          }
+        },
+        "deepdrid": {
+          "images": 2000,
+          "groups": 499,
+          "multi_sites": {
+            "auroc": 0.8363808729362364,
+            "specificity_at_sensitivity_0_90": 0.45185995623632386,
+            "threshold": 0.3249509632587433,
+            "sensitivity": 0.930939226519337,
+            "sensitivity_ci": [
+              0.9097799949299243,
+              0.9487677308347411
+            ],
+            "specificity": 0.34682713347921224,
+            "specificity_ci": [
+              0.30767326732673267,
+              0.38311849393230907
+            ],
+            "referable_sensitivity": 0.9826388888888888
+          },
+          "served": {
+            "auroc": 0.8889708282457053,
+            "specificity_at_sensitivity_0_90": 0.6455142231947484,
+            "threshold": 0.12375830113887787,
+            "sensitivity": 0.9456721915285451,
+            "sensitivity_ci": [
+              0.9293541399493604,
+              0.9625240986498693
+            ],
+            "specificity": 0.4737417943107221,
+            "specificity_ci": [
+              0.43064413973954396,
+              0.5157663584637269
+            ],
+            "referable_sensitivity": 0.9814814814814815
+          },
+          "auroc_gain": {
+            "diff": -0.05258995530946886,
+            "ci": [
+              -0.07050861911620408,
+              -0.0364865446759261
+            ]
+          },
+          "specificity_gain": {
+            "diff": -0.19365426695842453,
+            "ci": [
+              -0.2553453947368421,
+              -0.08847507416334473
+            ]
+          }
+        },
+        "fdr26": {
+          "images": 2999,
+          "groups": 1840,
+          "multi_sites": {
+            "auroc": 0.7646666348570156,
+            "specificity_at_sensitivity_0_90": 0.14484126984126985,
+            "threshold": 0.24484148621559143,
+            "sensitivity": 0.7787575150300601,
+            "sensitivity_ci": [
+              0.7565992042304944,
+              0.8004077467466053
+            ],
+            "specificity": 0.5317460317460317,
+            "specificity_ci": [
+              0.48296421817478014,
+              0.5787526215919305
+            ],
+            "referable_sensitivity": 0.8862876254180602
+          },
+          "served": {
+            "auroc": 0.7848745109266151,
+            "specificity_at_sensitivity_0_90": 0.3333333333333333,
+            "threshold": 0.12375830113887787,
+            "sensitivity": 0.6212424849699398,
+            "sensitivity_ci": [
+              0.5975615624729038,
+              0.6456451715899871
+            ],
+            "specificity": 0.8214285714285714,
+            "specificity_ci": [
+              0.7850160417285715,
+              0.8531924261981096
+            ],
+            "referable_sensitivity": 0.7547380156075808
+          },
+          "auroc_gain": {
+            "diff": -0.020207876069599506,
+            "ci": [
+              -0.03760238922824439,
+              -0.0025336701007456536
+            ]
+          },
+          "specificity_gain": {
+            "diff": -0.18849206349206346,
+            "ci": [
+              -0.2686388639425236,
+              -0.10840794094886601
+            ]
+          }
+        },
+        "ddr": {
+          "images": 12522,
+          "groups": 12357,
+          "multi_sites": {
+            "auroc": 0.8381976028834215,
+            "specificity_at_sensitivity_0_90": 0.4465368656240026,
+            "threshold": 0.22724634408950806,
+            "sensitivity": 0.8407928388746803,
+            "sensitivity_ci": [
+              0.8320529452415599,
+              0.8501519392623195
+            ],
+            "specificity": 0.6131503351420364,
+            "specificity_ci": [
+              0.6011326957865861,
+              0.6251409511326005
+            ],
+            "referable_sensitivity": 0.8656238890863847
+          },
+          "served": {
+            "auroc": 0.8328914296536417,
+            "specificity_at_sensitivity_0_90": 0.4350462815193106,
+            "threshold": 0.12375830113887787,
+            "sensitivity": 0.867806905370844,
+            "sensitivity_ci": [
+              0.8593748137811854,
+              0.8756597366774301
+            ],
+            "specificity": 0.5247366741142675,
+            "specificity_ci": [
+              0.51166902616016,
+              0.5375462609664766
+            ],
+            "referable_sensitivity": 0.893174546747245
+          },
+          "auroc_gain": {
+            "diff": 0.005306173229779776,
+            "ci": [
+              -0.00039291871817543066,
+              0.010785226182621479
+            ]
+          },
+          "specificity_gain": {
+            "diff": 0.011490584104692003,
+            "ci": [
+              -0.017153139962971072,
+              0.038776976512677586
+            ]
+          }
+        }
+      }
+    },
+    "equilibrees": {
+      "mean_auroc": 0.8365913306796269,
+      "mean_auroc_served": 0.8400381289147866,
+      "mean_auroc_gain": {
+        "diff": -0.003446798235159587,
+        "ci": [
+          -0.010162564515625836,
+          0.0028911134631724204
+        ]
+      },
+      "mean_specificity_gain": {
+        "diff": -0.022651344769429253,
+        "ci": [
+          -0.05871071719510076,
+          0.007107676628369724
+        ]
+      },
+      "sites_with_transported_threshold": [
+        "messidor2",
+        "idrid",
+        "deepdrid"
+      ],
+      "criteria": {
+        "A_mean_auroc_gain": false,
+        "B_no_site_loses": false,
+        "C_mean_specificity_gain": false,
+        "D_transported_threshold": true
+      },
+      "all_met": false,
+      "by_site": {
+        "messidor2": {
+          "images": 1744,
+          "groups": 872,
+          "multi_sites": {
+            "auroc": 0.7804936438184968,
+            "specificity_at_sensitivity_0_90": 0.3638151425762045,
+            "threshold": 0.26497575640678406,
+            "sensitivity": 0.859697386519945,
+            "sensitivity_ci": [
+              0.8326079442348129,
+              0.8862677742595785
+            ],
+            "specificity": 0.4444444444444444,
+            "specificity_ci": [
+              0.40996263958782186,
+              0.48196883158795895
+            ],
+            "referable_sensitivity": 0.9540481400437637
+          },
+          "served": {
+            "auroc": 0.7518945464922994,
+            "specificity_at_sensitivity_0_90": 0.25467059980334317,
+            "threshold": 0.12375830113887787,
+            "sensitivity": 0.8321870701513068,
+            "sensitivity_ci": [
+              0.8036613743100781,
+              0.8603440592089556
+            ],
+            "specificity": 0.40904621435594885,
+            "specificity_ci": [
+              0.3718362156361131,
+              0.44366646441027463
+            ],
+            "referable_sensitivity": 0.936542669584245
+          },
+          "auroc_gain": {
+            "diff": 0.028599097326197476,
+            "ci": [
+              0.014270348789431392,
+              0.04242639491409099
+            ]
+          },
+          "specificity_gain": {
+            "diff": 0.10914454277286134,
+            "ci": [
+              0.0342707316669699,
+              0.1626933338404065
+            ]
+          }
+        },
+        "idrid": {
+          "images": 516,
+          "groups": 510,
+          "multi_sites": {
+            "auroc": 0.9434609332238643,
+            "specificity_at_sensitivity_0_90": 0.8154761904761905,
+            "threshold": 0.26146772503852844,
+            "sensitivity": 0.9683908045977011,
+            "sensitivity_ci": [
+              0.9501313542356123,
+              0.9854753810274602
+            ],
+            "specificity": 0.5178571428571429,
+            "specificity_ci": [
+              0.4426038886770873,
+              0.5953885897537413
+            ],
+            "referable_sensitivity": 0.9907120743034056
+          },
+          "served": {
+            "auroc": 0.9344126299945266,
+            "specificity_at_sensitivity_0_90": 0.8035714285714286,
+            "threshold": 0.12375830113887787,
+            "sensitivity": 0.9568965517241379,
+            "sensitivity_ci": [
+              0.9369582221783092,
+              0.9772727272727273
+            ],
+            "specificity": 0.47619047619047616,
+            "specificity_ci": [
+              0.3999378881987578,
+              0.5477812523981275
+            ],
+            "referable_sensitivity": 0.9845201238390093
+          },
+          "auroc_gain": {
+            "diff": 0.009048303229337695,
+            "ci": [
+              -0.0004945230396615705,
+              0.018547206322732837
+            ]
+          },
+          "specificity_gain": {
+            "diff": 0.011904761904761862,
+            "ci": [
+              -0.07515268840658743,
+              0.07692307692307687
+            ]
+          }
+        },
+        "deepdrid": {
+          "images": 2000,
+          "groups": 499,
+          "multi_sites": {
+            "auroc": 0.8707661867169586,
+            "specificity_at_sensitivity_0_90": 0.5886214442013129,
+            "threshold": 0.29786166548728943,
+            "sensitivity": 0.9088397790055248,
+            "sensitivity_ci": [
+              0.8861055458768873,
+              0.9293372588475596
+            ],
+            "specificity": 0.5722100656455142,
+            "specificity_ci": [
+              0.5281325237751294,
+              0.6116034924565242
+            ],
+            "referable_sensitivity": 0.9664351851851852
+          },
+          "served": {
+            "auroc": 0.8889708282457053,
+            "specificity_at_sensitivity_0_90": 0.6455142231947484,
+            "threshold": 0.12375830113887787,
+            "sensitivity": 0.9456721915285451,
+            "sensitivity_ci": [
+              0.9293541399493604,
+              0.9625240986498693
+            ],
+            "specificity": 0.4737417943107221,
+            "specificity_ci": [
+              0.43064413973954396,
+              0.5157663584637269
+            ],
+            "referable_sensitivity": 0.9814814814814815
+          },
+          "auroc_gain": {
+            "diff": -0.01820464152874668,
+            "ci": [
+              -0.030406271356273523,
+              -0.006524300878485401
+            ]
+          },
+          "specificity_gain": {
+            "diff": -0.05689277899343548,
+            "ci": [
+              -0.12422280213407563,
+              0.003423622667951286
+            ]
+          }
+        },
+        "fdr26": {
+          "images": 2999,
+          "groups": 1840,
+          "multi_sites": {
+            "auroc": 0.7516445589591882,
+            "specificity_at_sensitivity_0_90": 0.17857142857142858,
+            "threshold": 0.2833465337753296,
+            "sensitivity": 0.7218436873747495,
+            "sensitivity_ci": [
+              0.6988355428234628,
+              0.7450123796972964
+            ],
+            "specificity": 0.625,
+            "specificity_ci": [
+              0.5791648163014331,
+              0.6666829745596868
+            ],
+            "referable_sensitivity": 0.8522853957636566
+          },
+          "served": {
+            "auroc": 0.7848745109266151,
+            "specificity_at_sensitivity_0_90": 0.3333333333333333,
+            "threshold": 0.12375830113887787,
+            "sensitivity": 0.6212424849699398,
+            "sensitivity_ci": [
+              0.5975615624729038,
+              0.6456451715899871
+            ],
+            "specificity": 0.8214285714285714,
+            "specificity_ci": [
+              0.7850160417285715,
+              0.8531924261981096
+            ],
+            "referable_sensitivity": 0.7547380156075808
+          },
+          "auroc_gain": {
+            "diff": -0.03322995196742684,
+            "ci": [
+              -0.04927154990509272,
+              -0.017927439646516375
+            ]
+          },
+          "specificity_gain": {
+            "diff": -0.15476190476190474,
+            "ci": [
+              -0.2047331491068902,
+              -0.08823247689880552
+            ]
+          }
+        },
+        "ddr": {
+          "images": 12522,
+          "groups": 12357,
+          "multi_sites": {
+            "auroc": 0.8579987151051875,
+            "specificity_at_sensitivity_0_90": 0.5240983083306735,
+            "threshold": 0.2540748417377472,
+            "sensitivity": 0.8599744245524297,
+            "sensitivity_ci": [
+              0.8511172524322714,
+              0.867966965738536
+            ],
+            "specificity": 0.6315033514203638,
+            "specificity_ci": [
+              0.6184071855300737,
+              0.6436743129234147
+            ],
+            "referable_sensitivity": 0.8883753999289016
+          },
+          "served": {
+            "auroc": 0.8328914296536417,
+            "specificity_at_sensitivity_0_90": 0.4350462815193106,
+            "threshold": 0.12375830113887787,
+            "sensitivity": 0.867806905370844,
+            "sensitivity_ci": [
+              0.8593748137811854,
+              0.8756597366774301
+            ],
+            "specificity": 0.5247366741142675,
+            "specificity_ci": [
+              0.51166902616016,
+              0.5375462609664766
+            ],
+            "referable_sensitivity": 0.893174546747245
+          },
+          "auroc_gain": {
+            "diff": 0.025107285451545835,
+            "ci": [
+              0.020835289256589944,
+              0.02960760200827419
+            ]
+          },
+          "specificity_gain": {
+            "diff": 0.08905202681136293,
+            "ci": [
+              0.06402277642707979,
+              0.11144925194258497
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -74,3 +74,38 @@ Rapportés sans critère : sensibilité et spécificité par site au seuil trans
 
 `python scripts/depistage_multi_sites.py --plan-valide 2026-12-16`, passage unique, rapport
 `results/depistage_multi_sites.json`.
+
+## Résultat (passage unique du 16 décembre 2026, exploratoire)
+
+Calculé une seule fois après le commit du plan et du script (`d8d2183`),
+`results/depistage_multi_sites.json`. Variante retenue par la règle fixée : **équilibrées**.
+
+| Critère | Équilibrées (retenue) | Atteint ? | Réunies |
+|---|---|---|---|
+| A. Gain moyen d'AUROC | −0,003 [−0,010 ; +0,003] (0,837 contre 0,840) | **non** | −0,010 [−0,018 ; −0,001] |
+| B. Aucun site ne perd plus de 0,01 | DeepDRiD −0,018, FDR26 −0,033 | **non** | DeepDRiD −0,053, FDR26 −0,020 |
+| C. Gain moyen de spécificité à sensibilité 0,90 | −0,023 [−0,059 ; +0,007] | **non** | −0,067 [−0,105 ; −0,023] |
+| D. Seuil transporté sur au moins 3 sites | Messidor-2, IDRiD, DeepDRiD | oui | 2 sites : non |
+
+Par site, variante « équilibrées » contre tête servie (chacune à son seuil) :
+
+| Site laissé de côté | AUROC | Gain d'AUROC | Sensibilité | Spécificité |
+|---|---|---|---|---|
+| Messidor-2 | 0,780 / 0,752 | +0,029 [+0,014 ; +0,042] | 0,860 / 0,832 | 0,44 / 0,41 |
+| IDRiD | 0,943 / 0,934 | +0,009 [0,000 ; +0,019] | 0,968 / 0,957 | 0,52 / 0,48 |
+| DeepDRiD | 0,871 / 0,889 | −0,018 [−0,030 ; −0,007] | 0,909 / 0,946 | 0,57 / 0,47 |
+| FDR26 | 0,752 / 0,785 | −0,033 [−0,049 ; −0,018] | 0,722 / 0,621 | 0,63 / 0,82 |
+| DDR (ne compte pas) | 0,858 / 0,833 | +0,025 [+0,021 ; +0,030] | 0,860 / 0,868 | 0,63 / 0,52 |
+
+**Lecture.** Ajouter des sites déplace la performance d'un site à l'autre sans l'améliorer en
+moyenne : gain sur Messidor-2 et DDR, perte sur DeepDRiD et FDR26. Au Maroc, le seuil commun
+relève la sensibilité (0,722) mais reste sous 0,80, et le classement y est moins bon. Ce plan ne
+dit pas pourquoi (étiquettes, appareils, population ou limite d'une tête linéaire).
+
+**Conséquence, comme prévu** : la tête servie reste en place, pas de test final, pas de nouvel
+essai de réglage sur ces bases. Sur un nouveau site, la voie mesurée reste le recalage local du
+seuil ([ADAPTATION_SITE.md](../ADAPTATION_SITE.md)).
+
+**Doublons retirés** : 47 images de RFMiD presque identiques à des images d'IDRiD, aucune entre
+les autres bases. La tête servie, elle, a appris avec celles de l'entraînement RFMiD : sur IDRiD,
+la comparaison lui est légèrement favorable.
