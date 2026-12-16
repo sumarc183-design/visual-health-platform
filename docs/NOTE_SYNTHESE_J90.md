@@ -9,7 +9,7 @@ Projet de recherche : pas un dispositif médical, aucune validation clinique.
 - **La modularité est démontrée sur le plan technique** : trois maladies passent par le même
   socle, et la troisième (glaucome) a été ajoutée sans toucher au code d'inférence.
 - **Dépistage de la rétinopathie** : sensibilité visée atteinte sur trois bases externes sur
-  quatre ; au Maroc, il faut d'abord recaler le seuil (une centaine de patients y suffit). Prix à payer :
+  quatre, dont deux indépendantes de l'apprentissage ; au Maroc, il faut d'abord recaler le seuil (une centaine de patients y suffit). Prix à payer :
   beaucoup de fausses alertes (spécificité de 0,37 à 0,48 quand la sensibilité est atteinte).
 - **Peau** : bons résultats en dermoscopie sur DERM12345, plus faibles sur une population de
   dépistage, et pas d'usage sur des photos ordinaires.
@@ -56,14 +56,18 @@ cette mention (accord du tuteur le 9 décembre).
 | Base (pays) | Statut | Sensibilité au seuil servi | Spécificité |
 |---|---|---|---|
 | Messidor-2 (France), 1 744 images | externe indépendant | 0,832 [0,802 ; 0,859] | 0,41 |
-| IDRiD (Inde), 516 images | externe indépendant | 0,957 [0,934 ; 0,976] | 0,48 |
+| IDRiD (Inde), 473 images (43 doublons de RFMiD retirés) | externe, **non indépendant** : même ville que RFMiD, appareil en commun | 0,952 [0,928 ; 0,975] | 0,49 |
 | DeepDRiD (Chine), 2 000 images | externe indépendant | 0,946 [0,928 ; 0,961] | 0,47 |
 | **FDR26 (Maroc), 2 999 images** | externe indépendant | **0,621 [0,598 ; 0,644]** | 0,82 |
 | FDR26, seuil recalé sur la moitié des patients | adaptation locale, testée sur les autres patients du même site | **0,874 [0,853 ; 0,895]** | 0,37 |
 
 - **Critère de dépistage** (borne basse de la sensibilité ≥ 0,80) : atteint sur Messidor-2,
   IDRiD et DeepDRiD, **non atteint sur FDR26** au seuil servi, atteint après recalage.
-- **Choix du modèle** : RETFound-Green bat RETFound sur trois bases indépendantes sur quatre
+- **Correction du 16 décembre** : 43 des 516 images d'IDRiD figurent aussi dans l'entraînement
+  RFMiD. Avec elles, la sensibilité était de 0,957 ; la conclusion ne change pas. Aucun doublon
+  de ce type sur Messidor-2, DeepDRiD et FDR26
+  ([résultats](../results/doublons_confirmations_retine.json)).
+- **Choix du modèle** : RETFound-Green bat RETFound sur trois bases sur quatre, les trois indépendantes
   (Messidor-2 +0,080, DeepDRiD +0,035, FDR26 +0,073 d'AUROC ; pas d'écart sur IDRiD).
 - **Le seuil ne se transporte pas toujours** : il tient sur trois bases, pas au Maroc. Recalé
   sur les images du site (même règle, sans toucher au modèle), il retrouve la sensibilité

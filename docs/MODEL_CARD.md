@@ -147,9 +147,14 @@ avec Green. Résultats détaillés :
   **Correction du 13 nov. :** DDR fait partie du pré-entraînement de Green (pas de
   RETFound) ; cette confirmation est biaisée en faveur de Green et les mesures du
   dépistage sur DDR peuvent être optimistes. Confirmations faites depuis sur des bases
-  vues par aucun des deux modèles : **IDRiD (13 nov., vue par aucun des deux)** : Green
+  vues par aucun des deux modèles : **IDRiD (13 nov.)** : Green
   0,933 contre RETFound 0,934, écart −0,001 [−0,017 ; +0,014] : pas d'avance de Green ;
-  dépistage : sensibilité 0,957 [0,934 ; 0,976], spécificité 0,48. **Messidor-2 (16 nov.,
+  dépistage : sensibilité 0,957 [0,934 ; 0,976], spécificité 0,48. *Correction du
+  16 décembre : IDRiD n'est pas indépendante de l'apprentissage des têtes ; 43 images sont
+  aussi dans l'entraînement RFMiD, et les deux bases viennent de la même ville, avec un
+  modèle d'appareil en commun. Sans ces images : sensibilité 0,952 [0,928 ; 0,975], spécificité 0,49,
+  écart Green − RETFound +0,004 [−0,012 ; +0,021]
+  ([détail](../README.md#idrid-doublons)).* **Messidor-2 (16 nov.,
   confirmation principale, 1 744 images, 874 examens)** : Green 0,747 contre RETFound
   0,667, écart +0,080 [+0,048 ; +0,111], confirmé ; dépistage : sensibilité 0,832
   [0,802 ; 0,859], spécificité 0,41, VPP 0,50 (critère ≥ 0,80 atteint de justesse).
@@ -157,8 +162,8 @@ avec Green. Résultats détaillés :
   troisième base, 2 000 images, 500 patients)** : Green 0,886 contre RETFound 0,851,
   écart +0,035 [+0,017 ; +0,056], confirmé ; sur les seules images de qualité suffisante,
   +0,014 [−0,008 ; +0,039] ; dépistage : sensibilité 0,946 [0,928 ; 0,961], spécificité
-  0,47. Green est confirmé sur trois bases indépendantes sur quatre (FDR26 ajoutée
-  le 7 décembre ; pas de gain démontré sur IDRiD).
+  0,47. Green est confirmé sur trois bases sur quatre, les trois indépendantes (FDR26
+  ajoutée le 7 décembre ; pas de gain démontré sur IDRiD, apparentée à RFMiD).
 - **Dépistage (12 nov.)** : une tête Green apprise sur RFMiD + EyePACS, seuil choisi sur
   une validation EyePACS, atteint une sensibilité de 0,87 [0,86 ; 0,88] sur DDR
   (spécificité 0,52), contre 0,27 avec la tête RFMiD. Au même seuil, sur FDR26 (Maroc, 7 déc.),
