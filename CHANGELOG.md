@@ -6,6 +6,9 @@ selon [SemVer](https://semver.org/lang/fr/).
 ## [Non publié]
 
 ### Ajouté
+- Dépistage sur Jichi (Japon, 2 740 patients diabétiques) : plan, script à passage unique et tests,
+  écrits avant la lecture des stades image par image (`docs/plans/jichi.md`, `scripts/jichi.py`).
+  Plan de comparaison à un modèle classique réentraîné (`docs/plans/valeur_ajoutee.md`).
 - Dépistage sur BRSET (Brésil) : plan, script à passage unique et tests, écrits avant tout accès aux
   données (`docs/plans/brset.md`, `scripts/brset.py`). Aucun résultat à ce jour.
 - Correction : IDRiD, base externe, compte 473 images après retrait de 43 images communes avec

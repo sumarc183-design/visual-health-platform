@@ -1,0 +1,106 @@
+# Plan : valeur ajoutée face à un modèle classique, sur Jichi
+
+**Statut : base et adaptation validées par Marc le 17 décembre 2026, avant toute lecture des stades
+de Jichi image par image.** Complète le [plan Jichi](jichi.md) : mêmes photos, même découpage.
+
+## Pourquoi
+
+Le projet a montré ce que fait son architecture, pas encore ce qu'elle apporte de plus que
+l'existant. Deux faits connus obligent à la prudence :
+
+- sur RFMiD, RETFound-Green ne fait **pas démontrablement mieux** qu'un modèle généraliste
+  ([+0,008 [−0,015 ; +0,035]](references_simples.md)) ;
+- les produits autorisés annoncent des spécificités de 88 à 94 %
+  ([contexte](../CONTEXTE.md#les-acteurs-existants)), contre 0,41 à 0,49 par image ici sur trois
+  bases.
+
+Question : **pour équiper un nouveau centre avec peu de patients annotés, l'architecture du projet
+fait-elle mieux qu'un modèle classique réentraîné sur ces mêmes patients ?**
+
+## Modèles comparés
+
+Tous apprennent sur les mêmes images publiques (RFMiD et EyePACS, comme la tête servie), en
+392 pixels, puis reçoivent les mêmes patients du centre.
+
+| | Modèle | Ce qu'il fait des patients du centre |
+|---|---|---|
+| **V** | Visual Health : RETFound-Green figé et tête servie, inchangés | règle son seuil, n'apprend rien |
+| **K1** | classique : ConvNeXt-Tiny préentraîné sur ImageNet, entièrement réentraîné sur les images publiques | règle son seuil |
+| **K2** | K1 | poursuit l'apprentissage sur les patients du centre |
+| **K3** | généraliste : DINOv2-B figé et tête linéaire | règle son seuil |
+
+Les images EyePACS ne sont pas sur le PC du projet, qui n'en garde que les représentations. L'apprentissage
+de K1 et de la tête de K3 se fait donc sur Kaggle, avec **exactement les images de la tête servie** :
+1 920 images de RFMiD et les 80 % d'apprentissage d'EyePACS. Les 20 % restants servent seulement à
+choisir la meilleure des 10 époques de K1.
+
+K1 et K2 représentent ce qu'une équipe technique ferait sans modèle spécialisé de la rétine.
+
+**Une vraie chance au modèle classique** : K2 a six réglages possibles, taux d'apprentissage 3e-5,
+1e-4 ou 3e-4, et 5 ou 15 époques. Le réglage retenu est celui qui donne la meilleure AUROC moyenne
+quand on simule l'arrivée dans un centre de 100 patients sur DeepDRiD et sur Messidor-2 (deux tirages
+chacune, mesure sur les patients non tirés). Ces bases ont déjà été lues ; **Jichi ne sert jamais à
+ce choix**.
+
+## Mesures
+
+Moitié « test » de Jichi, par patient (moyenne par œil, puis maximum des deux yeux), « toute
+rétinopathie ». IC à 95 % par bootstrap apparié sur les patients (1 000 tirages, graine 42).
+
+K2 est réentraîné avec 50, 100 et 200 patients tirés dans la moitié « réglage » (10 tirages par
+effectif, graines 0 à 9), puis une fois avec toute cette moitié. Pour K2, la mesure est la moyenne
+des AUROC des tirages.
+
+### Critère principal
+
+Effectif de référence : **100 patients**. L'écart d'AUROC entre V et **chacun** des trois autres
+modèles doit avoir une borne basse > 0.
+
+| Résultat | Ce qu'on pourra écrire |
+|---|---|
+| V bat K1, K2 et K3 | « avec 100 patients annotés, l'architecture classe mieux que les trois alternatives testées, sur une base externe » |
+| V bat K1 et K2, pas K3 | l'avantage vient d'un grand modèle figé, pas de sa spécialisation sur la rétine |
+| V ne bat pas K2 | aucune supériorité démontrée face à un modèle classique réentraîné |
+| Autre cas | chaque écart est publié, sans conclusion de supériorité |
+
+Seul un écart d'AUROC d'environ 0,02 à 0,03 ou plus a de bonnes chances d'être démontré. Un écart
+non démontré ne prouvera donc pas que les modèles se valent.
+
+### Utilité, sans verdict
+
+- **Fausses alertes pour 100 examens, à sensibilité égale (0,90)** pour tous les modèles. Le seuil
+  est lu sur la moitié « test », de la même façon pour chacun : c'est une comparaison, pas une
+  performance attendue en service.
+- **À partir de combien de patients le modèle classique rattrape-t-il V ?** Courbe à 50, 100,
+  200 patients et moitié entière.
+- **Temps de calcul** pour équiper le centre, sur le même PC sans carte graphique.
+
+## Ce que ce plan ne montrera pas
+
+- **Aucune supériorité sur un produit autorisé** : ces logiciels ne sont pas accessibles ici. Leurs
+  chiffres publiés, obtenus sur d'autres patients, ne sont jamais mis en face comme une
+  comparaison directe.
+- **Aucun gain de temps pour un soignant** : il faudrait des lecteurs et un partenaire.
+- Un seul modèle classique est testé, sur une seule base externe, d'un seul hôpital.
+- **Le résultat de V sur Jichi sera connu avant l'évaluation de K1, K2 et K3**, car le plan Jichi
+  passe en premier. D'où les règles ci-dessus, écrites avant, et un choix de réglages qui
+  n'utilise pas Jichi.
+- Un résultat favorable devra être confirmé sur une autre base : BRSET, dès que l'accès est obtenu.
+
+## Exécution
+
+1. Commit de ce plan, avant le passage du plan Jichi.
+2. Apprentissage de K1 et K3 sur Kaggle, puis choix des réglages de K2 sur le PC. K1, K3 et ces réglages
+   sont alors figés par empreinte.
+3. Script `scripts/valeur_ajoutee.py` et tests, commités **avant toute évaluation de K1, K2 ou K3
+   sur Jichi**.
+4. Passage unique, quel que soit le résultat du plan Jichi. Rapport `results/valeur_ajoutee.json`,
+   totaux seulement.
+
+| Calcul sur le PC (K1 et K3 exceptés, appris sur Kaggle) | Durée estimée |
+|---|---|
+| Choix des réglages de K2 (6 réglages, 2 bases, 2 tirages) | 6 h |
+| K2 sur Jichi (31 entraînements), puis lecture de la moitié « test » | 6 à 14 h |
+
+Estimations d'après la vitesse mesurée le 17 décembre (0,29 s par image et par passage, en
+392 pixels), hors lecture des images.
