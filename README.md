@@ -44,7 +44,11 @@ dermoscopie et glaucome (3e indication retenue le 11 décembre, en démonstratio
   être vérifié sur chaque nouveau site ([plan et résultat](docs/plans/fdr26.md)). **Recalé sur
   la moitié des patients de FDR26, il tient sur l'autre moitié** : sensibilité 0,874
   [0,853 ; 0,895], spécificité 0,37. Sur ce site, une centaine de patients annotés donne déjà un ordre de
-  grandeur suffisant ([adaptation au site](docs/plans/adaptation_fdr26.md)).
+  grandeur suffisant ([adaptation au site](docs/plans/adaptation_fdr26.md)). **Sur Jichi (Japon, 17 décembre,
+  cinquième base), critère non atteint non plus** : sensibilité 0,758 [0,735 ; 0,780], spécificité 0,666. Les
+  formes avancées sont repérées à 94 %, les oublis sont surtout des formes simples. Un seuil local remonte la
+  sensibilité à 0,904 par patient, avec plus de fausses alertes ; le recalage des probabilités, lui, fonctionne
+  (ECE 0,103 → 0,032, [plan et résultat](docs/plans/jichi.md)).
 - **Green ou RETFound** : Green est meilleur sur trois bases indépendantes sur quatre
   (Messidor-2 **+0,080 [+0,048 ; +0,111]**, DeepDRiD **+0,035 [+0,017 ; +0,056]**, FDR26
   **+0,073 [+0,046 ; +0,101]** d'AUROC)
@@ -199,7 +203,7 @@ un parcours expérimental séparé. Grad-CAM reste disponible pour comparaison.
 *Développement* : a servi à choisir modèles ou seuils. *Test interne* : partie réservée de
 la même cohorte. *Externe exposé* : autre cohorte, mais vue en pré-entraînement par le
 modèle figé ou lors de réglages antérieurs (DDR pour Green). *Externe indépendant* : autre
-cohorte, provenance vérifiée (Messidor-2, DeepDRiD, FDR26 au seuil servi, TJDR). **IDRiD
+cohorte, provenance vérifiée (Messidor-2, DeepDRiD, FDR26 et Jichi au seuil servi, TJDR). **IDRiD
 gradation : base externe**, 473 images après retrait de 43 images communes avec l'entraînement,
 résultats inchangés, même ville que RFMiD ([détail](#idrid-doublons)).
 Un seuil recalé sur une partie d'un site puis testé sur ses autres patients est une *adaptation
@@ -985,6 +989,7 @@ leurs étiquettes ; choix sur la validation, mesure sur le test
 | Messidor-2 | Confirmation externe principale (1 744 images, 874 examens), base vue par aucun des deux modèles |
 | DeepDRiD | Qualité d'image (notes d'experts) ; troisième confirmation externe (2 000 images, 500 patients), base vue par aucun des deux modèles |
 | FDR26 | Quatrième confirmation externe (Maroc, 2 999 images, 1 918 patients), *externe indépendant* : Green − RETFound +0,073 [+0,046 ; +0,101] ; dépistage, sensibilité 0,621, seuil non transposé ([plan et résultat](docs/plans/fdr26.md)) |
+| Jichi | Cinquième base externe du dépistage (Japon, 5 384 photos, 2 740 patients diabétiques), *externe indépendant* : sensibilité 0,758 au seuil servi, critère non atteint ([plan et résultat](docs/plans/jichi.md)) |
 | DDR | Rétinopathie diabétique (12 522 images) et réglage `--dr-screening` : *externe exposé* pour Green (dans son pré-entraînement), ne compte pas comme confirmation indépendante ; localisation (757 images avec masques) |
 | TJDR | Localisation : seconde planche de `--explain` (113 images de test, Tongji, Shanghai), *externe indépendant* |
 | ISIC 2019 | Dermatologie, seconde indication : tête peau servie depuis le 20 nov. (PanDerm P, `predict.py --skin` ; DINOv2-B avant), seuils et contrôle qualité ; PanDerm − DINOv2-L, AUROC macro +0,037 [+0,030 ; +0,043] sur le test ([résultats](docs/DERMATOLOGIE.md#résultats)) |

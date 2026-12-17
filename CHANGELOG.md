@@ -6,8 +6,11 @@ selon [SemVer](https://semver.org/lang/fr/).
 ## [Non publié]
 
 ### Ajouté
-- Dépistage sur Jichi (Japon, 2 740 patients diabétiques) : plan, script à passage unique et tests,
-  écrits avant la lecture des stades image par image (`docs/plans/jichi.md`, `scripts/jichi.py`).
+- Dépistage sur Jichi (Japon, 2 740 patients diabétiques), plan et script commités avant la lecture des
+  stades, passage unique du 17 déc. : sensibilité 0,758 [0,735 ; 0,780] au seuil servi, **critère non
+  atteint** ; un seuil local ne réduit pas les fausses alertes, **critère non atteint** ; recalage des
+  probabilités, ECE 0,103 → 0,032, critère atteint. Seuil servi inchangé (`docs/plans/jichi.md`,
+  `results/jichi.json`).
   Plan de comparaison à un modèle classique réentraîné (`docs/plans/valeur_ajoutee.md`).
 - Dépistage sur BRSET (Brésil) : plan, script à passage unique et tests, écrits avant tout accès aux
   données (`docs/plans/brset.md`, `scripts/brset.py`). Aucun résultat à ce jour.

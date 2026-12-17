@@ -1,9 +1,9 @@
 # Adapter Visual Health à un nouveau site
 
-*État au 8 décembre 2026. Projet de recherche, pas un dispositif médical. Les temps de calcul
+*État au 17 décembre 2026. Projet de recherche, pas un dispositif médical. Les temps de calcul
 ont été mesurés le 30 novembre sur le PC du projet (Intel Core i9-13900H, 32 Go, sans carte
-graphique). Les effectifs conseillés sont un calcul, complété les 7 et 8 décembre par des
-mesures sur trois bases publiques (FDR26, PAPILA et HYGD, ci-dessous).*
+graphique). Les effectifs conseillés sont un calcul, complété les 7, 8 et 17 décembre par des
+mesures sur quatre bases publiques (FDR26, PAPILA, HYGD et Jichi, ci-dessous).*
 
 ## Pourquoi adapter
 
@@ -27,6 +27,11 @@ des patients (même règle : sensibilité visée 0,90), testé sur l'autre moiti
 adresser » 0,93. Avec **100 patients annotés**, 99 % des tirages tiennent une sensibilité d'au
 moins 0,80 (95,5 % avec 50 patients, 100 % à partir de 200). Seule la valeur du seuil change :
 ni le modèle ni la tête.
+
+**Mesuré sur Jichi (Japon, 17 décembre 2026,** [plan et résultat](plans/jichi.md)**).** Le recalage des
+probabilités fonctionne (ECE 0,103 → 0,032) ; compter **200 patients annotés** pour un résultat stable.
+Le seuil local rend la sensibilité visée (0,904 par patient), mais il ne réduit pas les fausses
+alertes : 38,5 pour 100 examens contre 28,6 au seuil servi.
 
 **Mesuré aussi pour le glaucome (8 décembre 2026)**, seuil choisi sur une moitié des patients
 et appliqué à l'autre, dans les deux sens :
@@ -98,7 +103,7 @@ données, le calcul peut être fait chez lui, sur un ordinateur portable ordinai
 
 ## Ce qui reste incertain
 
-- La procédure est mesurée sur trois bases publiques (FDR26, PAPILA, HYGD : un seul centre
+- La procédure est mesurée sur quatre bases publiques (FDR26, PAPILA, HYGD, Jichi : un seul centre
   chacune, prévalence enrichie), pas encore chez un site partenaire.
 - Un seuil recalé sur un site ne vaut que pour ses appareils et sa population.
 - Les licences des modèles (RETFound, PanDerm) et de plusieurs bases d'apprentissage limitent

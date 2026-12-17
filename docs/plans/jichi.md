@@ -93,3 +93,47 @@ Les résultats sont publiés dans tous les cas. Après lecture, aucun autre rég
 2. Plan, script et tests commités et poussés.
 3. Passage unique : `python scripts/jichi.py --plan-valide 2026-12-17`. Le rapport
    `results/jichi.json` ne contient que des totaux et n'est jamais réécrit.
+
+## Résultat (17 décembre 2026, passage unique)
+
+Rapport : [`results/jichi.json`](../../results/jichi.json), commit du script `3e8fde4`. 5 384 photos,
+2 740 patients, dont 997 avec rétinopathie ; aucun doublon avec RFMiD ni EyePACS.
+
+| Question | Résultat | Critère |
+|---|---|---|
+| **1. Dépistage servi, par image** | sensibilité **0,758 [0,735 ; 0,780]**, spécificité 0,666 [0,648 ; 0,683] | borne basse ≥ 0,80 : **non atteint** |
+| **2. Moins de fausses alertes par un seuil local** | spécificité C − A **−0,155 [−0,181 ; −0,132]** ; sensibilité de C 0,904 [0,877 ; 0,930] | borne basse de l'écart > 0 : **non atteint** |
+| **3. Calibration après recalage** | ECE 0,103 → **0,032**, écart −0,071 [−0,083 ; −0,041] | ≤ 0,05 et baisse démontrée : **atteint** |
+
+AUROC par image : 0,797 [0,781 ; 0,813] pour toute rétinopathie, 0,912 [0,897 ; 0,925] pour les formes
+avancées.
+
+Pour 100 examens (1 370 patients de la moitié « test », deux yeux, 36 % de malades) :
+
+| Règle | Sensibilité | Spécificité | Adressés | Fausses alertes | Malades ratés | dont formes avancées |
+|---|---|---|---|---|---|---|
+| A, seuil image servi | 0,827 | 0,550 | 58,7 | 28,6 | 6,3 | 0,2 |
+| B, seuil patient servi | 0,737 | 0,694 | 46,3 | 19,5 | 9,6 | 0,7 |
+| C, seuil local | 0,904 | 0,396 | 71,3 | 38,5 | 3,5 | 0,1 |
+
+**Lecture.**
+
+- Le seuil servi rate surtout des formes simples : il repère 94 % des photos de formes avancées, mais
+  environ 63 % des formes simples (calculé à partir des totaux du rapport).
+- Le seuil local fait ce qu'on lui demande : il rend la sensibilité visée. Mais ici le seuil servi
+  était déjà trop haut, donc le recaler **ajoute** des fausses alertes. Régler le seuil ne peut pas
+  améliorer les deux à la fois : il faudrait un meilleur classement.
+- Le recalage des probabilités fonctionne sur ce site. La médiane des tirages passe sous 0,05 dès
+  50 patients, mais il en faut 200 pour que 91 % des tirages y soient.
+
+Secondaires, sans verdict :
+
+- **Trois niveaux** : 10 % des patients sains adressés directement et 5,6 % des malades classés « pas
+  de signe », mais **57 % des patients à revoir par un humain**.
+- **Adresser seulement les formes avancées** : 7,6 fausses alertes pour 100 examens et 90 % des formes
+  avancées repérées, mais 67 % des formes simples non adressées. Ce choix serait médical.
+- **Stade lu sur quatre champs** : sensibilité 0,729 [0,705 ; 0,751]. Une photo unique rate une partie
+  de la maladie.
+
+**Conséquences, comme prévu.** Seuil servi inchangé, aucun autre réglage sur Jichi. Limite ajoutée au
+README, à la fiche du modèle, à la note J90 et à la fiche partenaires.

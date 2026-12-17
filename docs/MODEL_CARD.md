@@ -167,8 +167,9 @@ avec Green. Résultats détaillés :
 - **Dépistage (12 nov.)** : une tête Green apprise sur RFMiD + EyePACS, seuil choisi sur
   une validation EyePACS, atteint une sensibilité de 0,87 [0,86 ; 0,88] sur DDR
   (spécificité 0,52), contre 0,27 avec la tête RFMiD. Au même seuil, sur FDR26 (Maroc, 7 déc.),
-  la sensibilité tombe à 0,621 [0,598 ; 0,644] : le seuil se vérifie sur chaque site
-  ([plan et résultat](plans/fdr26.md)). Servie par `predict.py --dr-screening`
+  la sensibilité tombe à 0,621 [0,598 ; 0,644], et sur Jichi (Japon, 17 déc.) à 0,758
+  [0,735 ; 0,780], critère non atteint sur les deux : le seuil se vérifie sur chaque site
+  ([FDR26](plans/fdr26.md), [Jichi](plans/jichi.md)). Servie par `predict.py --dr-screening`
   (`heads/dr_screening_green_head.pt`, `results/decision_dr_screening.json`).
   Réduire les fausses alertes en ajoutant RETFound (fusion ou moyenne des scores) ne
   marche pas : écart de spécificité sur DDR −0,008 [−0,020 ; +0,006] pour le candidat

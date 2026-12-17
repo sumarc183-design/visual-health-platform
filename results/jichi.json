@@ -1,0 +1,302 @@
+{
+  "plan": "docs/plans/jichi.md, validé par Marc le 2026-12-17",
+  "dataset": "Jichi (figshare 10.6084/m9.figshare.4879853.v1), première photo de chaque œil",
+  "run": {
+    "git_commit": "3e8fde4",
+    "python": "3.12.10",
+    "versions": {
+      "numpy": "2.5.5",
+      "scikit-learn": "1.9.1",
+      "torch": "2.15.0+cpu",
+      "timm": "1.0.31"
+    }
+  },
+  "labels_fingerprint": "858c559782c65d47",
+  "served_head": {
+    "head_file": "dr_screening_green_head.pt",
+    "head_sha256": "99ffd6c6b739a059b11b8cb99c19113aee2216a2933cd417ebbb59788ff7f4e5",
+    "head_contract": {
+      "backbone": "green",
+      "checkpoint_sha256": "431de5dbc1bebbb3",
+      "preprocess": "crop-mask",
+      "preprocess_version": 1,
+      "image_size": 392,
+      "class_names": [
+        "DR"
+      ],
+      "modality": "fundus",
+      "transform": null
+    },
+    "checkpoint_sha256": "431de5dbc1bebbb3",
+    "thresholds_file": "decision_dr_screening.json",
+    "thresholds_fingerprint": "eae50efc4d35443a"
+  },
+  "removed_near_duplicates_of_training": 0,
+  "structure": {
+    "images": 5384,
+    "patients": 2740,
+    "patients_with_one_eye": 96,
+    "images_per_stage": {
+      "ndr": 3704,
+      "sdr": 1004,
+      "ppdr": 274,
+      "pdr": 402
+    },
+    "patients_per_worst_stage": {
+      "ndr": 1743,
+      "sdr": 607,
+      "ppdr": 166,
+      "pdr": 224
+    }
+  },
+  "split": {
+    "tune_patients": 1370,
+    "test_patients": 1370
+  },
+  "1_served_screening": {
+    "images": 5384,
+    "patients": 2740,
+    "images_with_retinopathy": 1680,
+    "sensitivity": 0.7577,
+    "sensitivity_ci": [
+      0.7345453667598587,
+      0.7801886041182493
+    ],
+    "specificity": 0.666,
+    "specificity_ci": [
+      0.6476853296610485,
+      0.6826203501976923
+    ],
+    "referable_sensitivity": 0.9408,
+    "ppv": 0.5072,
+    "npv": 0.8584,
+    "auroc": {
+      "auroc": 0.797166994497583,
+      "ci": [
+        0.7806580885760742,
+        0.8130809821386197
+      ]
+    },
+    "auroc_referable": {
+      "auroc": 0.911566865916255,
+      "ci": [
+        0.8967514984913467,
+        0.9253106285939994
+      ]
+    }
+  },
+  "2_false_alerts": {
+    "thresholds": {
+      "A": 0.12375830113887787,
+      "B": 0.1779700070619583,
+      "C": 0.08983372151851654
+    },
+    "rules": {
+      "A": {
+        "sensitivity": 0.8273,
+        "specificity": 0.5505,
+        "referable_sensitivity": 0.9846,
+        "per_100_exams": {
+          "referred": 58.7,
+          "false_alerts": 28.6,
+          "missed": 6.3,
+          "missed_referable": 0.2
+        }
+      },
+      "B": {
+        "sensitivity": 0.7369,
+        "specificity": 0.6938,
+        "referable_sensitivity": 0.9538,
+        "per_100_exams": {
+          "referred": 46.3,
+          "false_alerts": 19.5,
+          "missed": 9.6,
+          "missed_referable": 0.7
+        }
+      },
+      "C": {
+        "sensitivity": 0.9036,
+        "specificity": 0.3956,
+        "referable_sensitivity": 0.9949,
+        "per_100_exams": {
+          "referred": 71.3,
+          "false_alerts": 38.5,
+          "missed": 3.5,
+          "missed_referable": 0.1
+        }
+      }
+    },
+    "specificity_C_minus_A": -0.15481651376146793,
+    "sensitivity_C_minus_A": 0.0763052208835342,
+    "ci95": {
+      "sensitivity_A": [
+        0.7934421171089411,
+        0.8591381712259372
+      ],
+      "specificity_A": [
+        0.5156758338913325,
+        0.5844678560139086
+      ],
+      "sensitivity_B": [
+        0.6976329774267467,
+        0.7751194432904029
+      ],
+      "specificity_B": [
+        0.661920857834071,
+        0.7224173273023686
+      ],
+      "sensitivity_C": [
+        0.8773379207428288,
+        0.9297529453138738
+      ],
+      "specificity_C": [
+        0.3611420634920635,
+        0.42809877165570465
+      ],
+      "specificity_C_minus_A": [
+        -0.1809856207644609,
+        -0.13178882378799708
+      ],
+      "sensitivity_C_minus_A": [
+        0.05443159051114554,
+        0.10148198004756864
+      ]
+    }
+  },
+  "3_calibration": {
+    "platt": {
+      "a": 0.9572589243851685,
+      "b": 0.6718350068268268
+    },
+    "ece_before": 0.10272474471489323,
+    "ece_after": 0.03213243250573634,
+    "ece_after_minus_before": {
+      "diff": -0.0705923122091569,
+      "ci": [
+        -0.08254748219680853,
+        -0.0408398503723548
+      ]
+    }
+  },
+  "verdicts": {
+    "1_served_screening": false,
+    "2_false_alerts": false,
+    "3_calibration": true,
+    "positive_patients_in_test": 498
+  },
+  "secondary": {
+    "three_levels": {
+      "thresholds": {
+        "low": 0.06575607508420944,
+        "high": 0.33778470754623413
+      },
+      "shares": {
+        "healthy_referred_directly": 0.10091743119266056,
+        "sick_without_sign": 0.05622489959839357,
+        "to_review": 0.5678832116788322,
+        "referred_directly": 0.25547445255474455
+      },
+      "ci95": {
+        "healthy_referred_directly": [
+          0.08114054142204827,
+          0.12145476652162945
+        ],
+        "sick_without_sign": [
+          0.03769150331650332,
+          0.07543301372273047
+        ],
+        "to_review": [
+          0.5416058394160584,
+          0.5934306569343065
+        ],
+        "referred_directly": [
+          0.23282846715328467,
+          0.2781021897810219
+        ]
+      }
+    },
+    "refer_from_stage_2": {
+      "threshold": 0.31870606541633606,
+      "sensitivity": 0.5542,
+      "specificity": 0.8807,
+      "referable_sensitivity": 0.8974,
+      "per_100_exams": {
+        "referred": 27.7,
+        "false_alerts": 7.6,
+        "missed": 16.2,
+        "missed_referable": 1.5
+      },
+      "stage_1_not_referred": 0.6667
+    },
+    "sample_size": {
+      "50": {
+        "draws": 200,
+        "median_positive_patients": 18.0,
+        "median_sensitivity": 0.9036144578313253,
+        "share_sensitivity_at_least_0_80": 0.9,
+        "median_specificity": 0.3956422018348624,
+        "median_ece": 0.04976792548553584,
+        "share_ece_at_most_0_05": 0.51
+      },
+      "100": {
+        "draws": 200,
+        "median_positive_patients": 37.0,
+        "median_sensitivity": 0.9036144578313253,
+        "share_sensitivity_at_least_0_80": 0.93,
+        "median_specificity": 0.3956422018348624,
+        "median_ece": 0.04428619142425609,
+        "share_ece_at_most_0_05": 0.665
+      },
+      "200": {
+        "draws": 200,
+        "median_positive_patients": 73.0,
+        "median_sensitivity": 0.8975903614457831,
+        "share_sensitivity_at_least_0_80": 0.99,
+        "median_specificity": 0.4059633027522936,
+        "median_ece": 0.03801189559158775,
+        "share_ece_at_most_0_05": 0.91
+      },
+      "400": {
+        "draws": 200,
+        "median_positive_patients": 146.5,
+        "median_sensitivity": 0.9036144578313253,
+        "share_sensitivity_at_least_0_80": 1.0,
+        "median_specificity": 0.3956422018348624,
+        "median_ece": 0.035135344379395694,
+        "share_ece_at_most_0_05": 0.995
+      }
+    },
+    "served_screening_four_field_stage": {
+      "images": 5384,
+      "patients": 2740,
+      "images_with_retinopathy": 1904,
+      "sensitivity": 0.7285,
+      "sensitivity_ci": [
+        0.7046405767033905,
+        0.7514507333164925
+      ],
+      "specificity": 0.6773,
+      "specificity_ci": [
+        0.6580533594299834,
+        0.6943084556712867
+      ],
+      "referable_sensitivity": 0.9333,
+      "ppv": 0.5526,
+      "npv": 0.8201,
+      "auroc": {
+        "auroc": 0.7769393533275379,
+        "ci": [
+          0.7602021196288157,
+          0.7932944189847976
+        ]
+      },
+      "auroc_referable": {
+        "auroc": 0.9083772045363975,
+        "ci": [
+          0.892323953879898,
+          0.9212606107083382
+        ]
+      }
+    }
+  }
+}

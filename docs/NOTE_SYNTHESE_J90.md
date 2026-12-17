@@ -60,17 +60,23 @@ cette mention (accord du tuteur le 9 décembre).
 | DeepDRiD (Chine), 2 000 images | externe indépendant | 0,946 [0,928 ; 0,961] | 0,47 |
 | **FDR26 (Maroc), 2 999 images** | externe indépendant | **0,621 [0,598 ; 0,644]** | 0,82 |
 | FDR26, seuil recalé sur la moitié des patients | adaptation locale, testée sur les autres patients du même site | **0,874 [0,853 ; 0,895]** | 0,37 |
+| **Jichi (Japon), 5 384 images** | externe indépendant | **0,758 [0,735 ; 0,780]** | 0,67 |
 
 - **Critère de dépistage** (borne basse de la sensibilité ≥ 0,80) : atteint sur Messidor-2,
-  IDRiD et DeepDRiD, **non atteint sur FDR26** au seuil servi, atteint après recalage.
+  IDRiD et DeepDRiD, **non atteint sur FDR26 ni sur Jichi** au seuil servi ; atteint sur FDR26
+  après recalage.
+- **Jichi (17 décembre)** : 94 % des formes avancées repérées, les oublis sont surtout des formes
+  simples. Le seuil local remonte la sensibilité par patient à 0,904, mais **ajoute** 10 fausses
+  alertes pour 100 examens ; le recalage des probabilités fonctionne (ECE 0,103 → 0,032)
+  ([plan et résultat](plans/jichi.md)).
 - **Correction du 16 décembre** : 43 des 516 images d'IDRiD figurent aussi dans l'entraînement
   RFMiD. Avec elles, la sensibilité était de 0,957 ; la conclusion ne change pas. Aucun doublon
   de ce type sur Messidor-2, DeepDRiD et FDR26
   ([résultats](../results/doublons_confirmations_retine.json)).
 - **Choix du modèle** : RETFound-Green bat RETFound sur trois bases sur quatre, les trois indépendantes
   (Messidor-2 +0,080, DeepDRiD +0,035, FDR26 +0,073 d'AUROC ; pas d'écart sur IDRiD).
-- **Le seuil ne se transporte pas toujours** : il tient sur trois bases, pas au Maroc. Recalé
-  sur les images du site (même règle, sans toucher au modèle), il retrouve la sensibilité
+- **Le seuil ne se transporte pas toujours** : il tient sur trois bases, pas au Maroc ni au
+  Japon. Au Maroc, recalé sur les images du site (même règle, sans toucher au modèle), il retrouve la sensibilité
   visée ; **sur ce site, une centaine de patients annotés suffit** (99 % des tirages ≥ 0,80)
   ([adaptation](plans/adaptation_fdr26.md)).
 - **Coût des alertes**, décision par patient (deux yeux) : pour 100 examens, 68 alertes et
@@ -154,7 +160,7 @@ fausses alertes ; il avertit, ne bloque pas.
 
 ## 4. Ce qui ne se transfère pas, et ce que cela implique
 
-- **Les seuils** : FDR26 (dépistage), PAPILA (glaucome), ISIC 2020 (mélanome). D'où la
+- **Les seuils** : FDR26 et Jichi (dépistage), PAPILA (glaucome), ISIC 2020 (mélanome). D'où la
   procédure d'adaptation au site, mesurée sur FDR26, PAPILA et HYGD ([ADAPTATION_SITE.md](ADAPTATION_SITE.md)).
 - **Le classement lui-même, pour le glaucome** : l'AUROC va de 0,849 (ODIR) à 0,650 (Chákṣu).
   Recaler le seuil ne corrige pas cela, et apprendre sur plus de bases n'a pas suffi.
