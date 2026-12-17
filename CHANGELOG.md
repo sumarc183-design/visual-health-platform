@@ -6,6 +6,8 @@ selon [SemVer](https://semver.org/lang/fr/).
 ## [Non publié]
 
 ### Ajouté
+- Dépistage sur BRSET (Brésil) : plan, script à passage unique et tests, écrits avant tout accès aux
+  données (`docs/plans/brset.md`, `scripts/brset.py`). Aucun résultat à ce jour.
 - Correction : IDRiD, base externe, compte 473 images après retrait de 43 images communes avec
   l'entraînement RFMiD (même ville que RFMiD). Sans ces images :
   sensibilité du dépistage 0,952 [0,928 ; 0,975] (0,957 avant), conclusions inchangées. Aucun
