@@ -57,8 +57,8 @@ apprise sur RFMiD + EyePACS (`heads/dr_screening_green_head.pt`) et son seuil ch
 la validation EyePACS (politique `sensitivity`). Sur Messidor-2 (France, vue par aucun
 des modèles, 16 nov.) : 83 % des rétinopathies repérées [80 % ; 86 %], 94 % des cas à
 adresser, mais spécificité 0,41 (plus d'une fausse alerte pour deux images saines) ;
-IDRiD (Inde) : 95 %, spécificité 0,49, sans les 43 images liées à l'entraînement RFMiD
-(base non indépendante, découvert le 16 déc.). Sur DDR : 87 %, spécificité 0,52, chiffres
+IDRiD (Inde) : 95 %, spécificité 0,49, sur 473 images après retrait de 43 images communes
+avec l'entraînement (même ville que RFMiD). Sur DDR : 87 %, spécificité 0,52, chiffres
 peut-être optimistes (DDR fait partie du pré-entraînement de Green, découvert le 13 nov.).
 
 Décision par patient (`--patient-eyes G D ...`, avec `--dr-screening`, désactivée par

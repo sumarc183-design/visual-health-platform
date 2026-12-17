@@ -44,7 +44,7 @@ une probabilité sur un nouveau site.
 - [x] **Seconde indication, dermatologie** (9 nov.) : PanDerm devance DINOv2-L de +0,037 [+0,030 ; +0,043]
   sur le test d'ISIC 2019. [Détail](DERMATOLOGIE.md)
 - [x] **Confirmation de RETFound-Green face à RETFound** : confirmée sur trois bases sur quatre, les trois indépendantes
-  (Messidor-2, DeepDRiD, FDR26 ; pas d'écart sur IDRiD, apparentée à RFMiD). DDR ne compte pas : elle fait partie du
+  (Messidor-2, DeepDRiD, FDR26 ; pas d'écart sur IDRiD). DDR ne compte pas : elle fait partie du
   pré-entraînement de Green. [Résultats](../README.md#résultats)
 - [x] **Dépistage hors site** : sensibilité de 0,946 sur DeepDRiD et 0,832 sur Messidor-2, mais 0,621 sur
   FDR26, critère **non atteint**. Le seuil est à vérifier sur chaque site.

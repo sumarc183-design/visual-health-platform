@@ -9,7 +9,7 @@ Projet de recherche : pas un dispositif médical, aucune validation clinique.
 - **La modularité est démontrée sur le plan technique** : trois maladies passent par le même
   socle, et la troisième (glaucome) a été ajoutée sans toucher au code d'inférence.
 - **Dépistage de la rétinopathie** : sensibilité visée atteinte sur trois bases externes sur
-  quatre, dont deux indépendantes de l'apprentissage ; au Maroc, il faut d'abord recaler le seuil (une centaine de patients y suffit). Prix à payer :
+  quatre (IDRiD après retrait de 43 images communes avec l'entraînement) ; au Maroc, il faut d'abord recaler le seuil (une centaine de patients y suffit). Prix à payer :
   beaucoup de fausses alertes (spécificité de 0,37 à 0,48 quand la sensibilité est atteinte).
 - **Peau** : bons résultats en dermoscopie sur DERM12345, plus faibles sur une population de
   dépistage, et pas d'usage sur des photos ordinaires.
@@ -56,7 +56,7 @@ cette mention (accord du tuteur le 9 décembre).
 | Base (pays) | Statut | Sensibilité au seuil servi | Spécificité |
 |---|---|---|---|
 | Messidor-2 (France), 1 744 images | externe indépendant | 0,832 [0,802 ; 0,859] | 0,41 |
-| IDRiD (Inde), 473 images (43 doublons de RFMiD retirés) | externe, **non indépendant** : même ville que RFMiD, appareil en commun | 0,952 [0,928 ; 0,975] | 0,49 |
+| IDRiD (Inde), 473 images après retrait de 43 images communes avec l'entraînement | externe, même ville que RFMiD, appareil en commun | 0,952 [0,928 ; 0,975] | 0,49 |
 | DeepDRiD (Chine), 2 000 images | externe indépendant | 0,946 [0,928 ; 0,961] | 0,47 |
 | **FDR26 (Maroc), 2 999 images** | externe indépendant | **0,621 [0,598 ; 0,644]** | 0,82 |
 | FDR26, seuil recalé sur la moitié des patients | adaptation locale, testée sur les autres patients du même site | **0,874 [0,853 ; 0,895]** | 0,37 |

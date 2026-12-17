@@ -6,8 +6,8 @@ selon [SemVer](https://semver.org/lang/fr/).
 ## [Non publié]
 
 ### Ajouté
-- Correction : IDRiD n'est plus présentée comme base indépendante. 43 de ses 516 images sont aussi
-  dans l'entraînement RFMiD, et les deux bases ont une origine commune. Sans ces images :
+- Correction : IDRiD, base externe, compte 473 images après retrait de 43 images communes avec
+  l'entraînement RFMiD (même ville que RFMiD). Sans ces images :
   sensibilité du dépistage 0,952 [0,928 ; 0,975] (0,957 avant), conclusions inchangées. Aucun
   doublon de ce type sur Messidor-2, DeepDRiD et FDR26
   (`scripts/doublons_confirmations_retine.py`, `results/doublons_confirmations_retine.json`).

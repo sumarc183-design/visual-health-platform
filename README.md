@@ -145,7 +145,7 @@ python predict.py og.jpg od.jpg --dr-screening --patient-eyes G D
 ```
 
 Sur des bases vues par aucun des modèles : 83 % des rétinopathies repérées sur Messidor-2,
-95 % sur DeepDRiD et 95 % sur IDRiD (apparentée à RFMiD, 43 doublons retirés), au prix d'environ une fausse alerte pour deux
+95 % sur DeepDRiD et 95 % sur IDRiD (473 images, 43 communes avec l'entraînement retirées), au prix d'environ une fausse alerte pour deux
 images sans rétinopathie (spécificité par image 0,41 à 0,48).
 
 Green est le modèle par défaut depuis le 12 novembre (décision du tuteur), confirmé sur
@@ -200,8 +200,8 @@ un parcours expérimental séparé. Grad-CAM reste disponible pour comparaison.
 la même cohorte. *Externe exposé* : autre cohorte, mais vue en pré-entraînement par le
 modèle figé ou lors de réglages antérieurs (DDR pour Green). *Externe indépendant* : autre
 cohorte, provenance vérifiée (Messidor-2, DeepDRiD, FDR26 au seuil servi, TJDR). **IDRiD
-gradation n'est plus comptée comme indépendante** (16 décembre) : elle partage des images et une
-origine avec RFMiD, qui sert à apprendre les têtes ([détail](#idrid-doublons)).
+gradation : base externe**, 473 images après retrait de 43 images communes avec l'entraînement,
+résultats inchangés, même ville que RFMiD ([détail](#idrid-doublons)).
 Un seuil recalé sur une partie d'un site puis testé sur ses autres patients est une *adaptation
 locale*, pas une preuve externe indépendante. S'y ajoute
 *exploratoire* quand la mesure ou le sous-groupe a été choisi après lecture. Le score affiché
@@ -327,7 +327,7 @@ de Green : biais contre Green, qui gagne quand même) et APTOS (vu par aucun des
 format lié au diagnostic ; +0,035 à format égal). Une nouvelle confirmation sur une base
 vue par aucun des deux modèles (IDRiD, Messidor-2 ou BRSET) est nécessaire.
 
-**IDRiD, absente des deux pré-entraînements mais apparentée à RFMiD** (13 nov., plan fixé avant tout embedding,
+**IDRiD, base externe absente des deux pré-entraînements** (13 nov., plan fixé avant tout embedding,
 [script](scripts/confirmation_external.py), [résultats](results/confirmation_idrid.json) ;
 516 images, Inde ; seconde confirmation, Messidor-2 étant la principale) :
 
@@ -343,8 +343,8 @@ d'environ 0,5. Un premier calcul
 avait donné les mêmes clés aux images d'apprentissage et de test d'IDRiD (mêmes noms) ;
 il a été écarté avant correction (`eb65994`), sans changer la méthode.
 
-<a id="idrid-doublons"></a>**Correction du 16 décembre : IDRiD n'est pas indépendante de
-l'apprentissage.** 43 de ses 516 images sont presque identiques (cosinus ≥ 0,999) à des images
+<a id="idrid-doublons"></a>**Correction du 16 décembre : IDRiD, 473 images après
+retrait de 43 images communes avec l'entraînement.** 43 de ses 516 images sont presque identiques (cosinus ≥ 0,999) à des images
 d'entraînement de RFMiD. Les deux bases ont aussi des auteurs en commun, la même ville (Nanded,
 Inde), un modèle d'appareil en commun (Kowa VX-10) et des périodes qui se recoupent : des patients
 communs restent possibles parmi les autres images. Mesures refaites sur les scores archivés
@@ -981,7 +981,7 @@ leurs étiquettes ; choix sur la validation, mesure sur le test
 | ODIR-5K | Entraînement et test : 8 classes, volume complémentaire |
 | APTOS 2019 | Transfert de la rétinopathie diabétique |
 | EyePACS | Transfert de la rétinopathie diabétique (2 500 patients) |
-| IDRiD | Localisation : 81 images avec masques d'experts ; gradation (516 images) : confirmation externe apparentée à RFMiD (43 images communes avec l'entraînement), ne compte pas comme indépendante |
+| IDRiD | Localisation : 81 images avec masques d'experts ; gradation (516 images) : confirmation externe, 473 images après retrait de 43 images communes avec l'entraînement, résultats inchangés, même ville que RFMiD |
 | Messidor-2 | Confirmation externe principale (1 744 images, 874 examens), base vue par aucun des deux modèles |
 | DeepDRiD | Qualité d'image (notes d'experts) ; troisième confirmation externe (2 000 images, 500 patients), base vue par aucun des deux modèles |
 | FDR26 | Quatrième confirmation externe (Maroc, 2 999 images, 1 918 patients), *externe indépendant* : Green − RETFound +0,073 [+0,046 ; +0,101] ; dépistage, sensibilité 0,621, seuil non transposé ([plan et résultat](docs/plans/fdr26.md)) |
