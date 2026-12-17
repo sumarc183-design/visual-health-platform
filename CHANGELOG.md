@@ -11,7 +11,10 @@ selon [SemVer](https://semver.org/lang/fr/).
   atteint** ; un seuil local ne réduit pas les fausses alertes, **critère non atteint** ; recalage des
   probabilités, ECE 0,103 → 0,032, critère atteint. Seuil servi inchangé (`docs/plans/jichi.md`,
   `results/jichi.json`).
-  Plan de comparaison à un modèle classique réentraîné (`docs/plans/valeur_ajoutee.md`).
+- Comparaison à un modèle classique et à un modèle généraliste sur Jichi : plan commité avant la
+  lecture des stades, entraînement du modèle classique (`scripts/modele_classique.py`, notebook Kaggle)
+  et script de comparaison à passage unique (`scripts/valeur_ajoutee.py`, `docs/plans/valeur_ajoutee.md`).
+  Aucun résultat à ce jour.
 - Dépistage sur BRSET (Brésil) : plan, script à passage unique et tests, écrits avant tout accès aux
   données (`docs/plans/brset.md`, `scripts/brset.py`). Aucun résultat à ce jour.
 - Correction : IDRiD, base externe, compte 473 images après retrait de 43 images communes avec
