@@ -5,7 +5,7 @@ import pytest
 import torch
 
 from scripts.finetune_retfound import predict
-from scripts.modele_classique import Classic, eyepacs_split, train
+from scripts.modele_classique import Classic, check_split, eyepacs_split, train
 
 
 @pytest.fixture(scope="module")
@@ -44,3 +44,16 @@ def test_both_eyes_of_a_patient_stay_together():
     fit, held = eyepacs_split(y, groups)
     assert len(fit) + len(held) == 400
     assert not {groups[i] for i in fit} & {groups[i] for i in held}
+
+
+def test_split_does_not_depend_on_how_patient_numbers_are_read():
+    numbers = np.repeat(np.random.default_rng(1).choice(50_000, 200, replace=False), 2)
+    y = np.random.default_rng(0).integers(0, 2, 400)
+    _, from_numbers = eyepacs_split(y, list(numbers))
+    _, from_text = eyepacs_split(y, [str(n) for n in numbers])
+    assert np.array_equal(from_numbers, from_text)
+
+
+def test_another_split_than_the_served_one_is_refused():
+    with pytest.raises(ValueError, match="1.9.1"):
+        check_split(np.arange(10))

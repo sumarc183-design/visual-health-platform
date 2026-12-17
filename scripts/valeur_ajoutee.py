@@ -43,7 +43,7 @@ from scripts.confirmation_external import (  # noqa: E402
 from scripts.external_validation import quiet_scores  # noqa: E402
 from scripts.green_analysis import external_labels  # noqa: E402
 from scripts.jichi import image_table, read_grades  # noqa: E402
-from scripts.modele_classique import ARCHITECTURE, IMAGE_SIZE, Classic, eyepacs_split, train  # noqa: E402
+from scripts.modele_classique import ARCHITECTURE, IMAGE_SIZE, Classic, check_split, eyepacs_split, train  # noqa: E402
 from scripts.quality_ddr_embeddings import EXPECTED_TENSOR_DIGEST, tensor_digest  # noqa: E402
 from scripts.robustness_checks import load  # noqa: E402
 from src.data.fundus_preprocess import PREPROCESS_VERSION, load_fundus_image  # noqa: E402
@@ -144,6 +144,7 @@ def k3_scores(kaggle: Path, rfmid_root: Path, X_eval: np.ndarray) -> np.ndarray:
     rfmid, eye = load("rfmid", rfmid_root, "train"), external_labels(Path("embeddings"), "eyepacs")
     y_eye = (eye["diagnosis"].to_numpy() >= 1).astype(np.float32)
     fit, held = eyepacs_split(y_eye, list(eye["group"]))
+    check_split(held)
     with np.load(kaggle / "k1_eyepacs_validation.npz") as validation:
         if list(validation["keys"]) != list(eye["key"].iloc[held]):
             raise ValueError("K1 et la tête servie n'ont pas la même coupe d'EyePACS")

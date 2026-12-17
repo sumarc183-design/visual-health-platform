@@ -18,6 +18,7 @@ Aucune image de Jichi n'est lue ici. `train` sert aussi au réentraînement loca
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 import time
@@ -45,6 +46,7 @@ ARCHITECTURE = "convnext_tiny.fb_in22k_ft_in1k"
 IMAGE_SIZE, SEED = 392, 42
 EPOCHS, LEARNING_RATE, WEIGHT_DECAY, BATCH = 10, 1e-4, 0.05, 16
 EXPECTED = {"rfmid": 1920, "eyepacs": 5000}
+SERVED_SPLIT = "1c7b9069ddac3437"  # empreinte des positions de validation EyePACS de la tête servie
 
 
 class Classic(nn.Module):
@@ -103,9 +105,19 @@ def train(
 
 
 def eyepacs_split(y: np.ndarray, groups: list[str]) -> tuple[np.ndarray, np.ndarray]:
-    """Même coupe 80/20 par patient que l'apprentissage de la tête servie."""
+    """Même coupe 80/20 par patient que l'apprentissage de la tête servie.
+
+    Elle dépend de la version de scikit-learn (1.9.1) et du type des numéros de patients : des textes
+    donneraient une autre coupe que des entiers. D'où la conversion, et `check_split`.
+    """
     splitter = StratifiedGroupKFold(5, shuffle=True, random_state=0)
-    return next(splitter.split(np.zeros((len(y), 1)), y, groups=groups))
+    return next(splitter.split(np.zeros((len(y), 1)), y, groups=[int(g) for g in groups]))
+
+
+def check_split(held: np.ndarray) -> None:
+    found = hashlib.sha256(np.asarray(held, dtype="<i8").tobytes()).hexdigest()[:16]
+    if found != SERVED_SPLIT:
+        raise ValueError(f"coupe d'EyePACS {found} au lieu de {SERVED_SPLIT} : scikit-learn 1.9.1 est nécessaire")
 
 
 def main() -> None:
@@ -124,6 +136,7 @@ def main() -> None:
         raise ValueError(f"{len(rfmid)} images RFMiD et {len(eyepacs)} EyePACS : attendu {EXPECTED}")
     y_eye = eyepacs.df["any_dr"].to_numpy(np.float32)
     fit, held = eyepacs_split(y_eye, eyepacs.groups)
+    check_split(held)  # avant tout calcul
 
     X_rf, _ = preload(rfmid, args.workers)
     X_eye, _ = preload(eyepacs, args.workers)
