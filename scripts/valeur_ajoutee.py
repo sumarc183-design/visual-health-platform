@@ -67,6 +67,10 @@ RATES, EPOCHS = (3e-5, 1e-4, 3e-4), (5, 15)  # grille de K2, fixée par le plan
 SIMULATED_PATIENTS, SIMULATED_DRAWS = 100, 2
 SIZES, DRAWS, REFERENCE_SIZE = (50, 100, 200), 10, 100
 TARGET = 0.90
+TRAINING_VARIANT = (  # ajout daté du plan, 18 décembre 2026
+    "lots de 16 tirés au hasard à chaque époque, dernier lot incomplet laissé de côté ; "
+    "graine de K1 fixée après la construction du réseau"
+)
 CONTRACT = {"preprocess": "crop-mask", "preprocess_version": PREPROCESS_VERSION, "image_size": IMAGE_SIZE}
 
 
@@ -388,6 +392,7 @@ def report_results(root: Path, kaggle: Path, rfmid_root: Path) -> None:
                     "run": run_info(),
                     "k1_fingerprint": setting["k1_fingerprint"],
                     "k2_setting": {"lr": setting["lr"], "epochs": setting["epochs"]},
+                    "training_variant": TRAINING_VARIANT,
                     "served_head": served.identity,
                     "test_patients": {"all": len(sick), "with_retinopathy": int(sick.sum())},
                     "auroc": comparison,

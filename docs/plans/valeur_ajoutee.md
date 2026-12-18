@@ -104,3 +104,23 @@ non démontré ne prouvera donc pas que les modèles se valent.
 
 Estimations d'après la vitesse mesurée le 17 décembre (0,29 s par image et par passage, en
 392 pixels), hors lecture des images.
+
+## Ajouts datés
+
+**18 décembre 2026, pendant le choix des réglages de K2, avant tout score sur la moitié « test »
+de Jichi** (audit du code) :
+
+- **Variante d'apprentissage, gardée telle quelle jusqu'au rapport.** À chaque époque, le dernier
+  lot incomplet est laissé de côté (lots de 16 images, tirés au hasard à chaque époque : au plus
+  15 images par époque). Pour K1, la graine est fixée après la construction du réseau. Les réglages
+  de K2 ont été choisis avec cette variante ; la changer avant l'étape « scores » ferait entraîner
+  K2 autrement. La correction viendra après le rapport, pour les calculs suivants. Le rapport
+  reprend cette précision.
+- **Durée.** Le choix des réglages prend bien plus que les 6 h prévues (13 essais sur 24 en 13 h ;
+  les essais sur Messidor-2 sont plus longs). Les durées réelles d'apprentissage de K2 sont
+  données dans le rapport. Le calendrier reste avant J60.
+- **Provenance des réglages.** Le calcul a été lancé le 17 décembre à 20 h 02 sur `9ea5360` et a
+  fini le 18 à 14 h. Le champ `run` de `results/valeur_ajoutee_reglages.json` indique
+  `4c7ef47-dirty`, la révision lue au moment de l'écriture. Entre les deux, `choose_setting` et
+  `train` n'ont pas changé ; seuls les contrôles des étapes « scores » et « rapport » et ceux du
+  dossier de sortie de K1 ont été ajoutés.
