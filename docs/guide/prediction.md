@@ -11,8 +11,10 @@ python predict.py image1.jpg image2.png --head heads/odir_crop-mask_head.pt \
 ```
 
 `--out` écrit `{"schema", "provenance", "predictions"}` (schéma
-`visual-health/predictions-v2`, 23 nov.) : la provenance donne la tête, le checkpoint et le
-fichier de seuils avec leurs empreintes, la politique, la préparation des images, le routeur
+`visual-health/predictions-v3`, 18 déc.) : la provenance donne la tête, le checkpoint et le
+fichier de seuils avec leurs empreintes (pour la tête : `head_file_sha256`, empreinte du fichier,
+et `head_sha256`, empreinte des poids, celle à laquelle les seuils sont liés ; en v2,
+`head_sha256` désignait l'empreinte du fichier), la politique, la préparation des images, le routeur
 et le commit ; chaque prédiction porte l'empreinte du contenu de son image (`image_sha256`).
 Deux runs sur des chaînes différentes, ou une image remplacée au même chemin, se
 distinguent ainsi sur l'export seul.
@@ -23,7 +25,7 @@ modèle** : il n'est pas calibré sur votre site et ce n'est pas un risque indiv
 `status` : « qualité insuffisante : image refusée, aucun score », « type d'image non pris en
 charge selon le routeur », « à revoir » (zone proche du seuil), « scores seuls, sans
 décision » ou « analysée ». Un refus ou une absence de décision n'est jamais un négatif.
-Champs ajoutés sans changer le schéma `predictions-v2` (rien n'est retiré).
+Champs ajoutés sans changer le schéma `predictions-v2` (rien n'est retiré ; schéma v3 depuis le 18 déc.).
 
 **Choisir le modèle** : la tête indique le sien. RETFound est l'exemple
 ci-dessus ; pour RETFound-Green (tête RFMiD uniquement) :

@@ -137,7 +137,7 @@ from src.pipeline.review_band import load_review_band  # noqa: E402
 
 # Format de --out (constat N3, audit du 23 nov.) : {"schema", "provenance" du run (tête, checkpoint,
 # seuils et leurs empreintes, préparation, commit), "predictions" : une entrée par image}.
-OUTPUT_SCHEMA = "visual-health/predictions-v2"
+OUTPUT_SCHEMA = "visual-health/predictions-v3"
 
 # Préréglages des options --dr-screening et --skin : registre des têtes servies
 # (src/pipeline/registry.py, origine et décision de chaque tête).

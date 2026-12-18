@@ -232,7 +232,9 @@ def test_cli_rejects_unusable_images_on_request(setup, monkeypatch, capsys):
 
     assert export["schema"] == predict.OUTPUT_SCHEMA
     prov = export["provenance"]
-    assert prov["head_sha256"] == file_fingerprint(setup["head_path"])
+    assert prov["head_file_sha256"] == file_fingerprint(setup["head_path"])
+    state = torch.load(setup["head_path"], map_location="cpu", weights_only=True)["state_dict"]
+    assert prov["head_sha256"] == head_sha256(state)  # même empreinte que celle des seuils
     assert prov["checkpoint_sha256"] == file_fingerprint(setup["checkpoint"])
     assert prov["thresholds_sha256"] == file_fingerprint(setup["thresholds"]) and prov["policy"] == "f1"
     assert prov["reject_unusable"] and "git_commit" in prov["run"]

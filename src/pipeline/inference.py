@@ -294,7 +294,10 @@ class Predictor:
         # Constat N3 (audit du 23 nov.) : de quoi attribuer un export à la chaîne qui l'a produit.
         self.provenance = {
             "head": str(head_path),
-            "head_sha256": file_fingerprint(head_path),
+            # Deux empreintes distinctes (audit du 18 déc.) : le fichier (16 caractères) et les poids,
+            # la seconde étant celle à laquelle les seuils sont liés.
+            "head_file_sha256": file_fingerprint(head_path),
+            "head_sha256": head_sha256(head_ckpt["state_dict"]),
             "backbone": self.backbone_name,
             "checkpoint": str(checkpoint_path),
             "checkpoint_sha256": checkpoint_sha256,

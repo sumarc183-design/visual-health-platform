@@ -93,6 +93,9 @@ selon [SemVer](https://semver.org/lang/fr/).
   validée sur TJDR, IDRiD test et DDR), avec ses réserves.
 
 ### Corrigé
+- Export de `predict.py` (schéma `predictions-v3`) : `head_file_sha256` donne l'empreinte du
+  fichier de la tête, `head_sha256` celle de ses poids, la même que dans les seuils. En v2,
+  `head_sha256` désignait l'empreinte du fichier.
 - Comparaison sur Jichi : fichiers de scores écrits d'un bloc, avec le réglage, la graine et
   l'effectif de K2, relus avant de réserver le passage unique (aucun score calculé à ce jour).
   Variante d'apprentissage de K1 et K2 consignée dans un ajout daté au plan et dans le rapport.
