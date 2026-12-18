@@ -1,0 +1,222 @@
+{
+ "plan": "docs/plans/valeur_ajoutee.md",
+ "run": {
+  "git_commit": "4c7ef47-dirty",
+  "python": "3.12.10",
+  "versions": {
+   "numpy": "2.5.5",
+   "scikit-learn": "1.9.1",
+   "torch": "2.15.0+cpu",
+   "timm": "1.0.31"
+  }
+ },
+ "k1_fingerprint": "3ba3997dfb046538",
+ "k1_auroc_before_all_patients": {
+  "deepdrid": 0.909231581438532,
+  "messidor2": 0.8655784623610259
+ },
+ "lr": 0.0001,
+ "epochs": 5,
+ "settings": [
+  {
+   "lr": 3e-05,
+   "epochs": 5,
+   "mean_auroc": 0.9248580396048358
+  },
+  {
+   "lr": 3e-05,
+   "epochs": 15,
+   "mean_auroc": 0.9293216562361798
+  },
+  {
+   "lr": 0.0001,
+   "epochs": 5,
+   "mean_auroc": 0.9339937394418911
+  },
+  {
+   "lr": 0.0001,
+   "epochs": 15,
+   "mean_auroc": 0.9318808703565928
+  },
+  {
+   "lr": 0.0003,
+   "epochs": 5,
+   "mean_auroc": 0.9330622125254804
+  },
+  {
+   "lr": 0.0003,
+   "epochs": 15,
+   "mean_auroc": 0.9199258357863335
+  }
+ ],
+ "runs": [
+  {
+   "base": "deepdrid",
+   "draw": 0,
+   "lr": 3e-05,
+   "epochs": 5,
+   "auroc": 0.9483857996323529
+  },
+  {
+   "base": "deepdrid",
+   "draw": 0,
+   "lr": 3e-05,
+   "epochs": 15,
+   "auroc": 0.9595301011029411
+  },
+  {
+   "base": "deepdrid",
+   "draw": 0,
+   "lr": 0.0001,
+   "epochs": 5,
+   "auroc": 0.9630916819852942
+  },
+  {
+   "base": "deepdrid",
+   "draw": 0,
+   "lr": 0.0001,
+   "epochs": 15,
+   "auroc": 0.9588120404411764
+  },
+  {
+   "base": "deepdrid",
+   "draw": 0,
+   "lr": 0.0003,
+   "epochs": 5,
+   "auroc": 0.9671128216911764
+  },
+  {
+   "base": "deepdrid",
+   "draw": 0,
+   "lr": 0.0003,
+   "epochs": 15,
+   "auroc": 0.9623736213235294
+  },
+  {
+   "base": "deepdrid",
+   "draw": 1,
+   "lr": 3e-05,
+   "epochs": 5,
+   "auroc": 0.9358119658119658
+  },
+  {
+   "base": "deepdrid",
+   "draw": 1,
+   "lr": 3e-05,
+   "epochs": 15,
+   "auroc": 0.947037037037037
+  },
+  {
+   "base": "deepdrid",
+   "draw": 1,
+   "lr": 0.0001,
+   "epochs": 5,
+   "auroc": 0.9572079772079772
+  },
+  {
+   "base": "deepdrid",
+   "draw": 1,
+   "lr": 0.0001,
+   "epochs": 15,
+   "auroc": 0.9608831908831909
+  },
+  {
+   "base": "deepdrid",
+   "draw": 1,
+   "lr": 0.0003,
+   "epochs": 5,
+   "auroc": 0.9707122507122508
+  },
+  {
+   "base": "deepdrid",
+   "draw": 1,
+   "lr": 0.0003,
+   "epochs": 15,
+   "auroc": 0.966068376068376
+  },
+  {
+   "base": "messidor2",
+   "draw": 0,
+   "lr": 3e-05,
+   "epochs": 5,
+   "auroc": 0.9078788283624462
+  },
+  {
+   "base": "messidor2",
+   "draw": 0,
+   "lr": 3e-05,
+   "epochs": 15,
+   "auroc": 0.9006980394776394
+  },
+  {
+   "base": "messidor2",
+   "draw": 0,
+   "lr": 0.0001,
+   "epochs": 5,
+   "auroc": 0.9081593801142247
+  },
+  {
+   "base": "messidor2",
+   "draw": 0,
+   "lr": 0.0001,
+   "epochs": 15,
+   "auroc": 0.8931565411976888
+  },
+  {
+   "base": "messidor2",
+   "draw": 0,
+   "lr": 0.0003,
+   "epochs": 5,
+   "auroc": 0.8996559901138907
+  },
+  {
+   "base": "messidor2",
+   "draw": 0,
+   "lr": 0.0003,
+   "epochs": 15,
+   "auroc": 0.8740456230586822
+  },
+  {
+   "base": "messidor2",
+   "draw": 1,
+   "lr": 3e-05,
+   "epochs": 5,
+   "auroc": 0.9073555646125785
+  },
+  {
+   "base": "messidor2",
+   "draw": 1,
+   "lr": 3e-05,
+   "epochs": 15,
+   "auroc": 0.9100214473271018
+  },
+  {
+   "base": "messidor2",
+   "draw": 1,
+   "lr": 0.0001,
+   "epochs": 5,
+   "auroc": 0.9075159184600685
+  },
+  {
+   "base": "messidor2",
+   "draw": 1,
+   "lr": 0.0001,
+   "epochs": 15,
+   "auroc": 0.9146717089043155
+  },
+  {
+   "base": "messidor2",
+   "draw": 1,
+   "lr": 0.0003,
+   "epochs": 5,
+   "auroc": 0.8947677875846034
+  },
+  {
+   "base": "messidor2",
+   "draw": 1,
+   "lr": 0.0003,
+   "epochs": 15,
+   "auroc": 0.8772157226947463
+  }
+ ]
+}
