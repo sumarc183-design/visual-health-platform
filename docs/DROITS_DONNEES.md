@@ -35,7 +35,7 @@ trancher. Une licence peut changer : vérifier à nouveau avant tout usage comme
 | DeepDRiD (photos classiques) | Contrôle qualité (notes d'experts), test du routeur (via RetinaMNIST), confirmation externe de la rétinopathie (20 nov., rien n'y est appris) | CC BY-SA 4.0 (fichier `LICENSE` du dépôt) | Possible avec attribution ; une œuvre adaptée doit être partagée sous la même licence (portée pour un modèle entraîné à faire vérifier) | [dépôt](https://github.com/deepdrdoc/DeepDRiD), doi:10.1016/j.patter.2022.100512 | — |
 | ODIR-5K | Entraînement et test | Aucune trouvée | Inconnu ; données fournies par Shanggong Medical Technology | [site du challenge](https://odir2019.grand-challenge.org/) | Lire la page de téléchargement, ou écrire à ODIR@sgex.cn |
 | APTOS 2019 | Validation externe | Règlement de compétition, section 7 | Exclu : usage non commercial seulement | [règlement](https://www.kaggle.com/competitions/aptos2019-blindness-detection/rules) | Voir ci-dessous |
-| EyePACS (Kaggle 2015) | Validation externe | Règlement de compétition, section « Data » | Exclu ; usage limité à la compétition et à sa durée | [règlement](https://www.kaggle.com/competitions/diabetic-retinopathy-detection/rules) | Voir ci-dessous |
+| EyePACS (Kaggle 2015) | Validation externe ; apprentissage de la tête de dépistage servie (`--dr-screening`, 4 002 images, 998 en validation) ; apprentissage et validation des modèles de comparaison K1 et K3 (17 déc., sur Kaggle). Scores et identifiants par image gardés hors dépôt | Règlement de compétition, section « Data » | Exclu ; usage limité à la compétition et à sa durée | [règlement](https://www.kaggle.com/competitions/diabetic-retinopathy-detection/rules) | Voir ci-dessous |
 | AIROGS Lite, jeu de développement (Rotterdam EyePACS, de Vente et Sánchez, Université d'Amsterdam) | Plan glaucome du 27 nov. : apprentissage et validation seulement | CC BY-NC-ND 4.0 (page Zenodo, lue le 27 nov.) | Exclu ; pas de diffusion d'une œuvre adaptée | [Zenodo](https://zenodo.org/records/7056954), doi:10.5281/zenodo.7056954 | Fichiers locaux identiques à ceux de Zenodo (md5 vérifiés le 27 nov.). Statut d'une tête apprise au regard de la clause ND à trancher ; d'ici là, la tête reste hors du dépôt |
 | PAPILA (Hospital Reina Sofía, Murcie) | Plan glaucome du 27 nov. : confirmation secondaire, rien n'y est appris | CC BY 4.0 (champ « License » de la page figshare, lu par Marc le 27 nov. ; le README de l'archive n'en indique aucune) | Possible avec attribution ; les auteurs demandent de citer l'article, pas le dépôt | [figshare](https://doi.org/10.6084/m9.figshare.14798004.v1), doi:10.1038/s41597-022-01388-1 | Archive v1.1 téléchargée le 27 nov. (md5 7d73fc5157d44b221a62ed5a4baf3779), 488 images |
 | HYGD (Hillel Yaffe Medical Center, Hadera) | Plan glaucome du 8 déc. : second site de confirmation, rien n'y est appris | ODC-By 1.0 (page PhysioNet et `LICENSE.txt`, lus le 8 déc.) | Possible avec attribution | [PhysioNet](https://doi.org/10.13026/m92s-0z95), version 1.1.0 | Accès libre, téléchargée le 8 déc. ; 747 images, empreintes SHA-256 vérifiées |
@@ -81,7 +81,8 @@ not be construed as having or being granted a license [...] in any of the Data. 
 
 Conséquences à trancher :
 - EyePACS : le texte ne prévoit aucun usage après la compétition, même de recherche. Notre
-  validation externe sort a priori de ce cadre.
+  validation externe sort a priori de ce cadre, comme l'apprentissage de la tête de dépistage
+  servie et des modèles de comparaison K1 et K3 (ajouté le 18 décembre 2026).
 - APTOS : recherche académique et enseignement seulement ; un projet d'entreprise n'est
   pas clairement couvert.
 - Les deux : les étiquettes et les identifiants d'images font partie des données. Plusieurs
