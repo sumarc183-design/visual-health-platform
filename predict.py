@@ -253,7 +253,8 @@ def print_patient(patient: dict) -> None:
     for warning in patient["warnings"]:
         print(f"  ⚠ {warning}")
     for eye, e in patient["eyes"].items():
-        print(f"  {EYES[eye]} : score moyen {e['score']:.3f} ({e['images']} image(s))")
+        odd = ", image signalée" if e.get("flagged") else ""
+        print(f"  {EYES[eye]} : score moyen {e['score']:.3f} ({e['images']} image(s){odd})")
     if patient["refer"] is not None:
         verdict = "à adresser" if patient["refer"] else "pas d'adressage"
         print(f"  Rétinopathie, patient : {patient['score']:.3f} (seuil {patient['threshold']:.3f}) → {verdict}")
@@ -488,7 +489,8 @@ def main() -> None:
     patient = None
     if patient_rule is not None:
         scores = [None if r["rejected"] else r["findings"]["DR"]["probability"] for r in results]
-        patient = patient_rule.decide(args.patient_eyes, scores)
+        flagged = [r.get("modality") is not None and not r["modality"].get("agrees", True) for r in results]
+        patient = patient_rule.decide(args.patient_eyes, scores, flagged)
         print_patient(patient)
     print(f"\n{DISCLAIMER}")
     if args.out is not None:

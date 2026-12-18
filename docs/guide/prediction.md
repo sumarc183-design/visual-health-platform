@@ -54,8 +54,11 @@ images sont celles d'un même patient, une lettre par image (G : œil gauche, D 
 Le score de chaque œil est la moyenne de ses images, celui du patient le maximum des deux
 yeux, comparé au seuil choisi par patient sur EyePACS (règle B,
 `results/dr_screening_patient.json`). La décision par image reste affichée ; avec `--out`, la
-décision du patient est ajoutée sous `patient_decision`. Sur Messidor-2, la borne basse de
-la sensibilité est de 0,779.
+décision du patient est ajoutée sous `patient_decision`. Sensibilité de la règle B de 0,917
+sur DeepDRiD (IC à 95 % de 0,886 à 0,944) et de 0,813 sur Messidor-2 (de 0,779 à 0,850). Si une
+image de l'œil qui décide est signalée par le contrôle du type d'image, la décision est suspendue
+(`refer` vaut `null`) jusqu'à vérification de cette image ; `usable_eyes`, `flagged_images` et
+`decisive_eye` le détaillent (depuis le 22 décembre).
 
 ```bash
 python predict.py og1.jpg og2.jpg od1.jpg od2.jpg --dr-screening --patient-eyes G G D D

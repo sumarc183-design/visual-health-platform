@@ -27,10 +27,14 @@ RESULT = Path("results/dr_screening_patient.json")
 EYES = {"G": "œil gauche", "D": "œil droit"}
 RULE = "B : moyenne des images de chaque œil, maximum des deux yeux, seuil choisi par patient (EyePACS)"
 NOTE = (
-    "Décision par patient (option) : sur Messidor-2, la borne basse de la sensibilité est de 0,779 "
-    "(0,917 sur DeepDRiD). La décision par image reste affichée ci-dessus."
+    "Décision par patient (option) : sensibilité de la règle B de 0,917 sur DeepDRiD (IC à 95 % de "
+    "0,886 à 0,944) et de 0,813 sur Messidor-2 (de 0,779 à 0,850). La décision par image reste affichée ci-dessus."
 )
 ONE_EYE = "Un seul œil exploitable : la règle a été mesurée avec les deux yeux."
+FLAGGED = (
+    "Une image de l'œil qui décide est signalée par le contrôle du type d'image : décision suspendue, "
+    "vérifier cette image avant de conclure."
+)
 
 
 @dataclass
@@ -38,29 +42,47 @@ class PatientRule:
     threshold: float
     provenance: dict
 
-    def decide(self, eyes: list[str], probabilities: list[float | None]) -> dict:
-        """`eyes[i]` (« G » ou « D ») et score de rétinopathie de l'image i (None : image refusée)."""
-        if len(eyes) != len(probabilities):
+    def decide(self, eyes: list[str], probabilities: list[float | None], flagged: list[bool] | None = None) -> dict:
+        """`eyes[i]` (« G » ou « D ») et score de rétinopathie de l'image i (None : image refusée).
+
+        `flagged[i]` : l'image i est signalée par le contrôle du type d'image (routeur en désaccord).
+        Si l'œil qui décide en contient une, la décision est suspendue (audit du 18 déc.)."""
+        flagged = [False] * len(eyes) if flagged is None else flagged
+        if not len(eyes) == len(probabilities) == len(flagged):
             raise ValueError("un œil (G ou D) par image")
         by_eye: dict[str, list[float]] = defaultdict(list)
-        for eye, p in zip(eyes, probabilities, strict=True):
+        flagged_eyes: set[str] = set()
+        for eye, p, odd in zip(eyes, probabilities, flagged, strict=True):
             if eye not in EYES:
                 raise ValueError(f"œil inconnu : {eye} (G ou D)")
             if p is not None:
                 by_eye[eye].append(float(p))
-        detail = {eye: {"images": len(ps), "score": sum(ps) / len(ps)} for eye, ps in sorted(by_eye.items())}
+                if odd:
+                    flagged_eyes.add(eye)
+        detail = {
+            eye: {"images": len(ps), "score": sum(ps) / len(ps), "flagged": eye in flagged_eyes}
+            for eye, ps in sorted(by_eye.items())
+        }
         warnings = [NOTE]
         score = max((e["score"] for e in detail.values()), default=None)
+        decisive = None if score is None else max(detail, key=lambda e: detail[e]["score"])
+        refer = None if score is None else bool(score >= self.threshold)
         if score is None:
             warnings.append("Aucune image exploitable : pas de décision.")
         elif len(detail) == 1:
             warnings.append(ONE_EYE)
+        if decisive is not None and detail[decisive]["flagged"]:
+            refer = None
+            warnings.append(FLAGGED)
         return {
             "rule": RULE,
             "threshold": self.threshold,
             "eyes": detail,
+            "usable_eyes": len(detail),
+            "flagged_images": int(sum(bool(f) and p is not None for f, p in zip(flagged, probabilities, strict=True))),
+            "decisive_eye": decisive,
             "score": score,
-            "refer": None if score is None else bool(score >= self.threshold),
+            "refer": refer,
             "warnings": warnings,
         }
 

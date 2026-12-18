@@ -98,6 +98,9 @@ selon [SemVer](https://semver.org/lang/fr/).
   validée sur TJDR, IDRiD test et DDR), avec ses réserves.
 
 ### Corrigé
+- Décision par patient (`--patient-eyes`) : suspendue si une image de l'œil qui décide est signalée
+  par le contrôle du type d'image ; yeux exploitables, images signalées et œil décisif dans le JSON.
+  Texte de la règle B corrigé (0,917 est une estimation sur DeepDRiD, pas une borne basse).
 - Export de `predict.py` (schéma `predictions-v3`) : `head_file_sha256` donne l'empreinte du
   fichier de la tête, `head_sha256` celle de ses poids, la même que dans les seuils. En v2,
   `head_sha256` désignait l'empreinte du fichier.
