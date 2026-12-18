@@ -1,14 +1,15 @@
 # Visual Health — summary for research partners
 
-*Status on 11 December 2026. Research prototype by Marc Su (M2 MMMEF, Université Paris 1
+*Status on 18 December 2026. Research prototype by Marc Su (M2 MMMEF, Université Paris 1
 Panthéon-Sorbonne). Not a medical device, no clinical validation, non-commercial use only.*
 
 ## In one sentence
 
 Visual Health evaluates existing medical-imaging foundation models, kept frozen, on screening
 tasks from retinal and skin images, with analysis plans fixed before any computation and
-external validation on datasets not used to train the classifier, checked against the
-foundation models' documented pre-training data.
+external validation on datasets not used to train the classifier (43 IDRiD images shared with
+the training set were found afterwards and removed), checked against the foundation models'
+documented pre-training data.
 
 ## The approach
 
@@ -21,7 +22,9 @@ foundation models' documented pre-training data.
   supervisor. Two exceptions: the three glaucoma plans of 8 December (threshold re-set on
   PAPILA, HYGD, Chákṣu) were fixed by the author alone and accepted by the supervisor the next
   day; since 9 December, short analyses on public data only need a plan committed before
-  computation. Each confirmation is run once; nothing is tuned after reading the results.
+  computation. Each confirmation is run once; nothing is tuned after reading the results, with one
+  exception: the lesion map v2 is served although it missed its non-inferiority margin on TJDR
+  by 0.003, a decision taken after reading the result.
 - **Three separate safeguards.** (1) *Splitting*: training and test are split by patient where
   a patient identifier exists; otherwise near-duplicate images are grouped before the split.
   (2) *Uncertainty*: 95% confidence intervals use a bootstrap that resamples patients (or
