@@ -18,8 +18,10 @@ from __future__ import annotations
 import argparse
 import itertools
 import json
+import os
 import sys
 import time
+import zipfile
 from collections.abc import Callable
 from pathlib import Path
 
@@ -58,6 +60,8 @@ PLAN = "docs/plans/valeur_ajoutee.md"
 RESULT, SETTINGS = Path("results/valeur_ajoutee.json"), Path("results/valeur_ajoutee_reglages.json")
 WORK = Path("embeddings/valeur_ajoutee")  # hors dépôt : scores par patient
 DINOV2 = Path("third_party/dinov2/dinov2_vitb14_timm.pth")
+JICHI_GREEN = Path("embeddings/jichi_crop-mask_392_green.npz")
+JICHI_DINO = Path("embeddings/jichi_crop-mask_392_dinov2.npz")
 SEED = 42
 RATES, EPOCHS = (3e-5, 1e-4, 3e-4), (5, 15)  # grille de K2, fixée par le plan
 SIMULATED_PATIENTS, SIMULATED_DRAWS = 100, 2
@@ -224,15 +228,64 @@ def k2_runs() -> list[tuple[str, int | None, int]]:
     return [(f"k2_{n}_{seed}", n, seed) for n in SIZES for seed in range(DRAWS)] + [("k2_all_0", None, 0)]
 
 
+def run_meta(setting: dict, name: str, n: int | None, seed: int) -> dict[str, float | int | str]:
+    """Ce qui identifie un modèle de l'étape « scores » : K1, et pour K2 son réglage, sa graine, son effectif."""
+    if name == "k1":
+        return {"k1": setting["k1_fingerprint"], "lr": 0.0, "epochs": 0, "seed": 0, "size": 0}
+    lr, epochs = float(setting["lr"]), int(setting["epochs"])
+    return {"k1": setting["k1_fingerprint"], "lr": lr, "epochs": epochs, "seed": seed, "size": -1 if n is None else n}
+
+
+def save_scores(path: Path, keys: np.ndarray, p: np.ndarray, seconds: float, meta: dict) -> None:
+    """Écrit sous un nom provisoire puis renomme : un fichier présent est toujours complet."""
+    draft = path.with_name(path.name + ".tmp")
+    with open(draft, "wb") as handle:
+        np.savez(handle, keys=keys, p=p, training_seconds=seconds, **meta)
+    os.replace(draft, path)
+
+
+def check_scores(path: Path, keys: np.ndarray, meta: dict) -> tuple[np.ndarray, float]:
+    """Relit un fichier de scores et refuse tout ce qui ne correspond pas au calcul attendu."""
+    try:
+        with np.load(path) as data:
+            saved = {k: data[k] for k in data.files}
+    except (OSError, ValueError, EOFError, zipfile.BadZipFile) as error:
+        raise ValueError(f"{path} illisible ({error}) : le supprimer pour le recalculer") from error
+    missing = {"keys", "p", "training_seconds", *meta} - set(saved)
+    if missing:
+        raise ValueError(f"{path} : champs absents {sorted(missing)}")
+    if list(saved["keys"]) != list(keys):
+        raise ValueError(f"{path} : scores d'une autre coupe de Jichi")
+    for field, value in meta.items():
+        if saved[field].item() != value:
+            raise ValueError(f"{path} : {field} vaut {saved[field].item()}, {value} attendu")
+    p = np.asarray(saved["p"], dtype=np.float64)
+    if p.shape != (len(keys),) or not np.all(np.isfinite(p)) or p.min() < 0 or p.max() > 1:
+        raise ValueError(f"{path} : scores de forme ou de valeurs inattendues")
+    return p, float(saved["training_seconds"])
+
+
+def score_runs() -> list[tuple[str, int | None, int]]:
+    return [("k1", 0, 0), *k2_runs()]
+
+
 def compute_scores(root: Path, kaggle: Path) -> None:
     """Réentraîne K2 ; n'affiche et ne calcule aucune performance."""
     setting = json.loads(SETTINGS.read_text(encoding="utf-8"))
     if setting["k1_fingerprint"] != file_fingerprint(kaggle / "k1_convnext_tiny.pt"):
         raise ValueError("réglage choisi avec un autre K1")
+    if setting["lr"] not in RATES or setting["epochs"] not in EPOCHS:
+        raise ValueError("réglage hors de la grille du plan")
     WORK.mkdir(parents=True, exist_ok=True)
     table, tune, test = jichi_split(root)
     keys = table["key"].to_numpy(str)[test]
-    todo = [run for run in [("k1", 0, 0), *k2_runs()] if not (WORK / f"{run[0]}.npz").exists()]
+    todo = []
+    for name, n, seed in score_runs():
+        path = WORK / f"{name}.npz"
+        if path.exists():
+            check_scores(path, keys, run_meta(setting, name, n, seed))  # un fichier faux arrête tout
+        else:
+            todo.append((name, n, seed))
     if not todo:
         return
     images = load_images(table["path"])
@@ -246,7 +299,7 @@ def compute_scores(root: Path, kaggle: Path) -> None:
             model = train(model, tune_images[rows], y[rows], **settings)
         seconds = time.time() - start
         p = scores_of(model, test_images)
-        np.savez(WORK / f"{name}.npz", keys=keys, p=p, training_seconds=seconds, k1=setting["k1_fingerprint"])
+        save_scores(WORK / f"{name}.npz", keys, p, seconds, run_meta(setting, name, n, seed))
         print(f"{name} : apprentissage {seconds / 60:.1f} min, scores enregistrés", flush=True)
 
 
@@ -290,22 +343,29 @@ def report_results(root: Path, kaggle: Path, rfmid_root: Path) -> None:
     if RESULT.exists():
         raise SystemExit(f"{RESULT} existe déjà : passage unique, rien n'est réécrit")
     setting = json.loads(SETTINGS.read_text(encoding="utf-8"))
-    names = ["k1", *(name for name, _, _ in k2_runs())]
+    names = [name for name, _, _ in score_runs()]
     missing = [name for name in names if not (WORK / f"{name}.npz").exists()]
     if missing:
         raise SystemExit(f"étape « scores » incomplète : {len(missing)} modèle(s) manquant(s)")
+    # Tout ce qui peut échouer sans lire de performance est contrôlé avant de réserver le passage.
+    table, _, test = jichi_split(root)
+    part = table[test].reset_index(drop=True)
+    saved, seconds = {}, {}
+    for name, n, seed in score_runs():
+        meta = run_meta(setting, name, n, seed)
+        saved[name], seconds[name] = check_scores(WORK / f"{name}.npz", part["key"].to_numpy(str), meta)
+    k3_inputs = [
+        "k1_eyepacs_validation.npz",
+        *(f"{b}_crop-mask_392_dinov2_vitb14_timm.npz" for b in ("rfmid", "eyepacs")),
+    ]
+    absent = [str(kaggle / f) for f in k3_inputs if not (kaggle / f).exists()]
+    absent += [str(f) for f in (JICHI_GREEN, JICHI_DINO, DINOV2) if not f.exists()]
+    if absent:
+        raise SystemExit(f"entrées absentes, passage non réservé : {absent}")
     with single_run(RESULT) as save:
-        table, _, test = jichi_split(root)
-        part = table[test].reset_index(drop=True)
-        saved, seconds = {}, {}
-        for name in names:
-            with np.load(WORK / f"{name}.npz") as data:
-                if list(data["keys"]) != list(part["key"]) or str(data["k1"]) != setting["k1_fingerprint"]:
-                    raise ValueError(f"{name} : scores d'une autre coupe ou d'un autre K1")
-                saved[name], seconds[name] = data["p"], float(data["training_seconds"])
         served = load_served_head(SCREENING_HEAD, file_fingerprint(CHECKPOINTS["green"]), SCREENING_THRESHOLDS)
-        X_green = embeddings(table, "green", Path("embeddings/jichi_crop-mask_392_green.npz"))
-        X_dino = dinov2_embeddings(table, Path("embeddings/jichi_crop-mask_392_dinov2.npz"))
+        X_green = embeddings(table, "green", JICHI_GREEN)
+        X_dino = dinov2_embeddings(table, JICHI_DINO)
         models = {
             "V": [served.probabilities(X_green[test])[:, 0]],
             "K1": [saved["k1"]],
@@ -350,7 +410,7 @@ def report_results(root: Path, kaggle: Path, rfmid_root: Path) -> None:
 def main() -> None:
     steps: dict[str, Callable[[argparse.Namespace], None]] = {
         "representations": lambda a: print(
-            len(dinov2_embeddings(image_table(a.root), Path("embeddings/jichi_crop-mask_392_dinov2.npz"))),
+            len(dinov2_embeddings(image_table(a.root), JICHI_DINO)),
             "représentations prêtes, aucun stade lu",
         ),
         "reglages": lambda a: choose_setting(a.kaggle),

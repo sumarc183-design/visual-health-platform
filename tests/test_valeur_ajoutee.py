@@ -1,5 +1,7 @@
 """Comparaison à un modèle classique : choix du réglage, tirages et verdict (données synthétiques)."""
 
+import json
+
 import numpy as np
 import pandas as pd
 import pytest
@@ -65,3 +67,57 @@ def test_false_alerts_are_read_at_the_same_sensitivity():
 def test_grid_and_draws_are_those_of_the_plan():
     assert va.RATES == (3e-5, 1e-4, 3e-4) and va.EPOCHS == (5, 15)
     assert len(va.k2_runs()) == 31 and va.REFERENCE_SIZE == 100
+
+
+SETTING = {"k1_fingerprint": "abc", "lr": 1e-4, "epochs": 5}
+KEYS = np.array(["a", "b", "c"])
+
+
+def test_scores_are_written_whole_and_read_back(tmp_path):
+    path, meta = tmp_path / "k2_50_3.npz", va.run_meta(SETTING, "k2_50_3", 50, 3)
+    va.save_scores(path, KEYS, np.array([0.1, 0.5, 0.9]), 12.0, meta)
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["k2_50_3.npz"]
+    p, seconds = va.check_scores(path, KEYS, meta)
+    assert p.tolist() == [0.1, 0.5, 0.9] and seconds == 12.0
+
+
+def test_truncated_or_foreign_scores_are_refused(tmp_path):
+    path, meta = tmp_path / "k2_50_3.npz", va.run_meta(SETTING, "k2_50_3", 50, 3)
+    va.save_scores(path, KEYS, np.array([0.1, 0.5, 0.9]), 12.0, meta)
+    with pytest.raises(ValueError, match="lr"):
+        va.check_scores(path, KEYS, va.run_meta(SETTING | {"lr": 3e-4}, "k2_50_3", 50, 3))
+    with pytest.raises(ValueError, match="seed"):
+        va.check_scores(path, KEYS, va.run_meta(SETTING, "k2_50_4", 50, 4))
+    with pytest.raises(ValueError, match="coupe"):
+        va.check_scores(path, KEYS[::-1], meta)
+    path.write_bytes(path.read_bytes()[:100])
+    with pytest.raises(ValueError, match="illisible"):
+        va.check_scores(path, KEYS, meta)
+    va.save_scores(path, KEYS, np.array([0.1, np.nan, 0.9]), 12.0, meta)
+    with pytest.raises(ValueError, match="valeurs"):
+        va.check_scores(path, KEYS, meta)
+
+
+def test_a_bad_score_file_stops_the_report_before_the_single_run(tmp_path, monkeypatch):
+    work, kaggle = tmp_path / "work", tmp_path / "kaggle"
+    work.mkdir()
+    settings = tmp_path / "reglages.json"
+    settings.write_text(json.dumps(SETTING), encoding="utf-8")
+    table = pd.DataFrame({"key": KEYS, "group": ["p1", "p2", "p3"], "grade": [0, 1, 2]})
+    monkeypatch.setattr(va, "WORK", work)
+    monkeypatch.setattr(va, "SETTINGS", settings)
+    monkeypatch.setattr(va, "RESULT", tmp_path / "valeur_ajoutee.json")
+    monkeypatch.setattr(va, "jichi_split", lambda root: (table, np.zeros(3, bool), np.ones(3, bool)))
+    for name, n, seed in va.score_runs():
+        meta = va.run_meta(SETTING, name, n, seed)
+        va.save_scores(work / f"{name}.npz", KEYS, np.array([0.2, 0.4, 0.6]), 1.0, meta)
+    wrong = va.run_meta(SETTING | {"epochs": 15}, "k2_all_0", None, 0)
+    va.save_scores(work / "k2_all_0.npz", KEYS, np.array([0.2, 0.4, 0.6]), 1.0, wrong)
+    with pytest.raises(ValueError, match="epochs"):
+        va.report_results(tmp_path, kaggle, tmp_path)
+    va.save_scores(
+        work / "k2_all_0.npz", KEYS, np.array([0.2, 0.4, 0.6]), 1.0, va.run_meta(SETTING, "k2_all_0", None, 0)
+    )
+    with pytest.raises(SystemExit, match="entrées absentes"):
+        va.report_results(tmp_path, kaggle, tmp_path)
+    assert sorted(p.name for p in tmp_path.iterdir() if "valeur_ajoutee" in p.name) == []
