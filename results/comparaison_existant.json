@@ -1,0 +1,426 @@
+{
+  "plan": "docs/plans/comparaison_existant.md (exploratoire)",
+  "run": {
+    "git_commit": "ec9f720",
+    "python": "3.12.10",
+    "versions": {
+      "numpy": "2.5.5",
+      "scikit-learn": "1.9.1",
+      "torch": "2.15.0+cpu",
+      "timm": "1.0.31"
+    }
+  },
+  "served_head": {
+    "head_file": "dr_screening_green_head.pt",
+    "head_sha256": "99ffd6c6b739a059b11b8cb99c19113aee2216a2933cd417ebbb59788ff7f4e5",
+    "head_contract": {
+      "backbone": "green",
+      "checkpoint_sha256": "431de5dbc1bebbb3",
+      "preprocess": "crop-mask",
+      "preprocess_version": 1,
+      "image_size": 392,
+      "class_names": [
+        "DR"
+      ],
+      "modality": "fundus",
+      "transform": null
+    },
+    "checkpoint_sha256": "431de5dbc1bebbb3",
+    "thresholds_file": "decision_dr_screening.json",
+    "thresholds_fingerprint": "eae50efc4d35443a"
+  },
+  "thresholds": {
+    "A_image": 0.12375830113887787,
+    "B_patient": 0.1779700070619583
+  },
+  "referable_from_stage": 2,
+  "bootstrap": {
+    "unit": "patient",
+    "n_boot": 1000,
+    "seed": 42
+  },
+  "score_archives_sha256_16": {
+    "messidor2": "d44150c67b6cdfa1",
+    "deepdrid": "0b0d2a889a80e91b",
+    "fdr26": "d0f5358aef7afd0b"
+  },
+  "jichi_labels_sha256_16": "858c559782c65d47",
+  "published_commercial_systems": {
+    "IDx-DR (Abràmoff 2018)": {
+      "unit": "patient",
+      "sensitivity": 0.872,
+      "specificity": 0.907
+    },
+    "EyeArt (Ipp 2021, tableau 2, sans dilatation)": {
+      "unit": "œil",
+      "sensitivity": 0.955,
+      "sensitivity_counts": [
+        273,
+        286
+      ],
+      "specificity": 0.85,
+      "specificity_counts": [
+        1054,
+        1240
+      ],
+      "specificity_enrichment_corrected": 0.877
+    },
+    "Medios (Natarajan 2019)": {
+      "unit": "patient",
+      "sensitivity": 1.0,
+      "specificity": 0.884
+    }
+  },
+  "bases": {
+    "messidor2": {
+      "patients": {
+        "all": 874,
+        "referable": 268,
+        "not_referable": 606,
+        "without_retinopathy": 451
+      },
+      "A": {
+        "sensitivity_referable": {
+          "value": 0.9701492537313433,
+          "ci95": [
+            0.9488163739147991,
+            0.988889913899139
+          ]
+        },
+        "specificity_not_referable": {
+          "value": 0.2706270627062706,
+          "ci95": [
+            0.2364463945342476,
+            0.3038617256518999
+          ]
+        },
+        "specificity_no_retinopathy": {
+          "value": 0.2771618625277162,
+          "ci95": [
+            0.23777551748750891,
+            0.31702307539287844
+          ]
+        },
+        "referred_per_100": {
+          "value": 80.32036613272311,
+          "ci95": [
+            77.68878718535468,
+            82.95194508009153
+          ]
+        }
+      },
+      "B": {
+        "sensitivity_referable": {
+          "value": 0.9365671641791045,
+          "ci95": [
+            0.9050812012631309,
+            0.9644270047218799
+          ]
+        },
+        "specificity_not_referable": {
+          "value": 0.43234323432343236,
+          "ci95": [
+            0.39003140431430305,
+            0.4683370954003407
+          ]
+        },
+        "specificity_no_retinopathy": {
+          "value": 0.4434589800443459,
+          "ci95": [
+            0.3981394993894994,
+            0.48590021691973967
+          ]
+        },
+        "referred_per_100": {
+          "value": 68.07780320366132,
+          "ci95": [
+            64.98855835240275,
+            71.28146453089245
+          ]
+        }
+      },
+      "A_per_eye": {
+        "eyes": {
+          "all": 1744,
+          "referable": 457,
+          "not_referable": 1287,
+          "without_retinopathy": 1017
+        },
+        "sensitivity_referable": {
+          "value": 0.936542669584245,
+          "ci95": [
+            0.9118205505934607,
+            0.9585095052043897
+          ]
+        },
+        "specificity_not_referable": {
+          "value": 0.3954933954933955,
+          "ci95": [
+            0.36425877108895705,
+            0.42593837904360055
+          ]
+        },
+        "specificity_no_retinopathy": {
+          "value": 0.40904621435594885,
+          "ci95": [
+            0.3732628606897387,
+            0.4424435833557281
+          ]
+        },
+        "referred_per_100": {
+          "value": 69.15137614678899,
+          "ci95": [
+            66.49483796748112,
+            71.81463372791217
+          ]
+        }
+      }
+    },
+    "deepdrid": {
+      "patients": {
+        "all": 500,
+        "referable": 248,
+        "not_referable": 252,
+        "without_retinopathy": 163
+      },
+      "A": {
+        "sensitivity_referable": {
+          "value": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "specificity_not_referable": {
+          "value": 0.1746031746031746,
+          "ci95": [
+            0.12839968073431107,
+            0.22519083969465647
+          ]
+        },
+        "specificity_no_retinopathy": {
+          "value": 0.2392638036809816,
+          "ci95": [
+            0.1730654761904762,
+            0.3087486468932669
+          ]
+        },
+        "referred_per_100": {
+          "value": 91.2,
+          "ci95": [
+            88.6,
+            93.60000000000001
+          ]
+        }
+      },
+      "B": {
+        "sensitivity_referable": {
+          "value": 0.9798387096774194,
+          "ci95": [
+            0.9603135078732689,
+            0.9958851953045942
+          ]
+        },
+        "specificity_not_referable": {
+          "value": 0.4642857142857143,
+          "ci95": [
+            0.4024859796421162,
+            0.5255108359133127
+          ]
+        },
+        "specificity_no_retinopathy": {
+          "value": 0.5766871165644172,
+          "ci95": [
+            0.5,
+            0.6533461538461538
+          ]
+        },
+        "referred_per_100": {
+          "value": 75.6,
+          "ci95": [
+            71.8,
+            79.4
+          ]
+        }
+      },
+      "A_per_eye": {
+        "eyes": {
+          "all": 1000,
+          "referable": 432,
+          "not_referable": 568,
+          "without_retinopathy": 456
+        },
+        "sensitivity_referable": {
+          "value": 0.9930555555555556,
+          "ci95": [
+            0.9832103882111702,
+            1.0
+          ]
+        },
+        "specificity_not_referable": {
+          "value": 0.2746478873239437,
+          "ci95": [
+            0.23021182312035346,
+            0.31722092894357606
+          ]
+        },
+        "specificity_no_retinopathy": {
+          "value": 0.3201754385964912,
+          "ci95": [
+            0.2692073170731707,
+            0.36865583609271524
+          ]
+        },
+        "referred_per_100": {
+          "value": 84.1,
+          "ci95": [
+            81.2,
+            86.8
+          ]
+        }
+      }
+    },
+    "fdr26": {
+      "patients": {
+        "all": 1918,
+        "referable": 1227,
+        "not_referable": 691,
+        "without_retinopathy": 234
+      },
+      "A": {
+        "sensitivity_referable": {
+          "value": 0.7856560717196414,
+          "ci95": [
+            0.7623149671052631,
+            0.807354690018477
+          ]
+        },
+        "specificity_not_referable": {
+          "value": 0.7004341534008683,
+          "ci95": [
+            0.6661304347826088,
+            0.7336183891314896
+          ]
+        },
+        "specificity_no_retinopathy": {
+          "value": 0.7350427350427351,
+          "ci95": [
+            0.6796114902047106,
+            0.7850952295121365
+          ]
+        },
+        "referred_per_100": {
+          "value": 61.053180396246084,
+          "ci95": [
+            58.91553701772679,
+            63.29640250260688
+          ]
+        }
+      }
+    },
+    "jichi": {
+      "patients": {
+        "all": 2740,
+        "referable": 390,
+        "not_referable": 2350,
+        "without_retinopathy": 1743
+      },
+      "A": {
+        "sensitivity_referable": {
+          "value": 0.9846153846153847,
+          "ci95": [
+            0.971647653107435,
+            0.9950130876283237
+          ]
+        },
+        "specificity_not_referable": {
+          "value": 0.46595744680851064,
+          "ci95": [
+            0.4460090913971759,
+            0.48582477414339387
+          ]
+        },
+        "specificity_no_retinopathy": {
+          "value": 0.5341365461847389,
+          "ci95": [
+            0.5093542252484122,
+            0.5562741697814836
+          ]
+        },
+        "referred_per_100": {
+          "value": 59.81751824817518,
+          "ci95": [
+            58.028284671532845,
+            61.642335766423365
+          ]
+        }
+      },
+      "B": {
+        "sensitivity_referable": {
+          "value": 0.9615384615384616,
+          "ci95": [
+            0.9408825732568178,
+            0.9785593713207654
+          ]
+        },
+        "specificity_not_referable": {
+          "value": 0.6174468085106383,
+          "ci95": [
+            0.5984702456013932,
+            0.6355492001963713
+          ]
+        },
+        "specificity_no_retinopathy": {
+          "value": 0.6942053930005737,
+          "ci95": [
+            0.6722313449385164,
+            0.7144580615572768
+          ]
+        },
+        "referred_per_100": {
+          "value": 46.496350364963504,
+          "ci95": [
+            44.597627737226276,
+            48.24817518248175
+          ]
+        }
+      },
+      "A_per_eye": {
+        "eyes": {
+          "all": 5384,
+          "referable": 676,
+          "not_referable": 4708,
+          "without_retinopathy": 3704
+        },
+        "sensitivity_referable": {
+          "value": 0.9408284023668639,
+          "ci95": [
+            0.9208512365637143,
+            0.958402962962963
+          ]
+        },
+        "specificity_not_referable": {
+          "value": 0.6019541206457094,
+          "ci95": [
+            0.5849860341334032,
+            0.6171979175587893
+          ]
+        },
+        "specificity_no_retinopathy": {
+          "value": 0.666036717062635,
+          "ci95": [
+            0.6476853296610485,
+            0.6826203501976923
+          ]
+        },
+        "referred_per_100": {
+          "value": 46.61961367013373,
+          "ci95": [
+            45.06080579279614,
+            48.10731598109346
+          ]
+        }
+      }
+    }
+  }
+}

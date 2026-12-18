@@ -6,6 +6,11 @@ selon [SemVer](https://semver.org/lang/fr/).
 ## [Non publié]
 
 ### Ajouté
+- Repères face aux systèmes commerciaux (exploratoire, 18 déc.) : sur leur critère, rétinopathie à
+  adresser par patient, sensibilité du dépistage servi de 0,94 à 0,98 (règle B ; 0,79 au Maroc),
+  mais spécificité de 0,43 à 0,62, contre 0,85 à 0,91 publiées pour IDx-DR, EyeArt et Medios dans
+  d'autres populations. Pas de valeur ajoutée en précision à ce seuil
+  (`docs/plans/comparaison_existant.md`, `results/comparaison_existant.json`).
 - Dépistage sur Jichi (Japon, 2 740 patients diabétiques), plan et script commités avant la lecture des
   stades, passage unique du 17 déc. : sensibilité 0,758 [0,735 ; 0,780] au seuil servi, **critère non
   atteint** ; un seuil local ne réduit pas les fausses alertes, **critère non atteint** ; recalage des

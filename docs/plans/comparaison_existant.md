@@ -59,3 +59,32 @@ Sinon, rien n'est mesuré. Les scores de Jichi sont recalculés avec la tête se
 
 `python scripts/comparaison_existant.py` écrit `results/comparaison_existant.json`, une seule
 fois. Calcul de quelques minutes sur le PC.
+
+## Résultat (passage unique du 18 décembre 2026, exploratoire)
+
+Calcul sur `ec9f720`, juste après le commit du plan ; les trois archives redonnent exactement les
+chiffres par image publiés ([résultat](../../results/comparaison_existant.json)). IC à 95 % par
+patient.
+
+| Base | Unité, règle | À adresser / sans | Sensibilité (à adresser) | Spécificité (sans rétinopathie à adresser) | Spécificité (sans rétinopathie) | Adressés pour 100 |
+|---|---|---|---|---|---|---|
+| Messidor-2 | patient, B | 268 / 606 | 0,937 [0,905 ; 0,964] | 0,432 [0,390 ; 0,468] | 0,443 | 68,1 |
+| Messidor-2 | œil, A | 457 / 1 287 | 0,937 [0,912 ; 0,959] | 0,395 [0,364 ; 0,426] | 0,409 | — |
+| DeepDRiD | patient, B | 248 / 252 | 0,980 [0,960 ; 0,996] | 0,464 [0,402 ; 0,526] | 0,577 | 75,6 |
+| DeepDRiD | œil, A | 432 / 568 | 0,993 [0,983 ; 1,000] | 0,275 [0,230 ; 0,317] | 0,320 | — |
+| FDR26 | patient, A | 1 227 / 691 | 0,786 [0,762 ; 0,807] | 0,700 [0,666 ; 0,734] | 0,735 | 61,1 |
+| Jichi | patient, B | 390 / 2 350 | 0,962 [0,941 ; 0,979] | 0,617 [0,598 ; 0,636] | 0,694 | 46,5 |
+| Jichi | œil, A | 676 / 4 708 | 0,941 [0,921 ; 0,958] | 0,602 [0,585 ; 0,617] | 0,666 | — |
+
+Règle A par patient (une image suffit) : sensibilité 0,970 à 1,000, mais spécificité 0,175 à 0,466
+sur Messidor-2, DeepDRiD et Jichi ; détail dans le JSON.
+
+**Lecture.** Sur le critère des systèmes commerciaux, la **sensibilité** du dépistage servi est du
+même ordre que les repères publiés (0,94 à 0,98 par patient avec la règle B), sauf au Maroc (0,79).
+La **spécificité** en est loin : 0,43 à 0,62 par patient, contre 0,85 à 0,91 pour IDx-DR, EyeArt et
+Medios dans leurs études. Le seuil servi a été choisi pour repérer **toute** rétinopathie ; il adresse
+donc beaucoup de patients qui n'ont qu'une forme légère ou rien. Ce ne sont pas des comparaisons
+directes, mais l'écart est assez grand pour conclure : **à ce seuil, l'outil n'apporte pas de valeur
+ajoutée en précision face à ces systèmes**. Un apport éventuel est à chercher ailleurs (seuil
+adapté au site, coût, socle commun à plusieurs maladies), et viser la rétinopathie à adresser
+demanderait une décision médicale et un nouveau plan, sur une base non lue.
