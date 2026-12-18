@@ -175,3 +175,17 @@ Calcul estimé à 25 minutes sur le PC pour environ 2 600 images (0,5 s par imag
 
 **Calendrier proposé** : si l'accès n'est pas obtenu au 15 janvier 2027, le passage se fera après
 J90. La note J90 (30 janvier) ne dépend pas de ce plan.
+
+## Ajouts datés
+
+**18 décembre 2026, avant tout accès aux données BRSET** (audit du script sur données fictives) :
+
+- **Annotations manquantes.** Une case vide de qualité ou de maladie annexe n'est plus lue comme
+  « non ». Par patient : le défaut est présent si une photo le montre, absent si toutes les photos
+  sont annotées sans lui, inconnu sinon. La part de patients sains alertés est publiée « avec »,
+  « sans » (absences explicites seulement) et « inconnu ».
+- **Patients annotés nécessaires.** Pour chaque effectif : nombre de tirages retenus, nombre de
+  tirages exclus (aucun positif, ou une seule classe d'images), et nombre de positifs par tirage
+  résumé par minimum, quartiles, médiane et maximum. Les valeurs de chaque tirage ne sont pas publiées.
+- **Petits effectifs.** Dans une répartition dont le total est publié, une case « <10 » seule
+  entraîne le masquage d'une deuxième case (« masqué »).

@@ -206,3 +206,26 @@ def test_subgroups_hide_a_second_cell(table):
     cells = brset.subgroups(table, patients, 0.12, 0.18)["camera"]
     sizes = [cell["patients"] for cell in cells.values()]
     assert sizes.count("<10") == 1 and (sizes.count(brset.SECONDARY) == 1 or len(sizes) == 1)
+
+
+def test_unknown_annotations_are_not_counted_as_normal():
+    """Audit du 18 déc. : 10 patients à mise au point inconnue, tous alertés, comptaient comme « sans défaut »."""
+    patients = [f"brset/{i}" for i in range(20)]
+    columns = [*brset.QUALITY, *brset.DISEASES]
+    table = pd.DataFrame({"group": patients, **{c: pd.array([False] * 20, dtype="boolean") for c in columns}})
+    table.loc[:9, "focus"] = pd.NA
+    test = pd.DataFrame({"patient": patients, "grade": 0, "score_mean": [0.9] * 10 + [0.1] * 10})
+    focus = brset.false_alert_sources(table, test, 0.5)["focus"]
+    assert focus["patients_unknown"] == 10 and focus["patients_with"] == 0
+    assert focus["alerted_without"] == 0.0 and focus["alerted_unknown"] == 1.0
+    assert brset.false_alert_sources(table, test, 0.5)["any_quality_issue"]["patients_unknown"] == 10
+
+
+def test_a_defect_on_one_photo_wins_over_a_missing_annotation():
+    table = pd.DataFrame({"group": ["a", "a", "b", "b"], "focus": pd.array([True, pd.NA, False, pd.NA], "boolean")})
+    assert brset.patient_flags(table, ["focus"])["focus"].to_dict() == {"a": 1, "b": -1}
+
+
+def test_empty_annotation_reads_as_unknown():
+    frame = pd.DataFrame({"focus": [1, 2, None]})
+    assert brset.flag(frame, ("focus",), "2", "1").tolist() == [False, True, pd.NA]

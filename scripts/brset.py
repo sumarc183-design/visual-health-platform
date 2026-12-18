@@ -88,12 +88,14 @@ def read_labels(root: Path) -> tuple[pd.DataFrame, Path]:
 
 
 def flag(frame: pd.DataFrame, names: tuple[str, ...], present: str, absent: str) -> pd.Series:
-    """Colonne à deux codes lue comme un booléen ; un code inconnu est une erreur, pas un « non »."""
+    """Colonne à deux codes : vrai, faux, ou inconnu si la case est vide ; un code imprévu est une erreur."""
     column = find_column(frame, names)
     values = pd.to_numeric(frame[column], errors="coerce")
     if not (values.isin([float(present), float(absent)]) | frame[column].isna()).all():
         raise ValueError(f"colonne {names[0]} : code non prévu, lecture à adapter")
-    return values == float(present)
+    out = (values == float(present)).astype("boolean")
+    out[frame[column].isna().to_numpy()] = pd.NA  # inconnu : ni « oui » ni « non »
+    return out
 
 
 def diabetic_table(raw: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
@@ -347,22 +349,27 @@ def sample_size(
         if n > len(available):
             out[str(n)] = {"skipped": "pas assez de patients dans la moitié « réglage »"}
             continue
-        rows = []
+        rows, skipped = [], 0
         for _ in range(DRAWS):
             chosen = rng.choice(available, n, replace=False)
             drawn, images = tune_patients.loc[chosen], np.isin(groups, chosen)
             positives = int((drawn["grade"] >= 1).sum())
             if positives == 0 or len(np.unique(y[images])) < 2:
+                skipped += 1
                 continue
             decided = score >= local_threshold(drawn)
             ece = expected_calibration_error(y[test], Platt(y[images], p[images])(p[test]), ECE_BINS)
             rows.append((positives, mean(decided[sick]), mean(~decided[~sick]), ece))
         if not rows:
-            out[str(n)] = {"draws": 0}
+            out[str(n)] = {"draws": 0, "skipped_draws": skipped}
             continue
         positives, sensitivity, specificity, ece = np.array(rows).T
         out[str(n)] = {
             "draws": len(rows),
+            "skipped_draws": skipped,  # sans positif ou sans les deux classes d'images
+            "positive_patients_per_draw": {
+                q: float(np.quantile(positives, v)) for q, v in (("min", 0), ("q25", 0.25), ("q75", 0.75), ("max", 1))
+            },
             "median_positive_patients": float(np.median(positives)),
             "median_sensitivity": float(np.median(sensitivity)),
             "share_sensitivity_at_least_0_80": float(np.mean(sensitivity >= MIN_SENSITIVITY)),
@@ -373,17 +380,31 @@ def sample_size(
     return out
 
 
+def patient_flags(table: pd.DataFrame, columns: list[str]) -> pd.DataFrame:
+    """Par patient : 1 si une photo montre le défaut, 0 si toutes disent non, -1 si rien ne le montre
+    mais qu'une annotation manque."""
+    present = table[columns].fillna(False).astype(bool).groupby(table["group"]).any()
+    unknown = table[columns].isna().groupby(table["group"]).any()
+    return present.astype(int).mask(~present & unknown, -1)
+
+
 def false_alert_sources(table: pd.DataFrame, test: pd.DataFrame, threshold: float) -> dict:
-    """Part des patients sains alertés (règle C), avec et sans chaque défaut ou autre maladie."""
-    flags = table.groupby("group")[[*QUALITY, *DISEASES]].any()
-    flags["any_quality_issue"] = flags[list(QUALITY)].any(axis=1)
+    """Part des patients sains alertés (règle C) avec et sans chaque défaut ou autre maladie.
+
+    « Sans » ne compte que les patients explicitement annotés sans le défaut ; les inconnus sont à part.
+    """
+    flags = patient_flags(table, [*QUALITY, *DISEASES])
+    quality = flags[list(QUALITY)]
+    flags["any_quality_issue"] = np.where((quality == 1).any(axis=1), 1, np.where((quality == -1).any(axis=1), -1, 0))
     healthy = test[test["grade"] == 0].set_index("patient")
     alerted, flags = healthy["score_mean"].to_numpy() >= threshold, flags.loc[healthy.index]
     return {
         name: {
-            "patients_with": count(int(flags[name].sum())),
-            "alerted_with": share(alerted[flags[name].to_numpy()]),
-            "alerted_without": share(alerted[~flags[name].to_numpy()]),
+            "patients_with": count(int((flags[name] == 1).sum())),
+            "patients_unknown": count(int((flags[name] == -1).sum())),
+            "alerted_with": share(alerted[(flags[name] == 1).to_numpy()]),
+            "alerted_without": share(alerted[(flags[name] == 0).to_numpy()]),
+            "alerted_unknown": share(alerted[(flags[name] == -1).to_numpy()]),
         }
         for name in flags
     }
