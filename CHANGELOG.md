@@ -92,6 +92,18 @@ selon [SemVer](https://semver.org/lang/fr/).
 - README : localisation des zones suspectes marquée atteinte (seconde carte de `--explain`
   validée sur TJDR, IDRiD test et DDR), avec ses réserves.
 
+### Corrigé
+- Comparaison sur Jichi : fichiers de scores écrits d'un bloc, avec le réglage, la graine et
+  l'effectif de K2, relus avant de réserver le passage unique (aucun score calculé à ce jour).
+  Variante d'apprentissage de K1 et K2 consignée dans un ajout daté au plan et dans le rapport.
+- Modèle classique : sortie refusée dans un dossier déjà utilisé ou suivi par Git, archive Kaggle
+  limitée aux fichiers attendus, contrôle des données restreintes étendu à tous les NPZ suivis.
+- BRSET, avant tout accès aux données : masquage d'une deuxième case quand une seule case de moins
+  de 10 pourrait se déduire du total ; annotation manquante comptée comme inconnue, et non comme
+  « sans défaut » ; tirages exclus et positifs par tirage publiés (ajout daté au plan).
+- Résumé du dépistage : IDRiD à 95 % sur 473 images, spécificité par image de 0,41 à 0,49, et
+  trois bases externes sur cinq au seuil servi dans la note J90.
+
 ## [1.5.0] — 2026-12-07
 
 ### Ajouté

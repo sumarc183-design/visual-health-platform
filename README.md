@@ -25,7 +25,7 @@ confirmation suit un plan fixé avant calcul, avec des intervalles de confiance 
 
 ## En bref
 
-État au 11 décembre 2026 (version 1.5.0 du 7 décembre, et ajouts depuis).
+État au 18 décembre 2026 (version 1.5.0 du 7 décembre, et ajouts depuis).
 
 **Accès rapide** : [résultats](#résultats) · [essayer en local](#démarrage-rapide) ·
 [fiche partenaires (*English summary*)](docs/PARTNERS.md) · [note J90](docs/NOTE_SYNTHESE_J90.md)
@@ -34,9 +34,9 @@ Trois maladies passent par le même socle : rétinopathie diabétique, lésions 
 dermoscopie et glaucome (3e indication retenue le 11 décembre, en démonstration de modularité).
 
 - **Dépistage de la rétinopathie diabétique** (`--dr-screening`, Green). Sur trois bases
-  jamais vues par les modèles, il repère 83 % (Messidor-2), 96 % (IDRiD) et 95 % (DeepDRiD)
-  des rétinopathies. En contrepartie, environ **une image sans rétinopathie sur deux
-  déclenche une fausse alerte** (spécificité par image 0,41 à 0,48). L'option
+  externes, il repère 83 % (Messidor-2), 95 % (IDRiD, sans les 43 images communes avec
+  l'entraînement) et 95 % (DeepDRiD) des rétinopathies. En contrepartie, environ **une image sans rétinopathie sur deux
+  déclenche une fausse alerte** (spécificité par image 0,41 à 0,49). L'option
   `--patient-eyes` décide par patient (deux yeux) : sur DeepDRiD, spécificité 0,577 contre
   0,239 et sensibilité 0,917 ; sur Messidor-2, borne basse de la sensibilité 0,779.
   **Sur FDR26 (Maroc, 7 décembre, quatrième base), le seuil ne se transpose pas** :
@@ -49,7 +49,7 @@ dermoscopie et glaucome (3e indication retenue le 11 décembre, en démonstratio
   formes avancées sont repérées à 94 %, les oublis sont surtout des formes simples. Un seuil local remonte la
   sensibilité à 0,904 par patient, avec plus de fausses alertes ; le recalage des probabilités, lui, fonctionne
   (ECE 0,103 → 0,032, [plan et résultat](docs/plans/jichi.md)).
-- **Green ou RETFound** : Green est meilleur sur trois bases indépendantes sur quatre
+- **Green ou RETFound** : Green est meilleur sur trois bases sur quatre, les trois indépendantes
   (Messidor-2 **+0,080 [+0,048 ; +0,111]**, DeepDRiD **+0,035 [+0,017 ; +0,056]**, FDR26
   **+0,073 [+0,046 ; +0,101]** d'AUROC)
   et sans gain démontré sur IDRiD (intervalle incluant zéro, ce qui ne prouve pas une
@@ -148,9 +148,9 @@ python predict.py mon_fond_d_oeil.jpg --dr-screening
 python predict.py og.jpg od.jpg --dr-screening --patient-eyes G D
 ```
 
-Sur des bases vues par aucun des modèles : 83 % des rétinopathies repérées sur Messidor-2,
+Sur trois bases externes : 83 % des rétinopathies repérées sur Messidor-2,
 95 % sur DeepDRiD et 95 % sur IDRiD (473 images, 43 communes avec l'entraînement retirées), au prix d'environ une fausse alerte pour deux
-images sans rétinopathie (spécificité par image 0,41 à 0,48).
+images sans rétinopathie (spécificité par image 0,41 à 0,49).
 
 Green est le modèle par défaut depuis le 12 novembre (décision du tuteur), confirmé sur
 trois bases sur quatre, les trois indépendantes (Messidor-2, DeepDRiD, FDR26) ; RETFound reste disponible

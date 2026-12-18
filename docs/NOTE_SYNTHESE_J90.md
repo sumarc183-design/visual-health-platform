@@ -8,9 +8,9 @@ Projet de recherche : pas un dispositif médical, aucune validation clinique.
 
 - **La modularité est démontrée sur le plan technique** : trois maladies passent par le même
   socle, et la troisième (glaucome) a été ajoutée sans toucher au code d'inférence.
-- **Dépistage de la rétinopathie** : sensibilité visée atteinte sur trois bases externes sur
-  quatre (IDRiD après retrait de 43 images communes avec l'entraînement) ; au Maroc, il faut d'abord recaler le seuil (une centaine de patients y suffit). Prix à payer :
-  beaucoup de fausses alertes (spécificité de 0,37 à 0,48 quand la sensibilité est atteinte).
+- **Dépistage de la rétinopathie** : sensibilité visée atteinte au seuil servi sur trois bases externes sur
+  cinq (Messidor-2, IDRiD après retrait de 43 images communes avec l'entraînement, DeepDRiD), pas au Maroc ni au Japon ; au Maroc, un seuil recalé sur place l'atteint (une centaine de patients y suffit). Prix à payer :
+  beaucoup de fausses alertes (spécificité de 0,37 à 0,49 quand la sensibilité est atteinte).
 - **Peau** : bons résultats en dermoscopie sur DERM12345, plus faibles sur une population de
   dépistage, et pas d'usage sur des photos ordinaires.
 - **Glaucome** : démonstration seulement, critère atteint sur une base sur quatre.
