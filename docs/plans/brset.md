@@ -189,3 +189,8 @@ J90. La note J90 (30 janvier) ne dépend pas de ce plan.
   résumé par minimum, quartiles, médiane et maximum. Les valeurs de chaque tirage ne sont pas publiées.
 - **Petits effectifs.** Dans une répartition dont le total est publié, une case « <10 » seule
   entraîne le masquage d'une deuxième case (« masqué »).
+
+**18 décembre 2026, second ajout, toujours avant tout accès aux données** (nouvel audit) : dans un
+sous-groupe, si le total, les positifs ou leur différence (les négatifs) vaut de 1 à 9, les deux
+nombres publiés sont masqués ; les quantiles de positifs par tirage inférieurs à 10 sont remplacés
+par « <10 ».

@@ -229,3 +229,18 @@ def test_a_defect_on_one_photo_wins_over_a_missing_annotation():
 def test_empty_annotation_reads_as_unknown():
     frame = pd.DataFrame({"focus": [1, 2, None]})
     assert brset.flag(frame, ("focus",), "2", "1").tolist() == [False, True, pd.NA]
+
+
+def test_a_cell_never_lets_negatives_be_deduced(table):
+    """Audit du 18 déc. : une seule catégorie de 16 patients dont 13 positifs laissait lire 3 négatifs."""
+    patients = brset.patients_of(table, scores(table))
+    for cells in brset.subgroups(table, patients, 0.12, 0.18).values():
+        for cell in cells.values():
+            n, k = cell["patients"], cell["patients_with_retinopathy"]
+            if isinstance(n, int) and isinstance(k, int):
+                assert n - k == 0 or n - k >= brset.MIN_CELL
+                assert k == 0 or k >= brset.MIN_CELL
+
+
+def test_quantiles_of_small_counts_are_hidden():
+    assert [brset.publishable(v) for v in (0.0, 3.5, 9.9, 10.0, 25.0)] == [0.0, "<10", "<10", 10.0, 25.0]

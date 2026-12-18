@@ -151,6 +151,11 @@ def count(n: int) -> int | str:
     return f"<{MIN_CELL}" if 0 < n < MIN_CELL else int(n)
 
 
+def publishable(value: float) -> float | str:
+    """Effectif résumé (quantile de tirages) : de 0 exclu à 10 exclu, il est remplacé."""
+    return f"<{MIN_CELL}" if 0 < value < MIN_CELL else value
+
+
 def masked(counts: dict[str, int]) -> dict[str, int | str]:
     """Cases d'une partition dont le total est publié : si une seule case est remplacée, la plus petite
     autre case non nulle l'est aussi, pour qu'aucune soustraction du total ne la retrouve."""
@@ -368,9 +373,10 @@ def sample_size(
             "draws": len(rows),
             "skipped_draws": skipped,  # sans positif ou sans les deux classes d'images
             "positive_patients_per_draw": {
-                q: float(np.quantile(positives, v)) for q, v in (("min", 0), ("q25", 0.25), ("q75", 0.75), ("max", 1))
+                q: publishable(float(np.quantile(positives, v)))
+                for q, v in (("min", 0), ("q25", 0.25), ("q75", 0.75), ("max", 1))
             },
-            "median_positive_patients": float(np.median(positives)),
+            "median_positive_patients": publishable(float(np.median(positives))),
             "median_sensitivity": float(np.median(sensitivity)),
             "share_sensitivity_at_least_0_80": float(np.mean(sensitivity >= MIN_SENSITIVITY)),
             "median_specificity": float(np.median(specificity)),
@@ -426,7 +432,14 @@ def subgroups(table: pd.DataFrame, test: pd.DataFrame, image_threshold: float, t
                 decided = part[score].to_numpy() >= limit
                 cell[rule] = {"sensitivity": share(decided[sick]), "specificity": share(~decided[~sick])}
             out[column][value] = cell
-        for value, n, n_sick in zip(sizes, masked(sizes).values(), masked(positives).values(), strict=True):
+        shown_sizes, shown_positives = masked(sizes), masked(positives)
+        for value in sizes:
+            n, n_sick = shown_sizes[value], shown_positives[value]
+            # Dans une case, total moins positifs donne les négatifs : un effectif de 1 à 9 parmi les
+            # trois masque les deux nombres publiés (audit du 18 déc., cas 16 patients dont 13 positifs).
+            if any(0 < v < MIN_CELL for v in (sizes[value], positives[value], sizes[value] - positives[value])):
+                n = n if isinstance(n, str) else SECONDARY
+                n_sick = n_sick if isinstance(n_sick, str) else SECONDARY
             out[column][value] = {"patients": n, "patients_with_retinopathy": n_sick, **out[column][value]}
     return out
 
