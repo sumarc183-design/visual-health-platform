@@ -59,3 +59,8 @@ dist/
 /results/decision_glaucoma.json
 # Originaux reçus des relecteurs et notes de provenance (jamais publiés)
 /prive/
+
+# Sorties du modèle classique (identifiants EyePACS), où que soit le dossier
+/k1/
+/k1_k3/
+*_eyepacs_validation.npz

@@ -70,7 +70,8 @@ def restricted_in_npz(path: Path) -> list[str]:
 
 def test_no_aptos_or_eyepacs_individual_data_is_tracked():
     problems = []
-    for path in tracked_results():
+    paths = set(tracked_results()) | set(tracked("*.npz"))  # audit du 18 déc. : NPZ suivis hors de results/
+    for path in sorted(paths):
         if path.suffix == ".json":
             text = path.read_text(encoding="utf-8")
             if APTOS_ID.search(text) or EYEPACS_ID.search(text):

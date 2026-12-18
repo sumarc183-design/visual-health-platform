@@ -1,11 +1,15 @@
 """Modèle classique : apprentissage complet du réseau et coupe d'EyePACS (données synthétiques)."""
 
+from pathlib import Path
+
 import numpy as np
 import pytest
 import torch
 
 from scripts.finetune_retfound import predict
 from scripts.modele_classique import Classic, check_split, eyepacs_split, train
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 @pytest.fixture(scope="module")
@@ -57,3 +61,16 @@ def test_split_does_not_depend_on_how_patient_numbers_are_read():
 def test_another_split_than_the_served_one_is_refused():
     with pytest.raises(ValueError, match="1.9.1"):
         check_split(np.arange(10))
+
+
+def test_k1_outputs_go_to_a_new_folder_ignored_by_git(tmp_path):
+    """Audit du 18 déc. : `--out-dir k1` mettait les identifiants EyePACS hors de toute protection."""
+    from scripts.modele_classique import check_out_dir
+
+    check_out_dir(ROOT / "embeddings" / "k1_k3_test_neuf")  # ignoré : accepté
+    check_out_dir(tmp_path / "hors_depot")  # hors du dépôt : accepté
+    with pytest.raises(SystemExit, match="pas ignoré"):
+        check_out_dir(ROOT / "docs" / "k1_test")
+    (tmp_path / "k1.json").write_text("{}", encoding="utf-8")
+    with pytest.raises(SystemExit, match="dossier neuf"):
+        check_out_dir(tmp_path)

@@ -12,7 +12,9 @@ Configuration fixée avant tout calcul, sans recherche de réglages pour K1 :
 
 Aucune image de Jichi n'est lue ici. `train` sert aussi au réentraînement local K2.
 
-    python scripts/modele_classique.py --rfmid-root <RFMiD> --eyepacs-root <EyePACS> --out-dir k1
+    python scripts/modele_classique.py --rfmid-root <RFMiD> --eyepacs-root <EyePACS> --out-dir embeddings/k1_k3
+
+Le dossier de sortie doit être neuf et ignoré par Git : il reçoit des identifiants EyePACS.
 """
 
 from __future__ import annotations
@@ -20,6 +22,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import subprocess
 import sys
 import time
 from collections.abc import Callable
@@ -120,6 +123,26 @@ def check_split(held: np.ndarray) -> None:
         raise ValueError(f"coupe d'EyePACS {found} au lieu de {SERVED_SPLIT} : scikit-learn 1.9.1 est nécessaire")
 
 
+OUTPUTS = ("k1_convnext_tiny.pt", "k1_eyepacs_validation.npz", "k1.json")
+
+
+def check_out_dir(out_dir: Path) -> None:
+    """Avant tout apprentissage : dossier sans sortie d'un calcul précédent, et jamais suivi par Git."""
+    reused = [name for name in OUTPUTS if (out_dir / name).exists()]
+    if reused:
+        raise SystemExit(f"{out_dir} contient déjà {reused} : choisir un dossier neuf")
+    folder = out_dir.resolve()
+    while not folder.exists():
+        folder = folder.parent
+    probes = [str(out_dir.resolve() / name) for name in OUTPUTS]
+    try:  # sortie : chaque chemin ignoré ; code 128 hors d'un dépôt Git
+        ignored = subprocess.run(["git", "check-ignore", *probes], cwd=folder, capture_output=True, text=True)
+    except OSError:
+        return  # pas de Git : rien ne peut être commité
+    if ignored.returncode != 128 and len(ignored.stdout.splitlines()) < len(probes):
+        raise SystemExit(f"{out_dir} n'est pas ignoré par Git : identifiants EyePACS, choisir embeddings/k1_k3")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--rfmid-root", type=Path, required=True)
@@ -127,6 +150,7 @@ def main() -> None:
     parser.add_argument("--out-dir", type=Path, required=True)
     parser.add_argument("--workers", type=int, default=2)
     args = parser.parse_args()
+    check_out_dir(args.out_dir)
     device = "cuda" if torch.cuda.is_available() else "cpu"
     start = time.time()
 
