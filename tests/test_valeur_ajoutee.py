@@ -121,3 +121,39 @@ def test_a_bad_score_file_stops_the_report_before_the_single_run(tmp_path, monke
     with pytest.raises(SystemExit, match="entrées absentes"):
         va.report_results(tmp_path, kaggle, tmp_path)
     assert sorted(p.name for p in tmp_path.iterdir() if "valeur_ajoutee" in p.name) == []
+    # Entrées présentes, mais tête servie incompatible ou scores K3 aberrants : toujours aucune réservation.
+    kaggle.mkdir()
+    for name in ("k1_eyepacs_validation.npz", "rfmid_crop-mask_392_dinov2_vitb14_timm.npz"):
+        (kaggle / name).write_bytes(b"x")
+    (kaggle / "eyepacs_crop-mask_392_dinov2_vitb14_timm.npz").write_bytes(b"x")
+    for attr in ("JICHI_GREEN", "JICHI_DINO", "DINOV2"):
+        path = tmp_path / f"{attr}.bin"
+        path.write_bytes(b"x")
+        monkeypatch.setattr(va, attr, path)
+    monkeypatch.setattr(va, "file_fingerprint", lambda path: "abc")
+
+    def incompatible(*args):
+        raise ValueError("tête incompatible")
+
+    monkeypatch.setattr(va, "load_served_head", incompatible)
+    with pytest.raises(ValueError, match="incompatible"):
+        va.report_results(tmp_path, kaggle, tmp_path)
+
+    class Served:
+        def probabilities(self, X):
+            return np.full((len(X), 1), 0.5)
+
+    monkeypatch.setattr(va, "load_served_head", lambda *args: Served())
+    monkeypatch.setattr(va, "embeddings", lambda table, name, path: np.zeros((len(table), 2)))
+    monkeypatch.setattr(va, "dinov2_embeddings", lambda table, path: np.zeros((len(table), 2)))
+    monkeypatch.setattr(va, "k3_scores", lambda kaggle, rfmid, X: np.full(len(X), np.nan))
+    with pytest.raises(ValueError, match="K3"):
+        va.report_results(tmp_path, kaggle, tmp_path)
+    assert sorted(p.name for p in tmp_path.iterdir() if "valeur_ajoutee" in p.name) == []
+
+
+def test_a_negative_training_time_is_refused(tmp_path):
+    path, meta = tmp_path / "k1.npz", va.run_meta(SETTING, "k1", 0, 0)
+    va.save_scores(path, KEYS, np.array([0.1, 0.5, 0.9]), -1.0, meta)
+    with pytest.raises(ValueError, match="durée"):
+        va.check_scores(path, KEYS, meta)

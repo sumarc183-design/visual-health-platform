@@ -266,7 +266,10 @@ def check_scores(path: Path, keys: np.ndarray, meta: dict) -> tuple[np.ndarray, 
     p = np.asarray(saved["p"], dtype=np.float64)
     if p.shape != (len(keys),) or not np.all(np.isfinite(p)) or p.min() < 0 or p.max() > 1:
         raise ValueError(f"{path} : scores de forme ou de valeurs inattendues")
-    return p, float(saved["training_seconds"])
+    seconds = float(saved["training_seconds"])
+    if not np.isfinite(seconds) or seconds < 0:
+        raise ValueError(f"{path} : durée d'apprentissage invalide")
+    return p, seconds
 
 
 def score_runs() -> list[tuple[str, int | None, int]]:
@@ -366,23 +369,28 @@ def report_results(root: Path, kaggle: Path, rfmid_root: Path) -> None:
     absent += [str(f) for f in (JICHI_GREEN, JICHI_DINO, DINOV2) if not f.exists()]
     if absent:
         raise SystemExit(f"entrées absentes, passage non réservé : {absent}")
-    with single_run(RESULT) as save:
-        served = load_served_head(SCREENING_HEAD, file_fingerprint(CHECKPOINTS["green"]), SCREENING_THRESHOLDS)
-        X_green = embeddings(table, "green", JICHI_GREEN)
-        X_dino = dinov2_embeddings(table, JICHI_DINO)
-        models = {
-            "V": [served.probabilities(X_green[test])[:, 0]],
-            "K1": [saved["k1"]],
-            **{f"K2_{n}": [saved[f"k2_{n}_{seed}"] for seed in range(DRAWS)] for n in SIZES},
-            "K2_all": [saved["k2_all_0"]],
-            "K3": [k3_scores(kaggle, rfmid_root, X_dino[test])],
-        }
+    # Modèles, représentations, tête servie et K3 : tout est préparé hors mesure, avant la réservation.
+    served = load_served_head(SCREENING_HEAD, file_fingerprint(CHECKPOINTS["green"]), SCREENING_THRESHOLDS)
+    X_green = embeddings(table, "green", JICHI_GREEN)
+    X_dino = dinov2_embeddings(table, JICHI_DINO)
+    models = {
+        "V": [served.probabilities(X_green[test])[:, 0]],
+        "K1": [saved["k1"]],
+        **{f"K2_{n}": [saved[f"k2_{n}_{seed}"] for seed in range(DRAWS)] for n in SIZES},
+        "K2_all": [saved["k2_all_0"]],
+        "K3": [k3_scores(kaggle, rfmid_root, X_dino[test])],
+    }
+    for name, rows in models.items():
+        for p in rows:
+            if p.shape != (len(part),) or not np.all(np.isfinite(p)) or p.min() < 0 or p.max() > 1:
+                raise ValueError(f"{name} : scores de forme ou de valeurs inattendues, passage non réservé")
 
-        def patients(p: np.ndarray) -> np.ndarray:
-            return patients_of(part, p)["score_mean"].to_numpy()
+    def patients(p: np.ndarray) -> np.ndarray:
+        return patients_of(part, p)["score_mean"].to_numpy()
 
+    scores = {m: np.stack([patients(p) for p in rows]) for m, rows in models.items()}
+    with single_run(RESULT) as save:  # réservé juste avant la première mesure
         sick = patients_of(part, models["V"][0])["grade"].to_numpy() >= 1
-        scores = {m: np.stack([patients(p) for p in rows]) for m, rows in models.items()}
         comparison = compare(sick, scores)
         draws = {f"K2_{n}": [float(roc_auc_score(sick, p)) for p in scores[f"K2_{n}"]] for n in SIZES}
         save(
