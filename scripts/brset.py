@@ -7,7 +7,8 @@ réglé sur place réduit-il les fausses alertes, un recalage local rend-il le s
 
 Données sous accord PhysioNet : calcul sur ce PC seulement. Le script n'affiche et n'écrit que des
 totaux ; un effectif de 1 à 9 est remplacé par « <10 » et les parts calculées sur moins de 10
-observations ne sont pas données.
+observations ne sont pas données. Dans une répartition dont le total est publié, une case « <10 »
+seule entraîne le masquage d'une deuxième case (« masqué »), pour qu'aucune soustraction ne la retrouve.
 
     python scripts/brset.py --structure                  # colonnes et effectifs, aucun score
     python scripts/brset.py --plan-valide 2026-12-17     # embeddings puis passage unique
@@ -52,6 +53,7 @@ SEED, N_BOOT = 42, 1000
 TARGET, LOW_TARGET, HIGH_SPECIFICITY = 0.90, 0.95, 0.90
 MIN_SENSITIVITY, MAX_ECE, ECE_BINS = 0.80, 0.05, 15
 MIN_POSITIVE_PATIENTS, MIN_CELL = 100, 10
+SECONDARY = "masqué"  # case publiable cachée pour protéger une case de moins de 10
 DRAW_SIZES, DRAWS = (50, 100, 200, 400), 200
 AGE_BINS, AGE_LABELS = (0, 50, 65, 200), ("<50", "50-64", ">=65")
 
@@ -147,17 +149,28 @@ def count(n: int) -> int | str:
     return f"<{MIN_CELL}" if 0 < n < MIN_CELL else int(n)
 
 
+def masked(counts: dict[str, int]) -> dict[str, int | str]:
+    """Cases d'une partition dont le total est publié : si une seule case est remplacée, la plus petite
+    autre case non nulle l'est aussi, pour qu'aucune soustraction du total ne la retrouve."""
+    out = {k: count(v) for k, v in counts.items()}
+    hidden = [k for k, v in out.items() if isinstance(v, str)]
+    others = [k for k, v in counts.items() if k not in hidden and v > 0]
+    if len(hidden) == 1 and others:
+        out[min(others, key=lambda k: counts[k])] = SECONDARY
+    return out
+
+
 def structure(table: pd.DataFrame, excluded: dict) -> dict:
     patients = table.groupby("group").agg(grade=("grade", "max"), eyes=("eye", "nunique"), images=("eye", "size"))
     return {
         "excluded": {k: count(v) for k, v in excluded.items()},
         "images": count(len(table)),
         "patients": count(len(patients)),
-        "images_per_grade": {str(g): count(int((table["grade"] == g).sum())) for g in range(5)},
-        "patients_per_worst_grade": {str(g): count(int((patients["grade"] == g).sum())) for g in range(5)},
+        "images_per_grade": masked({str(g): int((table["grade"] == g).sum()) for g in range(5)}),
+        "patients_per_worst_grade": masked({str(g): int((patients["grade"] == g).sum()) for g in range(5)}),
         "patients_with_one_eye": count(int((patients["eyes"] == 1).sum())),
         "patients_with_several_images_per_eye": count(int((patients["images"] > patients["eyes"]).sum())),
-        "images_per_camera": {str(k): count(int(v)) for k, v in table["camera"].value_counts().items()},
+        "images_per_camera": masked({str(k): int(v) for k, v in table["camera"].value_counts().items()}),
     }
 
 
@@ -382,14 +395,18 @@ def subgroups(table: pd.DataFrame, test: pd.DataFrame, image_threshold: float, t
     out: dict = {}
     for column in first:
         out[column] = {}
+        sizes, positives = {}, {}
         for value in sorted(first[column].astype(str).unique()):
             part = test[(first[column].astype(str) == value).to_numpy()]
             sick = part["grade"].to_numpy() >= 1
-            cell: dict = {"patients": count(len(part)), "patients_with_retinopathy": count(int(sick.sum()))}
+            sizes[value], positives[value] = len(part), int(sick.sum())
+            cell: dict = {}
             for rule, score, limit in (("A", "score_max", image_threshold), ("C", "score_mean", threshold)):
                 decided = part[score].to_numpy() >= limit
                 cell[rule] = {"sensitivity": share(decided[sick]), "specificity": share(~decided[~sick])}
             out[column][value] = cell
+        for value, n, n_sick in zip(sizes, masked(sizes).values(), masked(positives).values(), strict=True):
+            out[column][value] = {"patients": n, "patients_with_retinopathy": n_sick, **out[column][value]}
     return out
 
 

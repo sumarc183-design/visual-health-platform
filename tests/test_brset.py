@@ -188,3 +188,21 @@ def test_structure_mode_prints_totals_only(tmp_path, monkeypatch, capsys):
     brset.main()
     printed = capsys.readouterr().out
     assert "patients : 30" in printed and "img0" not in printed
+
+
+def test_no_subtraction_finds_a_hidden_count():
+    """Audit du 18 déc. : 13, « <10 », 0, 0, 0 laissait retrouver 3 avec le total de 16."""
+    out = brset.masked({"0": 13, "1": 3, "2": 0, "3": 0, "4": 0})
+    assert out == {"0": brset.SECONDARY, "1": "<10", "2": 0, "3": 0, "4": 0}
+    out = brset.masked({"0": 40, "1": 25, "2": 3, "3": 0, "4": 12})
+    assert out == {"0": 40, "1": 25, "2": "<10", "3": 0, "4": brset.SECONDARY}
+    assert brset.masked({"0": 40, "1": 4, "2": 5}) == {"0": 40, "1": "<10", "2": "<10"}
+    assert brset.masked({"0": 40, "1": 25}) == {"0": 40, "1": 25}
+
+
+def test_subgroups_hide_a_second_cell(table):
+    table.loc[table["group"] == "brset/0", "camera"] = "appareil rare"
+    patients = brset.patients_of(table, scores(table))
+    cells = brset.subgroups(table, patients, 0.12, 0.18)["camera"]
+    sizes = [cell["patients"] for cell in cells.values()]
+    assert sizes.count("<10") == 1 and (sizes.count(brset.SECONDARY) == 1 or len(sizes) == 1)
