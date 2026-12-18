@@ -44,7 +44,7 @@ from scripts.confirmation_external import (  # noqa: E402
 )
 from scripts.external_validation import quiet_scores  # noqa: E402
 from scripts.green_analysis import external_labels  # noqa: E402
-from scripts.jichi import image_table, read_grades  # noqa: E402
+from scripts.jichi import IMAGES, image_table, read_grades  # noqa: E402
 from scripts.modele_classique import ARCHITECTURE, IMAGE_SIZE, Classic, check_split, eyepacs_split, train  # noqa: E402
 from scripts.quality_ddr_embeddings import EXPECTED_TENSOR_DIGEST, tensor_digest  # noqa: E402
 from scripts.robustness_checks import load  # noqa: E402
@@ -67,6 +67,10 @@ RATES, EPOCHS = (3e-5, 1e-4, 3e-4), (5, 15)  # grille de K2, fixée par le plan
 SIMULATED_PATIENTS, SIMULATED_DRAWS = 100, 2
 SIZES, DRAWS, REFERENCE_SIZE = (50, 100, 200), 10, 100
 TARGET = 0.90
+K3_RECIPE = (  # ajout daté du plan, 18 décembre 2026 : tête apprise sur le PC au moment du rapport
+    "représentations DINOv2-B calculées sur Kaggle ; tête linéaire apprise sur le PC (fit_head : graine 42, "
+    "30 époques, taux 1e-3, lots de 16) sur 1 920 images de RFMiD et les 80 % d'apprentissage d'EyePACS"
+)
 TRAINING_VARIANT = (  # ajout daté du plan, 18 décembre 2026
     "lots de 16 tirés au hasard à chaque époque, dernier lot incomplet laissé de côté ; "
     "graine de K1 fixée après la construction du réseau"
@@ -389,6 +393,13 @@ def report_results(root: Path, kaggle: Path, rfmid_root: Path) -> None:
         return patients_of(part, p)["score_mean"].to_numpy()
 
     scores = {m: np.stack([patients(p) for p in rows]) for m, rows in models.items()}
+    inputs = {
+        "settings": file_fingerprint(SETTINGS),
+        "jichi_labels": file_fingerprint(root / IMAGES / "list.csv"),
+        "jichi_green": file_fingerprint(JICHI_GREEN),
+        "jichi_dinov2": file_fingerprint(JICHI_DINO),
+        **{f"kaggle/{name}": file_fingerprint(kaggle / name) for name in k3_inputs},
+    }
     with single_run(RESULT) as save:  # réservé juste avant la première mesure
         sick = patients_of(part, models["V"][0])["grade"].to_numpy() >= 1
         comparison = compare(sick, scores)
@@ -401,6 +412,8 @@ def report_results(root: Path, kaggle: Path, rfmid_root: Path) -> None:
                     "k1_fingerprint": setting["k1_fingerprint"],
                     "k2_setting": {"lr": setting["lr"], "epochs": setting["epochs"]},
                     "training_variant": TRAINING_VARIANT,
+                    "k3_recipe": K3_RECIPE,
+                    "inputs_sha256_16": inputs,
                     "served_head": served.identity,
                     "test_patients": {"all": len(sick), "with_retinopathy": int(sick.sum())},
                     "auroc": comparison,

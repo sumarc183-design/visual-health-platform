@@ -124,3 +124,10 @@ de Jichi** (audit du code) :
   `4c7ef47-dirty`, la révision lue au moment de l'écriture. Entre les deux, `choose_setting` et
   `train` n'ont pas changé ; seuls les contrôles des étapes « scores » et « rapport » et ceux du
   dossier de sortie de K1 ont été ajoutés.
+- **Où K3 est appris (écart constaté avant toute mesure, audit du 18 décembre).** Le plan dit la
+  tête de K3 apprise sur Kaggle. En fait, Kaggle calcule seulement les représentations DINOv2-B de
+  RFMiD et d'EyePACS ; la tête linéaire de K3 est apprise sur le PC, au moment du rapport, avec une
+  recette déterministe (`fit_head` : graine 42, 30 époques, taux 1e-3, lots de 16), sur les mêmes
+  images que la tête servie (1 920 de RFMiD, 80 % d'apprentissage d'EyePACS, coupe vérifiée). Cette
+  variante est gardée. Le rapport enregistre les empreintes des représentations utilisées, des
+  annotations de Jichi et du fichier de réglages.
