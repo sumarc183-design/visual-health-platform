@@ -15,8 +15,10 @@ documented pre-training data.
 
 - **No new large model is trained.** Images go through a publicly available foundation model
   (RETFound or RETFound-Green for fundus photographs, PanDerm for dermoscopy). A small linear
-  classifier is trained on top of the image representations. This needs few labelled images
-  and little computing power.
+  classifier is trained on top of the image representations. This needs little computing
+  power, but it is not more accurate: on Jichi, a conventional network fully retrained on public
+  data ranked patients better (AUROC 0.906 vs 0.803), and adapting it with 50 local patients took
+  7 minutes on a laptop without a graphics card.
 - **Plans fixed before computation.** For each question, the analysis plan and its success
   criterion are written and time-stamped before any result is seen, and approved by the
   supervisor. Two exceptions: the three glaucoma plans of 8 December (threshold re-set on

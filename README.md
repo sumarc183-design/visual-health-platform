@@ -22,7 +22,9 @@ confirmation suit un plan fixé avant calcul, avec des intervalles de confiance 
 > occlusion maps, and external confirmations on datasets checked against the models' training
 > and pre-training data, with analysis plans fixed before computation. Several confirmations
 > failed: the screening threshold did not transfer to Morocco or Japan, and glaucoma stayed
-> below its criterion on two sites. Not a medical device; non-commercial use only;
+> below its criterion on two sites. On Japanese data, a conventional network fully retrained on
+> public images outperformed the screening head (AUROC 0.906 vs 0.803), and its specificity is well
+> below published figures of authorised products. Not a medical device; non-commercial use only;
 > the documentation is in French.
 
 ## En bref
