@@ -48,6 +48,13 @@ SKIN_WARNING = (
     "non validée sur des photos de téléphone ni cliniquement."
 )
 
+DR_SCREENING_WARNING = (
+    "Dépistage de recherche, seuil réglé pour ne pas manquer de cas : sur les bases externes testées, "
+    "environ une image sans rétinopathie sur deux déclenche une alerte (spécificité par image 0,41 à "
+    "0,49). Le seuil ne se transpose pas à tous les sites (sensibilité 0,62 au Maroc, 0,76 au Japon), "
+    "et un modèle classique réentraîné classe mieux sur des données japonaises (AUROC 0,906 contre 0,803)."
+)
+
 GLAUCOMA_WARNING = (
     "Démonstration locale, pas un dépistage : tête glaucome apprise sur AIROGS (RETFound), non "
     "distribuée. Critère de validation (borne basse de l'AUROC ≥ 0,80) atteint sur une base externe "
@@ -71,6 +78,7 @@ REGISTRY: dict[str, ServedHead] = {
             thresholds=Path("results/decision_dr_screening.json"),
             policy="sensitivity",
             flag="--dr-screening",
+            warning=DR_SCREENING_WARNING,
             summary="Dépistage de la rétinopathie diabétique (Green, RFMiD + EyePACS)",
             decided=(
                 "scripts/dr_screening_sensitivity.py : critère atteint le 12 nov. 2026 sur DDR (base du "

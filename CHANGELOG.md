@@ -82,6 +82,9 @@ selon [SemVer](https://semver.org/lang/fr/).
   couleur ne veut pas dire que l'œil est sain.
 
 ### Modifié
+- Dépistage (`--dr-screening`, démo) : avertissement affiché avec chaque résultat, sur les fausses
+  alertes (environ une image sans rétinopathie sur deux), le seuil qui ne se transpose pas à tous les
+  sites et le modèle classique qui classe mieux sur Jichi (`src/pipeline/registry.py`).
 - `predict.py` : une tête peau chargée par `--head` exige `--dermoscopie`, comme `--skin`, et les
   avertissements de la peau et du glaucome suivent la tête chargée. Une image non lue n'arrête plus
   le lot (raison dans le JSON, code de sortie 1). Pas de carte `--explain` quand le routeur contredit
