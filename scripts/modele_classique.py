@@ -143,14 +143,15 @@ def check_out_dir(out_dir: Path) -> None:
     if reused:
         raise SystemExit(f"{out_dir} contient déjà {reused} : choisir un dossier neuf")
     folder = out_dir.resolve()
-    while not folder.exists():
-        folder = folder.parent
-    probes = [str(out_dir.resolve() / name) for name in OUTPUTS]
-    try:  # sortie : chaque chemin ignoré ; code 128 hors d'un dépôt Git
-        ignored = subprocess.run(["git", "check-ignore", *probes], cwd=folder, capture_output=True, text=True)
-    except OSError:
-        return  # pas de Git : rien ne peut être commité
-    if ignored.returncode != 128 and len(ignored.stdout.splitlines()) < len(probes):
+    repo = next((d for d in (folder, *folder.parents) if (d / ".git").exists()), None)
+    if repo is None:
+        return  # hors de tout dépôt Git : rien ne peut être commité
+    probes = [str(folder / name) for name in OUTPUTS]
+    try:  # dans un dépôt : chaque sortie doit être ignorée ; toute erreur de Git refuse
+        ignored = subprocess.run(["git", "check-ignore", *probes], cwd=repo, capture_output=True, text=True)
+    except OSError as error:
+        raise SystemExit(f"{out_dir} est dans un dépôt Git, mais Git ne répond pas ({error})") from error
+    if ignored.returncode != 0 or len(ignored.stdout.splitlines()) < len(probes):
         raise SystemExit(f"{out_dir} n'est pas ignoré par Git : identifiants EyePACS, choisir embeddings/k1_k3")
 
 

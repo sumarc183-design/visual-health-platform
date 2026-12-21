@@ -102,6 +102,10 @@ selon [SemVer](https://semver.org/lang/fr/).
   validée sur TJDR, IDRiD test et DDR), avec ses réserves.
 
 ### Corrigé
+- Export Kaggle du modèle classique : les sorties K1 d'un lancement précédent sont mises de côté, le
+  succès du script et la date de chaque fichier sont vérifiés avant l'archive ; si K1 échoue, l'archive
+  est marquée partielle et ne contient que les représentations de K3. Dans un dépôt Git, une erreur de
+  Git refuse désormais le dossier de sortie au lieu de valoir « hors dépôt ».
 - Modèle classique (`scripts/modele_classique.py`) : graine fixée avant la construction du réseau et
   dernier lot incomplet gardé à chaque époque (variante « v2 », enregistrée avec K1). La comparaison du
   20 déc., faite avec l'ancienne variante, est close : ses étapes de calcul sont refusées.

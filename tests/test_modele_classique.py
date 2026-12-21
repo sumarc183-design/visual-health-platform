@@ -76,6 +76,24 @@ def test_k1_outputs_go_to_a_new_folder_ignored_by_git(tmp_path):
         check_out_dir(tmp_path)
 
 
+def test_a_git_error_inside_a_repository_is_refused(tmp_path, monkeypatch):
+    """Audit V6 : une erreur de Git dans un dépôt ne vaut pas « hors dépôt »."""
+    import subprocess
+
+    from scripts.modele_classique import check_out_dir
+
+    (tmp_path / ".git").mkdir()  # faux dépôt : Git y échoue (code 128)
+    with pytest.raises(SystemExit, match="pas ignoré"):
+        check_out_dir(tmp_path / "sorties")
+
+    def no_git(*args, **kwargs):
+        raise FileNotFoundError("git")
+
+    monkeypatch.setattr(subprocess, "run", no_git)
+    with pytest.raises(SystemExit, match="Git ne répond pas"):
+        check_out_dir(ROOT / "embeddings" / "k1_k3_test_neuf")
+
+
 def test_initial_weights_depend_only_on_the_seed():
     torch.manual_seed(123)
     a = build(7, "convnext_atto").state_dict()
