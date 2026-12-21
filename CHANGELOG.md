@@ -5,6 +5,8 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+## [1.6.0] — 2026-12-21
+
 ### Ajouté
 - Repères face aux systèmes commerciaux (exploratoire, 18 déc.) : sur leur critère, rétinopathie à
   adresser par patient, sensibilité du dépistage servi de 0,94 à 0,98 (règle B ; 0,79 au Maroc),

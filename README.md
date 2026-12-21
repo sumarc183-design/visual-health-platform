@@ -29,7 +29,7 @@ confirmation suit un plan fixé avant calcul, avec des intervalles de confiance 
 
 ## En bref
 
-État au 22 décembre 2026 (version 1.5.0 du 7 décembre, et ajouts depuis).
+État au 21 décembre 2026 (version 1.6.0).
 
 **Accès rapide** : [résultats](#résultats) · [essayer en local](#démarrage-rapide) ·
 [fiche partenaires (*English summary*)](docs/PARTNERS.md) · [note J90](docs/NOTE_SYNTHESE_J90.md)

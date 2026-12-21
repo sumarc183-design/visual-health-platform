@@ -23,7 +23,7 @@ avec des preuves sur des données externes et des limites écrites. Les jalons p
 J30, socle (1er décembre) ; J60, localisation des zones suspectes et score de confiance
 (31 décembre).
 
-## 2. Ce qui est livré (version 1.5.0 du 7 décembre 2026 et ajouts depuis)
+## 2. Ce qui est livré (version 1.6.0 du 21 décembre 2026)
 
 | Usage de `predict.py` | Modèle figé | Statut | Ce que l'option sert |
 |---|---|---|---|
