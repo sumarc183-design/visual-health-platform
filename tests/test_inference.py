@@ -238,6 +238,7 @@ def test_cli_rejects_unusable_images_on_request(setup, monkeypatch, capsys):
     assert prov["checkpoint_sha256"] == file_fingerprint(setup["checkpoint"])
     assert prov["thresholds_sha256"] == file_fingerprint(setup["thresholds"]) and prov["policy"] == "f1"
     assert prov["reject_unusable"] and "git_commit" in prov["run"]
+    assert prov["router_checkpoint_check"] == "non demandé" and prov["router_checkpoint_sha256"] is None
     assert results[0]["image_sha256"] == file_fingerprint(setup["image"])
     assert results[0]["image_sha256"] != results[1]["image_sha256"]
 

@@ -45,3 +45,23 @@ def test_prediction_dict_includes_modality_only_when_checked():
     assert "modality" not in p.to_dict()
     p.modality = {"declared": "fundus", "decision": "fundus"}
     assert p.to_dict()["modality"]["decision"] == "fundus"
+
+
+@pytest.mark.parametrize("expected", ["a", None])
+def test_router_reports_the_checkpoint_it_read_and_whether_it_was_checked(tmp_path, monkeypatch, expected):
+    import src.pipeline.modality_check as mc
+    from src.models.embedding_cache import file_fingerprint
+
+    checkpoint = tmp_path / "dinov2.pth"
+    checkpoint.write_bytes(b"poids")
+    actual = file_fingerprint(checkpoint)
+    meta = {} if expected is None else {"checkpoint_sha256": actual}
+    monkeypatch.setattr(mc.ModalityHead, "load", classmethod(lambda cls, path: (None, meta)))
+    monkeypatch.setattr(mc, "DINOv2Backbone", lambda path: None)
+    check = mc.ModalityCheck(tmp_path / "tete.pt", checkpoint)
+    assert check.checkpoint_sha256 == actual
+    assert check.checkpoint_check == ("fait" if expected else "impossible : la tête ne donne pas d'empreinte")
+    # Un autre checkpoint que celui de la tête est refusé.
+    meta["checkpoint_sha256"] = "0" * 16
+    with pytest.raises(ValueError, match="différent"):
+        mc.ModalityCheck(tmp_path / "tete.pt", checkpoint)

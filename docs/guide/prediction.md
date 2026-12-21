@@ -10,14 +10,21 @@ python predict.py image1.jpg image2.png --head heads/odir_crop-mask_head.pt \
     --thresholds results/decision_odir.json --policy f1 --out predictions.json
 ```
 
-`--out` écrit `{"schema", "provenance", "predictions"}` (schéma
-`visual-health/predictions-v3`, 18 déc.) : la provenance donne la tête, le checkpoint et le
-fichier de seuils avec leurs empreintes (pour la tête : `head_file_sha256`, empreinte du fichier,
-et `head_sha256`, empreinte des poids, celle à laquelle les seuils sont liés ; en v2,
-`head_sha256` désignait l'empreinte du fichier), la politique, la préparation des images, le routeur
-et le commit ; chaque prédiction porte l'empreinte du contenu de son image (`image_sha256`).
-Deux runs sur des chaînes différentes, ou une image remplacée au même chemin, se
-distinguent ainsi sur l'export seul.
+`--out` écrit `{"schema", "provenance", "predictions"}`, schéma
+`visual-health/predictions-v3`. La provenance donne la tête, le checkpoint et le fichier de seuils
+avec leurs empreintes, la politique, la préparation des images, le routeur et le commit ; chaque
+prédiction porte l'empreinte du contenu de son image (`image_sha256`). Deux runs sur des chaînes
+différentes, ou une image remplacée au même chemin, se distinguent ainsi sur l'export seul.
+
+- **Empreintes de la tête** : `head_file_sha256`, empreinte du fichier (16 premiers caractères
+  hexadécimaux du SHA-256, comme toutes les empreintes `*_sha256` de fichiers) ; `head_sha256`,
+  empreinte des poids (SHA-256 complet), celle à laquelle les seuils sont liés.
+- **Routeur** (`--modality-check`) : `router_head_sha256`, `router_checkpoint_sha256` (checkpoint
+  DINOv2 effectivement lu) et `router_checkpoint_check` : « fait », « non demandé », ou
+  « impossible » avec la raison.
+- **Lire un ancien export** : selon `schema`. En `predictions-v2` (23 nov. au 17 déc.),
+  `head_sha256` désignait l'empreinte du **fichier** de la tête, et les champs du routeur ci-dessus
+  n'existaient pas.
 
 **Lire un résultat** (7 décembre, audit P1). Le champ `probability` est le **score du
 modèle** : il n'est pas calibré sur votre site et ce n'est pas un risque individuel
@@ -25,7 +32,7 @@ modèle** : il n'est pas calibré sur votre site et ce n'est pas un risque indiv
 `status` : « qualité insuffisante : image refusée, aucun score », « type d'image non pris en
 charge selon le routeur », « à revoir » (zone proche du seuil), « scores seuls, sans
 décision » ou « analysée ». Un refus ou une absence de décision n'est jamais un négatif.
-Champs ajoutés sans changer le schéma `predictions-v2` (rien n'est retiré ; schéma v3 depuis le 18 déc.).
+Le champ `status` a été ajouté le 7 décembre, sans changer le schéma de l'époque (v2).
 
 **Choisir le modèle** : la tête indique le sien. RETFound est l'exemple
 ci-dessus ; pour RETFound-Green (tête RFMiD uniquement) :

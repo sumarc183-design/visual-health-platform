@@ -98,6 +98,10 @@ selon [SemVer](https://semver.org/lang/fr/).
   validée sur TJDR, IDRiD test et DDR), avec ses réserves.
 
 ### Corrigé
+- Export de `predict.py` : empreinte du checkpoint du routeur effectivement lu et état de son
+  contrôle (`router_checkpoint_sha256`, `router_checkpoint_check`) ; guide de prédiction séparant le
+  format actuel (v3) de la lecture des anciens exports (v2). Les « audits indépendants » de novembre
+  deviennent « audits » : ils ont été faits par l'auteur du projet.
 - Décision par patient (`--patient-eyes`) : suspendue si une image de l'œil qui décide est signalée
   par le contrôle du type d'image ; yeux exploitables, images signalées et œil décisif dans le JSON.
   Texte de la règle B corrigé (0,917 est une estimation sur DeepDRiD, pas une borne basse).
@@ -366,14 +370,14 @@ selon [SemVer](https://semver.org/lang/fr/).
   60 planches DDR par un ophtalmologiste (`docs/QUALITE_EXPOSITION.md`).
 
 ### Corrigé
-- Audit indépendant du 24 nov., constat 2 : la page de la démo est livrée avec le paquet
+- Audit du 24 nov., constat 2 : la page de la démo est livrée avec le paquet
   (`src/pipeline/demo_page.html`, au lieu de `assets/demo.html`) ; têtes, seuils et poids
   sont lus sous `--root` (dossier courant par défaut) et la démo refuse de démarrer en
   listant les fichiers absents. Vérifié depuis une wheel installée hors du dépôt : page 200
   et prédiction identique avec les artefacts du dépôt.
 - Constat 3 : la CI construit la wheel, l'installe dans un environnement neuf et teste la
   page servie ; le job Windows installe les versions figées (`requirements-lock.txt`).
-- Audit indépendant du 23 nov., constat N2 : `verify_cache_sources.py` échoue si aucun cache
+- Audit du 23 nov., constat N2 : `verify_cache_sources.py` échoue si aucun cache
   n'a été contrôlé (dossier vide, filtre sans correspondance) et affiche un bilan de
   couverture.
 - Constat N3 : `predict.py --out` écrit `{"schema", "provenance", "predictions"}` : tête,
@@ -396,7 +400,7 @@ selon [SemVer](https://semver.org/lang/fr/).
   un fond d'œil, cartes d'occlusion pour moitié hors de la rétine). `docs/QUALITE_EXPOSITION.md`.
 
 ### Corrigé
-- Audit indépendant du 20 nov., constat F7 : README et aide de `predict.py` ne parlent plus
+- Audit du 20 nov., constat F7 : README et aide de `predict.py` ne parlent plus
   d'« égalité » sur IDRiD (« pas de gain démontré ») ni de « personnes saines » (taux par
   image) ; la perte de 0,21 d'AUROC sur PAD-UFES-20 est attribuée à l'ancienne tête
   DINOv2-B, PanDerm n'ayant pas été mesurée sur cette base.

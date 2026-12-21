@@ -179,7 +179,7 @@ def test_no_map_when_the_router_disagrees(skin, monkeypatch, tmp_path, agrees):
 
     class FakeRouter:
         def __init__(self, head, checkpoint):
-            pass
+            self.checkpoint_sha256, self.checkpoint_check = "0" * 16, "fait"
 
         def __call__(self, image, declared):
             report = {"declared": declared, "agrees": agrees}

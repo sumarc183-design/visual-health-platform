@@ -398,6 +398,8 @@ def main() -> None:
         **predictor.provenance,
         "router_head": None,
         "router_head_sha256": None,
+        "router_checkpoint_sha256": None,
+        "router_checkpoint_check": "non demandé",
         "quality_warning": None,
         "reject_unusable": args.reject_unusable,
         "declared_image_type": "dermoscopie" if args.dermoscopie else None,
@@ -412,7 +414,10 @@ def main() -> None:
             check = ModalityCheck(args.router_head, args.router_checkpoint)
             provenance["router_head"] = str(args.router_head)
             provenance["router_head_sha256"] = file_fingerprint(args.router_head)
+            provenance["router_checkpoint_sha256"] = check.checkpoint_sha256
+            provenance["router_checkpoint_check"] = check.checkpoint_check
         else:
+            provenance["router_checkpoint_check"] = "impossible : poids du routeur absents"
             extra.append(f"Type d'image non vérifié : poids du routeur absents ({args.router_checkpoint}).")
     quality = None
     if args.quality_warning:

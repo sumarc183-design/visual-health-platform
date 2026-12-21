@@ -77,6 +77,8 @@ class ModalityCheck:
         actual = file_fingerprint(checkpoint)
         if expected is not None and actual != expected:
             raise ValueError(f"checkpoint DINOv2 différent de celui du routeur ({actual} au lieu de {expected})")
+        self.checkpoint_sha256 = actual  # empreinte effectivement lue (16 caractères)
+        self.checkpoint_check = "fait" if expected is not None else "impossible : la tête ne donne pas d'empreinte"
         self.backbone = DINOv2Backbone(checkpoint)
 
     @torch.no_grad()
