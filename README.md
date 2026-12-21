@@ -27,7 +27,7 @@ confirmation suit un plan fixé avant calcul, avec des intervalles de confiance 
 
 ## En bref
 
-État au 18 décembre 2026 (version 1.5.0 du 7 décembre, et ajouts depuis).
+État au 22 décembre 2026 (version 1.5.0 du 7 décembre, et ajouts depuis).
 
 **Accès rapide** : [résultats](#résultats) · [essayer en local](#démarrage-rapide) ·
 [fiche partenaires (*English summary*)](docs/PARTNERS.md) · [note J90](docs/NOTE_SYNTHESE_J90.md)
@@ -51,6 +51,12 @@ dermoscopie et glaucome (3e indication retenue le 11 décembre, en démonstratio
   formes avancées sont repérées à 94 %, les oublis sont surtout des formes simples. Un seuil local remonte la
   sensibilité à 0,904 par patient, avec plus de fausses alertes ; le recalage des probabilités, lui, fonctionne
   (ECE 0,103 → 0,032, [plan et résultat](docs/plans/jichi.md)).
+- **Face à un modèle classique, sur Jichi (20 décembre) : pas de supériorité, le contraire.**
+  Un ConvNeXt-Tiny réentraîné sur EyePACS classe mieux que le dépistage servi (AUROC 0,906 contre
+  0,803, écart −0,103 [−0,127 ; −0,081]), et mieux encore une fois adapté avec 50 à tous les
+  patients du centre (0,905 à 0,922). À sensibilité 0,90, il donne 22 fausses alertes pour 100
+  examens, contre 38. Aucun écart démontré face à DINOv2-B figé (0,810)
+  ([plan et résultat](docs/plans/valeur_ajoutee.md)).
 - **Green ou RETFound** : Green est meilleur sur trois bases sur quatre, les trois indépendantes
   (Messidor-2 **+0,080 [+0,048 ; +0,111]**, DeepDRiD **+0,035 [+0,017 ; +0,056]**, FDR26
   **+0,073 [+0,046 ; +0,101]** d'AUROC)

@@ -105,6 +105,43 @@ non démontré ne prouvera donc pas que les modèles se valent.
 Estimations d'après la vitesse mesurée le 17 décembre (0,29 s par image et par passage, en
 392 pixels), hors lecture des images.
 
+## Résultat (passage unique du 20 décembre 2026)
+
+Rapport lancé une seule fois, le 20 décembre à 0 h 57, sur `5766390` (dépôt propre, égal à
+`origin/main`), après les 32 fichiers de scores. Moitié « test » de Jichi : 1 370 patients, dont 498
+avec une rétinopathie. Fichier : `results/valeur_ajoutee.json`.
+
+| Modèle | AUROC [IC 95 %] | Écart V − modèle [IC 95 %] | Fausses alertes pour 100 examens, à sensibilité 0,90 |
+|---|---|---|---:|
+| V, tête servie (Green figé) | 0,803 [0,777 ; 0,829] | | 37,9 |
+| K1, ConvNeXt-Tiny réentraîné sur EyePACS | 0,906 [0,888 ; 0,924] | −0,103 [−0,127 ; −0,081] | 22,2 |
+| K2, 50 patients du centre | 0,905 [0,889 ; 0,920] | −0,102 [−0,124 ; −0,081] | 21,7 |
+| **K2, 100 patients (référence)** | 0,911 [0,895 ; 0,926] | **−0,108 [−0,131 ; −0,087]** | 20,4 |
+| K2, 200 patients | 0,919 [0,904 ; 0,932] | −0,116 [−0,139 ; −0,095] | 17,6 |
+| K2, toute la moitié « réglage » | 0,922 [0,905 ; 0,937] | −0,119 [−0,144 ; −0,097] | 16,1 |
+| K3, DINOv2-B figé, tête linéaire | 0,810 [0,782 ; 0,835] | −0,006 [−0,026 ; +0,012] | 39,6 |
+
+- **Critère principal non atteint** : V ne bat ni K1, ni K2, ni K3. D'après le tableau fixé
+  d'avance, ligne « V ne bat pas K2 » : **aucune supériorité démontrée face à un modèle classique
+  réentraîné**. Ici, c'est même l'inverse : K1 et K2 font nettement mieux que V, les intervalles
+  des écarts sont entièrement sous zéro.
+- **Face à K3, aucune différence démontrée** (intervalle qui contient zéro), ce qui ne prouve pas
+  que les deux se valent.
+- **Fausses alertes** : à sensibilité égale, V en donne presque deux fois plus que K1 (37,9 contre
+  22,2 pour 100 examens). C'est le même point faible que face aux systèmes commerciaux
+  ([repères](comparaison_existant.md)).
+- **Rattrapage** : la question ne se pose pas dans ce sens. K1, sans aucun patient du centre, fait
+  déjà mieux que V. Les tirages de K2 vont de 0,875 à 0,919 d'AUROC à 50 patients, de 0,896 à
+  0,922 à 100 et de 0,910 à 0,931 à 200.
+- **Temps de calcul** sur le PC sans carte graphique, pour adapter K2 au centre : 7 min avec 50
+  patients, 19 min avec 100, 46 min avec 200, 1 h 41 avec toute la moitié « réglage ».
+- **Ce que ça ne dit pas** : un seul centre, un seul modèle classique ; V reste le modèle servi,
+  dont les résultats sur les autres bases ne changent pas. Le calcul des scores a été suspendu une
+  douzaine d'heures par la mise en veille du PC, sans effet sur les scores, écrits d'un bloc et
+  vérifiés avant le rapport.
+- **Suite** : aucun réglage sur Jichi. Ce résultat oriente la consolidation vers la réduction des
+  fausses alertes ; toute piste devra être évaluée sur une base qui n'a pas servi ici (BRSET).
+
 ## Ajouts datés
 
 **18 décembre 2026, pendant le choix des réglages de K2, avant tout score sur la moitié « test »

@@ -69,6 +69,11 @@ cette mention (accord du tuteur le 9 décembre).
   simples. Le seuil local remonte la sensibilité par patient à 0,904, mais **ajoute** 10 fausses
   alertes pour 100 examens ; le recalage des probabilités fonctionne (ECE 0,103 → 0,032)
   ([plan et résultat](plans/jichi.md)).
+- **Face à un modèle classique, sur Jichi (20 décembre)** : pas de supériorité. Un ConvNeXt-Tiny
+  réentraîné classe mieux (AUROC 0,906 contre 0,803, écart −0,103 [−0,127 ; −0,081]) et donne
+  22 fausses alertes pour 100 examens à sensibilité 0,90, contre 38 ; adapté avec 50 à tous les
+  patients du centre, il monte à 0,905 à 0,922. Aucun écart démontré face à DINOv2-B figé
+  ([plan et résultat](plans/valeur_ajoutee.md)).
 - **Correction du 16 décembre** : 43 des 516 images d'IDRiD figurent aussi dans l'entraînement
   RFMiD. Avec elles, la sensibilité était de 0,957 ; la conclusion ne change pas. Aucun doublon
   de ce type sur Messidor-2, DeepDRiD et FDR26
@@ -165,6 +170,8 @@ fausses alertes ; il avertit, ne bloque pas.
 - **Le classement lui-même, pour le glaucome** : l'AUROC va de 0,849 (ODIR) à 0,650 (Chákṣu).
   Recaler le seuil ne corrige pas cela, et apprendre sur plus de bases n'a pas suffi.
 - **La calibration** : un score n'est pas une probabilité sur un nouveau site.
+- **L'avantage d'un grand modèle figé** : sur Jichi, un modèle classique réentraîné fait mieux
+  que le dépistage servi. Le socle apporte la modularité, pas une meilleure précision.
 - **Le type d'image** : la peau hors dermoscopie ; le logiciel ne sait pas reconnaître seul
   une dermoscopie d'une photo ordinaire.
 - **Les licences** : modèles et plusieurs bases limitent l'usage à la recherche non

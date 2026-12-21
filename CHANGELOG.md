@@ -19,7 +19,11 @@ selon [SemVer](https://semver.org/lang/fr/).
 - Comparaison à un modèle classique et à un modèle généraliste sur Jichi : plan commité avant la
   lecture des stades, entraînement du modèle classique (`scripts/modele_classique.py`, notebook Kaggle)
   et script de comparaison à passage unique (`scripts/valeur_ajoutee.py`, `docs/plans/valeur_ajoutee.md`).
-  Aucun résultat à ce jour.
+  **Résultat du passage unique (20 déc.) : pas de supériorité.** Sur 1 370 patients de Jichi, AUROC
+  0,803 pour le dépistage servi, contre 0,906 pour le modèle classique réentraîné, 0,905 à 0,922 une
+  fois adapté avec 50 à tous les patients du centre, et 0,810 pour DINOv2-B figé. Écart à la référence
+  (100 patients) : −0,108 [−0,131 ; −0,087]. À sensibilité 0,90 : 37,9 fausses alertes pour 100
+  examens, contre 22,2 pour le modèle classique (`results/valeur_ajoutee.json`).
 - Dépistage sur BRSET (Brésil) : plan, script à passage unique et tests, écrits avant tout accès aux
   données (`docs/plans/brset.md`, `scripts/brset.py`). Aucun résultat à ce jour.
 - Correction : IDRiD, base externe, compte 473 images après retrait de 43 images communes avec

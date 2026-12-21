@@ -1,0 +1,210 @@
+{
+  "plan": "docs/plans/valeur_ajoutee.md",
+  "run": {
+    "git_commit": "5766390",
+    "python": "3.12.10",
+    "versions": {
+      "numpy": "2.5.5",
+      "scikit-learn": "1.9.1",
+      "torch": "2.15.0+cpu",
+      "timm": "1.0.31"
+    }
+  },
+  "k1_fingerprint": "3ba3997dfb046538",
+  "k2_setting": {
+    "lr": 0.0001,
+    "epochs": 5
+  },
+  "training_variant": "lots de 16 tirés au hasard à chaque époque, dernier lot incomplet laissé de côté ; graine de K1 fixée après la construction du réseau",
+  "k3_recipe": "représentations DINOv2-B calculées sur Kaggle ; tête linéaire apprise sur le PC (fit_head : graine 42, 30 époques, taux 1e-3, lots de 16) sur 1 920 images de RFMiD et les 80 % d'apprentissage d'EyePACS",
+  "inputs_sha256_16": {
+    "settings": "87f7230c3e339c2b",
+    "jichi_labels": "858c559782c65d47",
+    "jichi_green": "76ca3a4adead87ad",
+    "jichi_dinov2": "c83e1b876f77dad7",
+    "kaggle/k1_eyepacs_validation.npz": "9454ef5df766d7c9",
+    "kaggle/rfmid_crop-mask_392_dinov2_vitb14_timm.npz": "de93d151855d84c3",
+    "kaggle/eyepacs_crop-mask_392_dinov2_vitb14_timm.npz": "9b3f99fd75678a9e"
+  },
+  "served_head": {
+    "head_file": "dr_screening_green_head.pt",
+    "head_sha256": "99ffd6c6b739a059b11b8cb99c19113aee2216a2933cd417ebbb59788ff7f4e5",
+    "head_contract": {
+      "backbone": "green",
+      "checkpoint_sha256": "431de5dbc1bebbb3",
+      "preprocess": "crop-mask",
+      "preprocess_version": 1,
+      "image_size": 392,
+      "class_names": [
+        "DR"
+      ],
+      "modality": "fundus",
+      "transform": null
+    },
+    "checkpoint_sha256": "431de5dbc1bebbb3",
+    "thresholds_file": "decision_dr_screening.json",
+    "thresholds_fingerprint": "eae50efc4d35443a"
+  },
+  "test_patients": {
+    "all": 1370,
+    "with_retinopathy": 498
+  },
+  "auroc": {
+    "V": {
+      "value": 0.8032059430382079,
+      "ci95": [
+        0.7765114086964685,
+        0.828850222216714
+      ]
+    },
+    "K1": {
+      "value": 0.906260362551122,
+      "ci95": [
+        0.8879838634368764,
+        0.9236281727069163
+      ]
+    },
+    "K2_50": {
+      "value": 0.9051310747577466,
+      "ci95": [
+        0.8892131608849533,
+        0.919578206813914
+      ]
+    },
+    "K2_100": {
+      "value": 0.911076761173133,
+      "ci95": [
+        0.895269758410479,
+        0.9258363670439512
+      ]
+    },
+    "K2_200": {
+      "value": 0.9189528757230759,
+      "ci95": [
+        0.903843952358756,
+        0.9324780764662233
+      ]
+    },
+    "K2_all": {
+      "value": 0.9222163884897387,
+      "ci95": [
+        0.9049201466647379,
+        0.9374446320270654
+      ]
+    },
+    "K3": {
+      "value": 0.8096030912641392,
+      "ci95": [
+        0.7816148731766355,
+        0.8352093746639956
+      ]
+    },
+    "V_minus_K1": {
+      "value": -0.10305441951291405,
+      "ci95": [
+        -0.12652107574098823,
+        -0.08085640919765875
+      ]
+    },
+    "V_minus_K2_50": {
+      "value": -0.10192513171953865,
+      "ci95": [
+        -0.12412398335848195,
+        -0.08135464524799825
+      ]
+    },
+    "V_minus_K2_100": {
+      "value": -0.10787081813492505,
+      "ci95": [
+        -0.13145181417668347,
+        -0.08660420295125405
+      ]
+    },
+    "V_minus_K2_200": {
+      "value": -0.11574693268486802,
+      "ci95": [
+        -0.13868436510846632,
+        -0.09509599071354553
+      ]
+    },
+    "V_minus_K2_all": {
+      "value": -0.11901044545153083,
+      "ci95": [
+        -0.14392970816749895,
+        -0.09688948671795308
+      ]
+    },
+    "V_minus_K3": {
+      "value": -0.006397148225931293,
+      "ci95": [
+        -0.02648494056466132,
+        0.012066227649830216
+      ]
+    }
+  },
+  "auroc_range_over_draws": {
+    "K2_50": [
+      0.8751473785048451,
+      0.919377049482333
+    ],
+    "K2_100": [
+      0.8963330385763236,
+      0.921721288825025
+    ],
+    "K2_200": [
+      0.9098987693894847,
+      0.9314459673556612
+    ]
+  },
+  "verdict": {
+    "V_beats": {
+      "K1": false,
+      "K2_100": false,
+      "K3": false
+    },
+    "superiority": false
+  },
+  "at_sensitivity_0_90": {
+    "V": {
+      "false_alerts_per_100": 37.9,
+      "missed_per_100": 3.6,
+      "specificity": 0.4048165137614679
+    },
+    "K1": {
+      "false_alerts_per_100": 22.2,
+      "missed_per_100": 3.6,
+      "specificity": 0.6513761467889908
+    },
+    "K2_50": {
+      "false_alerts_per_100": 21.7,
+      "missed_per_100": 3.6,
+      "specificity": 0.6594036697247706
+    },
+    "K2_100": {
+      "false_alerts_per_100": 20.4,
+      "missed_per_100": 3.6,
+      "specificity": 0.6794724770642201
+    },
+    "K2_200": {
+      "false_alerts_per_100": 17.6,
+      "missed_per_100": 3.6,
+      "specificity": 0.7228211009174312
+    },
+    "K2_all": {
+      "false_alerts_per_100": 16.1,
+      "missed_per_100": 3.6,
+      "specificity": 0.7477064220183486
+    },
+    "K3": {
+      "false_alerts_per_100": 39.6,
+      "missed_per_100": 3.6,
+      "specificity": 0.37729357798165136
+    }
+  },
+  "k2_training_minutes": {
+    "50": 7.230599146286647,
+    "100": 18.67258162299792,
+    "200": 46.23375370224316,
+    "all": 101.36290230353673
+  }
+}

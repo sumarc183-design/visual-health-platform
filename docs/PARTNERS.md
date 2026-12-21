@@ -95,6 +95,11 @@ one photo source does not carry over to another.
   allow non-commercial research only.
 - Results on public datasets do not guarantee results on another hospital's images; that is
   precisely what a collaboration would measure.
+- **No advantage over a conventional model.** On Jichi (1,370 patients, 20 Dec.), a ConvNeXt-Tiny
+  retrained on EyePACS ranked patients better than our screening head (AUROC 0.906 vs 0.803,
+  difference −0.103 [−0.127; −0.081]) and gave fewer false alerts at the same sensitivity (22 vs 38
+  per 100 exams). Our specificity is also well below the published figures of authorised products
+  (measured in other populations).
 
 ## What a collaboration would involve
 
