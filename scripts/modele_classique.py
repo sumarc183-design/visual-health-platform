@@ -22,6 +22,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import subprocess
 import sys
 import time
@@ -49,6 +50,10 @@ ARCHITECTURE = "convnext_tiny.fb_in22k_ft_in1k"
 IMAGE_SIZE, SEED = 392, 42
 EPOCHS, LEARNING_RATE, WEIGHT_DECAY, BATCH = 10, 1e-4, 0.05, 16
 EXPECTED = {"rfmid": 1920, "eyepacs": 5000}
+TRAINING_VARIANT = (
+    "v2 (22 déc. 2026) : graine fixée avant la construction du réseau ; "
+    "chaque image vue une fois par époque, dernier lot incomplet compris"
+)
 SERVED_SPLIT = "1c7b9069ddac3437"  # empreinte des positions de validation EyePACS de la tête servie
 
 
@@ -63,6 +68,12 @@ class Classic(nn.Module):
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         return self.net((x - self.mean) / self.std)
+
+
+def build(seed: int, architecture: str = ARCHITECTURE, pretrained: bool = False) -> Classic:
+    """Construit le réseau après avoir fixé la graine : la tête initiale est reproductible."""
+    torch.manual_seed(seed)
+    return Classic(architecture, pretrained=pretrained)
 
 
 def train(
@@ -86,7 +97,7 @@ def train(
     cuda = device.startswith("cuda")
     scaler = torch.amp.GradScaler("cuda", enabled=cuda)
     criterion = nn.BCEWithLogitsLoss()
-    steps = max(1, len(images) // batch_size)
+    steps = math.ceil(len(images) / batch_size)  # le dernier lot, incomplet, est gardé
     for epoch in range(epochs):
         model.train()
         order, losses = torch.randperm(len(images), generator=generator), []
@@ -168,7 +179,7 @@ def main() -> None:
     y = np.concatenate([rfmid.df["DR"].to_numpy(np.float32), y_eye[fit]])
     print(f"{len(X)} images d'apprentissage, {len(held)} de validation, en {time.time() - start:.0f} s", flush=True)
 
-    model = Classic(pretrained=True).to(device)
+    model = build(SEED, pretrained=True).to(device)
     history: list[dict] = []
     best: dict = {"auroc": -1.0}
 
@@ -187,6 +198,7 @@ def main() -> None:
         "image_size": IMAGE_SIZE,
         "preprocess": "crop-mask",
         "preprocess_version": PREPROCESS_VERSION,
+        "training_variant": TRAINING_VARIANT,
         "best_epoch": best["epoch"],
     }
     torch.save({"state_dict": best["state"], **contract}, args.out_dir / "k1_convnext_tiny.pt")

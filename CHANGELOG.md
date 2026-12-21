@@ -102,6 +102,9 @@ selon [SemVer](https://semver.org/lang/fr/).
   validée sur TJDR, IDRiD test et DDR), avec ses réserves.
 
 ### Corrigé
+- Modèle classique (`scripts/modele_classique.py`) : graine fixée avant la construction du réseau et
+  dernier lot incomplet gardé à chaque époque (variante « v2 », enregistrée avec K1). La comparaison du
+  20 déc., faite avec l'ancienne variante, est close : ses étapes de calcul sont refusées.
 - Export de `predict.py` : empreinte du checkpoint du routeur effectivement lu et état de son
   contrôle (`router_checkpoint_sha256`, `router_checkpoint_check`) ; guide de prédiction séparant le
   format actuel (v3) de la lecture des anciens exports (v2). Les « audits indépendants » de novembre

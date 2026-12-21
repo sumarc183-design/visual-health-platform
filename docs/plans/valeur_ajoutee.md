@@ -168,3 +168,13 @@ de Jichi** (audit du code) :
   images que la tête servie (1 920 de RFMiD, 80 % d'apprentissage d'EyePACS, coupe vérifiée). Cette
   variante est gardée. Le rapport enregistre les empreintes des représentations utilisées, des
   annotations de Jichi et du fichier de réglages.
+
+**21 décembre 2026, après le rapport du 20** :
+
+- **Apprentissage corrigé pour les calculs suivants.** La graine est fixée avant la construction du
+  réseau, et chaque image est vue une fois par époque, dernier lot incomplet compris (variante
+  « v2 », `TRAINING_VARIANT` de `scripts/modele_classique.py`, enregistrée avec K1). Le résultat
+  publié ci-dessus reste celui de l'ancienne variante, consignée dans le rapport.
+- **Comparaison close.** `scripts/valeur_ajoutee.py` refuse désormais les étapes « reglages » et
+  « scores » : les refaire mélangerait les deux variantes. Une nouvelle comparaison demandera un
+  nouveau plan, commité avant tout calcul.

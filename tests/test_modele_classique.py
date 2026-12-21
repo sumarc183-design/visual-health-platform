@@ -7,7 +7,7 @@ import pytest
 import torch
 
 from scripts.finetune_retfound import predict
-from scripts.modele_classique import Classic, check_split, eyepacs_split, train
+from scripts.modele_classique import Classic, build, check_split, eyepacs_split, train
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -74,3 +74,20 @@ def test_k1_outputs_go_to_a_new_folder_ignored_by_git(tmp_path):
     (tmp_path / "k1.json").write_text("{}", encoding="utf-8")
     with pytest.raises(SystemExit, match="dossier neuf"):
         check_out_dir(tmp_path)
+
+
+def test_initial_weights_depend_only_on_the_seed():
+    torch.manual_seed(123)
+    a = build(7, "convnext_atto").state_dict()
+    torch.manual_seed(456)  # état du générateur différent avant la construction
+    b = build(7, "convnext_atto").state_dict()
+    assert all(torch.equal(a[k], b[k]) for k in a)
+
+
+@pytest.mark.parametrize(("n", "batch_size"), [(10, 16), (20, 8)])
+def test_every_image_is_seen_once_per_epoch(data, n, batch_size):
+    seen: list[int] = []
+    model = build(0, "convnext_atto")
+    model.register_forward_hook(lambda module, inputs, output: seen.append(inputs[0].shape[0]))
+    train(model, data[0][:n], data[1][:n], lr=1e-4, epochs=2, seed=0, device="cpu", batch_size=batch_size)
+    assert sum(seen) == 2 * n

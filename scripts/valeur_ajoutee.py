@@ -71,7 +71,7 @@ K3_RECIPE = (  # ajout daté du plan, 18 décembre 2026 : tête apprise sur le P
     "représentations DINOv2-B calculées sur Kaggle ; tête linéaire apprise sur le PC (fit_head : graine 42, "
     "30 époques, taux 1e-3, lots de 16) sur 1 920 images de RFMiD et les 80 % d'apprentissage d'EyePACS"
 )
-TRAINING_VARIANT = (  # ajout daté du plan, 18 décembre 2026
+TRAINING_VARIANT = (  # variante du passage unique du 20 déc. 2026 (ajout daté du plan, 18 décembre)
     "lots de 16 tirés au hasard à chaque époque, dernier lot incomplet laissé de côté ; "
     "graine de K1 fixée après la construction du réseau"
 )
@@ -449,6 +449,10 @@ def main() -> None:
     parser.add_argument("--rfmid-root", type=Path, default=Path("data/raw/rfmid"))
     parser.add_argument("--kaggle", type=Path, default=Path("embeddings/k1_k3"))
     args = parser.parse_args()
+    if args.step != "rapport":
+        # Le passage unique du 20 déc. a utilisé l'ancienne variante d'apprentissage, corrigée depuis :
+        # refaire des réglages ou des scores avec ce script mélangerait deux variantes.
+        raise SystemExit("comparaison close le 20 déc. 2026 : une nouvelle comparaison demande un nouveau plan")
     steps[args.step](args)
 
 
