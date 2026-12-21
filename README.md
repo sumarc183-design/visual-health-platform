@@ -220,6 +220,23 @@ locale*, pas une preuve externe indépendante. S'y ajoute
 par `predict.py` et la démo est la sortie du modèle, non calibrée sur un nouveau site : ce
 n'est pas un risque individuel.
 
+### Face à l'existant (dépistage de la rétinopathie)
+
+Ce que le projet a mesuré face aux solutions existantes, sans en forcer la lecture. **Conclusion :
+aucune supériorité démontrée ; le point faible est le nombre de fausses alertes.**
+
+| Comparaison | Données | Notre dépistage | Existant | Lecture |
+|---|---|---|---|---|
+| Modèle classique réentraîné (ConvNeXt-Tiny, EyePACS), passage unique du 20 déc. | Jichi, 1 370 patients, même moitié « test » | AUROC 0,803 [0,777 ; 0,829] ; 37,9 fausses alertes pour 100 examens à sensibilité 0,90 | AUROC 0,906 [0,888 ; 0,924] ; 22,2 fausses alertes | **Inférieur** : écart −0,103 [−0,127 ; −0,081] |
+| Même modèle adapté au centre (50 à tous les patients de la moitié « réglage ») | Jichi, idem | idem | AUROC 0,905 à 0,922 ; 16,1 à 21,7 fausses alertes | **Inférieur** dès 50 patients |
+| Grand modèle généraliste figé (DINOv2-B, tête linéaire) | Jichi, idem | idem | AUROC 0,810 [0,782 ; 0,835] | Aucun écart démontré (−0,006 [−0,026 ; +0,012]) |
+| Systèmes autorisés (IDx-DR, EyeArt, Medios), sur leur critère, rétinopathie à adresser, exploratoire | Messidor-2, DeepDRiD, FDR26, Jichi, contre leurs études publiées | Sensibilité 0,94 à 0,98 (0,79 au Maroc) ; spécificité 0,43 à 0,62 | Sensibilité 0,87 à 1,0 ; spécificité 0,85 à 0,91 | Sensibilité du même ordre, **spécificité loin derrière** ; pas une comparaison directe (autres patients) |
+
+Plans et résultats : [modèle classique](docs/plans/valeur_ajoutee.md),
+[systèmes autorisés](docs/plans/comparaison_existant.md). Ce que le socle apporte aujourd'hui est
+la modularité (plusieurs maladies sur une même chaîne) et la transparence des résultats, pas une
+meilleure précision.
+
 Backbone `RETFound_mae_natureCFP` figé, tête linéaire multi-label (30 epochs,
 graine 42), images 224×224, prétraitement `crop-mask` (recadrage sur la
 rétine + masque commun), GPU T4 (Colab ou Kaggle). Entre crochets : IC à
