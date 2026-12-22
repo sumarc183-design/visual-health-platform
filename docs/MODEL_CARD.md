@@ -65,7 +65,7 @@ donnée : les tests et bases externes ont depuis servi à plusieurs analyses, et
 sont plus une confirmation indépendante d'une hypothèse formulée ensuite. Test
 (`crop-mask`) : AUROC macro 0,846 sur RFMiD, 0,848 sur ODIR, et 0,871 sur RFMiD
 avec Green. Résultats détaillés :
-[README](../README.md#résultats).
+[README](RESULTATS.md#résultats).
 
 ## Limites connues
 
@@ -108,7 +108,7 @@ avec Green. Résultats détaillés :
   peu de puissance sur ODIR. Entre bases, la performance baisse nettement
   pour la rétinopathie diabétique (0,947 → 0,820 sur RFMiD, 0,783 → 0,637
   sur ODIR) et pour la DMLA évaluée sur ODIR (0,871 → 0,785) : pas de
-  validation externe, voir [README](../README.md#robustesse). Effacer
+  validation externe, voir [README](RESULTATS.md#robustesse). Effacer
   l'appareil des embeddings (LEACE) ou les normaliser par base n'y remédie
   pas ; une tête entraînée sur les deux bases fait aussi bien que la tête
   de chaque base, sur les deux (macro −0,002 et +0,008 en test), sauf la
@@ -154,7 +154,7 @@ avec Green. Résultats détaillés :
   l'entraînement RFMiD ; même ville que RFMiD, avec un modèle d'appareil en commun.
   Sans ces images : sensibilité 0,952 [0,928 ; 0,975], spécificité 0,49,
   écart Green − RETFound +0,004 [−0,012 ; +0,021]
-  ([détail](../README.md#idrid-doublons)).* **Messidor-2 (16 nov.,
+  ([détail](RESULTATS.md#idrid-doublons)).* **Messidor-2 (16 nov.,
   confirmation principale, 1 744 images, 874 examens)** : Green 0,747 contre RETFound
   0,667, écart +0,080 [+0,048 ; +0,111], confirmé ; dépistage : sensibilité 0,832
   [0,802 ; 0,859], spécificité 0,41, VPP 0,50 (critère ≥ 0,80 atteint de justesse).

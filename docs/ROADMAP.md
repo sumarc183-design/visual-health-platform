@@ -12,7 +12,7 @@
 
 - [x] **Modèle de référence** (3-4 nov.) : RETFound figé et tête linéaire, AUROC macro sur le test de
   0,846 sur RFMiD et 0,848 sur ODIR. Le balayage de 24 réglages de la tête n'a pas montré de gain.
-  [Résultats](../README.md#résultats)
+  [Résultats](RESULTATS.md#résultats)
 - [x] **Protocole d'évaluation** (3 nov.) : intervalles à 95 %, comparaisons appariées, test mis de côté.
   [Guide](guide/entrainement.md)
 - [x] **Prétraitement commun** (4 nov.) : +0,020 d'AUROC sur ODIR, neutre sur RFMiD ; réduit un raccourci
@@ -45,7 +45,7 @@ une probabilité sur un nouveau site.
   sur le test d'ISIC 2019. [Détail](DERMATOLOGIE.md)
 - [x] **Confirmation de RETFound-Green face à RETFound** : confirmée sur trois bases sur quatre, les trois indépendantes
   (Messidor-2, DeepDRiD, FDR26 ; pas d'écart sur IDRiD). DDR ne compte pas : elle fait partie du
-  pré-entraînement de Green. [Résultats](../README.md#résultats)
+  pré-entraînement de Green. [Résultats](RESULTATS.md#résultats)
 - [x] **Dépistage hors site** : sensibilité de 0,946 sur DeepDRiD et 0,832 sur Messidor-2, mais 0,621 sur
   FDR26 et 0,758 sur Jichi, critère **non atteint**. Le seuil est à vérifier sur chaque site.
   [FDR26](plans/fdr26.md), [Jichi](plans/jichi.md), [procédure d'adaptation](ADAPTATION_SITE.md)

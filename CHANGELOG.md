@@ -29,6 +29,9 @@ selon [SemVer](https://semver.org/lang/fr/).
 - Démo : `demo.py --site-calibration` affiche la probabilité recalée sur le site pour le dépistage,
   décision inchangée ; fichier vérifié au démarrage contre la tête du dépistage.
 
+### Modifié
+- README ramené à une page (usages et chiffres clés, face à l'existant, essayer, limites) ; le détail des résultats, sans changement de texte, passe dans `docs/RESULTATS.md`, liens mis à jour.
+
 ## [1.6.0] — 2026-12-21
 
 ### Ajouté
