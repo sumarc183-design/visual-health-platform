@@ -130,6 +130,8 @@ docs/                   guide, carte du modèle, roadmap, cas d'usage
 
 ## Documentation
 
+Index complet, par thème : [docs/README.md](docs/README.md).
+
 | Document | Contenu |
 |---|---|
 | [RESULTATS.md](docs/RESULTATS.md) | Tous les résultats, intervalles de confiance, plans et limites |
