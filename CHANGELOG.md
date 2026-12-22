@@ -30,6 +30,7 @@ selon [SemVer](https://semver.org/lang/fr/).
   décision inchangée ; fichier vérifié au démarrage contre la tête du dépistage.
 
 ### Modifié
+- Code servi : `predict.py` et la démo passent par un même module (`src/pipeline/serving.py`) pour la prédiction et ses contrôles, les cartes et le recalage sur un site ; la démo n'importe plus `predict.py`. Sorties identiques, vérifiées sur des images réelles (dépistage, peau, démo, cartes).
 - Index de la documentation (`docs/README.md`), affiché par GitHub à l'ouverture du dossier `docs/`.
 - Démo : page réorganisée en trois étapes (usage, image, cartes), décision du modèle mise en avant, avertissements inchangés ; capture d'écran dans le README (`docs/images/demo.png`).
 - README ramené à une page (usages et chiffres clés, face à l'existant, essayer, limites) ; le détail des résultats, sans changement de texte, passe dans `docs/RESULTATS.md`, liens mis à jour.

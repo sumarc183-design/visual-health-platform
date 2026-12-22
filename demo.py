@@ -111,8 +111,8 @@ class Analyzer:
 
     def _maps(self, predictor, prediction, image_path: Path, maps: tuple[str, ...]) -> list[dict]:
         """Cartes demandées, en images intégrées à la réponse ; rien n'est gardé sur le disque."""
-        from predict import explain, lesion_map, no_colour_warning
         from src.explainability.lesion_cells import LESION_MODEL, LesionCells
+        from src.pipeline.serving import explain, lesion_map, no_colour_warning
 
         items = []
         with tempfile.TemporaryDirectory(prefix="vh-demo-") as folder:
@@ -147,33 +147,21 @@ class Analyzer:
             ]
 
     def __call__(self, usage: str, image_path: Path, maps: tuple[str, ...] = ()) -> dict:
-        from predict import MAPS_HIDDEN, POLICY_NOTES
-        from src.models.embedding_cache import file_fingerprint
         from src.pipeline.inference import DISCLAIMER
+        from src.pipeline.serving import MAPS_HIDDEN, POLICY_NOTES, analyse, maps_hidden, recalibrate
 
         entry = REGISTRY[usage]
         with self._lock:  # un calcul à la fois : CPU et mémoire du poste
             predictor = self._predictor(usage)
             check, missing = self._check()
-            prediction = predictor.predict(image_path)
-            prediction.image_sha256 = file_fingerprint(image_path)
-            if missing:
-                prediction.warnings.append(missing)
-            if entry.warning:
-                prediction.warnings.append(entry.warning)
-            if check is not None:
-                seen = check(image_path, declared=predictor.modality)
-                prediction.modality = seen.to_dict()
-                if seen.warning:
-                    prediction.warnings.append(seen.warning)
+            prediction = analyse(predictor, image_path, (missing, entry.warning), check)
             pictures = []
-            if maps and prediction.modality is not None and not prediction.modality["agrees"]:
+            if maps and maps_hidden(prediction):
                 prediction.warnings.append(MAPS_HIDDEN)
             elif maps and not prediction.rejected:
                 pictures = self._maps(predictor, prediction, image_path, maps)
-        if self.site is not None and usage == "dr_screening" and "DR" in prediction.findings:
-            dr = prediction.findings["DR"]
-            dr["site_probability"] = self.site(dr["probability"])
+        if usage == "dr_screening":
+            recalibrate(prediction, self.site)
         out = prediction.to_dict()
         out["site"] = None if self.site is None or usage != "dr_screening" else self.site.site
         out["maps"] = pictures
