@@ -156,7 +156,15 @@ Dépistage de la rétinopathie diabétique (tête Green RFMiD + EyePACS, seuil �
 python predict.py mon_fond_d_oeil.jpg --dr-screening
 # option : une décision par patient à partir des deux yeux (G : gauche, D : droit)
 python predict.py og.jpg od.jpg --dr-screening --patient-eyes G D
+# option : probabilité recalée sur un site, apprise sur ses patients annotés (au moins 50)
+python scripts/recaler_site.py --predictions site/pred.json --labels site/etiquettes.csv \
+    --site "Centre X" --out site/recalage.json
+python predict.py mon_fond_d_oeil.jpg --dr-screening --site-calibration site/recalage.json
 ```
+
+Le recalage rend le score lisible comme une probabilité sur ce site (ECE sous 0,05 sur DeepDRiD,
+IDRiD et Jichi, pas sur Messidor-2) ; il ne change aucune décision
+([guide](docs/guide/prediction.md#probabilité-recalée-sur-un-site)).
 
 Sur trois bases externes : 83 % des rétinopathies repérées sur Messidor-2,
 95 % sur DeepDRiD et 95 % sur IDRiD (473 images, 43 communes avec l'entraînement retirées), au prix d'environ une fausse alerte pour deux
