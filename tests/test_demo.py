@@ -234,3 +234,69 @@ def test_site_calibration_shows_a_recaled_probability_for_screening_only(tmp_pat
             assert "site_probability" not in dr and out["site"] is None
     assert calls == [0.6]
     assert "décision inchangée" in demo.page()
+
+
+@pytest.fixture()
+def patient_server():
+    calls = []
+
+    def patient(eyes, scores, flagged):
+        calls.append((eyes, scores, flagged))
+        return {"refer": True, "eyes": {}, "warnings": []}
+
+    httpd = ThreadingHTTPServer(("127.0.0.1", 0), demo.make_handler(lambda *a: {}, patient=patient))
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    yield f"http://127.0.0.1:{httpd.server_address[1]}/patient", calls
+    httpd.shutdown()
+    httpd.server_close()
+
+
+def post_json(url, obj):
+    return post(url, json.dumps(obj).encode())
+
+
+def test_patient_decision_reads_eyes_scores_and_flags(patient_server):
+    url, calls = patient_server
+    images = [{"eye": "G", "score": 0.2, "flagged": False}, {"eye": "D", "score": None, "flagged": True}]
+    status, body = post_json(url, {"images": images})
+    assert status == 200 and body["refer"] is True
+    assert calls == [(["G", "D"], [0.2, None], [False, True])]
+
+
+@pytest.mark.parametrize(
+    "images",
+    [
+        [],
+        [{"eye": "X", "score": 0.2}],
+        [{"eye": "G", "score": 1.5}],
+        [{"eye": "G", "score": True}],
+        [{"eye": "G", "score": "0.2"}],
+        [{"eye": "G", "score": 0.2, "flagged": "oui"}],
+        [{"eye": "G", "score": 0.2}] * (demo.MAX_PATIENT_IMAGES + 1),
+        "pas une liste",
+    ],
+)
+def test_patient_decision_refuses_malformed_requests(patient_server, images):
+    url, calls = patient_server
+    status, body = post_json(url, {"images": images})
+    assert status == 400 and "error" in body and calls == []
+
+
+def test_patient_decision_is_absent_without_the_rule(server):
+    url, _ = server
+    status, _ = post_json(url + "/patient", {"images": [{"eye": "G", "score": 0.2}]})
+    assert status == 404
+
+
+def test_analyzer_applies_rule_b_of_predict():
+    from src.pipeline.patient_decision import RESULT, load_patient_rule
+
+    entry = demo.REGISTRY["dr_screening"]
+    rule = load_patient_rule(demo.ROOT / entry.head, demo.ROOT / entry.thresholds, result=demo.ROOT / RESULT)
+    analyzer = demo.Analyzer("cpu", modality_check=False)
+    low, high = rule.threshold / 2, min(1.0, rule.threshold * 2)
+    out = analyzer.patient(["G", "D"], [low, high], [False, False])
+    assert out == {**rule.decide(["G", "D"], [low, high], [False, False]), "disclaimer": out["disclaimer"]}
+    assert out["refer"] is True and out["decisive_eye"] == "D"
+    assert analyzer.patient(["G"], [low], [False])["refer"] is False
+    assert 'id="eye"' in demo.page() and "/patient" in demo.page()

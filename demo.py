@@ -6,7 +6,8 @@
 Sert les entrées du registre qui ont une option dans `predict.py` (`--dr-screening`,
 `--skin` : voir `src/pipeline/registry.py`), et les têtes locales (`--glaucoma`) quand leurs
 fichiers sont sur le poste, avec le même `Predictor`, le même contrôle qualité, le même routeur de modalité et les
-mêmes avertissements. Sur demande, les cartes de `predict.py --explain`. Écoute seulement sur la
+mêmes avertissements. Sur demande, les cartes de `predict.py --explain`, et pour le dépistage
+la décision par patient à partir des deux yeux (`predict.py --patient-eyes`, règle B). Écoute seulement sur la
 machine locale ; l'image déposée est écrite dans un fichier temporaire, analysée puis
 supprimée ; rien n'est conservé ni envoyé ailleurs.
 
@@ -50,6 +51,8 @@ ROUTER_HEAD = Path("heads/modality_router_v2.pt")
 ROUTER_CHECKPOINT = Path("third_party/dinov2/dinov2_vitb14_timm.pth")
 
 MAPS = ("zones", "occlusion")  # cartes que la page peut demander
+MAX_PATIENT_IMAGES = 20  # décision par patient : images d'un même patient, deux yeux
+MAX_PATIENT_BYTES = 64 * 1024
 
 
 def available_usages(root: Path) -> dict:
@@ -77,6 +80,7 @@ class Analyzer:
     def __init__(self, device: str, modality_check: bool = True, root: Path = ROOT, site=None):
         self.device, self.modality_check, self.root = device, modality_check, Path(root)
         self._predictors, self._router, self._lock = {}, None, Lock()
+        self._patient_rule = None
         self.site = site  # recalage du dépistage sur le site (SiteCalibration), ou None
 
     def _predictor(self, usage: str):
@@ -177,6 +181,22 @@ class Analyzer:
         out["policy_note"] = POLICY_NOTES.get(entry.policy)
         return out
 
+    def patient(self, eyes: list[str], scores: list[float | None], flagged: list[bool]) -> dict:
+        """Décision par patient du dépistage (règle B de `predict.py --patient-eyes`), à partir
+        des scores de rétinopathie déjà calculés par la page pour chaque image (None : refusée)."""
+        from src.pipeline.inference import DISCLAIMER
+        from src.pipeline.patient_decision import RESULT, load_patient_rule
+
+        entry = REGISTRY["dr_screening"]
+        with self._lock:
+            if self._patient_rule is None:
+                self._patient_rule = load_patient_rule(
+                    self.root / entry.head, self.root / entry.thresholds, result=self.root / RESULT
+                )
+        out = self._patient_rule.decide(eyes, scores, flagged)
+        out["disclaimer"] = DISCLAIMER
+        return out
+
 
 def read_image(data: bytes) -> str:
     """Vérifie que les octets sont une image lisible ; renvoie l'extension à utiliser."""
@@ -202,7 +222,32 @@ def local_host(value: str | None) -> bool:
         return False
 
 
-def make_handler(analyze, usages: dict | None = None):
+def patient_request(body: bytes) -> tuple[list[str], list[float | None], list[bool]]:
+    """Lit {"images": [{"eye": "G"|"D", "score": nombre entre 0 et 1 ou null, "flagged": bool}]}."""
+    try:
+        images = json.loads(body.decode("utf-8"))["images"]
+    except (UnicodeDecodeError, ValueError, KeyError, TypeError):
+        raise ValueError('requête invalide : {"images": [...]} attendu') from None
+    if not isinstance(images, list) or not 1 <= len(images) <= MAX_PATIENT_IMAGES:
+        raise ValueError(f"de 1 à {MAX_PATIENT_IMAGES} images par patient")
+    eyes, scores, flagged = [], [], []
+    for item in images:
+        if not isinstance(item, dict) or item.get("eye") not in ("G", "D"):
+            raise ValueError("œil inconnu (G ou D)")
+        score = item.get("score")
+        if score is not None and (
+            isinstance(score, bool) or not isinstance(score, (int, float)) or not 0.0 <= score <= 1.0
+        ):
+            raise ValueError("score invalide (entre 0 et 1, ou null pour une image refusée)")
+        if not isinstance(item.get("flagged", False), bool):
+            raise ValueError("flagged : vrai ou faux")
+        eyes.append(item["eye"])
+        scores.append(None if score is None else float(score))
+        flagged.append(item.get("flagged", False))
+    return eyes, scores, flagged
+
+
+def make_handler(analyze, usages: dict | None = None, patient=None):
     usages = USAGES if usages is None else usages
 
     class Handler(BaseHTTPRequestHandler):
@@ -227,6 +272,8 @@ def make_handler(analyze, usages: dict | None = None):
             query = parse_qs(url.query)
             usage = query.get("usage", [""])[0]
             maps = tuple(m for m in MAPS if m in query.get("carte", []))
+            if url.path == "/patient":
+                return self._patient()
             if url.path != "/analyse" or usage not in usages:
                 return self._json(400, {"error": "usage inconnu"})
             if usage == "skin" and query.get("dermoscopie") != ["1"]:
@@ -257,6 +304,26 @@ def make_handler(analyze, usages: dict | None = None):
             finally:
                 Path(name).unlink(missing_ok=True)
             result["image"] = "image déposée"  # le chemin temporaire n'a pas de sens pour l'utilisateur
+            self._json(200, result)
+
+        def _patient(self):
+            if patient is None or "dr_screening" not in usages:
+                return self._json(404, {"error": "décision par patient non disponible"})
+            origin = self.headers.get("Origin")
+            if not local_host(self.headers.get("Host")) or (origin is not None and not local_host(origin)):
+                return self._json(403, {"error": "requête d'un autre site refusée"})
+            header = self.headers.get("Content-Length", "")
+            if not header.isascii() or not header.isdigit() or int(header) > MAX_PATIENT_BYTES:
+                return self._json(400, {"error": "taille de la requête absente ou invalide"})
+            try:
+                eyes, scores, flagged = patient_request(self.rfile.read(int(header)))
+            except ValueError as error:
+                return self._json(400, {"error": str(error)})
+            try:
+                result = patient(eyes, scores, flagged)
+            except Exception as error:
+                self.log_error("décision par patient impossible : %r", error)
+                return self._json(500, {"error": f"décision par patient impossible : {error}"})
             self._json(200, result)
 
         def log_message(self, fmt, *args):  # pas de chemin d'image dans le terminal
@@ -305,7 +372,9 @@ def main(argv: list[str] | None = None) -> None:
         except ValueError as error:
             parser.error(f"--site-calibration : {error}")
     analyzer = Analyzer(args.device, args.modality_check, root=args.root, site=site)
-    server = ThreadingHTTPServer((HOST, args.port), make_handler(analyzer, available_usages(args.root)))
+    server = ThreadingHTTPServer(
+        (HOST, args.port), make_handler(analyzer, available_usages(args.root), analyzer.patient)
+    )
     print(f"Démo sur http://{HOST}:{args.port} (Ctrl+C pour arrêter)")
     try:
         server.serve_forever()

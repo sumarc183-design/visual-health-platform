@@ -251,7 +251,10 @@ par image sur ce PC. Deux cases facultatives
 (quelques secondes) et la carte d'occlusion (environ une minute). Avec
 `--site-calibration site/recalage.json` (voir plus haut), la page affiche aussi la probabilité
 recalée sur le site pour le dépistage, décision inchangée ; le fichier est vérifié au démarrage
-contre la tête du dépistage.
+contre la tête du dépistage. Pour le dépistage, la page propose aussi la décision par patient
+(22 déc.) : on indique l'œil de chaque image analysée, puis « Décision pour le patient »
+applique la règle B de `predict.py --patient-eyes` (moyenne de chaque œil, maximum des deux,
+seuil par patient), avec les mêmes avertissements ; « Nouveau patient » vide la liste.
 
 Le paquet contient le code et la page (`src/pipeline/demo_page.html`), pas les têtes, les
 seuils ni les poids : la démo les lit sous `--root` (par défaut le dossier courant, comme

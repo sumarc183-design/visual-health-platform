@@ -20,7 +20,9 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}.pos{color:var(--pos);
 <label><input type="checkbox" id="dermoscopie"> Peau : l'image a été prise avec un dermatoscope (obligatoire pour la peau)</label>
 <label><input type="checkbox" name="carte" value="zones"> Rétine : montrer les zones suspectes (quelques secondes)</label>
 <label><input type="checkbox" name="carte" value="occlusion"> Montrer ce qui compte pour le score (environ 1 minute)</label>
+<p><label for="eye">Dépistage : œil de l'image, pour la décision par patient (option)</label><select id="eye"><option value="">non précisé</option><option value="G">œil gauche</option><option value="D">œil droit</option></select></p>
 <p><label for="file">Image à analyser</label><input type="file" id="file" accept="image/*" required></p><button id="go">Analyser</button></form></div>
+<div id="pt" class="card" hidden><p id="ptlist"></p><button id="ptgo" type="button">Décision pour le patient</button> <button id="ptnew" type="button">Nouveau patient</button><div id="ptout" role="status" aria-live="polite"></div></div>
 <div id="out" role="status" aria-live="polite"></div>
 <script>
 const f=document.getElementById('f'),out=document.getElementById('out'),go=document.getElementById('go');
@@ -28,8 +30,20 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 f.onsubmit=async e=>{e.preventDefault();const file=document.getElementById('file').files[0];if(!file)return;
 const usage=new FormData(f).get('usage');go.disabled=true;out.innerHTML='<div class="card">Analyse en cours… (premier passage : chargement des poids)</div>';
 try{const r=await fetch('/analyse?usage='+encodeURIComponent(usage)+(document.getElementById('dermoscopie').checked?'&dermoscopie=1':'')+new FormData(f).getAll('carte').map(c=>'&carte='+c).join(''),{method:'POST',body:file});const d=await r.json();
-if(!r.ok)throw new Error(d.error||r.status);out.innerHTML=render(d,URL.createObjectURL(file));}
+if(!r.ok)throw new Error(d.error||r.status);out.innerHTML=render(d,URL.createObjectURL(file));
+const eye=document.getElementById('eye').value;if(usage==='dr_screening'&&eye){const dr=(d.findings||{}).DR;
+eyes.push({eye:eye,score:d.rejected||!dr?null:dr.probability,flagged:!!(d.modality&&d.modality.agrees===false)});showPatient();}}
 catch(err){out.innerHTML='<div class="card warn">'+esc(err.message)+'</div>';}finally{go.disabled=false;}};
+let eyes=[];const pt=document.getElementById('pt'),ptout=document.getElementById('ptout');
+function showPatient(){const n={G:0,D:0};for(const e of eyes)n[e.eye]++;pt.hidden=!eyes.length;
+document.getElementById('ptlist').textContent='Patient en cours : '+n.G+' image(s) de l\'œil gauche, '+n.D+' de l\'œil droit.';}
+document.getElementById('ptnew').onclick=()=>{eyes=[];ptout.innerHTML='';showPatient();};
+document.getElementById('ptgo').onclick=async()=>{try{const r=await fetch('/patient',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({images:eyes})});
+const d=await r.json();if(!r.ok)throw new Error(d.error||r.status);let h='<p><b>Décision par patient (deux yeux)</b></p>';
+for(const w of d.warnings||[])h+='<p class="warn">⚠ '+esc(w)+'</p>';
+for(const [k,e] of Object.entries(d.eyes||{}))h+='<p>'+(k==='G'?'Œil gauche':'Œil droit')+' : score moyen '+e.score.toFixed(3)+' ('+e.images+' image(s)'+(e.flagged?', image signalée':'')+')</p>';
+if(d.refer!=null)h+='<p>Rétinopathie, patient : '+d.score.toFixed(3)+' (seuil '+d.threshold.toFixed(3)+') → '+(d.refer?'<span class="pos">à adresser</span>':'<span class="neg">pas d\'adressage</span>')+'</p>';
+ptout.innerHTML=h+'<p class="muted">'+esc(d.disclaimer)+'</p>';}catch(err){ptout.innerHTML='<p class="warn">'+esc(err.message)+'</p>';}};
 function render(d,src){let h='<div class="card"><img src="'+src+'" alt="image analysée"><p><b>'+esc(d.summary)+'</b></p>';
 const q=d.quality||{};h+='<p>Qualité : '+(q.usable?'utilisable':'<span class="warn">insuffisante</span>')+(q.reasons&&q.reasons.length?' ('+esc(q.reasons.join(' ; '))+')':'')+'</p>';
 if(d.status)h+='<p>Statut : <b>'+esc(d.status)+'</b></p>';

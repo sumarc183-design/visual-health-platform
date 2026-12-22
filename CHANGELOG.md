@@ -23,6 +23,9 @@ selon [SemVer](https://semver.org/lang/fr/).
   `predict.py --site-calibration` affiche la probabilité recalée (`site_probability`), décisions
   inchangées. Lié à la tête par l'empreinte de ses poids. Mesuré : ECE sous 0,05 sur DeepDRiD, IDRiD
   et Jichi, pas sur Messidor-2 (`src/pipeline/site_calibration.py`, `docs/guide/prediction.md`).
+- Démo : décision par patient pour le dépistage. On indique l'œil de chaque image, puis la page
+  applique la règle B de `predict.py --patient-eyes` (moyenne de chaque œil, maximum des deux,
+  seuil par patient), avec les mêmes avertissements (`demo.py`, route `/patient`).
 - Démo : `demo.py --site-calibration` affiche la probabilité recalée sur le site pour le dépistage,
   décision inchangée ; fichier vérifié au démarrage contre la tête du dépistage.
 
