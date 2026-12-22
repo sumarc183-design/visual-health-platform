@@ -68,3 +68,23 @@ patient (moyenne par œil, puis maximum des deux yeux), « toute rétinopathie �
 2. Script `scripts/tete_riche.py` et tests sur données fictives, commités avant le calcul.
 3. Étape 1 sur le PC (représentations déjà en cache, quelques minutes), résultat publié tel quel.
 4. Étape 2 seulement si la règle est remplie et l'accès à BRSET obtenu.
+
+## Résultat de l'étape 1 (22 décembre 2026, 14 h 35, commit `3dd9072`)
+
+Passage unique, publié tel quel (`results/tete_riche.json`). Exploratoire : ces bases étaient déjà
+lues. Grille réglée sur la validation EyePACS : couche cachée 256, dropout 0,2, taux 1e-3 ;
+réapprentissage final (graine 42, époque 13) : AUROC de validation 0,802 contre 0,771 pour V.
+
+| Base (images) | AUROC V | AUROC B1 | B1 − V | Fausses alertes /100 à sens. 0,90, V → B1 |
+|---|---|---|---|---|
+| Messidor-2 (1 744) | 0,752 | 0,759 | +0,007 | 43,5 → 42,2 |
+| DeepDRiD (2 000) | 0,889 | 0,876 | −0,013 | 16,2 → 20,4 |
+| IDRiD (516) | 0,934 | 0,935 | +0,001 | 6,4 → 7,0 |
+| FDR26 (2 999) | 0,785 | 0,794 | +0,009 | 11,2 → 10,8 |
+| Jichi, moitié « test » (2 697) | 0,802 | 0,806 | +0,004 | 43,3 → 42,4 |
+
+**Gain moyen d'AUROC : +0,002, sous la règle de +0,02 : règle non atteinte.** B1 s'arrête ici :
+pas d'étape 2 sur BRSET, aucune tête sauvée, V reste servie. Le gain vu sur la validation EyePACS
+(+0,03) ne se retrouve pas sur les autres sites : une tête plus riche sur les mêmes représentations
+figées ne réduit pas les fausses alertes. La suite (adaptation légère de Green) demandera un
+nouveau plan.

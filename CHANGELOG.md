@@ -6,6 +6,10 @@ selon [SemVer](https://semver.org/lang/fr/).
 ## [Non publié]
 
 ### Ajouté
+- Piste B, résultat de l'étape 1 (22 déc., exploratoire, publié tel quel) : gain moyen d'AUROC de
+  la tête non linéaire de +0,002 sur Messidor-2, DeepDRiD, IDRiD, FDR26 et Jichi, sous la règle de
+  +0,02 ; pas d'étape 2, aucune tête sauvée, la tête servie ne change pas
+  (`results/tete_riche.json`, `docs/plans/tete_riche.md`).
 - Piste B pour réduire les fausses alertes (22 déc.) : plan d'une tête non linéaire sur
   RETFound-Green figé, apprise sur les mêmes images que la tête servie, réglée sur la seule validation
   EyePACS ; développement exploratoire sur les bases déjà lues, preuve sur BRSET seulement

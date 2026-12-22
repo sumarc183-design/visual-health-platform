@@ -6,6 +6,8 @@ une seule fois sur une base jamais lue.
 
 **Décision du 22 décembre 2026** : on a décidé de poursuivre la **piste B** directement, sans la
 piste C. Plan : [une tête plus riche sur le socle figé](tete_riche.md), commité avant tout calcul.
+Résultat du 22 décembre (étape 1, exploratoire) : gain moyen d'AUROC de +0,002 sur cinq bases déjà
+lues, sous la règle de +0,02 ; la piste B s'arrête, la tête servie reste V.
 
 ## Pourquoi
 

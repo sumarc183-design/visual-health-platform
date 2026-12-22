@@ -1,0 +1,190 @@
+{
+  "plan": "docs/plans/tete_riche.md",
+  "status": "exploratoire : bases déjà lues, aucune preuve",
+  "run": {
+    "git_commit": "3dd9072",
+    "python": "3.12.10",
+    "versions": {
+      "numpy": "2.5.5",
+      "scikit-learn": "1.9.1",
+      "torch": "2.15.0+cpu",
+      "timm": "1.0.31"
+    }
+  },
+  "selection": {
+    "grid": [
+      {
+        "hidden": 256,
+        "dropout": 0.2,
+        "lr": 0.001,
+        "validation_auroc": 0.80448514006363
+      },
+      {
+        "hidden": 256,
+        "dropout": 0.2,
+        "lr": 0.0003,
+        "validation_auroc": 0.7985480630782097
+      },
+      {
+        "hidden": 256,
+        "dropout": 0.5,
+        "lr": 0.001,
+        "validation_auroc": 0.8016623125802919
+      },
+      {
+        "hidden": 256,
+        "dropout": 0.5,
+        "lr": 0.0003,
+        "validation_auroc": 0.7967340041212937
+      },
+      {
+        "hidden": 1024,
+        "dropout": 0.2,
+        "lr": 0.001,
+        "validation_auroc": 0.8030280299699094
+      },
+      {
+        "hidden": 1024,
+        "dropout": 0.2,
+        "lr": 0.0003,
+        "validation_auroc": 0.8001983049239975
+      },
+      {
+        "hidden": 1024,
+        "dropout": 0.5,
+        "lr": 0.001,
+        "validation_auroc": 0.8002052024865712
+      },
+      {
+        "hidden": 1024,
+        "dropout": 0.5,
+        "lr": 0.0003,
+        "validation_auroc": 0.8007535587111905
+      }
+    ],
+    "chosen": {
+      "hidden": 256,
+      "dropout": 0.2,
+      "lr": 0.001
+    }
+  },
+  "final": {
+    "seed": 42,
+    "epoch": 13,
+    "validation_auroc": 0.801614029642275,
+    "served_validation_auroc": 0.7705905175758516,
+    "threshold_sensitivity": 0.11445614695549011,
+    "head_sha256": "596d32a4aca633ea493faff24fb830758adb100722a919b7aade8539985d445b"
+  },
+  "bases": {
+    "messidor2": {
+      "images": 1744,
+      "with_dr": 727,
+      "auroc": {
+        "V": 0.7518945464922995,
+        "B1": 0.7585841248973773,
+        "B1_minus_V": 0.0066895784050777785
+      },
+      "at_sensitivity_0_90": {
+        "V": {
+          "false_alerts_per_100": 43.5,
+          "specificity": 0.25467059980334317,
+          "sensitivity": 0.9009628610729024
+        },
+        "B1": {
+          "false_alerts_per_100": 42.2,
+          "specificity": 0.27630285152409045,
+          "sensitivity": 0.9009628610729024
+        }
+      }
+    },
+    "deepdrid": {
+      "images": 2000,
+      "with_dr": 1086,
+      "auroc": {
+        "V": 0.8889708282457052,
+        "B1": 0.8761731768157291,
+        "B1_minus_V": -0.01279765142997602
+      },
+      "at_sensitivity_0_90": {
+        "V": {
+          "false_alerts_per_100": 16.2,
+          "specificity": 0.6455142231947484,
+          "sensitivity": 0.9005524861878453
+        },
+        "B1": {
+          "false_alerts_per_100": 20.4,
+          "specificity": 0.5525164113785558,
+          "sensitivity": 0.9005524861878453
+        }
+      }
+    },
+    "idrid": {
+      "images": 516,
+      "with_dr": 348,
+      "auroc": {
+        "V": 0.9344126299945266,
+        "B1": 0.9353533798576902,
+        "B1_minus_V": 0.0009407498631636146
+      },
+      "at_sensitivity_0_90": {
+        "V": {
+          "false_alerts_per_100": 6.4,
+          "specificity": 0.8035714285714286,
+          "sensitivity": 0.9051724137931034
+        },
+        "B1": {
+          "false_alerts_per_100": 7.0,
+          "specificity": 0.7857142857142857,
+          "sensitivity": 0.9022988505747126
+        }
+      }
+    },
+    "fdr26": {
+      "images": 2999,
+      "with_dr": 2495,
+      "auroc": {
+        "V": 0.7848745109266151,
+        "B1": 0.7939438400610745,
+        "B1_minus_V": 0.009069329134459458
+      },
+      "at_sensitivity_0_90": {
+        "V": {
+          "false_alerts_per_100": 11.2,
+          "specificity": 0.3333333333333333,
+          "sensitivity": 0.9002004008016032
+        },
+        "B1": {
+          "false_alerts_per_100": 10.8,
+          "specificity": 0.3551587301587302,
+          "sensitivity": 0.9002004008016032
+        }
+      }
+    },
+    "jichi_test": {
+      "images": 2697,
+      "with_dr": 847,
+      "auroc": {
+        "V": 0.8017754235936054,
+        "B1": 0.8059938096301732,
+        "B1_minus_V": 0.004218386036567767
+      },
+      "at_sensitivity_0_90": {
+        "V": {
+          "false_alerts_per_100": 43.3,
+          "specificity": 0.3681081081081081,
+          "sensitivity": 0.9008264462809917
+        },
+        "B1": {
+          "false_alerts_per_100": 42.4,
+          "specificity": 0.3816216216216216,
+          "sensitivity": 0.9008264462809917
+        }
+      }
+    }
+  },
+  "mean_auroc_gain": 0.0016240784018585197,
+  "rule": "gain moyen d'AUROC ≥ +0.02",
+  "rule_met": false,
+  "head_file": null
+}
