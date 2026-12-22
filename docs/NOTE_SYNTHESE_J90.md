@@ -86,8 +86,10 @@ cette mention (accord du tuteur le 9 décembre).
   ([adaptation](plans/adaptation_fdr26.md)).
 - **Coût des alertes**, décision par patient (deux yeux) : pour 100 examens, 68 alertes et
   9 cas ratés sur Messidor-2, 76 et 5,6 sur DeepDRiD, à la prévalence de ces bases.
-- **Calibration** : le score recalé par site passe sous 0,05 d'ECE sur DeepDRiD et IDRiD,
-  pas sur Messidor-2 (0,075).
+- **Calibration** : le score recalé par site passe sous 0,05 d'ECE sur DeepDRiD, IDRiD et
+  Jichi (0,103 → 0,032), pas sur Messidor-2 (0,075). Outil livré le 22 décembre :
+  `scripts/recaler_site.py` (au moins 50 patients annotés, 200 conseillés), puis
+  `predict.py --site-calibration` ou la démo ; décisions inchangées.
 
 ### Peau (dermoscopie)
 
@@ -213,8 +215,8 @@ registre.
   évaluation sur BRSET seulement, critère à valider avant tout calcul
   ([proposition](plans/fausses_alertes.md)).
 - **Pilote rétrospectif sur un site partenaire** : vérifier puis recaler le seuil du dépistage
-  sur ses images (une centaine de patients annotés), et mesurer alertes et cas ratés pour
-  100 examens.
+  sur ses images (une centaine de patients annotés), recaler les probabilités sur les mêmes
+  patients si le site le souhaite, et mesurer alertes et cas ratés pour 100 examens.
 - **Une indication différenciante** si une collaboration aboutit, par le même chemin que le
   glaucome (plan validé, passage unique, entrée du registre).
 - **Glaucome** : pas de nouvel essai sans une autre base de test, jamais lue, et un nouveau plan.

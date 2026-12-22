@@ -1,6 +1,6 @@
 # Visual Health — summary for research partners
 
-*Status on 18 December 2026. Research prototype by Marc Su (M2 MMMEF, Université Paris 1
+*Status on 22 December 2026. Research prototype by Marc Su (M2 MMMEF, Université Paris 1
 Panthéon-Sorbonne). Not a medical device, no clinical validation, non-commercial use only.*
 
 ## In one sentence
@@ -109,6 +109,10 @@ one photo source does not carry over to another.
   age band, sex), the clinical interpretation, and the lead on any clinical claim. For skin,
   images must be dermoscopy images, with the dermatoscope model and the patient's skin type
   when available.
+- **Site calibration (optional):** with at least 50 annotated patients from the site (200 advised),
+  `scripts/recaler_site.py` fits a two-parameter recalibration so that the screening score reads as a
+  probability on that site; decisions and threshold are unchanged. Measured: calibration error (ECE)
+  below 0.05 on DeepDRiD, IDRiD and Jichi, not on Messidor-2 (0.075); to be confirmed on the site.
 - **Data handling:** data stay on a single access-controlled computer, are never uploaded to
   cloud services and are never redistributed. Nothing is transferred before a written
   collaboration agreement approved by both institutions.
