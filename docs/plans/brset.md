@@ -194,3 +194,9 @@ J90. La note J90 (30 janvier) ne dépend pas de ce plan.
 sous-groupe, si le total, les positifs ou leur différence (les négatifs) vaut de 1 à 9, les deux
 nombres publiés sont masqués ; les quantiles de positifs par tirage inférieurs à 10 sont remplacés
 par « <10 ».
+
+**22 décembre 2026, toujours avant tout accès aux données** : si la règle de l'étape 1 du
+[plan « tête plus riche »](tete_riche.md) est remplie, la tête B1, figée par l'empreinte de ses
+poids et son seuil, est évaluée une seule fois sur les mêmes patients que la tête servie, avec le
+critère de ce plan (spécificité à sensibilité 0,90, B1 − tête servie ≥ +0,10 et borne basse > 0 ;
+borne basse de la sensibilité ≥ 0,80 au seuil de B1). Rien d'autre ne change dans ce plan.

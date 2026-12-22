@@ -6,6 +6,11 @@ selon [SemVer](https://semver.org/lang/fr/).
 ## [Non publié]
 
 ### Ajouté
+- Piste B pour réduire les fausses alertes (22 déc.) : plan d'une tête non linéaire sur
+  RETFound-Green figé, apprise sur les mêmes images que la tête servie, réglée sur la seule validation
+  EyePACS ; développement exploratoire sur les bases déjà lues, preuve sur BRSET seulement
+  (spécificité à sensibilité 0,90 : au moins +0,10, borne basse > 0). Plan commité avant tout calcul
+  (`docs/plans/tete_riche.md`, ajout daté au plan BRSET).
 - Proposition pour réduire les fausses alertes du dépistage (22 déc., non figée, rien de calculé) :
   quatre pistes, évaluation prévue sur BRSET seulement, critère à valider
   (`docs/plans/fausses_alertes.md`).

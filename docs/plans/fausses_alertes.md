@@ -4,6 +4,9 @@
 et son critère sont à valider avant tout calcul ; le plan retenu sera alors commité, puis évalué
 une seule fois sur une base jamais lue.
 
+**Décision du 22 décembre 2026** : on a décidé de poursuivre la **piste B** directement, sans la
+piste C. Plan : [une tête plus riche sur le socle figé](tete_riche.md), commité avant tout calcul.
+
 ## Pourquoi
 
 C'est l'écart principal mesuré face à l'existant :
