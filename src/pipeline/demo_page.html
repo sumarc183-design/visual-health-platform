@@ -40,7 +40,8 @@ const rows=Object.entries(d.findings||{}).sort((a,b)=>b[1].probability-a[1].prob
 h+='<table><tr><th>Classe</th><th class="num">Score du modèle</th><th class="num">Seuil</th><th>Décision</th></tr>';
 for(const [n,x] of rows){const dec=x.decision==='positif'?'<span class="pos">positif, à examiner</span>':x.decision==='négatif'?'<span class="neg">négatif</span>':'pas de décision';
 h+='<tr><td>'+esc(n)+'</td><td class="num">'+x.probability.toFixed(3)+'</td><td class="num">'+(x.threshold==null?'—':x.threshold.toFixed(3))+'</td><td>'+dec+'</td></tr>';}
-h+='</table>';if(d.score_note)h+='<p class="muted">'+esc(d.score_note)+'</p>';}
+h+='</table>';const dr=(d.findings||{}).DR;if(d.site&&dr&&dr.site_probability!=null)h+='<p>Probabilité recalée sur le site ('+esc(d.site)+') : <b>'+dr.site_probability.toFixed(3)+'</b> ; décision inchangée</p>';
+if(d.score_note)h+='<p class="muted">'+esc(d.score_note)+'</p>';}
 for(const m of d.maps||[])h+='<figure><img class="map" src="data:image/png;base64,'+m.png+'" alt="'+esc(m.title)+'"><figcaption>'+esc(m.title)+'</figcaption></figure>';
 return h+'<p class="muted">'+esc(d.disclaimer)+'</p></div>';}
 </script></main></body></html>

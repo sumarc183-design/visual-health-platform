@@ -74,9 +74,10 @@ def missing_artifacts(root: Path) -> list[str]:
 class Analyzer:
     """Charge chaque tête à la première demande (plusieurs Go de poids) et la garde."""
 
-    def __init__(self, device: str, modality_check: bool = True, root: Path = ROOT):
+    def __init__(self, device: str, modality_check: bool = True, root: Path = ROOT, site=None):
         self.device, self.modality_check, self.root = device, modality_check, Path(root)
         self._predictors, self._router, self._lock = {}, None, Lock()
+        self.site = site  # recalage du dépistage sur le site (SiteCalibration), ou None
 
     def _predictor(self, usage: str):
         from src.pipeline.inference import Predictor
@@ -166,7 +167,11 @@ class Analyzer:
                 prediction.warnings.append(MAPS_HIDDEN)
             elif maps and not prediction.rejected:
                 pictures = self._maps(predictor, prediction, image_path, maps)
+        if self.site is not None and usage == "dr_screening" and "DR" in prediction.findings:
+            dr = prediction.findings["DR"]
+            dr["site_probability"] = self.site(dr["probability"])
         out = prediction.to_dict()
+        out["site"] = None if self.site is None or usage != "dr_screening" else self.site.site
         out["maps"] = pictures
         out.update(usage=usage, summary=entry.summary, disclaimer=DISCLAIMER)
         out["policy_note"] = POLICY_NOTES.get(entry.policy)
@@ -276,6 +281,12 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--root", type=Path, default=Path.cwd(), help="Racine des têtes, seuils et poids (dépôt)")
     parser.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     parser.add_argument("--no-modality-check", dest="modality_check", action="store_false")
+    parser.add_argument(
+        "--site-calibration",
+        type=Path,
+        default=None,
+        help="Recalage du dépistage sur le site (scripts/recaler_site.py) : probabilité recalée affichée",
+    )
     args = parser.parse_args(argv)
     missing = missing_artifacts(args.root)
     if missing:
@@ -283,7 +294,17 @@ def main(argv: list[str] | None = None) -> None:
             f"fichiers absents sous {args.root.resolve()} : {', '.join(missing)}. Lancer depuis la racine du "
             "dépôt (têtes et seuils suivis par Git, poids dans third_party/) ou indiquer --root."
         )
-    analyzer = Analyzer(args.device, args.modality_check, root=args.root)
+    site = None
+    if args.site_calibration is not None:
+        from src.models.classifier_head import head_sha256
+        from src.pipeline.site_calibration import SiteCalibration
+
+        head = torch.load(args.root / REGISTRY["dr_screening"].head, map_location="cpu", weights_only=True)
+        try:
+            site = SiteCalibration(args.site_calibration, head_sha256(head["state_dict"]))
+        except ValueError as error:
+            parser.error(f"--site-calibration : {error}")
+    analyzer = Analyzer(args.device, args.modality_check, root=args.root, site=site)
     server = ThreadingHTTPServer((HOST, args.port), make_handler(analyzer, available_usages(args.root)))
     print(f"Démo sur http://{HOST}:{args.port} (Ctrl+C pour arrêter)")
     try:

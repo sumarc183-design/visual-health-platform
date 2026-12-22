@@ -201,3 +201,36 @@ def test_no_map_when_the_router_disagrees(tmp_path, monkeypatch, agrees):
     out = analyzer("dr_screening", image, ("zones",))
     assert bool(out["maps"]) is agrees
     assert any("Cartes non affichées" in w for w in out["warnings"]) is not agrees
+
+
+def test_site_calibration_shows_a_recaled_probability_for_screening_only(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+
+    from src.pipeline.inference import Prediction
+
+    image = tmp_path / "image.png"
+    image.write_bytes(png_bytes())
+    calls = []
+
+    class Site:
+        site = "Site test"
+
+        def __call__(self, p):
+            calls.append(p)
+            return p / 2
+
+    analyzer = demo.Analyzer("cpu", modality_check=False, site=Site())
+    for usage in ("dr_screening", "skin"):
+        finding = {"probability": 0.6, "threshold": 0.3, "decision": "positif"}
+        prediction = Prediction(image="image.png", quality={}, findings={"DR": dict(finding)})
+        predictor = SimpleNamespace(predict=lambda path, p=prediction: p, modality="fundus")
+        monkeypatch.setattr(analyzer, "_predictor", lambda usage, p=predictor: p)
+        monkeypatch.setattr(analyzer, "_check", lambda: (None, None))
+        out = analyzer(usage, image)
+        dr = out["findings"]["DR"]
+        if usage == "dr_screening":
+            assert dr["site_probability"] == 0.3 and dr["decision"] == "positif" and out["site"] == "Site test"
+        else:
+            assert "site_probability" not in dr and out["site"] is None
+    assert calls == [0.6]
+    assert "décision inchangée" in demo.page()

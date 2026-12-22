@@ -248,7 +248,10 @@ que sur la machine locale ; l'image est écrite dans un fichier temporaire puis 
 après l'analyse. Premier passage plus lent (chargement des poids), puis quelques secondes
 par image sur ce PC. Deux cases facultatives
 (11 déc.) ajoutent les cartes de `predict.py --explain` : les zones suspectes de la rétine
-(quelques secondes) et la carte d'occlusion (environ une minute).
+(quelques secondes) et la carte d'occlusion (environ une minute). Avec
+`--site-calibration site/recalage.json` (voir plus haut), la page affiche aussi la probabilité
+recalée sur le site pour le dépistage, décision inchangée ; le fichier est vérifié au démarrage
+contre la tête du dépistage.
 
 Le paquet contient le code et la page (`src/pipeline/demo_page.html`), pas les têtes, les
 seuils ni les poids : la démo les lit sous `--root` (par défaut le dossier courant, comme
