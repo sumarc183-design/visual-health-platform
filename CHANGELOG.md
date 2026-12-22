@@ -9,6 +9,11 @@ selon [SemVer](https://semver.org/lang/fr/).
 - Proposition pour réduire les fausses alertes du dépistage (22 déc., non figée, rien de calculé) :
   quatre pistes, évaluation prévue sur BRSET seulement, critère à valider
   (`docs/plans/fausses_alertes.md`).
+- Calibration par centre : `scripts/recaler_site.py` apprend le recalage des probabilités du
+  dépistage sur les patients annotés d'un site (au moins 50, 200 conseillés), et
+  `predict.py --site-calibration` affiche la probabilité recalée (`site_probability`), décisions
+  inchangées. Lié à la tête par l'empreinte de ses poids. Mesuré : ECE sous 0,05 sur DeepDRiD, IDRiD
+  et Jichi, pas sur Messidor-2 (`src/pipeline/site_calibration.py`, `docs/guide/prediction.md`).
 
 ## [1.6.0] — 2026-12-21
 

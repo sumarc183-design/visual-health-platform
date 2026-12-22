@@ -1,0 +1,114 @@
+"""Recalage des probabilités sur un site : apprentissage, liaison à la tête, refus (données fictives)."""
+
+import json
+import sys
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from src.pipeline.site_calibration import MIN_PATIENTS, SCHEMA, SiteCalibration, fit, logit
+
+HEAD = "a" * 64
+
+
+def synthetic(patients: int, seed: int = 0) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Deux images par patient ; scores trop hauts, comme le dépistage servi hors site."""
+    rng = np.random.default_rng(seed)
+    sick = rng.integers(0, 2, patients).repeat(2)
+    true_p = np.where(sick == 1, 0.7, 0.2)
+    y = (rng.random(len(sick)) < true_p).astype(int)
+    p = 1 / (1 + np.exp(-(logit(true_p) / 2 + 1.5)))  # mal calibré : a = 2, b = -3 le corrige
+    return y, p, np.arange(patients).repeat(2)
+
+
+def test_fit_corrects_a_known_distortion():
+    y, p, _ = synthetic(4000)
+    params = fit(y, p)
+    assert params["a"] == pytest.approx(2.0, abs=0.25) and params["b"] == pytest.approx(-3.0, abs=0.4)
+    with pytest.raises(ValueError, match="avec et sans"):
+        fit(np.zeros(10), np.full(10, 0.3))
+
+
+def test_calibration_is_bound_to_its_head(tmp_path):
+    path = tmp_path / "recalage.json"
+    data = {"schema": SCHEMA, "finding": "DR", "head_sha256": HEAD, "a": 2.0, "b": -3.0, "patients": 80, "site": "X"}
+    path.write_text(json.dumps(data), encoding="utf-8")
+    site = SiteCalibration(path, HEAD)
+    assert site(0.5) == pytest.approx(1 / (1 + np.exp(3.0)))
+    with pytest.raises(ValueError, match="autre tête"):
+        SiteCalibration(path, "b" * 64)
+    path.write_text(json.dumps({**data, "a": -1.0}), encoding="utf-8")
+    with pytest.raises(ValueError, match="invalides"):
+        SiteCalibration(path, HEAD)
+    path.write_text(json.dumps({**data, "finding": "MYA"}), encoding="utf-8")
+    with pytest.raises(ValueError, match="pas un recalage"):
+        SiteCalibration(path, HEAD)
+
+
+def export(p: np.ndarray, extra: list[dict] | None = None) -> dict:
+    items = [
+        {"image": f"im{i}.jpg", "image_sha256": f"{i:016x}", "findings": {"DR": {"probability": float(v)}}}
+        for i, v in enumerate(p)
+    ]
+    return {
+        "schema": "visual-health/predictions-v3",
+        "provenance": {"head_sha256": HEAD},
+        "predictions": items + (extra or []),
+    }
+
+
+def run_script(tmp_path, monkeypatch, predictions: dict, labels: pd.DataFrame) -> dict:
+    import scripts.recaler_site as recaler
+
+    pred, lab, out = tmp_path / "pred.json", tmp_path / "etiquettes.csv", tmp_path / "recalage.json"
+    pred.write_text(json.dumps(predictions), encoding="utf-8")
+    labels.to_csv(lab, index=False)
+    argv = [
+        "recaler_site.py",
+        "--predictions",
+        str(pred),
+        "--labels",
+        str(lab),
+        "--site",
+        "Site test",
+        "--out",
+        str(out),
+    ]
+    monkeypatch.setattr(sys, "argv", argv)
+    recaler.main()
+    return json.loads(out.read_text(encoding="utf-8"))
+
+
+def test_script_learns_from_usable_images_only(tmp_path, monkeypatch):
+    y, p, patients = synthetic(300)
+    unusable = [
+        {"image": "refusee.jpg", "image_sha256": "r" * 16, "rejected": True, "findings": {}},
+        {
+            "image": "peau.jpg",
+            "image_sha256": "s" * 16,
+            "modality": {"agrees": False},
+            "findings": {"DR": {"probability": 0.99}},
+        },
+    ]
+    labels = pd.DataFrame({"image_sha256": [f"{i:016x}" for i in range(len(p))], "patient": patients, "dr": y})
+    labels = pd.concat(
+        [labels, pd.DataFrame({"image_sha256": ["r" * 16, "s" * 16], "patient": [-1, -2], "dr": [0, 0]})]
+    )
+    saved = run_script(tmp_path, monkeypatch, export(p, unusable), labels)
+    assert saved["images"] == len(p) and saved["patients"] == 300 and saved["head_sha256"] == HEAD
+    assert saved["a"] == pytest.approx(2.0, abs=0.6) and saved["site"] == "Site test"
+    assert SiteCalibration(tmp_path / "recalage.json", HEAD).patients == 300
+
+
+def test_script_refuses_too_few_patients_and_bad_labels(tmp_path, monkeypatch):
+    y, p, patients = synthetic(MIN_PATIENTS - 1)
+    labels = pd.DataFrame({"image": [f"im{i}.jpg" for i in range(len(p))], "patient": patients, "dr": y})
+    with pytest.raises(SystemExit, match=f"au moins {MIN_PATIENTS}"):
+        run_script(tmp_path, monkeypatch, export(p), labels)
+    with pytest.raises(SystemExit, match="0 ou 1"):
+        run_script(tmp_path, monkeypatch, export(p), labels.assign(dr=2))
+    with pytest.raises(SystemExit, match="deux fois"):
+        run_script(tmp_path, monkeypatch, export(p), pd.concat([labels, labels.head(1)]))
+    with pytest.raises(SystemExit, match="schéma"):
+        run_script(tmp_path, monkeypatch, {**export(p), "schema": "visual-health/predictions-v2"}, labels)

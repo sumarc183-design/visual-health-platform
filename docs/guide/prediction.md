@@ -208,6 +208,30 @@ figé, tête, puis décision par maladie.
 Outil de recherche, non validé cliniquement : les décisions ne sont pas un
 diagnostic.
 
+### Probabilité recalée sur un site
+
+Hors du site d'apprentissage, le score du dépistage n'est pas une probabilité. Un site peut le
+recaler sur ses propres patients annotés (Platt, deux paramètres), sans changer les décisions :
+
+```bash
+python predict.py --dr-screening images/*.jpg --out site/predictions.json
+python scripts/recaler_site.py --predictions site/predictions.json --labels site/etiquettes.csv \
+    --site "Centre X, rétinographe Y" --out site/recalage.json
+python predict.py --dr-screening --site-calibration site/recalage.json nouvelles/*.jpg
+```
+
+- `etiquettes.csv` : colonnes `image` (chemin tel qu'écrit dans l'export) ou `image_sha256`,
+  `patient` et `dr` (1 : toute rétinopathie, 0 : aucune). Les images refusées, non lues ou d'un
+  autre type sont laissées de côté.
+- **Au moins 50 patients**, refusé en dessous ; **200 conseillés** (sur Jichi, 91 % des tirages
+  sous une ECE de 0,05 à 200 patients, la moitié à 50).
+- L'export ajoute `site_probability` au constat `DR`, et à la provenance le fichier, son empreinte
+  et le nom du site. Le recalage est lié à la tête par l'empreinte de ses poids : une autre tête
+  est refusée.
+- Mesuré : ECE sous 0,05 après recalage sur DeepDRiD, IDRiD et Jichi, **pas sur Messidor-2**
+  (0,075). À vérifier sur d'autres patients du site avant de lire le score comme une probabilité
+  ([adaptation au site](../ADAPTATION_SITE.md)).
+
 ## Démo locale dans le navigateur
 
 ```bash

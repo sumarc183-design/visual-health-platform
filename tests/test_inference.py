@@ -439,3 +439,39 @@ def test_cli_quality_warning_only_warns(setup, monkeypatch):
     assert result["quality"]["learned_warning"]["flagged"]
     assert predict.QUALITY_MESSAGE in result["warnings"]
     assert export["provenance"]["quality_warning"] == {"detector_sha256": "test"}
+
+
+def test_cli_site_calibration_changes_the_probability_not_the_decision(setup, monkeypatch, tmp_path):
+    import predict
+    from src.pipeline.site_calibration import SCHEMA
+
+    monkeypatch.setattr(predict, "Predictor", lambda *args, **kwargs: setup["predictor"])
+    state = torch.load(setup["head_path"], map_location="cpu", weights_only=True)["state_dict"]
+    calibration = {"schema": SCHEMA, "finding": "DR", "head_sha256": head_sha256(state), "a": 1.0, "b": -2.0}
+    site = tmp_path / "recalage.json"
+    site.write_text(json.dumps({**calibration, "patients": 120, "site": "Site test"}), encoding="utf-8")
+    out = tmp_path / "pred.json"
+    base = [
+        "predict.py",
+        str(setup["image"]),
+        "--head",
+        str(setup["head_path"]),
+        "--checkpoint",
+        str(setup["checkpoint"]),
+    ]
+    base += ["--thresholds", str(setup["thresholds"]), "--no-modality-check", "--device", "cpu", "--out", str(out)]
+    monkeypatch.setattr(sys, "argv", [*base, "--site-calibration", str(site)])
+    predict.main()
+    export = json.loads(out.read_text(encoding="utf-8"))
+    dr = export["predictions"][0]["findings"]["DR"]
+    expected = 1 / (1 + np.exp(-(np.log(dr["probability"] / (1 - dr["probability"])) - 2.0)))
+    assert dr["site_probability"] == pytest.approx(expected)
+    assert export["provenance"]["site"] == "Site test" and export["provenance"]["site_calibration_sha256"]
+    monkeypatch.setattr(sys, "argv", base)
+    predict.main()
+    plain = json.loads(out.read_text(encoding="utf-8"))["predictions"][0]["findings"]["DR"]
+    assert plain["decision"] == dr["decision"] and "site_probability" not in plain
+    site.write_text(json.dumps({**calibration, "head_sha256": "0" * 64, "patients": 120}), encoding="utf-8")
+    monkeypatch.setattr(sys, "argv", [*base, "--site-calibration", str(site)])
+    with pytest.raises(SystemExit):
+        predict.main()

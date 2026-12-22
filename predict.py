@@ -335,6 +335,12 @@ def main() -> None:
     )
     parser.add_argument("--out", type=Path, default=None, help="Résultats JSON")
     parser.add_argument(
+        "--site-calibration",
+        type=Path,
+        default=None,
+        help="Recalage du site (scripts/recaler_site.py) : probabilité recalée affichée, décisions inchangées",
+    )
+    parser.add_argument(
         "--explain",
         type=Path,
         default=None,
@@ -387,6 +393,16 @@ def main() -> None:
     if predictor.modality != "dermoscopy" and args.dermoscopie:
         parser.error("--dermoscopie : la tête chargée n'est pas une tête peau")
     caution = head_warning(args.head, predictor.modality)
+    site = None
+    if args.site_calibration is not None:
+        from src.pipeline.site_calibration import FINDING, SiteCalibration
+
+        if FINDING not in predictor.class_names:
+            parser.error("--site-calibration : recalage du dépistage de la rétinopathie seulement")
+        try:
+            site = SiteCalibration(args.site_calibration, predictor.provenance["head_sha256"])
+        except ValueError as error:
+            parser.error(f"--site-calibration : {error}")
     lesions = None
     if args.explain is not None and LESION_MODEL.exists():
         lesions = LesionCells(LESION_MODEL)
@@ -401,6 +417,9 @@ def main() -> None:
         "router_checkpoint_sha256": None,
         "router_checkpoint_check": "non demandé",
         "quality_warning": None,
+        "site_calibration": None if site is None else str(site.path),
+        "site_calibration_sha256": None if site is None else file_fingerprint(site.path),
+        "site": None if site is None else site.site,
         "reject_unusable": args.reject_unusable,
         "declared_image_type": "dermoscopie" if args.dermoscopie else None,
         "lesion_model": None if lesions is None else str(lesions.path),
@@ -477,6 +496,9 @@ def main() -> None:
             prediction.explanations = explain(predictor, prediction, image, args.explain, args.explain_max, lesions)
             if (message := no_colour_warning(prediction.explanations)) is not None:
                 prediction.warnings.append(message)
+        if site is not None:
+            dr = prediction.findings["DR"]
+            dr["site_probability"] = site(dr["probability"])
         results.append(prediction.to_dict(review_band=band))
         print(f"\n{image} : {results[-1]['status']}")
         for warning in prediction.warnings:
@@ -491,6 +513,9 @@ def main() -> None:
         print(f"  {SCORE_NOTE}")
         for name, finding in sorted(prediction.findings.items(), key=lambda kv: -kv[1]["probability"]):
             print(finding_line(name, finding, missing))
+        if site is not None:
+            recaled = results[-1]["findings"]["DR"]["site_probability"]
+            print(f"  Probabilité recalée sur le site ({site.site}) : {recaled:.3f} ; décision inchangée")
     patient = None
     if patient_rule is not None:
         scores = [None if r["rejected"] else r["findings"]["DR"]["probability"] for r in results]

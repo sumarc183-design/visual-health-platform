@@ -79,7 +79,7 @@ têtes, [plan et résultat](plans/glaucome_v2.md)).
 | 3. Représentations | chaque image passe une fois dans le modèle figé | environ 0,5 s par image après environ 10 s de démarrage (rétine 0,5 s, peau 0,6 s) |
 | 4. Vérification du seuil | sensibilité et spécificité au seuil servi, avec IC par patient | quelques secondes |
 | 5. Recalage du seuil (si besoin) | seuil choisi sur la partie validation du site, évalué sur sa partie test | quelques secondes |
-| 5 bis. Recalage des probabilités (option) | Platt (deux paramètres) appris sur une partie des patients du site, pour que le score se lise comme une probabilité ; décisions inchangées. Mesuré : ECE ramenée sous 0,05 sur DeepDRiD (0,119 → 0,028) et IDRiD (0,148 → 0,046), pas sur Messidor-2 (0,127 → 0,075) ; à confirmer sur le site | quelques secondes |
+| 5 bis. Recalage des probabilités (option) | Platt (deux paramètres) appris sur une partie des patients du site, pour que le score se lise comme une probabilité ; décisions inchangées. Mesuré : ECE ramenée sous 0,05 sur DeepDRiD (0,119 → 0,028) et IDRiD (0,148 → 0,046), pas sur Messidor-2 (0,127 → 0,075), et sur Jichi (0,103 → 0,032) ; à confirmer sur le site. Outil : `scripts/recaler_site.py`, puis `predict.py --site-calibration` ; au moins 50 patients, 200 conseillés | quelques secondes |
 | 6. Nouvelle tête (si besoin) | tête linéaire réapprise sur les représentations | 0,8 s pour 1 000 images, 10 s pour 12 000 |
 | 7. Rapport | tous les résultats et leurs limites, résultats négatifs compris | deux semaines après l'analyse |
 
