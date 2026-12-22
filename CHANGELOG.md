@@ -5,6 +5,11 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Ajouté
+- Proposition pour réduire les fausses alertes du dépistage (22 déc., non figée, rien de calculé) :
+  quatre pistes, évaluation prévue sur BRSET seulement, critère à valider
+  (`docs/plans/fausses_alertes.md`).
+
 ## [1.6.0] — 2026-12-21
 
 ### Ajouté

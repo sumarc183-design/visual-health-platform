@@ -209,6 +209,9 @@ registre.
 
 ## 6. Suites proposées après J90
 
+- **Réduire les fausses alertes**, écart principal face à l'existant : quatre pistes comparées,
+  évaluation sur BRSET seulement, critère à valider avant tout calcul
+  ([proposition](plans/fausses_alertes.md)).
 - **Pilote rétrospectif sur un site partenaire** : vérifier puis recaler le seuil du dépistage
   sur ses images (une centaine de patients annotés), et mesurer alertes et cas ratés pour
   100 examens.
