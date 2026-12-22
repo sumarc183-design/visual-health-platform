@@ -30,6 +30,7 @@ selon [SemVer](https://semver.org/lang/fr/).
   décision inchangée ; fichier vérifié au démarrage contre la tête du dépistage.
 
 ### Modifié
+- Démo : page réorganisée en trois étapes (usage, image, cartes), décision du modèle mise en avant, avertissements inchangés ; capture d'écran dans le README (`docs/images/demo.png`).
 - README ramené à une page (usages et chiffres clés, face à l'existant, essayer, limites) ; le détail des résultats, sans changement de texte, passe dans `docs/RESULTATS.md`, liens mis à jour.
 
 ## [1.6.0] — 2026-12-21

@@ -66,6 +66,10 @@ python predict.py ma_dermoscopie.jpg --skin --dermoscopie        # peau, dermosc
 python demo.py                                                  # démo locale : http://127.0.0.1:8765
 ```
 
+![La démo locale : choix de l'usage, de l'image et des options, puis la décision du modèle avec ses avertissements](docs/images/demo.png)
+
+*La démo locale sur une image de test IDRiD (rétinopathie de grade 4), résultat calculé sur ce PC.*
+
 **Sur un nouveau site**, recaler les probabilités sur ses patients annotés (au moins 50) ; les
 décisions ne changent pas :
 

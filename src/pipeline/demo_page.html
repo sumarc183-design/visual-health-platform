@@ -2,27 +2,42 @@
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Visual Health, démo</title>
 <style>
-:root{--bg:#f7f7f5;--fg:#1d1d1b;--muted:#66665f;--card:#fff;--line:#deded8;--pos:#b3261e;--neg:#2e6b3a;--warn:#8a5a00}
-@media (prefers-color-scheme:dark){:root{--bg:#161615;--fg:#ececea;--muted:#a3a39c;--card:#20201e;--line:#3a3a36;--pos:#ff8a80;--neg:#8fd19e;--warn:#e8b45a}}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
-main{max-width:760px;margin:0 auto;padding:24px 16px}
-h1{font-size:1.4rem;margin:0 0 4px}.muted{color:var(--muted);font-size:.9rem}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:16px 0}
-label{display:block;margin:6px 0}button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--line);
-background:var(--fg);color:var(--bg);cursor:pointer}button:disabled{opacity:.5}
-table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}
-td.num{text-align:right;font-variant-numeric:tabular-nums}.pos{color:var(--pos);font-weight:600}.neg{color:var(--neg)}
-.warn{color:var(--warn)}img{max-width:100%;max-height:280px;border-radius:8px}img.map{max-height:none;width:100%}figure{margin:16px 0}figcaption{color:var(--muted);font-size:.9rem}
+:root{--bg:#f6f6f3;--fg:#1d1d1b;--muted:#66665f;--card:#fff;--line:#deded8;--accent:#1f5f8b;--pos:#b3261e;--neg:#2e6b3a;--warn:#8a5a00;--warnbg:#fdf3e1;--posbg:#fbe9e7;--negbg:#e8f3ea}
+@media (prefers-color-scheme:dark){:root{--bg:#161615;--fg:#ececea;--muted:#a3a39c;--card:#20201e;--line:#3a3a36;--accent:#7fb6dc;--pos:#ff8a80;--neg:#8fd19e;--warn:#e8b45a;--warnbg:#2e2615;--posbg:#3a1f1c;--negbg:#1b2e1f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
+main{max-width:780px;margin:0 auto;padding:28px 16px 48px}
+h1{font-size:1.5rem;margin:0}.muted{color:var(--muted);font-size:.9rem}
+.notice{background:var(--warnbg);border-radius:8px;padding:10px 14px;margin:12px 0 4px;font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:16px 0}
+fieldset{border:0;margin:0 0 14px;padding:0}legend{font-weight:600;margin-bottom:6px}
+legend .n{display:inline-block;width:1.5em;height:1.5em;line-height:1.5em;text-align:center;border-radius:50%;background:var(--accent);color:var(--card);font-size:.85rem;margin-right:6px}
+label{display:block;margin:5px 0}select,input[type=file]{font:inherit;margin-top:4px}
+button{font:inherit;padding:9px 18px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--card);cursor:pointer}
+button.ghost{background:transparent;color:var(--accent)}button:disabled{opacity:.5}
+table{width:100%;border-collapse:collapse;margin:8px 0}td,th{text-align:left;padding:7px 4px;border-bottom:1px solid var(--line)}th{font-size:.85rem;color:var(--muted);font-weight:600}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:600;font-size:.9rem}
+.pos{color:var(--pos);font-weight:600}.neg{color:var(--neg)}.badge.pos{background:var(--posbg)}.badge.neg{background:var(--negbg)}.badge.none{background:var(--line)}
+.warn{color:var(--warn)}.result{display:grid;grid-template-columns:minmax(0,200px) 1fr;gap:18px;align-items:start}
+@media (max-width:560px){.result{grid-template-columns:1fr}}
+img{max-width:100%;border-radius:8px}img.map{width:100%}figure{margin:16px 0}figcaption{color:var(--muted);font-size:.9rem}
 </style></head><body><main>
 <h1>Visual Health, démo locale</h1>
-<p class="muted">Outil de recherche, non validé cliniquement. L'image reste sur cet ordinateur et est effacée après l'analyse.</p>
-<div class="card"><form id="f">{{OPTIONS}}
+<p class="muted">Fond d'œil et dermoscopie, avec des modèles de fondation figés.</p>
+<p class="notice">Outil de recherche, non validé cliniquement : les décisions ne sont pas un diagnostic. L'image reste sur cet ordinateur et est effacée après l'analyse.</p>
+<div class="card"><form id="f">
+<fieldset><legend><span class="n">1</span>Usage</legend>{{OPTIONS}}</fieldset>
+<fieldset><legend><span class="n">2</span>Image</legend>
+<label for="file">Image à analyser</label><input type="file" id="file" accept="image/*" required>
 <label><input type="checkbox" id="dermoscopie"> Peau : l'image a été prise avec un dermatoscope (obligatoire pour la peau)</label>
+<label for="eye">Dépistage : œil de l'image, pour la décision par patient (option)</label><select id="eye"><option value="">non précisé</option><option value="G">œil gauche</option><option value="D">œil droit</option></select>
+</fieldset>
+<fieldset><legend><span class="n">3</span>Cartes (facultatif)</legend>
 <label><input type="checkbox" name="carte" value="zones"> Rétine : montrer les zones suspectes (quelques secondes)</label>
 <label><input type="checkbox" name="carte" value="occlusion"> Montrer ce qui compte pour le score (environ 1 minute)</label>
-<p><label for="eye">Dépistage : œil de l'image, pour la décision par patient (option)</label><select id="eye"><option value="">non précisé</option><option value="G">œil gauche</option><option value="D">œil droit</option></select></p>
-<p><label for="file">Image à analyser</label><input type="file" id="file" accept="image/*" required></p><button id="go">Analyser</button></form></div>
-<div id="pt" class="card" hidden><p id="ptlist"></p><button id="ptgo" type="button">Décision pour le patient</button> <button id="ptnew" type="button">Nouveau patient</button><div id="ptout" role="status" aria-live="polite"></div></div>
+</fieldset>
+<button id="go">Analyser</button></form></div>
+<div id="pt" class="card" hidden><p id="ptlist"></p><button id="ptgo" type="button">Décision pour le patient</button> <button id="ptnew" type="button" class="ghost">Nouveau patient</button><div id="ptout" role="status" aria-live="polite"></div></div>
 <div id="out" role="status" aria-live="polite"></div>
 <script>
 const f=document.getElementById('f'),out=document.getElementById('out'),go=document.getElementById('go');
@@ -44,7 +59,9 @@ for(const w of d.warnings||[])h+='<p class="warn">⚠ '+esc(w)+'</p>';
 for(const [k,e] of Object.entries(d.eyes||{}))h+='<p>'+(k==='G'?'Œil gauche':'Œil droit')+' : score moyen '+e.score.toFixed(3)+' ('+e.images+' image(s)'+(e.flagged?', image signalée':'')+')</p>';
 if(d.refer!=null)h+='<p>Rétinopathie, patient : '+d.score.toFixed(3)+' (seuil '+d.threshold.toFixed(3)+') → '+(d.refer?'<span class="pos">à adresser</span>':'<span class="neg">pas d\'adressage</span>')+'</p>';
 ptout.innerHTML=h+'<p class="muted">'+esc(d.disclaimer)+'</p>';}catch(err){ptout.innerHTML='<p class="warn">'+esc(err.message)+'</p>';}};
-function render(d,src){let h='<div class="card"><img src="'+src+'" alt="image analysée"><p><b>'+esc(d.summary)+'</b></p>';
+function verdict(d){if(d.rejected)return '<span class="badge none">image refusée</span>';const v=Object.values(d.findings||{}).map(x=>x.decision);
+if(v.includes('positif'))return '<span class="badge pos">à examiner</span>';if(v.length&&v.every(x=>x==='négatif'))return '<span class="badge neg">négatif</span>';return '<span class="badge none">pas de décision</span>';}
+function render(d,src){let h='<div class="card"><div class="result"><img src="'+src+'" alt="image analysée"><div><p><b>'+esc(d.summary)+'</b></p><p>Décision du modèle : '+verdict(d)+'</p>';
 const q=d.quality||{};h+='<p>Qualité : '+(q.usable?'utilisable':'<span class="warn">insuffisante</span>')+(q.reasons&&q.reasons.length?' ('+esc(q.reasons.join(' ; '))+')':'')+'</p>';
 if(d.status)h+='<p>Statut : <b>'+esc(d.status)+'</b></p>';
 for(const w of d.warnings||[])h+='<p class="warn">⚠ '+esc(w)+'</p>';
@@ -56,6 +73,6 @@ for(const [n,x] of rows){const dec=x.decision==='positif'?'<span class="pos">pos
 h+='<tr><td>'+esc(n)+'</td><td class="num">'+x.probability.toFixed(3)+'</td><td class="num">'+(x.threshold==null?'—':x.threshold.toFixed(3))+'</td><td>'+dec+'</td></tr>';}
 h+='</table>';const dr=(d.findings||{}).DR;if(d.site&&dr&&dr.site_probability!=null)h+='<p>Probabilité recalée sur le site ('+esc(d.site)+') : <b>'+dr.site_probability.toFixed(3)+'</b> ; décision inchangée</p>';
 if(d.score_note)h+='<p class="muted">'+esc(d.score_note)+'</p>';}
-for(const m of d.maps||[])h+='<figure><img class="map" src="data:image/png;base64,'+m.png+'" alt="'+esc(m.title)+'"><figcaption>'+esc(m.title)+'</figcaption></figure>';
+h+='</div></div>';for(const m of d.maps||[])h+='<figure><img class="map" src="data:image/png;base64,'+m.png+'" alt="'+esc(m.title)+'"><figcaption>'+esc(m.title)+'</figcaption></figure>';
 return h+'<p class="muted">'+esc(d.disclaimer)+'</p></div>';}
 </script></main></body></html>
