@@ -46,6 +46,8 @@ def matched(predictions: dict, labels: pd.DataFrame) -> pd.DataFrame:
         usable = not item.get("rejected") and "error" not in item and FINDING in item.get("findings", {})
         if usable and (item.get("modality") is None or item["modality"].get("agrees", True)):
             rows.append({key: item[key], "p": item["findings"][FINDING]["probability"]})
+    if len({row[key] for row in rows}) != len(rows):
+        raise SystemExit(f"export de predict.py : une même image (`{key}`) apparaît deux fois, elle compterait double")
     table = pd.DataFrame(rows, columns=[key, "p"]).merge(labels, on=key, how="inner")
     return table
 

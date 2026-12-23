@@ -222,7 +222,9 @@ python predict.py --dr-screening --site-calibration site/recalage.json nouvelles
 
 - `etiquettes.csv` : colonnes `image` (chemin tel qu'écrit dans l'export) ou `image_sha256`,
   `patient` et `dr` (1 : toute rétinopathie, 0 : aucune). Les images refusées, non lues ou d'un
-  autre type sont laissées de côté.
+  autre type sont laissées de côté. `image_sha256` est conseillé : un chemin doit être écrit
+  exactement comme dans l'export. Une image présente deux fois dans l'export est refusée, car elle
+  compterait double.
 - **Au moins 50 patients**, refusé en dessous ; **200 conseillés** (sur Jichi, 91 % des tirages
   sous une ECE de 0,05 à 200 patients, la moitié à 50).
 - L'export ajoute `site_probability` au constat `DR`, et à la provenance le fichier, son empreinte

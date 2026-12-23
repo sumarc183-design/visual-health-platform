@@ -47,7 +47,7 @@ const usage=new FormData(f).get('usage');go.disabled=true;out.innerHTML='<div cl
 try{const r=await fetch('/analyse?usage='+encodeURIComponent(usage)+(document.getElementById('dermoscopie').checked?'&dermoscopie=1':'')+new FormData(f).getAll('carte').map(c=>'&carte='+c).join(''),{method:'POST',body:file});const d=await r.json();
 if(!r.ok)throw new Error(d.error||r.status);out.innerHTML=render(d,URL.createObjectURL(file));
 const eye=document.getElementById('eye').value;if(usage==='dr_screening'&&eye){const dr=(d.findings||{}).DR;
-eyes.push({eye:eye,score:d.rejected||!dr?null:dr.probability,flagged:!!(d.modality&&d.modality.agrees===false)});showPatient();}}
+eyes.push({eye:eye,score:d.rejected||!dr?null:dr.probability,flagged:!!(d.modality&&d.modality.agrees===false)});document.getElementById('eye').value='';showPatient();}}
 catch(err){out.innerHTML='<div class="card warn">'+esc(err.message)+'</div>';}finally{go.disabled=false;}};
 let eyes=[];const pt=document.getElementById('pt'),ptout=document.getElementById('ptout');
 function showPatient(){const n={G:0,D:0};for(const e of eyes)n[e.eye]++;pt.hidden=!eyes.length;

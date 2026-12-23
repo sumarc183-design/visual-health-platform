@@ -250,6 +250,28 @@ def make_handler(analyze, usages: dict | None = None, patient=None):
         def _json(self, status: int, obj: dict) -> None:
             self._send(status, json.dumps(obj, ensure_ascii=False, allow_nan=False).encode(), "application/json")
 
+        def _body(self, limit: int, invalid: str, too_big: str | None = None) -> bytes | None:
+            """Corps d'une requête POST venue de cette machine, ou None après avoir répondu l'erreur.
+
+            Refuse une page d'un autre site (Host ou Origin), une taille absente ou invalide, puis
+            une taille au-delà de `limit` : 413 avec `too_big` si donné, sinon 400 avec `invalid`."""
+            origin = self.headers.get("Origin")
+            if not local_host(self.headers.get("Host")) or (origin is not None and not local_host(origin)):
+                self._json(403, {"error": "requête d'un autre site refusée"})
+                return None
+            header = self.headers.get("Content-Length", "")
+            if not header.isascii() or not header.isdigit():
+                self._json(400, {"error": invalid})
+                return None
+            length = int(header)
+            if length > limit:
+                if too_big:
+                    self._json(413, {"error": too_big})
+                else:
+                    self._json(400, {"error": invalid})
+                return None
+            return self.rfile.read(length)
+
         def do_GET(self):  # noqa: N802 (nom imposé par http.server)
             if urlparse(self.path).path != "/":
                 return self._send(404, b"", "text/plain")
@@ -267,16 +289,9 @@ def make_handler(analyze, usages: dict | None = None, patient=None):
             if usage == "skin" and query.get("dermoscopie") != ["1"]:
                 message = DERMOSCOPY_REQUIRED.replace("relancez avec --dermoscopie", "cochez la case « dermatoscope »")
                 return self._json(400, {"error": message})
-            origin = self.headers.get("Origin")
-            if not local_host(self.headers.get("Host")) or (origin is not None and not local_host(origin)):
-                return self._json(403, {"error": "requête d'un autre site refusée"})
-            header = self.headers.get("Content-Length", "")
-            if not header.isascii() or not header.isdigit():
-                return self._json(400, {"error": "taille de l'image absente ou invalide"})
-            length = int(header)
-            if length > MAX_BYTES:
-                return self._json(413, {"error": "image trop lourde"})
-            data = self.rfile.read(length)
+            data = self._body(MAX_BYTES, "taille de l'image absente ou invalide", "image trop lourde")
+            if data is None:
+                return None
             try:
                 suffix = read_image(data)
             except ValueError as error:
@@ -297,14 +312,11 @@ def make_handler(analyze, usages: dict | None = None, patient=None):
         def _patient(self):
             if patient is None or "dr_screening" not in usages:
                 return self._json(404, {"error": "décision par patient non disponible"})
-            origin = self.headers.get("Origin")
-            if not local_host(self.headers.get("Host")) or (origin is not None and not local_host(origin)):
-                return self._json(403, {"error": "requête d'un autre site refusée"})
-            header = self.headers.get("Content-Length", "")
-            if not header.isascii() or not header.isdigit() or int(header) > MAX_PATIENT_BYTES:
-                return self._json(400, {"error": "taille de la requête absente ou invalide"})
+            body = self._body(MAX_PATIENT_BYTES, "taille de la requête absente ou invalide")
+            if body is None:
+                return None
             try:
-                eyes, scores, flagged = patient_request(self.rfile.read(int(header)))
+                eyes, scores, flagged = patient_request(body)
             except ValueError as error:
                 return self._json(400, {"error": str(error)})
             try:

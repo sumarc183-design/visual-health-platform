@@ -71,7 +71,8 @@ python demo.py                                                  # démo locale :
 
 ![La démo locale : choix de l'usage, de l'image et des options, puis la décision du modèle avec ses avertissements](docs/images/demo.png)
 
-*La démo locale sur une image de test IDRiD (rétinopathie de grade 4), résultat calculé sur ce PC.*
+*La démo locale sur une image de test IDRiD (rétinopathie de grade 4), résultat calculé sur ce PC.
+Image : IDRiD, Porwal et al., [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), réduite.*
 
 **Sur un nouveau site**, recaler les probabilités sur ses patients annotés (au moins 50) ; les
 décisions ne changent pas :

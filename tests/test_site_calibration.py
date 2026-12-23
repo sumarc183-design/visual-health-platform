@@ -110,5 +110,9 @@ def test_script_refuses_too_few_patients_and_bad_labels(tmp_path, monkeypatch):
         run_script(tmp_path, monkeypatch, export(p), labels.assign(dr=2))
     with pytest.raises(SystemExit, match="deux fois"):
         run_script(tmp_path, monkeypatch, export(p), pd.concat([labels, labels.head(1)]))
+    twice = export(p)
+    twice["predictions"].append(dict(twice["predictions"][0]))
+    with pytest.raises(SystemExit, match="compterait double"):
+        run_script(tmp_path, monkeypatch, twice, labels)
     with pytest.raises(SystemExit, match="schéma"):
         run_script(tmp_path, monkeypatch, {**export(p), "schema": "visual-health/predictions-v2"}, labels)

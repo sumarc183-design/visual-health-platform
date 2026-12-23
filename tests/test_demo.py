@@ -288,6 +288,35 @@ def test_patient_decision_is_absent_without_the_rule(server):
     assert status == 404
 
 
+def announce(url, path, length, headers=()):
+    """Statut et message d'une requête POST qui annonce `length` octets sans les envoyer."""
+    connection = http.client.HTTPConnection(url.removeprefix("http://").split("/")[0], timeout=10)
+    connection.putrequest("POST", path)
+    connection.putheader("Content-Length", length)
+    for name, value in headers:
+        connection.putheader(name, value)
+    connection.endheaders()
+    response = connection.getresponse()
+    status, body = response.status, json.loads(response.read())
+    connection.close()
+    return status, body["error"]
+
+
+def test_refusals_keep_their_status_and_message(server, patient_server):
+    url, seen = server
+    patient_url, calls = patient_server
+    analyse = "/analyse?usage=dr_screening"
+    too_big = str(demo.MAX_BYTES + 1)
+    assert announce(url, analyse, too_big) == (413, "image trop lourde")
+    assert announce(url, analyse, "abc") == (400, "taille de l'image absente ou invalide")
+    invalid = "taille de la requête absente ou invalide"
+    assert announce(patient_url, "/patient", str(demo.MAX_PATIENT_BYTES + 1)) == (400, invalid)
+    assert announce(patient_url, "/patient", "-1") == (400, invalid)
+    other = (("Origin", "http://ailleurs.test"),)
+    assert announce(patient_url, "/patient", "2", other) == (403, "requête d'un autre site refusée")
+    assert seen == [] and calls == []
+
+
 def test_analyzer_applies_rule_b_of_predict():
     from src.pipeline.patient_decision import RESULT, load_patient_rule
 
@@ -300,3 +329,5 @@ def test_analyzer_applies_rule_b_of_predict():
     assert out["refer"] is True and out["decisive_eye"] == "D"
     assert analyzer.patient(["G"], [low], [False])["refer"] is False
     assert 'id="eye"' in demo.page() and "/patient" in demo.page()
+    # l'œil est remis à « non précisé » après chaque image : pas deux images « gauche » par oubli
+    assert "getElementById('eye').value=''" in demo.page()
