@@ -30,6 +30,7 @@ selon [SemVer](https://semver.org/lang/fr/).
   décision inchangée ; fichier vérifié au démarrage contre la tête du dépistage.
 
 ### Modifié
+- Piste B (tête plus riche) : arrêt et résultat reportés dans le README, `docs/RESULTATS.md` et la note J90 ; le README cite aussi l'étude indépendante d'IDx-DR (spécificité 0,689).
 - Code servi : `predict.py` et la démo passent par un même module (`src/pipeline/serving.py`) pour la prédiction et ses contrôles, les cartes et le recalage sur un site ; la démo n'importe plus `predict.py`. Sorties identiques, vérifiées sur des images réelles (dépistage, peau, démo, cartes).
 - Index de la documentation (`docs/README.md`), affiché par GitHub à l'ouverture du dossier `docs/`.
 - Démo : page réorganisée en trois étapes (usage, image, cartes), décision du modèle mise en avant, avertissements inchangés ; capture d'écran dans le README (`docs/images/demo.png`).

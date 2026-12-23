@@ -157,6 +157,20 @@ Plans et résultats : [modèle classique](plans/valeur_ajoutee.md),
 la modularité (plusieurs maladies sur une même chaîne) et la transparence des résultats, pas une
 meilleure précision.
 
+**Réduire les fausses alertes : une tête plus riche ne suffit pas (22 décembre, exploratoire).** Une
+tête non linéaire apprise sur les mêmes images que la tête servie, réglée sur la seule validation
+EyePACS, classe les images presque comme elle. Règle fixée avant le calcul : gain moyen d'AUROC
+d'au moins +0,02 sur cinq bases déjà lues. Mesuré : **+0,002**, règle non atteinte ; pas d'étape 2
+sur BRSET, aucune tête sauvée ([plan et résultat](plans/tete_riche.md)).
+
+| Base | AUROC, tête servie → tête riche | Fausses alertes pour 100 images à sensibilité 0,90 |
+|---|---|---|
+| Messidor-2 | 0,752 → 0,759 | 43,5 → 42,2 |
+| DeepDRiD | 0,889 → 0,876 | 16,2 → 20,4 |
+| IDRiD | 0,934 → 0,935 | 6,4 → 7,0 |
+| FDR26 | 0,785 → 0,794 | 11,2 → 10,8 |
+| Jichi, moitié « test » | 0,802 → 0,806 | 43,3 → 42,4 |
+
 Backbone `RETFound_mae_natureCFP` figé, tête linéaire multi-label (30 epochs,
 graine 42), images 224×224, prétraitement `crop-mask` (recadrage sur la
 rétine + masque commun), GPU T4 (Colab ou Kaggle). Entre crochets : IC à

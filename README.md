@@ -37,9 +37,12 @@ calcul, et il est publié même quand le critère n'est pas atteint.
 **Face à l'existant : aucune supériorité démontrée.** Sur Jichi, un réseau classique réentraîné
 sur des données publiques classe mieux les patients (AUROC 0,906 contre 0,803) et donne
 22 fausses alertes pour 100 examens à sensibilité 0,90, contre 38. Les systèmes autorisés
-(IDx-DR, EyeArt, Medios) publient une spécificité de 0,85 à 0,91, contre 0,43 à 0,62 ici. Le
-socle apporte la modularité (plusieurs maladies sur une même chaîne) et la transparence des
-résultats, pas une meilleure précision.
+(IDx-DR, EyeArt, Medios) publient une spécificité de 0,85 à 0,91, contre 0,43 à 0,62 ici (une
+étude indépendante trouve 0,689 pour IDx-DR, voir le [contexte](docs/CONTEXTE.md)). Le socle
+apporte la modularité (plusieurs maladies sur une même chaîne) et la transparence des résultats,
+pas une meilleure précision. Pour réduire les fausses alertes, une tête plus riche sur le même
+modèle figé a été essayée le 22 décembre : gain négligeable (+0,002 d'AUROC), piste arrêtée
+([plan et résultat](docs/plans/tete_riche.md)).
 
 [![Occlusion de RETFound et de RETFound-Green comparée aux masques d'experts, sur quatre images tirées au hasard](results/localization_examples.png)](docs/RESULTATS.md#localisation-des-lésions)
 

@@ -211,9 +211,12 @@ registre.
 
 ## 6. Suites proposées après J90
 
-- **Réduire les fausses alertes**, écart principal face à l'existant : quatre pistes comparées,
-  évaluation sur BRSET seulement, critère à valider avant tout calcul
-  ([proposition](plans/fausses_alertes.md)).
+- **Réduire les fausses alertes**, écart principal face à l'existant : quatre pistes proposées
+  ([proposition](plans/fausses_alertes.md)). Le 22 décembre, la piste C a été écartée et la piste B
+  (une tête plus riche sur le même modèle figé) essayée puis arrêtée : gain moyen d'AUROC de +0,002
+  sur cinq bases déjà lues, sous la règle de +0,02 ([plan et résultat](plans/tete_riche.md)). Les
+  fausses alertes viennent des représentations figées, pas de la tête : la suite (adaptation légère
+  de RETFound-Green) demande un nouveau plan, évalué sur BRSET seulement.
 - **Pilote rétrospectif sur un site partenaire** : vérifier puis recaler le seuil du dépistage
   sur ses images (une centaine de patients annotés), recaler les probabilités sur les mêmes
   patients si le site le souhaite, et mesurer alertes et cas ratés pour 100 examens.
