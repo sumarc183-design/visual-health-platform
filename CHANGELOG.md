@@ -30,6 +30,9 @@ selon [SemVer](https://semver.org/lang/fr/).
   décision inchangée ; fichier vérifié au démarrage contre la tête du dépistage.
 
 ### Modifié
+- Dossier de pilote : note datée qui signale la seconde proposition de pilote (dépistage recalé par site, note J90) ; le choix reste à faire.
+- Feuille de route : état au 23 décembre, avec les priorités du 17 décembre (valeur ajoutée, calibration, fausses alertes, données indépendantes).
+- Carte du modèle : limites complétées (pas de supériorité face au modèle classique sur Jichi, recalage par site, piste B arrêtée).
 - Piste B (tête plus riche) : arrêt et résultat reportés dans le README, `docs/RESULTATS.md` et la note J90 ; le README cite aussi l'étude indépendante d'IDx-DR (spécificité 0,689).
 - Code servi : `predict.py` et la démo passent par un même module (`src/pipeline/serving.py`) pour la prédiction et ses contrôles, les cartes et le recalage sur un site ; la démo n'importe plus `predict.py`. Sorties identiques, vérifiées sur des images réelles (dépistage, peau, démo, cartes).
 - Index de la documentation (`docs/README.md`), affiché par GitHub à l'ouverture du dossier `docs/`.

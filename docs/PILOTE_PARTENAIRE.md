@@ -1,5 +1,11 @@
 # Visual Health — dossier de lancement d’un pilote partenaire
 
+> **Note du 23 décembre 2026.** Ce dossier date du 30 novembre et propose un pilote sur la qualité
+> des clichés. Depuis, la [note J90](NOTE_SYNTHESE_J90.md) (section 6) propose aussi un pilote
+> rétrospectif sur le dépistage : vérifier puis recaler le seuil sur les images d'un site partenaire,
+> avec l'outil de recalage livré le 22 décembre. Le pilote à proposer en premier reste à choisir ;
+> les deux propositions sont gardées telles quelles d'ici là.
+
 30 novembre 2026 · Proposition interne. Les coûts, volumes et critères ci-dessous sont des hypothèses de travail à valider avec le site. Voir la [fiche partenaire](PARTNERS.md) et le [contexte marché](CONTEXTE.md).
 
 ## Le premier produit à tester

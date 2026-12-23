@@ -173,7 +173,21 @@ avec Green. Résultats détaillés :
   (`heads/dr_screening_green_head.pt`, `results/decision_dr_screening.json`).
   Réduire les fausses alertes en ajoutant RETFound (fusion ou moyenne des scores) ne
   marche pas : écart de spécificité sur DDR −0,008 [−0,020 ; +0,006] pour le candidat
-  sélectionné en validation (13 nov., `results/dr_screening_specificity.json`).
+  sélectionné en validation (13 nov., `results/dr_screening_specificity.json`). Une tête non
+  linéaire sur les mêmes représentations ne marche pas non plus : gain moyen d'AUROC de +0,002
+  sur cinq bases (22 déc., exploratoire, [plan et résultat](plans/tete_riche.md)).
+- **Face à l'existant : pas de supériorité (Jichi, 20 déc., passage unique).** Un réseau
+  classique (ConvNeXt-Tiny) réentraîné sur des données publiques classe mieux les patients :
+  AUROC 0,906 [0,888 ; 0,924] contre 0,803 [0,777 ; 0,829], écart −0,103 [−0,127 ; −0,081] ;
+  22,2 fausses alertes pour 100 examens à sensibilité 0,90, contre 37,9. Aucun écart démontré
+  face à un modèle généraliste figé (DINOv2-B, 0,810). La spécificité reste loin de celle publiée
+  par les systèmes autorisés (0,43 à 0,62 contre 0,85 à 0,91) ([modèle classique](plans/valeur_ajoutee.md),
+  [systèmes autorisés](plans/comparaison_existant.md)).
+- **Probabilité hors site : recalage possible, décisions inchangées.** Le score n'est pas une
+  probabilité sur un nouveau site. `scripts/recaler_site.py` apprend un recalage sur au moins
+  50 patients annotés du site (200 conseillés), puis `predict.py --site-calibration` et la démo
+  affichent la probabilité recalée, sans changer la décision. Mesuré : ECE sous 0,05 sur DeepDRiD,
+  IDRiD et Jichi (0,103 → 0,032), pas sur Messidor-2 (0,075).
 - **Localisation (IDRiD, 81 images) : les cartes d'occlusion ne prouvent pas que
   RETFound regarde les lésions** (0,598, +0,016 [−0,004 ; +0,039] par rapport à la
   seule position), et elles recouvrent davantage le disque optique. Green les suit

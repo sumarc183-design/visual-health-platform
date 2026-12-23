@@ -1,6 +1,6 @@
 # Roadmap Visual Health
 
-État au 15 décembre 2026. Une ligne par objectif : le résultat, sa limite et le lien vers le détail.
+État au 23 décembre 2026. Une ligne par objectif : le résultat, sa limite et le lien vers le détail.
 
 | Jalon | Échéance | État |
 | --- | --- | --- |
@@ -64,6 +64,17 @@ une probabilité sur un nouveau site.
 - [x] **Références simples** (25 nov.) : en rétine, l'apport du modèle spécialisé sur un modèle généraliste
   n'est **pas démontré** sur RFMiD ; en peau, l'image apporte nettement plus que l'âge, le sexe et le site.
   [Détail](plans/references_simples.md)
+- [x] **Valeur ajoutée face à l'existant** (priorité fixée le 17 déc.) : mesurée sur Jichi le 20 déc.,
+  **pas de supériorité** ; un réseau classique réentraîné classe mieux (AUROC 0,906 contre 0,803).
+  [Plan et résultat](plans/valeur_ajoutee.md), [systèmes autorisés](plans/comparaison_existant.md)
+- [x] **Calibration par site** (priorité du 17 déc.) : outil livré le 22 déc. (`scripts/recaler_site.py`,
+  `predict.py --site-calibration`, démo), décisions inchangées ; ECE sous 0,05 sur DeepDRiD, IDRiD et
+  Jichi, pas sur Messidor-2. [Adapter à un site](ADAPTATION_SITE.md)
+- [ ] **Réduire les fausses alertes** (priorité du 17 déc.) : piste B (tête plus riche) arrêtée le 22 déc.,
+  gain négligeable ; prochaine piste à planifier, preuve sur BRSET seulement.
+  [Proposition](plans/fausses_alertes.md), [piste B](plans/tete_riche.md)
+- [ ] **Données indépendantes** (priorité du 17 déc.) : BRSET, pipeline prêt et testé sur données
+  fictives, accès PhysioNet à demander. [Plan](plans/brset.md)
 - [ ] **Troisième indication** : glaucome retenu le 11 décembre comme démonstration de modularité, à confirmer
   à J90. [Note J90](NOTE_SYNTHESE_J90.md), [choix](TROISIEME_INDICATION.md), [plan](plans/glaucome.md)
 - [ ] **Données TSA/rétine** : AI-Hub est réservé aux demandeurs coréens et l'équipe de Yonsei a refusé le
