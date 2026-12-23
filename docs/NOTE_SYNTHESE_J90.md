@@ -176,8 +176,7 @@ fausses alertes ; il avertit, ne bloque pas.
   que le dépistage servi. Le socle apporte la modularité, pas une meilleure précision.
 - **Le type d'image** : la peau hors dermoscopie ; le logiciel ne sait pas reconnaître seul
   une dermoscopie d'une photo ordinaire.
-- **Les licences** : modèles et plusieurs bases limitent l'usage à la recherche non
-  commerciale ; la tête glaucome reste locale.
+- **La tête glaucome** reste locale.
 
 ## 5. Choix de la 3e indication
 

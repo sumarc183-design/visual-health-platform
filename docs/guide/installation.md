@@ -43,8 +43,8 @@ chargement). Une erreur 401/403 vient du token ou des conditions non
 acceptées. Seules les variantes MAE (ViT-L/16) sont compatibles ; les
 variantes DINOv2 (ViT-L/14) ne le sont pas.
 
-**Licence** : RETFound est en **CC BY-NC 4.0** — recherche et usage non
-commercial uniquement. Voir [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md).
+**Licence** : RETFound est en **CC BY-NC 4.0** ; usage commercial accordé par
+les auteurs le 23 décembre 2026. Voir [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md).
 
 ## Reprendre sur un autre ordinateur
 

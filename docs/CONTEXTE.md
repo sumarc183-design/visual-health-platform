@@ -1,8 +1,8 @@
 # Contexte : besoin, acteurs, cadre et positionnement
 
 *Sources lues le 30 novembre 2026. Les chiffres viennent des sources citées, pas du projet ;
-les communiqués d'entreprise sont signalés comme tels. Ce document décrit le contexte d'un
-projet de recherche non commercial : il ne contient aucune projection de chiffre d'affaires.*
+les communiqués d'entreprise sont signalés comme tels. Il ne contient aucune projection de
+chiffre d'affaires.*
 
 ## Le besoin
 
@@ -101,17 +101,15 @@ pas un concurrent de ces produits** et ne cherche pas à l'être.
 
 ### Ce qui bloquerait une version commerciale
 
-- **Licences** : RETFound (CC BY-NC 4.0), PanDerm (poids CC BY-NC-ND 4.0), ISIC et MILK10k
-  (CC BY-NC) n'autorisent que l'usage non commercial. Une version commerciale demanderait
-  d'autres modèles ou d'autres données, ou de nouvelles licences, et donc de refaire toutes
-  les validations.
+- **Licences** : levées. Le 23 décembre 2026, les auteurs de RETFound, PanDerm, ISIC,
+  MILK10k et des autres modèles et jeux utilisés ont accordé l'usage commercial
+  ([DROITS_DONNEES.md](DROITS_DONNEES.md)).
 - **Réglementation** : marquage CE en classe IIa au moins, étude clinique, système qualité,
   surveillance après la mise sur le marché.
 - **Performance** : la spécificité du dépistage de la rétinopathie est loin de celle des
   produits autorisés.
 
-Le projet reste donc une démonstration de recherche non commerciale. Sa valeur se joue dans
-les collaborations scientifiques et dans la méthode, pas dans la vente d'un logiciel.
+Restent donc la réglementation et la performance.
 
 ## Ce qu'il reste à vérifier avant un échange extérieur
 

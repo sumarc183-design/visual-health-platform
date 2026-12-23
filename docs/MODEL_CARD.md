@@ -39,8 +39,8 @@ La peau passe par un troisième modèle figé, PanDerm-Large (`--skin`, voir
 - **Hors périmètre** : tout usage clinique, diagnostic ou aide à la décision
   médicale. Ce n'est pas un dispositif médical, il n'a été ni validé
   cliniquement ni évalué par un comité.
-- **Licences** : RETFound est en CC BY-NC 4.0 ; RETFound-Green a sa propre licence
-  de recherche non commerciale (voir
+- **Licences** : RETFound est en CC BY-NC 4.0 ; RETFound-Green a sa propre licence ;
+  usage commercial accordé par les auteurs le 23 décembre 2026 (voir
   [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)).
 
 ## Données d'évaluation
@@ -248,8 +248,8 @@ avec Green. Résultats détaillés :
 linéaire à 8 classes apprise sur ISIC 2019, seuil « sensibilité » de la validation ISIC
 2019. Usage : aide en dermoscopie, pas dépistage. Mélanome : AUROC 0,947 [0,930 ; 0,962]
 sur DERM12345 (externe, critère J90 atteint), sensibilité 0,922 et spécificité 0,803 à ce
-seuil ; sur le reste d'ISIC 2020 (dépistage), sensibilité 0,486. Poids CC BY-NC-ND 4.0 :
-non commercial. Détails : [DERMATOLOGIE.md](DERMATOLOGIE.md#tête-peau-servie--panderm-p-20-novembre-2026).
+seuil ; sur le reste d'ISIC 2020 (dépistage), sensibilité 0,486. Poids CC BY-NC-ND 4.0 ;
+usage commercial accordé le 23 décembre 2026. Détails : [DERMATOLOGIE.md](DERMATOLOGIE.md#tête-peau-servie--panderm-p-20-novembre-2026).
 
 Sous-groupes (26 novembre 2026, plan validé, [résultats](plans/sous_groupes_phototypes.md#résultat-passage-unique-du-26-novembre-2026)) :
 Validée sur des images de dermoscopie seulement, pas sur des photos cliniques ou de smartphone. Depuis le 2 décembre 2026, `predict.py --skin` exige la déclaration `--dermoscopie` (image prise avec un dermatoscope) et refuse sinon : le routeur ne distingue pas une photo ordinaire d'une dermoscopie. Sur des photos de smartphone (PAD-UFES-20, 2 298 photos), la tête peau repère mal les cancers : AUROC 0,594 [0,567 ; 0,622], contre 0,924 pour une tête apprise sur ces photos ([résultat du 30 novembre](plans/photos_cliniques.md#résultat-passage-unique-du-30-novembre-2026)). Mélanome moins bien classé chez les patients de 40 ans ou moins : AUROC 0,764 contre 0,900 pour les autres patients sur MILK10k (52 mélanomes ; écart −0,136 [−0,221 ; −0,062]), 0,872 contre 0,916 sur ISIC 2019 (227 mélanomes ; −0,043 [−0,070 ; −0,017]). Sur peau plus foncée (classes 0 à 2 de `skin_tone_class`, une estimation fournie avec MILK10k, pas un phototype mesuré) : 0,793 contre 0,897 (137 mélanomes ; −0,103 [−0,149 ; −0,058]). Peau très foncée (DDI, photos cliniques, phototypes V-VI) : évaluée sur 207 images dont 48 malignes, sans écart démontré avec les phototypes I-II (AUROC malin contre bénin 0,570 [0,471 ; 0,665] contre 0,543 [0,458 ; 0,636] ; écart +0,028 [−0,110 ; +0,162], IC large). Sur ces photos cliniques, la tête classe à peine mieux que le hasard dans tous les groupes (0,583 [0,532 ; 0,634]) : la dermoscopie sur peau très foncée reste non évaluée ([résultat du 30 novembre](plans/photos_cliniques.md#résultat-passage-unique-du-30-novembre-2026)). Une tête apprise sur des photos de smartphone (PAD-UFES-20) ne se transpose pas non plus aux photos cliniques de DDI (AUROC 0,641 [0,593 ; 0,691], critère non atteint ; [résultat du 1er décembre](plans/tete_photo.md#résultat-passage-unique-du-1er-décembre-2026)). Zone « à revoir » (`--skin --review-band`, désactivée par défaut) : un score de
@@ -258,7 +258,7 @@ sensibilité 0,829 contre 0,802, spécificité 0,863 contre 0,843.
 
 Tête servie jusqu'au 20 novembre, gardée en référence :
 `heads/isic2019_dinov2b_head.pt` : DINOv2-B figé (même modèle que le routeur) et tête
-linéaire à 8 classes, apprise sur ISIC 2019 (données CC BY-NC : usage non commercial).
+linéaire à 8 classes, apprise sur ISIC 2019 (données CC BY-NC ; usage commercial accordé le 23 décembre 2026).
 Détails et chiffres : [DERMATOLOGIE.md](DERMATOLOGIE.md).
 
 | | Résultat |

@@ -81,4 +81,5 @@ médecin ni spécialiste de l'apprentissage automatique.
 - **Relecture en aveugle** : un médecin juge des images sans connaître le score du modèle ni
   le diagnostic.
 - **Licence non commerciale (CC BY-NC)** : autorise la recherche et l'enseignement, pas la
-  vente ni l'usage dans un produit payant.
+  vente ni l'usage dans un produit payant sans accord des auteurs. Pour ce projet, cet accord
+  a été obtenu le 23 décembre 2026.

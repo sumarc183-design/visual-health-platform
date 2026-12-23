@@ -89,7 +89,7 @@ class DINOv2LargeBackbone(DINOv2Backbone):
 
 PANDERM_MODEL = "beit_large_patch16_224"
 PANDERM_IMAGE_SIZE = 224
-# Poids PanDerm-Large (CC BY-NC-ND 4.0, recherche académique non commerciale) :
+# Poids PanDerm-Large (CC BY-NC-ND 4.0 ; usage commercial accordé le 23 décembre 2026) :
 # https://github.com/SiyuanYan1/PanDerm, fichier Google Drive ci-dessous.
 PANDERM_GDRIVE_ID = "1SwEzaOlFV_gBKf2UzeowMC8z9UH7AQbE"
 

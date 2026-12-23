@@ -10,7 +10,7 @@ Pourquoi DINOv2-B plutôt que PanDerm (meilleur de +0,046 d'AUROC macro) : même
 que le routeur de modalité (un seul modèle à installer ; la CLI calcule encore l'embedding
 deux fois, une pour la tête, une pour le contrôle de type d'image), licence Apache 2.0,
 poids locaux vérifiés équivalents à ceux du run Kaggle. PanDerm (CC BY-NC-ND, 1,4 Go)
-reste l'option de recherche. Les données ISIC 2019 sont CC BY-NC : tête non commerciale.
+reste l'option de recherche. Les données ISIC 2019 sont CC BY-NC ; usage commercial accordé le 23 déc. 2026.
 
 Exemple :
     python scripts/save_skin_head.py --isic-root data/raw/isic2019 --embeddings embeddings_derm \\

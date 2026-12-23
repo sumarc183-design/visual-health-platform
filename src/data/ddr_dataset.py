@@ -2,7 +2,7 @@
 
 13 673 photos de fond d'œil de Chine (Li et al., Information Sciences, 2019), gradées
 de 0 (pas de rétinopathie) à 4 (proliférante), 5 = non gradable. Licence CC BY-NC-SA 4.0
-(pas d'usage commercial sans accord écrit des auteurs). Les images non gradables sont
+(usage commercial accordé par les auteurs le 23 décembre 2026). Les images non gradables sont
 écartées.
 
 Pas d'identifiant patient publié : chaque image forme son groupe ; l'analyse regroupe

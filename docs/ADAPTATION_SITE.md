@@ -106,5 +106,3 @@ données, le calcul peut être fait chez lui, sur un ordinateur portable ordinai
 - La procédure est mesurée sur quatre bases publiques (FDR26, PAPILA, HYGD, Jichi : un seul centre
   chacune, prévalence enrichie), pas encore chez un site partenaire.
 - Un seuil recalé sur un site ne vaut que pour ses appareils et sa population.
-- Les licences des modèles (RETFound, PanDerm) et de plusieurs bases d'apprentissage limitent
-  l'usage à la recherche non commerciale.

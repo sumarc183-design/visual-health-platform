@@ -15,7 +15,7 @@ RETFound et RETFound-Green sont préentraînés sur la rétine : ils ne convienn
 
 | Modèle | Préentraînement | Architecture, entrée, embedding | Poids | Licence | Usage en entreprise |
 |---|---|---|---|---|---|
-| [PanDerm](https://github.com/SiyuanYan1/PanDerm) | Plus de 2 millions d'images de peau, 4 modalités (dermoscopie, clinique, photo du corps entier, histologie) | ViT-L/16 (et ViT-B/16) ; taille non indiquée | Google Drive, accès non vérifié | CC BY-NC-ND 4.0 : « non-commercial academic research purposes » | Exclu |
+| [PanDerm](https://github.com/SiyuanYan1/PanDerm) | Plus de 2 millions d'images de peau, 4 modalités (dermoscopie, clinique, photo du corps entier, histologie) | ViT-L/16 (et ViT-B/16) ; taille non indiquée | Google Drive, accès non vérifié | CC BY-NC-ND 4.0 : « non-commercial academic research purposes » | Accordé par les auteurs le 23 déc. 2026 |
 | [Derm Foundation](https://huggingface.co/google/derm-foundation) (Google) | Paires image-texte du web, puis télédermatologie (États-Unis, Colombie) et cancer cutané (Australie) | BiT-M ResNet101x3, 448 px, 6 144 dimensions | Hugging Face, après acceptation des conditions | [Health AI Developer Foundations](https://developers.google.com/health-ai-developer-foundations/terms) | Pas exclu par le texte, mais restrictions sur les dispositifs médicaux et les usages interdits ; statut d'une tête entraînée sur ses embeddings à faire vérifier |
 | [MONET](https://github.com/suinleelab/MONET) | 105 550 images de dermatologie et textes de la littérature médicale | CLIP ViT-L/14, 224 px | Téléchargement direct, non vérifié | CC BY-NC-SA 4.0 (dépôt) | Exclu |
 | [DINOv2](https://github.com/facebookresearch/dinov2) | 142 millions d'images généralistes, aucune de dermatologie déclarée | ViT-S/B/L/g en patches de 14 px | Téléchargement direct | Apache 2.0 | Possible |
@@ -25,8 +25,8 @@ Aucune de ces pages ne publie de résultat sur ISIC 2019 ou SLICE-3D : il faudra
 ## Pourquoi cette proposition
 
 - **PanDerm** est le plus proche de la tâche (dermoscopie et photos du corps entier dans
-  son préentraînement), mais il est non commercial et sans dérivés : il sert de référence
-  de recherche, pas de base de produit.
+  son préentraînement), mais sa licence interdit les dérivés (usage commercial accordé par les auteurs le
+  23 décembre 2026).
 - **DINOv2** est le seul candidat clairement utilisable en entreprise. La comparaison
   montre ce que coûte un modèle généraliste par rapport au spécialiste.
 - **Derm Foundation** est une alternative à ajouter si ses conditions conviennent au
@@ -252,8 +252,8 @@ par classe : `results/decision_isic2019_panderm.json`, liés à la tête.
 
 AUROC du mélanome sur DERM12345 : 0,947 [0,930 ; 0,962] (critère J90 atteint). En
 dépistage de population, ce seuil ne repère qu'un mélanome sur deux : d'où l'usage limité
-à la dermoscopie. Poids PanDerm sous CC BY-NC-ND 4.0, données ISIC CC BY-NC : non
-commercial. Le routeur de modalité reste DINOv2-B. L'ancienne tête DINOv2-B (ci-dessous)
+à la dermoscopie. Poids PanDerm sous CC BY-NC-ND 4.0, données ISIC CC BY-NC ; usage
+commercial accordé le 23 décembre 2026. Le routeur de modalité reste DINOv2-B. L'ancienne tête DINOv2-B (ci-dessous)
 reste disponible avec `--head`.
 
 **Sous-groupes (26 nov., plan validé avant calcul,
@@ -372,7 +372,7 @@ ISIC 2020 reste un compromis entre classes ; la tête A reste servie.
 **Pourquoi DINOv2-B et pas PanDerm**, meilleur de +0,046 d'AUROC macro : c'est le même
 modèle que le routeur de modalité (un seul calcul d'embedding par image), sous licence
 Apache 2.0 ; PanDerm (CC BY-NC-ND, 1,4 Go) reste l'option de recherche. Les données
-ISIC 2019 étant CC BY-NC, la tête reste non commerciale.
+ISIC 2019 sont CC BY-NC ; usage commercial accordé le 23 décembre 2026.
 
 **Poids DINOv2-B locaux et poids Kaggle : équivalents.** Sur les 2 659 images ISIC 2019
 présentes dans les deux caches (routeur calculé sur le Mac, dermatologie sur Kaggle),

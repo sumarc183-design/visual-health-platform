@@ -392,7 +392,7 @@ exposé* pour Green, ne compte pas comme confirmation indépendante). Le schéma
 d'EyePACS se reproduit : Green transfère bien mieux la tête RFMiD, mais, entraînés
 dans la base, les deux modèles se valent ; les seuils RFMiD ne se transposent pas.
 Conséquence prévue au plan : Green devient le meilleur candidat « modèle par défaut »
-pour la rétinopathie diabétique, sous réserve de sa licence (non commerciale, voir
+pour la rétinopathie diabétique, usage commercial accordé par l'auteur le 23 décembre 2026 (voir
 [droits](DROITS_DONNEES.md)). Réserves : une seule cohorte, gradation par
 lecteurs formés.
 

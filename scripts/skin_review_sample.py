@@ -64,7 +64,7 @@ def draw(in_band: np.ndarray, melanoma: np.ndarray, per_group: int = PER_GROUP, 
 def notice(n: int) -> str:
     return "\n".join(
         [
-            "Relecture de cas de dermoscopie (projet de recherche Visual Health, non commercial)",
+            "Relecture de cas de dermoscopie (projet Visual Health)",
             "",
             f"{n} images numérotées, à relire dans l'ordre, sans revenir en arrière.",
             "Aucune autre information n'est fournie (ni âge, ni sexe, ni site, ni résultat du modèle).",

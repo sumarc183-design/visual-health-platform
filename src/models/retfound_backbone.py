@@ -2,8 +2,8 @@
 
 Architecture et logique de chargement adaptées de rmaphoh/RETFound_MAE
 (main_finetune.py + models_vit.py). Voir THIRD_PARTY_NOTICES.md : RETFound est
-sous licence CC BY-NC 4.0 -- usage recherche/interne uniquement tant qu'une
-licence commerciale (ou un autre backbone) n'est pas en place.
+sous licence CC BY-NC 4.0 ; usage commercial accordé par les auteurs le
+23 décembre 2026.
 
 Nécessite `timm` (dans requirements.txt).
 """

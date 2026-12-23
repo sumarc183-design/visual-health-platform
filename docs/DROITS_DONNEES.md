@@ -2,16 +2,22 @@
 
 Relevé du 8 novembre 2026, complété le 11 décembre 2026, demandé pour un projet d'entreprise. Ce n'est pas un avis
 juridique : ce document recopie ce que disent les textes lus et liste ce qui reste à
-trancher. Une licence peut changer : vérifier à nouveau avant tout usage commercial.
+trancher. Une licence peut changer : vérifier à nouveau avant toute diffusion.
 
 ## En bref
 
+- **Usage commercial accordé le 23 décembre 2026** pour tous les modèles et tous les jeux
+  de données du projet, licences non commerciales, règlements de compétition (APTOS,
+  EyePACS) et accords d'accès (Stanford AIMI pour DDI, PhysioNet pour BRSET, Messidor-2)
+  compris. Réponses écrites à ranger dans `prive/`. Les autres conditions restent : citer
+  les sources, ne pas publier ni redistribuer les données. Les lignes ci-dessous gardent la
+  licence d'origine.
 - **Usage commercial a priori possible, en citant la source** : RFMiD, IDRiD (CC BY 4.0),
   ISIC SLICE-3D Permissive (CC BY).
-- **Non commercial** : RETFound (CC BY-NC 4.0), RETFound-Green (licence propre, qui
+- **Licence d'origine non commerciale** : RETFound (CC BY-NC 4.0), RETFound-Green (licence propre, qui
   exclut aussi les projets impliquant une entreprise sauf accord écrit), la plupart des
   jeux ISIC (CC BY-NC).
-- **Non commercial, et limité par un règlement de compétition** : APTOS (recherche
+- **Règlement de compétition** : APTOS (recherche
   académique et enseignement), EyePACS (seulement pour la compétition et pendant sa durée,
   d'après le texte). Les deux interdisent de publier ou redistribuer les données.
 - **Non vérifié** : ODIR (aucune licence trouvée).
@@ -20,10 +26,10 @@ trancher. Une licence peut changer : vérifier à nouveau avant tout usage comme
 
 | Modèle | Licence | Usage commercial ou en entreprise | Source |
 |---|---|---|---|
-| RETFound | CC BY-NC 4.0 | Exclu sans licence des auteurs | [dépôt](https://github.com/rmaphoh/RETFound_MAE), [THIRD_PARTY_NOTICES](../THIRD_PARTY_NOTICES.md) |
-| RETFound-Green | Licence propre (CNCRL) | Exclu, y compris pour un projet où une entreprise apporte moyens ou personnel, sauf accord écrit préalable | [LICENSE](https://github.com/justinengelmann/RETFound_Green/blob/main/LICENSE) |
-| DINOv2 (ViT-B/14, ViT-L/14) | Apache 2.0 | Possible avec attribution (le modèle seul ; les têtes publiées restent non commerciales, voir plus bas) | [dépôt](https://github.com/facebookresearch/dinov2), [THIRD_PARTY_NOTICES](../THIRD_PARTY_NOTICES.md) |
-| PanDerm-Large (tête peau servie par `--skin`) | CC BY-NC-ND 4.0, « non-commercial academic research purposes » | Exclu ; pas de redistribution de poids modifiés | [dépôt](https://github.com/SiyuanYan1/PanDerm), [THIRD_PARTY_NOTICES](../THIRD_PARTY_NOTICES.md) |
+| RETFound | CC BY-NC 4.0 | Accordé par les auteurs le 23 déc. 2026 | [dépôt](https://github.com/rmaphoh/RETFound_MAE), [THIRD_PARTY_NOTICES](../THIRD_PARTY_NOTICES.md) |
+| RETFound-Green | Licence propre (CNCRL) | Accordé par l'auteur le 23 déc. 2026, en entreprise compris | [LICENSE](https://github.com/justinengelmann/RETFound_Green/blob/main/LICENSE) |
+| DINOv2 (ViT-B/14, ViT-L/14) | Apache 2.0 | Possible avec attribution | [dépôt](https://github.com/facebookresearch/dinov2), [THIRD_PARTY_NOTICES](../THIRD_PARTY_NOTICES.md) |
+| PanDerm-Large (tête peau servie par `--skin`) | CC BY-NC-ND 4.0, « non-commercial academic research purposes » | Accordé par les auteurs le 23 déc. 2026 ; pas de redistribution de poids modifiés | [dépôt](https://github.com/SiyuanYan1/PanDerm), [THIRD_PARTY_NOTICES](../THIRD_PARTY_NOTICES.md) |
 
 ## Jeux de données du fond d'œil
 
@@ -34,9 +40,9 @@ trancher. Une licence peut changer : vérifier à nouveau avant tout usage comme
 | PAD-UFES-20 | Test de la tête peau et du routeur (photos de smartphone) | CC BY 4.0 (page Mendeley Data) | Possible avec attribution (doi:10.17632/zr7vgbcyr2.1) | [Mendeley Data](https://data.mendeley.com/datasets/zr7vgbcyr2/1) | — |
 | DeepDRiD (photos classiques) | Contrôle qualité (notes d'experts), test du routeur (via RetinaMNIST), confirmation externe de la rétinopathie (20 nov., rien n'y est appris) | CC BY-SA 4.0 (fichier `LICENSE` du dépôt) | Possible avec attribution ; une œuvre adaptée doit être partagée sous la même licence (portée pour un modèle entraîné à faire vérifier) | [dépôt](https://github.com/deepdrdoc/DeepDRiD), doi:10.1016/j.patter.2022.100512 | — |
 | ODIR-5K | Entraînement et test | Aucune trouvée | Inconnu ; données fournies par Shanggong Medical Technology | [site du challenge](https://odir2019.grand-challenge.org/) | Lire la page de téléchargement, ou écrire à ODIR@sgex.cn |
-| APTOS 2019 | Validation externe | Règlement de compétition, section 7 | Exclu : usage non commercial seulement | [règlement](https://www.kaggle.com/competitions/aptos2019-blindness-detection/rules) | Voir ci-dessous |
-| EyePACS (Kaggle 2015) | Validation externe ; apprentissage de la tête de dépistage servie (`--dr-screening`, 4 002 images, 998 en validation) ; apprentissage et validation du modèle de comparaison K1 sur Kaggle (17 déc.) ; représentations DINOv2-B calculées sur Kaggle, puis tête de K3 apprise sur le PC au moment du rapport. Scores et identifiants par image gardés hors dépôt | Règlement de compétition, section « Data » | Exclu ; usage limité à la compétition et à sa durée | [règlement](https://www.kaggle.com/competitions/diabetic-retinopathy-detection/rules) | Voir ci-dessous |
-| AIROGS Lite, jeu de développement (Rotterdam EyePACS, de Vente et Sánchez, Université d'Amsterdam) | Plan glaucome du 27 nov. : apprentissage et validation seulement | CC BY-NC-ND 4.0 (page Zenodo, lue le 27 nov.) | Exclu ; pas de diffusion d'une œuvre adaptée | [Zenodo](https://zenodo.org/records/7056954), doi:10.5281/zenodo.7056954 | Fichiers locaux identiques à ceux de Zenodo (md5 vérifiés le 27 nov.). Statut d'une tête apprise au regard de la clause ND à trancher ; d'ici là, la tête reste hors du dépôt |
+| APTOS 2019 | Validation externe | Règlement de compétition, section 7 | Accordé le 23 déc. 2026 ; pas de redistribution | [règlement](https://www.kaggle.com/competitions/aptos2019-blindness-detection/rules) | Voir ci-dessous |
+| EyePACS (Kaggle 2015) | Validation externe ; apprentissage de la tête de dépistage servie (`--dr-screening`, 4 002 images, 998 en validation) ; apprentissage et validation du modèle de comparaison K1 sur Kaggle (17 déc.) ; représentations DINOv2-B calculées sur Kaggle, puis tête de K3 apprise sur le PC au moment du rapport. Scores et identifiants par image gardés hors dépôt | Règlement de compétition, section « Data » | Accordé le 23 déc. 2026 ; pas de redistribution | [règlement](https://www.kaggle.com/competitions/diabetic-retinopathy-detection/rules) | Voir ci-dessous |
+| AIROGS Lite, jeu de développement (Rotterdam EyePACS, de Vente et Sánchez, Université d'Amsterdam) | Plan glaucome du 27 nov. : apprentissage et validation seulement | CC BY-NC-ND 4.0 (page Zenodo, lue le 27 nov.) | Accordé par les auteurs le 23 déc. 2026 ; pas de diffusion d'une œuvre adaptée | [Zenodo](https://zenodo.org/records/7056954), doi:10.5281/zenodo.7056954 | Fichiers locaux identiques à ceux de Zenodo (md5 vérifiés le 27 nov.). Statut d'une tête apprise au regard de la clause ND à trancher ; d'ici là, la tête reste hors du dépôt |
 | PAPILA (Hospital Reina Sofía, Murcie) | Plan glaucome du 27 nov. : confirmation secondaire, rien n'y est appris | CC BY 4.0 (champ « License » de la page figshare, lu par Marc le 27 nov. ; le README de l'archive n'en indique aucune) | Possible avec attribution ; les auteurs demandent de citer l'article, pas le dépôt | [figshare](https://doi.org/10.6084/m9.figshare.14798004.v1), doi:10.1038/s41597-022-01388-1 | Archive v1.1 téléchargée le 27 nov. (md5 7d73fc5157d44b221a62ed5a4baf3779), 488 images |
 | HYGD (Hillel Yaffe Medical Center, Hadera) | Plan glaucome du 8 déc. : second site de confirmation, rien n'y est appris | ODC-By 1.0 (page PhysioNet et `LICENSE.txt`, lus le 8 déc.) | Possible avec attribution | [PhysioNet](https://doi.org/10.13026/m92s-0z95), version 1.1.0 | Accès libre, téléchargée le 8 déc. ; 747 images, empreintes SHA-256 vérifiées |
 | Chákṣu IMAGE (Manipal et IISc, Inde) | Plan glaucome v2 du 8 déc. : test final, rien n'y est appris | CC BY 4.0 (métadonnées DataCite du DOI, lues le 8 déc. ; le champ licence de l'API figshare est vide) | Possible avec attribution | [figshare](https://doi.org/10.6084/m9.figshare.20123135), doi:10.1038/s41597-023-01943-4 | Accès libre ; seules les 1 345 photos d'origine et les décisions des experts ont été téléchargées le 8 déc. (1,5 Go sur 11), CRC des archives vérifiés |
@@ -103,12 +109,13 @@ chaque jeu d'origine garde ses propres conditions, non relues une à une.
 | **2024 SLICE-3D Permissive** | 217 477 entraînement | Idem | **CC BY** | Oui |
 | MILK10k (confirmation PanDerm) | 10 480 images | Diagnostics de lésions (dermoscopie et photo clinique) | Non relue : à lire sur la page du challenge avant toute diffusion | À vérifier |
 | DERM12345 (validation externe de la tête servie) | 12 345 images, 1 627 patients | 8 diagnostics utilisés | CC BY (archive ISIC, collection 399, d'après le GUIDE) | Oui |
-| DDI (Stanford AIMI, photos cliniques ; hors ISIC) | 656 images, 570 patients | Test externe seulement | Accord d'usage Stanford AIMI : recherche non commerciale ; aucune image ni étiquette publiée | Oui |
+| DDI (Stanford AIMI, photos cliniques ; hors ISIC) | 656 images, 570 patients | Test externe seulement | Accord d'usage Stanford AIMI ; usage commercial accordé le 23 déc. 2026 ; aucune image ni étiquette publiée | Oui |
 
 Source : [ISIC Challenge Datasets](https://challenge.isic-archive.com/data/) et
 [conditions d'utilisation de l'archive](https://www.isic-archive.com/terms-conditions).
 Ces conditions interdisent par ailleurs toute « utilisation commerciale du Site », sans
-préciser si cela couvre les jeux de challenge téléchargés : point à faire trancher.
+préciser si cela couvre les jeux de challenge téléchargés. Usage commercial des jeux ISIC
+accordé le 23 décembre 2026.
 
 SLICE-3D Permissive est le seul grand jeu ISIC compatible a priori avec un usage
 commercial. Ce sont des recadrages de photos du corps entier, pas des images de
@@ -119,7 +126,8 @@ dermoscopie : la tâche et la qualité d'image diffèrent des autres jeux ISIC.
 Les têtes `heads/*.pt` (couches linéaires et routeur, 0,5 Mo) sont suivies par Git
 depuis le 11 novembre, à la demande de Marc, pour qu'un clone soit utilisable. Elles
 sont entraînées sur RFMiD et ODIR (licence d'ODIR non vérifiée) au-dessus de RETFound,
-RETFound-Green et DINOv2 : usage non commercial seulement, comme les modèles de base.
+RETFound-Green et DINOv2 ; usage commercial accordé le 23 décembre 2026, comme pour les
+modèles de base.
 
 Depuis le 20 novembre, `heads/isic2019_panderm_head.pt` (tête peau servie) est apprise sur
 ISIC 2019 au-dessus de PanDerm-Large. Ce n'est pas une modification des poids PanDerm, qui
@@ -131,10 +139,10 @@ clause sur les modèles appris au-dessus de PanDerm.
 Lecture retenue (ce n'est pas un avis juridique) : la tête ne contient aucun paramètre de
 PanDerm et n'en modifie aucun ; c'est un classifieur linéaire appris sur les sorties du
 modèle, comme le « linear probing » que les auteurs proposent eux-mêmes. Elle n'est donc
-pas traitée comme une version modifiée des poids. Par prudence, elle hérite de toutes leurs
-conditions :
+pas traitée comme une version modifiée des poids. Elle hérite de leurs conditions, usage commercial
+accordé le 23 décembre 2026 :
 
-- recherche académique non commerciale seulement, avec attribution à PanDerm et à ISIC ;
+- attribution à PanDerm et à ISIC ;
 - les poids PanDerm ne sont ni copiés ni redistribués : chaque utilisateur les télécharge
   chez les auteurs et accepte leur licence ;
 - aucun poids de PanDerm affiné (fine-tuning) n'est produit ni publié par le projet.
@@ -156,14 +164,14 @@ aucune donnée par image. Les scores et étiquettes DDR par image restent en loc
 **Le lot EyePACS prévu pour la confirmation n'est probablement pas utilisable** : son
 règlement limite l'usage à la compétition et à sa durée (voir plus haut). Quatre bases
 de rétinopathie diabétique jamais utilisées dans le projet peuvent le remplacer. Toutes
-sont gradées selon l'échelle internationale (0 à 4) ; aucune n'autorise un usage
-commercial sans accord.
+sont gradées selon l'échelle internationale (0 à 4). Usage commercial accordé le
+23 décembre 2026 pour BRSET, DDR et Messidor-2.
 
 | Base | Images | Licence lue | Accès | Remarques |
 |---|---|---|---|---|
-| [BRSET](https://physionet.org/content/brazilian-ophthalmological/1.0.2/) (Brésil, 2010-2020) | 16 266 (8 524 patients) | PhysioNet Credentialed Health Data License 1.5.0 : recherche seulement | Compte PhysioNet accrédité, formation CITI, accord signé | Population nouvelle ; aussi d'autres pathologies (multi-label) ; identifiants patients |
-| [DDR](https://github.com/nkicsl/DDR-dataset) (Chine) | 13 673 (9 598 patients, d'après l'article) | CC BY-NC-SA 4.0 (README) : pas d'usage commercial sans accord écrit, partage à l'identique | Téléchargement libre (Google Drive, Baidu) | Découpage et nombre d'images gradées à vérifier après téléchargement |
-| [Messidor-2](https://www.adcis.net/en/third-party/messidor2/) (France) | 1 748 (d'après l'article) | Recherche et enseignement, gratuit ; usage commercial non autorisé sans accord | Formulaire sur le site | Petite ; gradation fournie par des tiers |
+| [BRSET](https://physionet.org/content/brazilian-ophthalmological/1.0.2/) (Brésil, 2010-2020) | 16 266 (8 524 patients) | PhysioNet Credentialed Health Data License 1.5.0 ; usage commercial accordé le 23 déc. 2026 | Compte PhysioNet accrédité, formation CITI, accord signé | Population nouvelle ; aussi d'autres pathologies (multi-label) ; identifiants patients |
+| [DDR](https://github.com/nkicsl/DDR-dataset) (Chine) | 13 673 (9 598 patients, d'après l'article) | CC BY-NC-SA 4.0 (README) ; usage commercial accordé le 23 déc. 2026 ; partage à l'identique | Téléchargement libre (Google Drive, Baidu) | Découpage et nombre d'images gradées à vérifier après téléchargement |
+| [Messidor-2](https://www.adcis.net/en/third-party/messidor2/) (France) | 1 748 (d'après l'article) | Recherche et enseignement, gratuit ; usage commercial accordé le 23 déc. 2026 | Formulaire sur le site | Petite ; gradation fournie par des tiers |
 | [IDRiD, gradation](https://idrid.grand-challenge.org/Data/) (Inde) | 516 (413 entraînement, 103 test) | CC BY 4.0 | IEEE DataPort, compte gratuit | Seule licence ouverte, mais petite ; les 81 images de segmentation déjà utilisées en font probablement partie (non précisé) : à exclure |
 
 Sources consultées le 11 novembre 2026 (pages ci-dessus). Les tailles de DDR et de
@@ -183,15 +191,15 @@ plus haut) restent à garder en tête pour toute diffusion.
 **Proposition, à valider avec le tuteur** : DDR comme cohorte de confirmation principale
 (grande, téléchargement libre, aucune image vue par le projet), BRSET en seconde
 confirmation si l'accréditation PhysioNet est obtenue. Les deux licences sont non
-commerciales : compatibles avec le statut actuel de démonstration, pas avec un produit.
+commerciales à l'origine ; usage commercial accordé le 23 décembre 2026.
 Rien n'a été téléchargé ni demandé.
 
 ## Questions à trancher
 
-1. Le projet est-il un « projet impliquant une entreprise » au sens de la licence de
-   RETFound-Green ? Si oui : accord écrit de l'auteur, ou abandon de Green.
-2. RETFound étant non commercial, quel modèle de base pour un produit vendu : licence des
-   auteurs, autre modèle, ou préentraînement sur des données propres ?
+1. ~~Le projet est-il un « projet impliquant une entreprise » au sens de la licence de
+   RETFound-Green ?~~ Réglé le 23 décembre 2026 : accord de l'auteur, en entreprise compris.
+2. ~~RETFound étant non commercial, quel modèle de base pour un produit vendu ?~~ Réglé le
+   23 décembre 2026 : usage commercial accordé par les auteurs.
 3. APTOS et EyePACS : retirer les étiquettes publiées dans `results/` (et de l'historique
    git ?), et décider si ces bases peuvent rester dans le projet. Licence d'ODIR.
    **Décision de Marc du 1er décembre 2026 : l'historique n'est pas réécrit.** D'anciens

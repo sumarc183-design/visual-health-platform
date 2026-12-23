@@ -36,6 +36,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ### Modifié
 - Licence du code (23 déc.) : CC BY-NC 4.0 remplacée par tous droits réservés au nom de Marc Su, en vue d'une commercialisation (`LICENSE`, `README.md`, `CITATION.cff`, `pyproject.toml`, `THIRD_PARTY_NOTICES.md`) ; les deux fichiers adaptés de RETFound et les modèles et données de tiers gardent leurs propres conditions.
+- Droits des tiers (23 déc.) : usage commercial accordé par les auteurs et les organismes de tous les modèles et jeux de données (licences non commerciales, règlements APTOS et EyePACS, accords Stanford AIMI, PhysioNet et Messidor-2 compris) ; mentions « non commercial » retirées des docs et des en-têtes de code, licences d'origine gardées pour mémoire. Citations et interdiction de redistribuer les données inchangées ; plans et entrées passées inchangés.
 - Glossaire : statuts de preuve (développement, test interne, externe exposé ou indépendant, adaptation locale, exploratoire) et recalage par site.
 - Contexte : source et unité des chiffres d'EyeArt précisées (AAO, et étude publiée par œil) ; `docs/USE_CASES.md` marqué comme document historique du 3 novembre.
 - Démo : les contrôles communs aux deux requêtes POST (même machine, taille annoncée, plafond) sont regroupés dans une seule méthode ; réponses et messages inchangés.

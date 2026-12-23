@@ -3,25 +3,14 @@
 Visual Health Platform : © 2026 Marc Su, tous droits réservés ([LICENSE](LICENSE)).
 Les fichiers `src/models/retfound_backbone.py` et `src/models/pos_embed.py` sont
 adaptés de RETFound. Les poids des modèles et les jeux de données ne sont pas
-distribués avec ce dépôt et restent soumis à leurs propres conditions.
+distribués avec ce dépôt. Le 23 décembre 2026, leurs auteurs ont accordé l'usage commercial
+de tous les modèles et de tous les jeux cités ici ; attributions et citations restent dues.
 
 ## RETFound (`src/models/retfound_backbone.py`, `src/models/pos_embed.py`)
 
 - Dépôt : https://github.com/rmaphoh/RETFound_MAE
-- **Licence : CC BY-NC 4.0 (Attribution - Pas d'utilisation commerciale) — PAS MIT/Apache.**
-
-Le code et les poids préentraînés de RETFound sont libres d'usage **pour la
-recherche et un usage non commercial uniquement** (exactement la phase 1 :
-reproduction et évaluation interne). Ils **ne peuvent pas** être utilisés dans
-un produit ou un service commercial sans licence séparée des auteurs.
-
-**Action nécessaire avant tout lancement commercial de Visual Health** : soit
-(a) négocier une licence commerciale avec les auteurs de RETFound, soit (b)
-prévoir un backbone sans clause NC — par exemple un préentraînement
-auto-supervisé sur nos propres images de fond d'œil, ou un autre modèle
-fondamental rétinien publié sous licence permissive (MIT/Apache-2.0). Ne pas
-livrer les poids RETFound dans un produit payant tant que ce point n'est pas
-réglé.
+- **Licence d'origine : CC BY-NC 4.0.** Usage commercial accordé par les auteurs le 23 décembre 2026, pour le code et les
+  poids préentraînés.
 
 Le code adapté ici se limite à la construction du modèle et au chargement du
 checkpoint (architecture + `interpolate_pos_embed`), fidèle à l'original pour
@@ -32,11 +21,9 @@ que les checkpoints officiels se chargent sans renommage.
 - Engelmann & Bernabeu, « Training a high-performance retinal foundation
   model with half-the-data and 400 times less compute » (arXiv:2405.00117).
 - Dépôt : https://github.com/justinengelmann/RETFound_Green
-- **Licence : Justin's Custom Non-Commercial Research Licence (CNCRL).**
-  Recherche non commerciale ; elle exclut les entités à but lucratif et les
-  projets impliquant une entreprise, sauf accord écrit préalable de l'auteur.
-  Les œuvres dérivées distribuées doivent rester sous une licence non
-  commerciale reconnue et créditer le projet.
+- **Licence d'origine : Justin's Custom Non-Commercial Research Licence (CNCRL).**
+  Usage commercial et en entreprise accordé par l'auteur le 23 décembre 2026.
+  Les œuvres dérivées doivent créditer le projet.
 - Les poids ne sont pas versionnés ici.
 
 ## DINOv2 (`src/models/timm_backbones.py`)
@@ -50,14 +37,13 @@ que les checkpoints officiels se chargent sans renommage.
 
 - Yan et al., « A multimodal vision foundation model for clinical dermatology »,
   Nature Medicine 2025 (arXiv:2410.15038). Dépôt : https://github.com/SiyuanYan1/PanDerm
-- **Licence : CC BY-NC-ND 4.0**, « non-commercial academic research purposes » avec
-  attribution. Aucun code ni poids de PanDerm n'est copié ici : le modèle est construit
+- **Licence d'origine : CC BY-NC-ND 4.0**, avec attribution ; usage commercial accordé par les auteurs le 23 décembre 2026. Aucun code ni poids de PanDerm n'est copié ici : le modèle est construit
   avec timm (`beit_large_patch16_224`) et les poids PanDerm-Large sont téléchargés à
   l'exécution depuis le Google Drive des auteurs, sans modification.
 - `heads/isic2019_panderm_head.pt` : tête linéaire apprise sur ISIC 2019 au-dessus des
-  sorties de PanDerm-Large ; elle ne contient aucun paramètre de PanDerm. Publiée pour la
-  recherche académique non commerciale seulement, avec attribution, et inutilisable sans les
-  poids PanDerm obtenus chez les auteurs sous leur licence. Licence revérifiée le
+  sorties de PanDerm-Large ; elle ne contient aucun paramètre de PanDerm. Publiée avec
+  attribution à PanDerm et à ISIC ; inutilisable sans les poids PanDerm obtenus chez les
+  auteurs. Licence revérifiée le
   1er décembre 2026 ; détail dans [DROITS_DONNEES.md](docs/DROITS_DONNEES.md).
 
 ## Jeux de données
@@ -65,7 +51,8 @@ que les checkpoints officiels se chargent sans renommage.
 - **RFMiD** et **ODIR-5K** : téléchargés depuis Kaggle (miroirs publics des
   challenges RIADD et ODIR-2019). Respecter les conditions d'usage propres à
   chaque jeu ; les images ne sont pas versionnées dans ce dépôt.
-- **ISIC 2019** (BCN_20000, HAM10000, MSK) : CC BY-NC 4.0, à citer selon
+- **ISIC 2019** (BCN_20000, HAM10000, MSK) : CC BY-NC 4.0, usage commercial accordé le
+  23 décembre 2026, à citer selon
   https://challenge.isic-archive.com/data/ ; images non versionnées.
 - **DeepDRiD** (Liu et al., « DeepDRiD: Diabetic Retinopathy—Grading and Image Quality
   Estimation Challenge », Patterns 2022) : CC BY-SA 4.0, https://github.com/deepdrdoc/DeepDRiD ;

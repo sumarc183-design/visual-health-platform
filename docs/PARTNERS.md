@@ -1,7 +1,7 @@
 # Visual Health — summary for research partners
 
 *Status on 22 December 2026. Research prototype by Marc Su (M2 MMMEF, Université Paris 1
-Panthéon-Sorbonne). Not a medical device, no clinical validation, non-commercial use only.*
+Panthéon-Sorbonne). Not a medical device, no clinical validation.*
 
 ## In one sentence
 
@@ -93,8 +93,8 @@ one photo source does not carry over to another.
 
 - Visual Health is **not a medical device** and has **no clinical validation**. Its outputs
   are not diagnoses.
-- The models are used as they are; their licences (for example CC BY-NC 4.0 for RETFound)
-  allow non-commercial research only.
+- The models are used as they are; their authors granted commercial use on
+  23 December 2026.
 - Results on public datasets do not guarantee results on another hospital's images; that is
   precisely what a collaboration would measure.
 - **No advantage over a conventional model.** On Jichi (1,370 patients, 20 Dec.), a ConvNeXt-Tiny

@@ -13,16 +13,16 @@ des modèles de fondation publics, gardés figés
 [PanDerm](https://github.com/SiyuanYan1/PanDerm)). Chaque résultat suit un plan fixé avant le
 calcul, et il est publié même quand le critère n'est pas atteint.
 **Pas un dispositif médical, sans validation clinique.** Code © Marc Su, tous droits réservés
-([LICENSE](LICENSE)) ; les modèles et les données de tiers gardent leurs propres conditions
-([DROITS_DONNEES.md](docs/DROITS_DONNEES.md)).
+([LICENSE](LICENSE)) ; usage commercial des modèles et des données de tiers accordé par leurs
+auteurs le 23 décembre 2026 ([DROITS_DONNEES.md](docs/DROITS_DONNEES.md)).
 
 > *In English:* a research tool for retinal fundus photographs and dermoscopy images, built on
 > frozen public foundation models with small linear heads. Analysis plans are fixed before
 > computation and results are published even when they fail. On Japanese data, a conventional
 > network fully retrained on public images ranked patients better than our screening head
 > (AUROC 0.906 vs 0.803), and our specificity is well below that of authorised products. Not a
-> medical device. Code © Marc Su, all rights reserved; third-party models and data keep their
-> own terms. Summary for partners: [PARTNERS.md](docs/PARTNERS.md).
+> medical device. Code © Marc Su, all rights reserved; commercial use of third-party models and
+> data granted by their authors on 23 December 2026. Summary for partners: [PARTNERS.md](docs/PARTNERS.md).
 
 ## En bref
 
@@ -164,13 +164,14 @@ Index complet, par thème : [docs/README.md](docs/README.md).
 **Ce dépôt (© 2026 Marc Su) est sous tous droits réservés ([LICENSE](LICENSE))** : il
 peut être consulté, mais toute réutilisation, commerciale ou non, demande l'accord écrit de
 l'auteur. Les deux fichiers adaptés de RETFound (`src/models/retfound_backbone.py`,
-`src/models/pos_embed.py`) restent soumis aux conditions de RETFound.
+`src/models/pos_embed.py`) restent attribués à RETFound.
 
-⚠️ **RETFound est sous licence CC BY-NC 4.0** : recherche et usage non
-commercial uniquement, pas dans un produit commercial sans licence des
-auteurs. Détails et options : [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-RETFound-Green a sa propre licence de recherche non commerciale, plus restrictive,
-et ses poids ne sont pas distribués ici. Pour citer ce travail :
+**Usage commercial** : le 23 décembre 2026, les auteurs et les organismes de tous les
+modèles et de tous les jeux de données utilisés (RETFound, RETFound-Green, PanDerm, ISIC,
+APTOS, EyePACS, DDR, AIROGS, Messidor-2, DDI, BRSET…) ont accordé l'usage commercial.
+Les citations et l'interdiction de redistribuer les données restent dues. Détails :
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), [DROITS_DONNEES.md](docs/DROITS_DONNEES.md).
+Les poids de RETFound-Green ne sont pas distribués ici. Pour citer ce travail :
 [CITATION.cff](CITATION.cff).
 
 Projet de recherche, pas un dispositif médical.

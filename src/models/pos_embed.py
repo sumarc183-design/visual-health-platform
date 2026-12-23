@@ -3,7 +3,7 @@ préentraîné à une autre résolution d'image que celle utilisée ici.
 
 Repris de rmaphoh/RETFound_MAE (util/pos_embed.py), lui-même adapté du code de
 référence MAE/DeiT de Meta. Voir THIRD_PARTY_NOTICES.md -- RETFound est sous
-licence CC BY-NC 4.0 (usage recherche / non commercial uniquement).
+licence CC BY-NC 4.0 ; usage commercial accordé par les auteurs le 23 décembre 2026.
 """
 
 from __future__ import annotations

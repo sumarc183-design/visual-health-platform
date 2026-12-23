@@ -44,7 +44,7 @@ pour la rétinopathie diabétique (sous réserve de sa licence) ; non confirmé 
 changement de modèle par défaut justifié par la rétinopathie.
 
 Réserves : une seule cohorte (Chine, plusieurs centres et caméras) ; gradation par des
-lecteurs formés, pas un consensus de spécialistes ; licence non commerciale.
+lecteurs formés, pas un consensus de spécialistes.
 
 Exemple :
     python scripts/confirmation_ddr.py --rfmid-root data/raw/rfmid --embeddings embeddings \\

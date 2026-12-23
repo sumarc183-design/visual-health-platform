@@ -26,7 +26,7 @@ la validation ISIC 2019 (`results/decision_isic2019_panderm.json`). Validation e
 sur DERM12345 (Turquie, base vue ni par PanDerm ni par ISIC) : AUROC du mélanome 0,947
 [0,930 ; 0,962] ; à ce seuil, 92 % des mélanomes repérés et 20 % de fausses alertes. En
 dépistage de population (ISIC 2020, 1,8 % de mélanomes), aucun seuil ne donne de
-compromis acceptable. Poids PanDerm sous CC BY-NC-ND 4.0 : non commercial. L'ancienne
+compromis acceptable. Poids PanDerm sous CC BY-NC-ND 4.0 ; usage commercial accordé. L'ancienne
 tête DINOv2-B (`heads/isic2019_dinov2b_head.pt`, `results/decision_isic2019_dinov2b.json`)
 reste utilisable avec `--head`.
 Contrôle qualité propre à la peau (flou au centre de l'image, seuil calibré sur ISIC

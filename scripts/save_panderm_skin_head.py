@@ -18,7 +18,7 @@ Aucune nouvelle mesure. Le script :
   liés à la tête) et vérifie que le seuil « sensibilité » du mélanome est celui archivé
   (`mel_thresholds.isic2019_val.sensitivity`).
 
-Réserves : PanDerm sous CC BY-NC-ND 4.0, données ISIC CC BY-NC : tête non commerciale ;
+Réserves : PanDerm sous CC BY-NC-ND 4.0, données ISIC CC BY-NC (usage commercial accordé le 23 déc. 2026) ;
 dermoscopie uniquement ; le routeur de modalité reste DINOv2-B.
 
 Exemple :
