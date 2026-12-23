@@ -200,3 +200,10 @@ par « <10 ».
 poids et son seuil, est évaluée une seule fois sur les mêmes patients que la tête servie, avec le
 critère de ce plan (spécificité à sensibilité 0,90, B1 − tête servie ≥ +0,10 et borne basse > 0 ;
 borne basse de la sensibilité ≥ 0,80 au seuil de B1). Rien d'autre ne change dans ce plan.
+
+**23 décembre 2026, toujours avant tout accès aux données** : si la règle de l'étape 1 du
+[plan d'adaptation de RETFound-Green](adaptation_green.md) est remplie, G (figé par l'empreinte de
+ses poids et son seuil) et K1 (empreinte `3ba3997dfb046538`) sont évalués une seule fois sur les
+mêmes patients que la tête servie, moitié « test », par patient. Critères : spécificité à
+sensibilité 0,90, G − tête servie ≥ +0,10 et borne basse > 0 ; AUROC G − K1, borne basse > 0 ;
+borne basse de la sensibilité ≥ 0,80 au seuil de G. Rien d'autre ne change dans ce plan.
