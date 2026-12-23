@@ -3,7 +3,7 @@
 [![CI](https://github.com/sumarc183-design/visual-health-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/sumarc183-design/visual-health-platform/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 [![Ruff](https://img.shields.io/badge/code%20style-ruff-261230)](https://docs.astral.sh/ruff/)
-[![Licence : CC BY-NC 4.0](https://img.shields.io/badge/licence-CC%20BY--NC%204.0-lightgrey)](LICENSE)
+[![Licence : tous droits réservés](https://img.shields.io/badge/licence-tous%20droits%20r%C3%A9serv%C3%A9s-lightgrey)](LICENSE)
 [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sumarc183-design/visual-health-platform/blob/main/notebooks/colab_baseline_retfound.ipynb)
 
 Outil de recherche qui analyse des **photos de fond d'œil** et des **images de dermoscopie** avec
@@ -12,15 +12,17 @@ des modèles de fondation publics, gardés figés
 [RETFound-Green](https://github.com/justinengelmann/RETFound_Green),
 [PanDerm](https://github.com/SiyuanYan1/PanDerm)). Chaque résultat suit un plan fixé avant le
 calcul, et il est publié même quand le critère n'est pas atteint.
-**Pas un dispositif médical, sans validation clinique ; usage non commercial**
-([CC BY-NC 4.0](LICENSE)).
+**Pas un dispositif médical, sans validation clinique.** Code © Marc Su, tous droits réservés
+([LICENSE](LICENSE)) ; les modèles et les données de tiers gardent leurs propres conditions
+([DROITS_DONNEES.md](docs/DROITS_DONNEES.md)).
 
 > *In English:* a research tool for retinal fundus photographs and dermoscopy images, built on
 > frozen public foundation models with small linear heads. Analysis plans are fixed before
 > computation and results are published even when they fail. On Japanese data, a conventional
 > network fully retrained on public images ranked patients better than our screening head
 > (AUROC 0.906 vs 0.803), and our specificity is well below that of authorised products. Not a
-> medical device; non-commercial use only. Summary for partners: [PARTNERS.md](docs/PARTNERS.md).
+> medical device. Code © Marc Su, all rights reserved; third-party models and data keep their
+> own terms. Summary for partners: [PARTNERS.md](docs/PARTNERS.md).
 
 ## En bref
 
@@ -159,11 +161,10 @@ Index complet, par thème : [docs/README.md](docs/README.md).
 
 ## Licences et attributions
 
-**Ce dépôt (© 2026 Marc Su) est sous licence [CC BY-NC 4.0](LICENSE)** (Attribution
-- Pas d'Utilisation Commerciale) : réutilisation libre en citant la source, sans
-usage commercial. C'est la licence de RETFound, dont deux fichiers du dépôt
-sont adaptés : une licence plus permissive pour l'ensemble serait
-incohérente.
+**Ce dépôt (© 2026 Marc Su) est sous tous droits réservés ([LICENSE](LICENSE))** : il
+peut être consulté, mais toute réutilisation, commerciale ou non, demande l'accord écrit de
+l'auteur. Les deux fichiers adaptés de RETFound (`src/models/retfound_backbone.py`,
+`src/models/pos_embed.py`) restent soumis aux conditions de RETFound.
 
 ⚠️ **RETFound est sous licence CC BY-NC 4.0** : recherche et usage non
 commercial uniquement, pas dans un produit commercial sans licence des

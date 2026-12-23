@@ -5,7 +5,7 @@ description = "Socle modulaire d'analyse d'images médicales (recherche, non cli
 readme = "README.md"
 requires-python = ">=3.10"
 authors = [{ name = "Marc Su" }]
-license = "CC-BY-NC-4.0"
+license = "LicenseRef-Proprietary"
 license-files = ["LICENSE"]
 dynamic = ["dependencies"]
 
