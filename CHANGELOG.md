@@ -6,6 +6,8 @@ selon [SemVer](https://semver.org/lang/fr/).
 ## [Non publié]
 
 ### Ajouté
+- RETFound-Green adapté, G (23 déc., plan `docs/plans/adaptation_green.md`) : script `scripts/green_adapte.py` (recette de K1, sortie initialisée par la tête servie, trois taux choisis sur la validation EyePACS, coupe vérifiée par empreinte), tests (avant apprentissage, G redonne les scores servis) et notebook `notebooks/kaggle_green_adapte.ipynb` ; rien de calculé.
+- Modèle classique KP1 de la peau (23 déc., plan `docs/plans/valeur_ajoutee_peau.md`) : script `scripts/modele_classique_peau.py` (recette de K1, découpage de la tête servie vérifié par empreinte avant tout calcul), tests, et notebook `notebooks/kaggle_modele_classique_peau.ipynb` ; rien de calculé.
 - Plan d'adaptation directe de RETFound-Green (23 déc., commité avant tout calcul, `docs/plans/adaptation_green.md`) : tous les poids appris avec la recette de K1, sortie initialisée par la tête servie, taux choisi sur la validation EyePACS ; étape 1 exploratoire sur les cinq bases déjà lues (gain moyen d'AUROC ≥ +0,02 sur V pour continuer) ; étape 2 sur BRSET seulement (spécificité à sensibilité 0,90 : G − V ≥ +0,10 ; AUROC G − K1 > 0), ajout daté au plan BRSET.
 - Plan de la valeur ajoutée de la tête peau face à un modèle classique (23 déc., proposé, rien de calculé) : PanDerm figé (P) contre ConvNeXt-Tiny réentraîné sur les mêmes images ISIC 2019 (KP1, recette de K1) et DINOv2-B figé (KP3), mélanome sur DERM12345, IC par patient (`docs/plans/valeur_ajoutee_peau.md`).
 - Piste B, résultat de l'étape 1 (22 déc., exploratoire, publié tel quel) : gain moyen d'AUROC de
