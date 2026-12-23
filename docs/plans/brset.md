@@ -207,3 +207,7 @@ ses poids et son seuil) et K1 (empreinte `3ba3997dfb046538`) sont évalués une 
 mêmes patients que la tête servie, moitié « test », par patient. Critères : spécificité à
 sensibilité 0,90, G − tête servie ≥ +0,10 et borne basse > 0 ; AUROC G − K1, borne basse > 0 ;
 borne basse de la sensibilité ≥ 0,80 au seuil de G. Rien d'autre ne change dans ce plan.
+
+**23 décembre 2026, après-midi** : on a décidé de ne pas demander l'accès à BRSET (coût) ; aucune
+donnée n'a été ouverte. La preuve du [plan d'adaptation de RETFound-Green](adaptation_green.md)
+se fait sur MMRDR (ajout daté du même jour). Ce plan reste en l'état, sans exécution prévue.

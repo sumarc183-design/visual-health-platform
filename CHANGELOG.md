@@ -6,6 +6,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 ## [Non publié]
 
 ### Ajouté
+- Plan d'adaptation de RETFound-Green, ajout daté (23 déc., avant toute lecture de MMRDR) : la preuve de l'étape 2 se fait sur MMRDR (figshare 29423747, 11 118 photos couleur à 5 stades, jamais utilisée, absente du pré-entraînement de RETFound-Green) à la place de BRSET, avec les mêmes critères ; photos couleur seulement, « toute rétinopathie », par patient si un identifiant existe, doublons avec les bases déjà utilisées retirés ; ligne datée au plan BRSET.
 - Évaluation de la valeur ajoutée de la tête peau (23 déc., plan `docs/plans/valeur_ajoutee_peau.md`) : `scripts/valeur_ajoutee_peau.py`, en deux étapes (`figer` : empreinte de KP1 et scores de validation redonnés sur le PC, sans lire DERM12345 ; `rapport` : passage unique), et tests sur données synthétiques ; commité avant toute évaluation de KP1 ou KP3 sur DERM12345.
 - RETFound-Green adapté, G (23 déc., plan `docs/plans/adaptation_green.md`) : script `scripts/green_adapte.py` (recette de K1, sortie initialisée par la tête servie, trois taux choisis sur la validation EyePACS, coupe vérifiée par empreinte), tests (avant apprentissage, G redonne les scores servis) et notebook `notebooks/kaggle_green_adapte.ipynb` ; rien de calculé.
 - Modèle classique KP1 de la peau (23 déc., plan `docs/plans/valeur_ajoutee_peau.md`) : script `scripts/modele_classique_peau.py` (recette de K1, découpage de la tête servie vérifié par empreinte avant tout calcul), tests, et notebook `notebooks/kaggle_modele_classique_peau.ipynb` ; rien de calculé.

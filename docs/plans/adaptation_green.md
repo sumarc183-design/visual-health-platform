@@ -87,3 +87,32 @@ adapté au site.
    par Marc) ; G figé par empreinte.
 3. Script de l'étape 1 et tests, commités avant le calcul ; étape 1 sur le PC, publiée telle quelle.
 4. Étape 2 seulement si la règle est remplie et l'accès à BRSET obtenu.
+
+## Ajouts datés
+
+**23 décembre 2026, après-midi, avant toute lecture de MMRDR** : on a décidé de ne pas demander
+l'accès à BRSET (coût). **L'étape 2 se fait sur MMRDR à la place de BRSET**
+([figshare 29423747](https://figshare.com/articles/dataset/MMRDR/29423747), publiée le
+1er juillet 2025, téléchargement libre, empreintes MD5 de figshare vérifiées). MMRDR n'a jamais servi
+dans le projet et ne fait pas partie du pré-entraînement de RETFound-Green (AIROGS, DDR, ODIR).
+Seules la fiche figshare et la liste de ses fichiers ont été lues : ni le README, ni les images, ni
+les étiquettes. Ce qui est fixé maintenant :
+
+- **Images** : les photos couleur du fond d'œil (CFP) seulement, toutes celles qui ont un stade ;
+  ni grand champ, ni OCT. Pas de moitié « test » : aucune image de MMRDR ne sert à régler quoi que ce
+  soit, et le seuil de chaque modèle est lu sur la base, même méthode pour tous.
+- **Étiquette** : « toute rétinopathie » = tout stade au-dessus de « pas de rétinopathie » sur
+  l'échelle à 5 stades de la base. La correspondance des stades est lue dans le README seul.
+- **Unité** : par patient (moyenne par œil, puis maximum des deux yeux) si le README ou les noms de
+  fichiers donnent un identifiant patient ; sinon par image, ce qui sera écrit. Ce choix se fait sur
+  la structure, avant d'ouvrir les stades. IC à 95 % par bootstrap apparié sur la même unité
+  (1 000 tirages, graine 42).
+- **Doublons** : les images identiques octet pour octet à une image d'une base déjà utilisée sont
+  retirées avant le calcul ; leur nombre est publié.
+- **Critères et conséquences** : inchangés (critère 1, critère 2, condition d'usage, tableau
+  ci-dessus), « BRSET » se lisant « MMRDR ». Un gain sur MMRDR ne vaudra que pour MMRDR.
+- **Protection** : calcul sur le PC du projet seulement ; les scripts n'affichent et n'écrivent que
+  des totaux ; images, scores et étiquettes restent hors du dépôt.
+- **Ordre** : commit de cet ajout, puis lecture du README et contrôle de la structure (colonnes,
+  effectifs par stade), puis script de l'étape 2 et tests commités avant le calcul, puis passage
+  unique si la règle de l'étape 1 est remplie. Le rapport n'est jamais réécrit.
