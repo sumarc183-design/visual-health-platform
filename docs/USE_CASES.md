@@ -1,5 +1,9 @@
 # Arbitrage des cas d'usage — Visual Health
 
+> **Document historique du 3 novembre 2026.** Depuis : la peau en dermoscopie est servie (20 nov.),
+> le glaucome est la 3e indication de démonstration (11 déc.), et la piste TSA est fermée faute
+> d'accès aux données AI-Hub (30 nov.). État à jour : [feuille de route](ROADMAP.md).
+
 ## Les trois premiers cas d'usage évalués
 
 | Cas d'usage | Données | Faisabilité | Intérêt médical | Différenciation | Retenu |

@@ -60,6 +60,15 @@ médecin ni spécialiste de l'apprentissage automatique.
   choisir le seuil, puis à mesurer la performance. Une image ne sert qu'à un seul rôle.
 - **Validation externe** : mesure sur une base d'un autre pays, hôpital ou appareil, jamais
   vue pendant l'apprentissage. C'est elle qui dit si le résultat se généralise.
+- **Statut de preuve** : chaque résultat en a un. *Développement* : a servi à choisir un modèle
+  ou un seuil. *Test interne* : partie réservée de la même base. *Externe exposé* : autre base,
+  mais vue par le modèle figé pendant son pré-entraînement ou lors de réglages antérieurs.
+  *Externe indépendant* : autre base, dont on a vérifié qu'aucun modèle ne l'a vue. *Adaptation
+  locale* : seuil ou recalage appris sur une partie d'un site, mesuré sur ses autres patients.
+  *Exploratoire* : mesure ou sous-groupe choisi après avoir vu les données, sans valeur de preuve.
+- **Recalage par site** : correction du score, apprise sur des patients annotés d'un site, pour
+  qu'il se lise comme une probabilité sur ce site. La décision (au-dessus ou en dessous du seuil)
+  ne change pas.
 - **Plan fixé avant calcul** : la question, le critère de réussite et la méthode sont écrits
   et validés par le tuteur avant de voir le moindre résultat. Le calcul est fait une seule
   fois (**passage unique**) et n'est pas réglé après coup.

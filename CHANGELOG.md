@@ -30,6 +30,8 @@ selon [SemVer](https://semver.org/lang/fr/).
   décision inchangée ; fichier vérifié au démarrage contre la tête du dépistage.
 
 ### Modifié
+- Glossaire : statuts de preuve (développement, test interne, externe exposé ou indépendant, adaptation locale, exploratoire) et recalage par site.
+- Contexte : source et unité des chiffres d'EyeArt précisées (AAO, et étude publiée par œil) ; `docs/USE_CASES.md` marqué comme document historique du 3 novembre.
 - Démo : les contrôles communs aux deux requêtes POST (même machine, taille annoncée, plafond) sont regroupés dans une seule méthode ; réponses et messages inchangés.
 - `scripts/recaler_site.py` refuse une image présente deux fois dans l'export de `predict.py` (elle compterait double) ; le guide conseille l'appariement par `image_sha256`.
 - Démo : le choix de l'œil revient à « non précisé » après chaque image, pour ne pas enregistrer deux images du même œil par oubli ; crédit et licence de l'image IDRiD sous la capture du README.
