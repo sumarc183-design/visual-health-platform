@@ -1,0 +1,168 @@
+{
+  "plan": "docs/plans/k1_depistage.md",
+  "status": "externe exposé : bases déjà lues pour K1, seuils fixés d'avance sur EyePACS",
+  "run": {
+    "git_commit": "fe63410",
+    "python": "3.12.10",
+    "versions": {
+      "numpy": "2.5.5",
+      "scikit-learn": "1.9.1",
+      "torch": "2.15.0+cpu",
+      "timm": "1.0.31"
+    }
+  },
+  "k1_fingerprint": "3ba3997dfb046538",
+  "served_head": {
+    "head_file": "dr_screening_green_head.pt",
+    "head_sha256": "99ffd6c6b739a059b11b8cb99c19113aee2216a2933cd417ebbb59788ff7f4e5",
+    "head_contract": {
+      "backbone": "green",
+      "checkpoint_sha256": "431de5dbc1bebbb3",
+      "preprocess": "crop-mask",
+      "preprocess_version": 1,
+      "image_size": 392,
+      "class_names": [
+        "DR"
+      ],
+      "modality": "fundus",
+      "transform": null
+    },
+    "checkpoint_sha256": "431de5dbc1bebbb3",
+    "thresholds_file": "decision_dr_screening.json",
+    "thresholds_fingerprint": "eae50efc4d35443a"
+  },
+  "thresholds_fixed_on_eyepacs_validation": {
+    "V": 0.12375830113887787,
+    "K1": 0.045183755457401276
+  },
+  "bases": {
+    "mmrdr": {
+      "unit": "image",
+      "n": 11118,
+      "with_dr": 4539,
+      "point": {
+        "sensitivity_V": 0.909892046706323,
+        "specificity_V": 0.5123879008967929,
+        "false_alerts_per_100_V": 28.85411045152006,
+        "missed_per_100_V": 3.678719194099658,
+        "sensitivity_K1": 0.9623265036351619,
+        "specificity_K1": 0.6321629426964585,
+        "false_alerts_per_100_K1": 21.76650476704443,
+        "missed_per_100_K1": 1.5380464112250405,
+        "false_alerts_per_100_K1_minus_V": -7.08760568447563,
+        "sensitivity_K1_minus_V": 0.05243445692883897
+      },
+      "ci95_paired_bootstrap": {
+        "sensitivity_V": [
+          0.9016011891440878,
+          0.9181501118778068
+        ],
+        "specificity_V": [
+          0.4991710082808415,
+          0.5246267585788795
+        ],
+        "false_alerts_per_100_V": [
+          28.026623493434073,
+          29.681822270192477
+        ],
+        "missed_per_100_V": [
+          3.3189422558014035,
+          4.029501708940457
+        ],
+        "sensitivity_K1": [
+          0.9572649099498082,
+          0.9679213705684294
+        ],
+        "specificity_K1": [
+          0.6199620232708468,
+          0.6437284529937078
+        ],
+        "false_alerts_per_100_K1": [
+          21.04695089044792,
+          22.5852221622594
+        ],
+        "missed_per_100_K1": [
+          1.3039665407447385,
+          1.7451430113329733
+        ],
+        "false_alerts_per_100_K1_minus_V": [
+          -7.9243119266055055,
+          -6.259893865803202
+        ],
+        "sensitivity_K1_minus_V": [
+          0.044078226201528105,
+          0.06128577502350605
+        ]
+      },
+      "use_condition_met": true,
+      "false_alerts_reduced": true
+    },
+    "jichi_test": {
+      "unit": "patient",
+      "n": 1370,
+      "with_dr": 498,
+      "point": {
+        "sensitivity_V": 0.8273092369477911,
+        "specificity_V": 0.5504587155963303,
+        "false_alerts_per_100_V": 28.613138686131386,
+        "missed_per_100_V": 6.2773722627737225,
+        "sensitivity_K1": 0.9056224899598394,
+        "specificity_K1": 0.6341743119266054,
+        "false_alerts_per_100_K1": 23.284671532846716,
+        "missed_per_100_K1": 3.43065693430657,
+        "false_alerts_per_100_K1_minus_V": -5.32846715328467,
+        "sensitivity_K1_minus_V": 0.07831325301204828
+      },
+      "ci95_paired_bootstrap": {
+        "sensitivity_V": [
+          0.7934421171089411,
+          0.8591381712259372
+        ],
+        "specificity_V": [
+          0.5156758338913325,
+          0.5844678560139086
+        ],
+        "false_alerts_per_100_V": [
+          26.13138686131387,
+          31.24270072992701
+        ],
+        "missed_per_100_V": [
+          5.036496350364963,
+          7.591240875912408
+        ],
+        "sensitivity_K1": [
+          0.8791768085796896,
+          0.9311665415192636
+        ],
+        "specificity_K1": [
+          0.6030246353489009,
+          0.6678304799761348
+        ],
+        "false_alerts_per_100_K1": [
+          21.021897810218977,
+          25.5492700729927
+        ],
+        "missed_per_100_K1": [
+          2.4817518248175183,
+          4.452554744525548
+        ],
+        "false_alerts_per_100_K1_minus_V": [
+          -7.8102189781021885,
+          -2.700729927007295
+        ],
+        "sensitivity_K1_minus_V": [
+          0.04225139996606137,
+          0.11364845261121857
+        ]
+      },
+      "use_condition_met": true,
+      "false_alerts_reduced": true
+    }
+  },
+  "verdict": {
+    "use_condition_both": true,
+    "false_alerts_reduced_both": true,
+    "statement": "avec un seuil fixé d'avance, le modèle classique garde la sensibilité du dépistage servi et réduit les fausses alertes sur deux bases indépendantes",
+    "consequence": "proposer K1 comme dépistage servi, après accord ; V reste le socle des autres usages"
+  }
+}

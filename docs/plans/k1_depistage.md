@@ -70,3 +70,28 @@ Aux seuils fixés ci-dessus, sans aucun réglage sur les bases :
 1. Commit de ce plan.
 2. Script et tests, commités avant le calcul.
 3. Passage unique sur le PC, publié tel quel ; aucun réglage après lecture.
+
+## Résultat (passage unique du 24 décembre 2026)
+
+Lancé une seule fois, sur `fe63410` (dépôt propre). Fichier : `results/k1_depistage.json`. Seuils
+fixés sur la validation EyePACS : V 0,124 (seuil servi), K1 0,045.
+
+| Base | Modèle | Sensibilité [IC 95 %] | Spécificité | Fausses alertes pour 100 | Cas ratés pour 100 |
+|---|---|---|---:|---:|---:|
+| MMRDR, 11 118 images | V | 0,910 [0,902 ; 0,918] | 0,512 | 28,9 | 3,7 |
+| | **K1** | **0,962** [0,957 ; 0,968] | 0,632 | **21,8** | 1,5 |
+| Jichi « test », 1 370 patients | V | 0,827 [0,793 ; 0,859] | 0,550 | 28,6 | 6,3 |
+| | **K1** | **0,906** [0,879 ; 0,931] | 0,634 | **23,3** | 3,4 |
+
+- **Condition d'usage atteinte sur les deux bases** : borne basse de la sensibilité de K1 à 0,957
+  (MMRDR) et 0,879 (Jichi), au-dessus de 0,80.
+- **Fausses alertes réduites sur les deux bases** : K1 − V = −7,1 [−7,9 ; −6,3] pour 100 images sur
+  MMRDR, −5,3 [−7,8 ; −2,7] pour 100 examens sur Jichi.
+- K1 rate aussi moins de cas que V : il est meilleur des deux côtés, pas seulement déplacé sur la
+  courbe.
+- **Ligne du tableau fixé d'avance** : « avec un seuil fixé d'avance, le modèle classique garde la
+  sensibilité du dépistage servi et réduit les fausses alertes sur deux bases indépendantes ».
+  **Conséquence : proposer K1 comme dépistage servi, après accord** ; V reste le socle des autres
+  usages (carte de lésions, qualité, autres indications).
+- **Ce que ça ne dit pas** : statut externe exposé (bases déjà lues pour K1) ; une base jamais lue
+  reste nécessaire avant tout usage clinique.
