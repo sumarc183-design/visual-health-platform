@@ -1,0 +1,46 @@
+name: Proposition de collaboration (site partenaire)
+description: Évaluer l'outil sur les images d'un centre, selon un plan fixé avant le calcul.
+title: "[Collaboration] "
+labels: ["collaboration"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Décrivez les données **sans les joindre**. Aucune image ni aucun fichier patient ne doit
+        être déposé ici ; l'échange de données se fait hors de GitHub, après accord écrit.
+        La démarche est décrite dans [docs/PARTNERS.md](https://github.com/sumarc183-design/visual-health-platform/blob/main/docs/PARTNERS.md).
+  - type: input
+    id: structure
+    attributes:
+      label: Centre ou structure
+    validations:
+      required: true
+  - type: dropdown
+    id: usage
+    attributes:
+      label: Usage visé
+      options:
+        - Dépistage de la rétinopathie diabétique
+        - Peau (dermoscopie)
+        - Glaucome
+        - Autre
+    validations:
+      required: true
+  - type: textarea
+    id: donnees
+    attributes:
+      label: Description des données
+      description: Nombre d'images et de patients, appareil, annotations disponibles (grade, diagnostic), un ou deux yeux par patient.
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Question à laquelle l'évaluation doit répondre
+  - type: checkboxes
+    id: confidentialite
+    attributes:
+      label: Données
+      options:
+        - label: Ce ticket ne contient aucune image ni aucune donnée de patient.
+          required: true

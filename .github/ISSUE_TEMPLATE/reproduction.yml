@@ -1,0 +1,48 @@
+name: Problème de reproduction
+description: Une commande, un test ou un chiffre publié ne se reproduit pas.
+title: "[Reproduction] "
+labels: ["reproduction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Ne joignez aucune image de patient ni aucune donnée de santé.** Pour illustrer, utilisez
+        une image d'une base publique (nommez-la) ou les images synthétiques des tests.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Sortie de `git rev-parse --short HEAD`, ou numéro de version.
+    validations:
+      required: true
+  - type: textarea
+    id: commande
+    attributes:
+      label: Commande lancée
+      render: bash
+    validations:
+      required: true
+  - type: textarea
+    id: attendu
+    attributes:
+      label: Résultat attendu et résultat obtenu
+      description: Pour un chiffre publié, donnez le document et la ligne (par exemple docs/RESULTATS.md).
+    validations:
+      required: true
+  - type: textarea
+    id: sortie
+    attributes:
+      label: Sortie ou message d'erreur
+      render: text
+  - type: input
+    id: systeme
+    attributes:
+      label: Système
+      description: Système d'exploitation, version de Python, GPU ou non.
+  - type: checkboxes
+    id: donnees
+    attributes:
+      label: Données
+      options:
+        - label: Ce ticket ne contient aucune image de patient ni aucune donnée de santé.
+          required: true
