@@ -26,7 +26,7 @@ auteurs le 23 décembre 2026 ([DROITS_DONNEES.md](docs/DROITS_DONNEES.md)).
 
 ## En bref
 
-État au 22 décembre 2026 (version 1.6.0 et ajouts suivants, voir le [CHANGELOG](CHANGELOG.md)).
+État au 24 décembre 2026 (version 1.6.0 et ajouts suivants, voir le [CHANGELOG](CHANGELOG.md)).
 
 | Usage | Ce qui est mesuré | Lecture |
 |---|---|---|
@@ -46,9 +46,31 @@ pas une meilleure précision. Pour réduire les fausses alertes, une tête plus 
 modèle figé a été essayée le 22 décembre : gain négligeable (+0,002 d'AUROC), piste arrêtée
 ([plan et résultat](docs/plans/tete_riche.md)).
 
-**RETFound-Green entièrement adapté (G, 23-24 décembre)** : mieux que le dépistage servi (étape 1 : +0,035 d'AUROC en moyenne sur cinq bases déjà lues), mais sur MMRDR, base jamais lue, les deux critères ne sont pas atteints : spécificité +0,095 au lieu de +0,10, et AUROC sous le modèle classique (0,906 contre 0,954). Le dépistage servi ne change pas ([plan et résultats](docs/plans/adaptation_green.md)).
+**RETFound-Green entièrement adapté (G, 23-24 décembre)** : mieux que le dépistage servi (étape 1 :
++0,035 d'AUROC en moyenne sur cinq bases déjà lues), mais sur MMRDR, base jamais lue, les deux
+critères ne sont pas atteints : spécificité +0,095 au lieu de +0,10, et AUROC sous le modèle
+classique (0,906 contre 0,954). Le dépistage servi ne change pas ([plan et
+résultats](docs/plans/adaptation_green.md)).
 
-**Moins de fausses alertes avec le modèle classique, seuil fixé d'avance (24 décembre).** Mesuré comme un vrai dépistage (seuil fixé sur la validation EyePACS, comme le dépistage servi), K1 détecte au moins autant et donne moins de fausses alertes sur trois bases : MMRDR (28,9 → 21,8 pour 100 images), Jichi (28,6 → 23,3 pour 100 examens) et SUSTech-SYSU, jamais lue (11,6 → 8,9, sensibilité 0,993 contre 0,978). Le servir à la place du dépistage actuel demande un accord ([plan et résultats](docs/plans/k1_depistage.md)). **Sur une quatrième base, du Paraguay, jamais lue, c'est l'inverse** : K1 détecte nettement mieux (0,977 contre 0,908) mais donne plus de fausses alertes (21,7 contre 17,4) ; son seuil, comme celui du dépistage servi, est à vérifier sur chaque site ([Paraguay](docs/plans/k1_paraguay.md)). **Recalé sur place avec une centaine d'images annotées** (même méthode pour les deux), K1 y donne 3,2 fausses alertes pour 100 contre 13,6, à sensibilité égale (0,898 et 0,884) ([seuil local](docs/plans/k1_paraguay_seuil_local.md), adaptation locale).
+**Moins de fausses alertes avec le modèle classique, seuil fixé d'avance (24 décembre).** Mesuré
+comme un vrai dépistage (seuil fixé sur la validation EyePACS, comme le dépistage servi), K1 détecte
+au moins autant et donne moins de fausses alertes sur trois bases : MMRDR (28,9 → 21,8 pour 100
+images), Jichi (28,6 → 23,3 pour 100 examens) et SUSTech-SYSU, jamais lue (11,6 → 8,9, sensibilité
+0,993 contre 0,978). Le servir à la place du dépistage actuel demande un accord ([plan et
+résultats](docs/plans/k1_depistage.md)). **Sur une quatrième base, du Paraguay, jamais lue, c'est
+l'inverse** : K1 détecte nettement mieux (0,977 contre 0,908) mais donne plus de fausses alertes
+(21,7 contre 17,4) ; son seuil, comme celui du dépistage servi, est à vérifier sur chaque site
+([Paraguay](docs/plans/k1_paraguay.md)). **Recalé sur place avec une centaine d'images annotées**
+(même méthode pour les deux), K1 y donne 3,2 fausses alertes pour 100 contre 13,6, à sensibilité
+égale (0,898 et 0,884) ([seuil local](docs/plans/k1_paraguay_seuil_local.md), adaptation locale).
+
+**Peau, face au modèle classique (24 décembre).** PanDerm figé et un ConvNeXt-Tiny réentraîné sur
+ISIC 2019 font jeu égal sur DERM12345 (AUROC du mélanome 0,947 contre 0,929, écart non démontré).
+Pour démontrer l'avantage de PanDerm sur les fausses alertes vu sur cette base, une démonstration
+sur 17 671 dermoscopies ISIC jamais lues (1 876 mélanomes) a été fixée d'avance : il ne se retrouve
+pas (23,8 contre 24,9 fausses alertes pour 100 non-mélanomes, écart −1,0 [−4,0 ; +1,9] ; AUROC 0,915
+contre 0,918). **Aucune valeur ajoutée démontrée** ([DERM12345](docs/plans/valeur_ajoutee_peau.md),
+[démonstration](docs/plans/valeur_ajoutee_peau_isic_inedit.md)).
 
 [![Occlusion de RETFound et de RETFound-Green comparée aux masques d'experts, sur quatre images tirées au hasard](results/localization_examples.png)](docs/RESULTATS.md#localisation-des-lésions)
 
