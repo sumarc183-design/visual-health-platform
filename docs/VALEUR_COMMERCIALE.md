@@ -1,0 +1,56 @@
+# Valeur commerciale du dépistage de la rétinopathie : où on en est
+
+Note du 24 décembre 2026, pour décider de la suite. Elle reprend des résultats publiés tels quels ;
+elle ne contient aucune mesure nouvelle.
+
+## En une phrase
+
+Le projet ne vend pas encore un dépistage meilleur que l'existant. Ce qui progresse : **le modèle
+classique K1, à seuil fixé d'avance, réduit les fausses alertes de 18 à 25 %** face au dépistage
+servi, sur trois bases dont une jamais lue. La spécificité reste en dessous de celle annoncée par
+les produits autorisés, mesurée sur un autre critère.
+
+## Ce qui a été mesuré
+
+À sensibilité visée de 0,90, seuil fixé sur la validation EyePACS, « toute rétinopathie »
+([plan et résultats](plans/k1_depistage.md)) :
+
+| Base | Statut | Sensibilité, servi / K1 | Spécificité, servi / K1 | Fausses alertes pour 100, servi / K1 |
+|---|---|---|---|---|
+| MMRDR (Chine), 11 118 images | externe exposé | 0,910 / 0,962 | 0,512 / 0,632 | 28,9 / 21,8 |
+| Jichi (Japon), 1 370 patients | externe exposé | 0,827 / 0,906 | 0,550 / 0,634 | 28,6 / 23,3 |
+| SUSTech-SYSU (Chine), 1 219 images | externe indépendant | 0,978 / 0,993 | 0,777 / 0,827 | 11,6 / 8,9 |
+
+- **Le modèle de fondation adapté** (RETFound-Green, G) fait mieux que le dépistage servi, mais
+  moins bien que K1 sur MMRDR (AUROC 0,906 contre 0,954 ; [plan et résultats](plans/adaptation_green.md)).
+  Pour ce dépistage, le gain vient du réseau entièrement réentraîné, pas du modèle de fondation.
+- **Les produits autorisés** annoncent une spécificité de 0,85 à 0,94 (IDx-DR, EyeArt, Medios,
+  AEYE-DS ; [contexte](CONTEXTE.md)). Ce n'est pas une comparaison directe : leur critère est la
+  rétinopathie **à adresser** (plus que légère), sur d'autres patients ; le nôtre est **toute**
+  rétinopathie, plus difficile à séparer des yeux sains. Une étude indépendante trouve 0,689 pour
+  IDx-DR.
+
+## Ce qu'on peut proposer aujourd'hui
+
+- **Une évaluation honnête sur les images d'un site** : plans fixés avant calcul, passage unique,
+  intervalles de confiance, contrôle des doublons. C'est rare dans les offres du marché.
+- **L'adaptation au site** : seuil et calibration vérifiés ou recalés sur place
+  ([adapter à un site](ADAPTATION_SITE.md)).
+- **Un coût de calcul faible** : tout tourne sur un ordinateur sans carte graphique.
+- **Plusieurs indications sur une même chaîne** (rétine, peau, glaucome en démonstration).
+
+## Ce qui manque pour un produit de dépistage
+
+| Manque | Ce qu'il faudrait | Effort |
+|---|---|---|
+| Comparaison sur le critère des produits | K1 mesuré pour la rétinopathie **à adresser**, seuil fixé d'avance, sur les bases déjà lues puis une base jamais lue | Un plan, quelques heures de calcul |
+| Décision par patient sur base indépendante | Une base jamais lue avec identifiant patient | Données à trouver |
+| Spécificité au niveau des produits | Plus de données d'apprentissage, ou réglage par site | Plusieurs semaines |
+| Cadre réglementaire | Marquage CE en classe IIa au moins, étude clinique, système qualité | Plusieurs années, hors du projet |
+
+## Décisions à prendre
+
+1. **Servir K1 pour le dépistage de la rétinopathie**, à la place du dépistage actuel ; le modèle de
+   fondation reste le socle de la carte de lésions, de la qualité et des autres indications.
+2. **Mesurer K1 sur le critère des produits autorisés** (rétinopathie à adresser), pour savoir à
+   quelle distance on en est vraiment.

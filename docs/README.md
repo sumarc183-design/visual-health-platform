@@ -25,6 +25,7 @@ Retour au [README du projet](../README.md). La documentation est en français ; 
 | Document | Contenu |
 |---|---|
 | [PARTNERS.md](PARTNERS.md) | *In English* : méthode, résultats, limites, ce qu'une collaboration demande |
+| [VALEUR_COMMERCIALE.md](VALEUR_COMMERCIALE.md) | Valeur commerciale du dépistage : face à l'existant, offre possible, manques |
 | [PILOTE_PARTENAIRE.md](PILOTE_PARTENAIRE.md) | Proposition de pilote, budget indicatif, critères de décision |
 | [ADAPTATION_SITE.md](ADAPTATION_SITE.md) | Adapter l'outil à un nouveau site : seuils, recalage, données à fournir, temps de calcul |
 

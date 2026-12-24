@@ -157,6 +157,7 @@ Index complet, par thème : [docs/README.md](docs/README.md).
 | [DERMATOLOGIE.md](docs/DERMATOLOGIE.md) | Seconde indication : plan fixé avant le run et résultats ISIC 2019 ; gain d'AUROC macro de PanDerm sur DINOv2-L de +0,037 [+0,030 ; +0,043] |
 | [DROITS_DONNEES.md](docs/DROITS_DONNEES.md) | Licences des modèles et des données, points à trancher pour un usage en entreprise |
 | [PARTNERS.md](docs/PARTNERS.md) | Fiche en anglais pour les partenaires de recherche : méthode, résultats, limites, ce qu'une collaboration demande |
+| [VALEUR_COMMERCIALE.md](docs/VALEUR_COMMERCIALE.md) | Valeur commerciale du dépistage : résultats face à l'existant, ce qu'on peut proposer, ce qui manque |
 | [PILOTE_PARTENAIRE.md](docs/PILOTE_PARTENAIRE.md) | Proposition de pilote, cibles partenaires, budget indicatif et critères de décision |
 | [ADAPTATION_SITE.md](docs/ADAPTATION_SITE.md) | Adapter l'outil à un nouveau site : seuils à vérifier, données à fournir, temps de calcul mesurés |
 | [CONTEXTE.md](docs/CONTEXTE.md) | Besoin, produits existants, cadre réglementaire et positionnement (sources datées) |
