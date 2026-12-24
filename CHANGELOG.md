@@ -6,6 +6,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 ## [Non publié]
 
 ### Ajouté
+- Valeur ajoutée de la tête peau sur des dermoscopies jamais lues, résultat (24 déc., passage unique, publié tel quel, `results/valeur_ajoutee_peau_isic_inedit.json`) : 17 671 images, 1 876 mélanomes ; à sensibilité 0,90, 23,8 fausses alertes pour 100 non-mélanomes pour PanDerm contre 24,9 pour KP1 (−1,0 [−4,0 ; +1,9]) ; AUROC du mélanome 0,915 contre 0,918 (−0,002 [−0,010 ; +0,006]) : aucune valeur ajoutée démontrée. AUROC macro en faveur de KP1 (sans verdict).
 - Dossier de pilote : seconde source pour le réseau OPHDIAT (présentation SFE 2023), le site du réseau ne répondant pas le 24 décembre (audit du 24).
 - `predict.py --help` et une option fausse répondent en 0,1 s au lieu de 20 s (24 déc., audit du 24, P2-4) : torch, timm et les modèles sont importés après la lecture des options ; prédictions et sortie identiques sur une image IDRiD et une dermoscopie ; test ajouté.
 - Test de la planche des lésions accéléré, de 1 000 s à 14 s avec un seul fil (24 déc., audit du 24, P2-5) : occlusion remplacée par un résultat factice dans ce seul test, l'occlusion servie reste couverte par deux autres tests.

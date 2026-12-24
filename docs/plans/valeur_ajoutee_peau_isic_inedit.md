@@ -114,3 +114,36 @@ scores de P et de KP1 sont enregistrés hors dépôt avant toute mesure : si le 
 malgré tout, la reprise relirait ces scores sans les recalculer, et l'arrêt serait signalé ici.
 Le téléchargement vérifie que chaque image se décode, car la taille annoncée par l'API diffère
 parfois du fichier servi. Mesures, critères et passage unique inchangés.
+
+## Résultat (passage unique du 24 décembre 2026)
+
+Rapport lancé une seule fois, le 24 décembre à 16 h 21, sur `d10ddfe` (dépôt propre ; script
+inchangé depuis `413ed20`), fini en 25 min. Fichier : `results/valeur_ajoutee_peau_isic_inedit.json`.
+17 726 dermoscopies retenues, 55 quasi-doublons d'ISIC 2019 ou d'ISIC 2020 retirés, **17 671
+évaluées, 1 876 mélanomes**, 14 934 grappes (5 455 images avec patient connu).
+
+| Mesure | P, PanDerm figé (servi) | KP1, ConvNeXt-Tiny réentraîné | P − KP1 [IC 95 %] |
+|---|---:|---:|---|
+| Fausses alertes pour 100 non-mélanomes, à sensibilité 0,90 | 23,8 | 24,9 | −1,0 [−4,0 ; +1,9] |
+| AUROC du mélanome | 0,915 | 0,918 | −0,002 [−0,010 ; +0,006] |
+
+- **Critère 1 non démontré, donc critère 2 non lu.** Ligne du tableau fixé d'avance : **« aucune
+  valeur ajoutée démontrée face au modèle classique »**. KP1 ne fait pas mieux que P non plus sur
+  ces deux critères.
+- L'avantage vu sur DERM12345 (13,8 contre 22,3 fausses alertes) ne se retrouve pas : ici, l'écart
+  est de 1 point. L'intervalle de l'AUROC du mélanome est étroit : un avantage de P supérieur à
+  +0,006 est exclu sur cette base, alors que DERM12345 laissait espérer +0,017.
+- **Sans verdict** : AUROC macro des 7 classes présentes, P 0,896, KP1 0,916, P − KP1 −0,020
+  [−0,031 ; −0,011], en faveur du modèle classique.
+- **Par collection, sans verdict** :
+
+| Collection | Images | Mélanomes | Fausses alertes P / KP1 | AUROC du mélanome P / KP1 |
+|---|---:|---:|---|---|
+| 294 (mélanomes et nævus confirmés par histologie) | 4 789 | 1 864 | 60,2 / 67,1 | 0,797 / 0,797 |
+| 469 (ISIC-DICM-17K) | 6 590 | 1 859 | 51,8 / 49,3 | 0,818 / 0,845 |
+| 482 (IMA++) | 11 989 | 831 | 11,4 / 10,7 | 0,956 / 0,959 |
+
+  Les collections se recoupent : une image peut compter dans plusieurs.
+- **Lecture** : sur la peau comme sur la rétine, le modèle de fondation figé ne fait pas mieux
+  qu'un modèle classique réentraîné sur les mêmes images. Sur la peau, il ne fait pas moins bien
+  pour le mélanome ; le modèle classique classe mieux l'ensemble des classes.
