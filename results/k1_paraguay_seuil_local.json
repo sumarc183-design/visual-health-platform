@@ -1,0 +1,147 @@
+{
+  "plan": "docs/plans/k1_paraguay_seuil_local.md",
+  "status": "adaptation locale : base déjà lue, seuils recalés sur la moitié « réglage »",
+  "run": {
+    "git_commit": "2674217",
+    "python": "3.12.10",
+    "versions": {
+      "numpy": "2.5.5",
+      "scikit-learn": "1.9.1",
+      "torch": "2.15.0+cpu",
+      "timm": "1.0.31"
+    }
+  },
+  "served_head": {
+    "head_file": "dr_screening_green_head.pt",
+    "head_sha256": "99ffd6c6b739a059b11b8cb99c19113aee2216a2933cd417ebbb59788ff7f4e5",
+    "head_contract": {
+      "backbone": "green",
+      "checkpoint_sha256": "431de5dbc1bebbb3",
+      "preprocess": "crop-mask",
+      "preprocess_version": 1,
+      "image_size": 392,
+      "class_names": [
+        "DR"
+      ],
+      "modality": "fundus",
+      "transform": null
+    },
+    "checkpoint_sha256": "431de5dbc1bebbb3",
+    "thresholds_file": "decision_dr_screening.json",
+    "thresholds_fingerprint": "eae50efc4d35443a"
+  },
+  "halves": {
+    "tune": 718,
+    "test": 719,
+    "test_with_dr": 363
+  },
+  "local_thresholds": {
+    "V": 0.14232750236988068,
+    "K1": 0.3896435499191284
+  },
+  "test": {
+    "unit": "image",
+    "n": 719,
+    "with_dr": 363,
+    "point": {
+      "sensitivity_V": 0.8842975206611571,
+      "specificity_V": 0.7247191011235955,
+      "false_alerts_per_100_V": 13.630041724617525,
+      "missed_per_100_V": 5.84144645340751,
+      "sensitivity_K1": 0.8980716253443526,
+      "specificity_K1": 0.9353932584269663,
+      "false_alerts_per_100_K1": 3.1988873435326846,
+      "missed_per_100_K1": 5.1460361613351875,
+      "false_alerts_per_100_K1_minus_V": -10.431154381084841,
+      "sensitivity_K1_minus_V": 0.01377410468319551
+    },
+    "ci95_paired_bootstrap": {
+      "sensitivity_V": [
+        0.8503909204146093,
+        0.917131711565092
+      ],
+      "specificity_V": [
+        0.6795515680621105,
+        0.7660915012081101
+      ],
+      "false_alerts_per_100_V": [
+        11.265646731571627,
+        16.133518776077885
+      ],
+      "missed_per_100_V": [
+        4.033379694019471,
+        7.649513212795549
+      ],
+      "sensitivity_K1": [
+        0.8662776679545932,
+        0.9250754388625895
+      ],
+      "specificity_K1": [
+        0.9085605549306337,
+        0.9593572081253954
+      ],
+      "false_alerts_per_100_K1": [
+        1.9471488178025034,
+        4.58970792767733
+      ],
+      "missed_per_100_K1": [
+        3.7552155771905427,
+        6.954102920723226
+      ],
+      "false_alerts_per_100_K1_minus_V": [
+        -12.934631432545203,
+        -8.066759388038944
+      ],
+      "sensitivity_K1_minus_V": [
+        -0.02162455934195065,
+        0.0487354651162791
+      ]
+    },
+    "use_condition_met": true,
+    "false_alerts_reduced": true
+  },
+  "verdict": {
+    "use_condition_both": true,
+    "false_alerts_reduced_both": true,
+    "statement": "avec un seuil fixé d'avance, le modèle classique garde la sensibilité du dépistage servi et réduit les fausses alertes sur deux bases indépendantes",
+    "consequence": "proposer K1 comme dépistage servi, après accord ; V reste le socle des autres usages"
+  },
+  "sample_size_curve": {
+    "50": {
+      "V": {
+        "median_sensitivity": 0.8787878787878788,
+        "median_false_alerts_per_100": 13.212795549374132,
+        "share_sensitivity_at_least_0_85": 0.655
+      },
+      "K1": {
+        "median_sensitivity": 0.8898071625344353,
+        "median_false_alerts_per_100": 2.642559109874826,
+        "share_sensitivity_at_least_0_85": 0.715
+      }
+    },
+    "100": {
+      "V": {
+        "median_sensitivity": 0.8815426997245179,
+        "median_false_alerts_per_100": 13.630041724617525,
+        "share_sensitivity_at_least_0_85": 0.77
+      },
+      "K1": {
+        "median_sensitivity": 0.8980716253443526,
+        "median_false_alerts_per_100": 3.1988873435326846,
+        "share_sensitivity_at_least_0_85": 0.845
+      }
+    },
+    "200": {
+      "V": {
+        "median_sensitivity": 0.8842975206611571,
+        "median_false_alerts_per_100": 13.630041724617525,
+        "share_sensitivity_at_least_0_85": 0.88
+      },
+      "K1": {
+        "median_sensitivity": 0.8980716253443526,
+        "median_false_alerts_per_100": 3.1988873435326846,
+        "share_sensitivity_at_least_0_85": 0.9
+      }
+    }
+  }
+}

@@ -42,3 +42,26 @@ locale », pas « externe indépendant ».
 1. Commit de ce plan.
 2. Script et tests, commités avant le calcul.
 3. Passage unique sur le PC, publié tel quel.
+
+## Résultat (passage unique du 24 décembre 2026, adaptation locale)
+
+Lancé une seule fois, sur `2674217` (dépôt propre). Fichier : `results/k1_paraguay_seuil_local.json`.
+Moitié « réglage » : 718 images ; moitié « test » : 719 images, dont 363 avec une rétinopathie.
+Seuils recalés : V 0,142, K1 0,390 (contre 0,124 et 0,045 fixés sur EyePACS).
+
+| Modèle | Sensibilité [IC 95 %] | Spécificité [IC 95 %] | Fausses alertes pour 100 | Cas ratés pour 100 |
+|---|---|---|---:|---:|
+| V | 0,884 [0,850 ; 0,917] | 0,725 [0,680 ; 0,766] | 13,6 | 5,8 |
+| **K1** | **0,898** [0,866 ; 0,925] | **0,935** [0,909 ; 0,959] | **3,2** | 5,1 |
+
+- **Les deux critères sont atteints** : borne basse de la sensibilité de K1 à 0,866 ; fausses
+  alertes K1 − V = −10,4 [−12,9 ; −8,1] pour 100 images. Ligne du tableau : « au Paraguay, une fois
+  le seuil recalé sur place, K1 donne moins de fausses alertes que le dépistage servi ». (Le texte du
+  verdict enregistré est celui, générique, du plan K1 : lire celui-ci.)
+- **Combien d'images annotées** (médianes sur 200 tirages, moitié « test ») : avec 50 images, K1
+  2,6 fausses alertes pour 100 contre 13,2 pour V (sensibilité 0,890 et 0,879) ; avec 100 images,
+  3,2 contre 13,6 ; avec 200, idem. Part des tirages à sensibilité ≥ 0,85 : K1 72 %, 85 % et 90 %,
+  V 66 %, 77 % et 88 %.
+- **Lecture** : le seuil fixé sur EyePACS est trop bas pour K1 sur ce site ; recalé avec une
+  centaine d'images annotées, K1 garde la sensibilité et divise les fausses alertes par quatre.
+  Statut adaptation locale : base déjà lue, une seule base.
