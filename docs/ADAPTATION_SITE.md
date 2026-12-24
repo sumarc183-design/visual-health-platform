@@ -87,6 +87,12 @@ Exemple : 2 000 images d'un site demandent environ 17 minutes de calcul pour les
 représentations, puis quelques secondes pour le reste. Le coût réel est dans la collecte et
 l'annotation des images, pas dans le calcul.
 
+**Remesuré le 24 décembre 2026** (PC sans GPU, 14 fils, `predict.py` sur 9 images après une
+première de réchauffe) : modèle 0,45 s par image en rétine et 0,56 s en peau, plus 0,2 à 0,3 s
+pour le contrôle du type d'image. Au démarrage : 5,5 s d'imports, puis 0,4 s (rétine) ou 4,9 s
+(peau) de chargement du modèle et 1,3 s pour le routeur. Le temps reste inférieur à une seconde
+par image. Aucune accélération n'a été entreprise.
+
 ## Où tourne le calcul
 
 Sur un seul ordinateur à accès contrôlé, sans carte graphique ni service en ligne. Les images

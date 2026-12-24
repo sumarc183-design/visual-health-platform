@@ -6,6 +6,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 ## [Non publié]
 
 ### Ajouté
+- Vitesse (24 déc., finition) : temps de `predict.py` remesurés étape par étape sur le PC sans GPU, sous la seconde par image routeur compris, conformes aux temps publiés ; aucune accélération entreprise (`docs/ADAPTATION_SITE.md`).
 - `predict.py` (24 déc., finition du code servi) : `main()` de 260 lignes découpé en fonctions (options, contrôle des options, provenance, routeur, analyse d'une image, écriture du JSON). Sorties identiques avant et après sur six cas (dépistage sur deux yeux avec avertissement qualité et cartes, peau avec zone « à revoir », glaucome, image illisible, deux options refusées) : texte, JSON hors horodatage, codes de sortie et cartes PNG à l'octet près ; 164 tests réussis.
 - Page GitHub (24 déc., finition de l'interface) : formulaires de ticket « problème de reproduction » et « proposition de collaboration », sans image ni donnée de patient ; `SECURITY.md` (signalement hors ticket public) et `CONTRIBUTING.md`.
 - README raccourci (24 déc., finition de l'interface) : accès rapide en tête, résumé anglais à jour (peau et réseau classique), tableau « Face à l'existant » à la place de quatre paragraphes, section licences réduite (BRSET, abandonnée, retirée de la liste) ; 205 → 180 lignes.
