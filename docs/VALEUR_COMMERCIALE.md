@@ -46,7 +46,10 @@ les produits autorisés, mesurée sur un autre critère.
   ([adapter à un site](ADAPTATION_SITE.md)). Au Paraguay, 50 à 100 images annotées suffisent pour que
   K1 passe de 21,7 à environ 3 fausses alertes pour 100, sans perdre en sensibilité : **le produit
   le plus crédible aujourd'hui est K1 plus un recalage du seuil par site**.
-- **Un coût de calcul faible** : tout tourne sur un ordinateur sans carte graphique.
+- **Un coût de calcul faible** : tout tourne sur un ordinateur sans carte graphique. Mesuré le
+  24 décembre sur le PC du projet (processeur seul, lots de 16, 64 images de SUSTech-SYSU) : K1
+  0,084 s par image, le dépistage servi 0,118 s, plus 0,07 s de préparation de l'image dans les deux
+  cas. Passer à K1 ne coûte donc pas plus cher en calcul.
 - **Plusieurs indications sur une même chaîne** (rétine, peau, glaucome en démonstration).
 
 ## Ce qui manque pour un produit de dépistage

@@ -58,6 +58,7 @@ selon [SemVer](https://semver.org/lang/fr/).
   décision inchangée ; fichier vérifié au démarrage contre la tête du dépistage.
 
 ### Modifié
+- Note de valeur commerciale : temps de calcul mesuré sur le PC (24 déc., processeur seul) : K1 0,084 s par image, dépistage servi 0,118 s, préparation 0,07 s ; résultats de la peau ajoutés à la réponse au tuteur.
 - Résultats du 23-24 déc. reportés (README, `docs/RESULTATS.md`, carte du modèle, note J90, feuille de route) : RETFound-Green adapté sous les critères sur MMRDR ; K1, à seuil fixé d'avance, réduit les fausses alertes sur MMRDR, Jichi et SUSTech-SYSU ; le servir est la suite proposée, après accord ; données indépendantes cochées (MMRDR, SUSTech-SYSU).
 - Licence du code (23 déc.) : CC BY-NC 4.0 remplacée par tous droits réservés au nom de Marc Su, en vue d'une commercialisation (`LICENSE`, `README.md`, `CITATION.cff`, `pyproject.toml`, `THIRD_PARTY_NOTICES.md`) ; les deux fichiers adaptés de RETFound et les modèles et données de tiers gardent leurs propres conditions.
 - Droits des tiers (23 déc.) : usage commercial accordé par les auteurs et les organismes de tous les modèles et jeux de données (licences non commerciales, règlements APTOS et EyePACS, accords Stanford AIMI, PhysioNet et Messidor-2 compris) ; mentions « non commercial » retirées des docs et des en-têtes de code, licences d'origine gardées pour mémoire. Citations et interdiction de redistribuer les données inchangées ; plans et entrées passées inchangés.
