@@ -1,0 +1,124 @@
+{
+  "plan": "docs/plans/k1_depistage.md, ajout daté du 24 décembre 2026 (SUSTech-SYSU)",
+  "status": "externe indépendant : base jamais lue, seuils fixés d'avance sur EyePACS",
+  "dataset": "SUSTech-SYSU (figshare 12570770), échelle ICDR, unité : image (pas d'identifiant patient)",
+  "run": {
+    "git_commit": "25fe7ee",
+    "python": "3.12.10",
+    "versions": {
+      "numpy": "2.5.5",
+      "scikit-learn": "1.9.1",
+      "torch": "2.15.0+cpu",
+      "timm": "1.0.31"
+    }
+  },
+  "labels_fingerprint": "10e6872323b2a29d",
+  "k1_fingerprint": "3ba3997dfb046538",
+  "served_head": {
+    "head_file": "dr_screening_green_head.pt",
+    "head_sha256": "99ffd6c6b739a059b11b8cb99c19113aee2216a2933cd417ebbb59788ff7f4e5",
+    "head_contract": {
+      "backbone": "green",
+      "checkpoint_sha256": "431de5dbc1bebbb3",
+      "preprocess": "crop-mask",
+      "preprocess_version": 1,
+      "image_size": 392,
+      "class_names": [
+        "DR"
+      ],
+      "modality": "fundus",
+      "transform": null
+    },
+    "checkpoint_sha256": "431de5dbc1bebbb3",
+    "thresholds_file": "decision_dr_screening.json",
+    "thresholds_fingerprint": "eae50efc4d35443a"
+  },
+  "thresholds_fixed_on_eyepacs_validation": {
+    "V": 0.12375830113887787,
+    "K1": 0.045183755457401276
+  },
+  "structure": {
+    "images": 1219,
+    "by_grade": {
+      "0": 631,
+      "1": 24,
+      "2": 365,
+      "3": 73,
+      "4": 58,
+      "5": 68
+    },
+    "any_dr": 588,
+    "excluded": {
+      "without_valid_grade": 0,
+      "file_missing": 0
+    }
+  },
+  "removed_exact_duplicates_of_used_bases": 0,
+  "sustech": {
+    "unit": "image",
+    "n": 1219,
+    "with_dr": 588,
+    "point": {
+      "sensitivity_V": 0.9778911564625851,
+      "specificity_V": 0.7765451664025357,
+      "false_alerts_per_100_V": 11.566858080393766,
+      "missed_per_100_V": 1.0664479081214109,
+      "sensitivity_K1": 0.9931972789115646,
+      "specificity_K1": 0.8272583201267829,
+      "false_alerts_per_100_K1": 8.941755537325676,
+      "missed_per_100_K1": 0.3281378178835111,
+      "false_alerts_per_100_K1_minus_V": -2.62510254306809,
+      "sensitivity_K1_minus_V": 0.015306122448979553
+    },
+    "ci95_paired_bootstrap": {
+      "sensitivity_V": [
+        0.9651557815412041,
+        0.9885062182023743
+      ],
+      "specificity_V": [
+        0.7419795223985536,
+        0.806552389964451
+      ],
+      "false_alerts_per_100_V": [
+        9.844134536505331,
+        13.535684987694832
+      ],
+      "missed_per_100_V": [
+        0.5742411812961444,
+        1.6406890894175554
+      ],
+      "sensitivity_K1": [
+        0.9859888776231297,
+        0.9983822659945233
+      ],
+      "specificity_K1": [
+        0.7996794871794872,
+        0.8557445787507781
+      ],
+      "false_alerts_per_100_K1": [
+        7.383100902378999,
+        10.500410172272355
+      ],
+      "missed_per_100_K1": [
+        0.08203445447087777,
+        0.6562756357670222
+      ],
+      "false_alerts_per_100_K1_minus_V": [
+        -4.840032813781789,
+        -0.6562756357670221
+      ],
+      "sensitivity_K1_minus_V": [
+        0.0017151924387321439,
+        0.029774289672478325
+      ]
+    },
+    "use_condition_met": true,
+    "false_alerts_reduced": true
+  },
+  "verdict": {
+    "use_condition_both": true,
+    "false_alerts_reduced_both": true,
+    "statement": "avec un seuil fixé d'avance, le modèle classique garde la sensibilité du dépistage servi et réduit les fausses alertes sur deux bases indépendantes",
+    "consequence": "proposer K1 comme dépistage servi, après accord ; V reste le socle des autres usages"
+  }
+}

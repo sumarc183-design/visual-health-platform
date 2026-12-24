@@ -122,3 +122,22 @@ vérifié ; seule la fiche figshare a été lue. Ce qui est fixé maintenant :
 - **Ordre** : commit de cet ajout ; lecture du README et contrôle de la structure (colonnes,
   effectifs par stade, sans aucun score) ; script et tests commités ; passage unique, publié tel
   quel. Calcul sur ce PC ; totaux seulement.
+
+**Résultat sur SUSTech-SYSU (passage unique du 24 décembre 2026, sur `25fe7ee`, dépôt propre ;
+`results/k1_sustech.json`)** : 1 219 images, dont 588 avec une rétinopathie ; aucun doublon exact
+des bases déjà utilisées. Aux seuils fixés sur EyePACS :
+
+| Modèle | Sensibilité [IC 95 %] | Spécificité | Fausses alertes pour 100 images | Cas ratés pour 100 |
+|---|---|---:|---:|---:|
+| V | 0,978 [0,965 ; 0,989] | 0,777 | 11,6 | 1,1 |
+| **K1** | **0,993** [0,986 ; 0,998] | 0,827 | **8,9** | 0,3 |
+
+- Condition d'usage atteinte (borne basse 0,986) ; fausses alertes réduites : K1 − V = −2,6
+  [−4,8 ; −0,7] pour 100 images. Les deux critères sont atteints sur cette base jamais lue.
+- Le texte du verdict enregistré dit « sur deux bases indépendantes », repris du tableau principal
+  du plan : ici, il faut lire « sur SUSTech-SYSU ».
+- Base plus facile que MMRDR et Jichi pour les deux modèles (moins de fausses alertes) ; l'écart
+  est plus petit, mais dans le même sens.
+- **Bilan sur trois bases** (deux exposées, une jamais lue) : à seuil fixé d'avance, K1 détecte au
+  moins autant et donne moins de fausses alertes que V partout. Proposer K1 comme dépistage servi
+  reste soumis à accord.
