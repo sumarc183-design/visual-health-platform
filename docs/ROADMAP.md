@@ -70,11 +70,13 @@ une probabilité sur un nouveau site.
 - [x] **Calibration par site** (priorité du 17 déc.) : outil livré le 22 déc. (`scripts/recaler_site.py`,
   `predict.py --site-calibration`, démo), décisions inchangées ; ECE sous 0,05 sur DeepDRiD, IDRiD et
   Jichi, pas sur Messidor-2. [Adapter à un site](ADAPTATION_SITE.md)
-- [ ] **Réduire les fausses alertes** (priorité du 17 déc.) : piste B (tête plus riche) arrêtée le 22 déc.,
-  gain négligeable ; prochaine piste à planifier, preuve sur BRSET seulement.
-  [Proposition](plans/fausses_alertes.md), [piste B](plans/tete_riche.md)
-- [ ] **Données indépendantes** (priorité du 17 déc.) : BRSET, pipeline prêt et testé sur données
-  fictives, accès PhysioNet à demander. [Plan](plans/brset.md)
+- [ ] **Réduire les fausses alertes** (priorité du 17 déc.) : piste B arrêtée le 22 déc. ; RETFound-Green
+  adapté (G) sous les critères sur MMRDR le 24 ; le modèle classique K1, à seuil fixé d'avance, réduit
+  les fausses alertes sur trois bases dont une jamais lue : **le servir, après accord**.
+  [Piste B](plans/tete_riche.md), [G](plans/adaptation_green.md), [K1](plans/k1_depistage.md)
+- [x] **Données indépendantes** (priorité du 17 déc.) : BRSET abandonnée (accès payant) ; MMRDR
+  (23 déc.) et SUSTech-SYSU (24 déc.), bases publiques jamais lues, évaluées en passage unique.
+  [G sur MMRDR](plans/adaptation_green.md), [K1 sur SUSTech-SYSU](plans/k1_depistage.md)
 - [ ] **Troisième indication** : glaucome retenu le 11 décembre comme démonstration de modularité, à confirmer
   à J90. [Note J90](NOTE_SYNTHESE_J90.md), [choix](TROISIEME_INDICATION.md), [plan](plans/glaucome.md)
 - [ ] **Données TSA/rétine** : AI-Hub est réservé aux demandeurs coréens et l'équipe de Yonsei a refusé le

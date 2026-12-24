@@ -74,6 +74,8 @@ cette mention (accord du tuteur le 9 décembre).
   22 fausses alertes pour 100 examens à sensibilité 0,90, contre 38 ; adapté avec 50 à tous les
   patients du centre, il monte à 0,905 à 0,922. Aucun écart démontré face à DINOv2-B figé
   ([plan et résultat](plans/valeur_ajoutee.md)).
+- **RETFound-Green entièrement adapté (G, 23-24 décembre)** : mieux que le dépistage servi (étape 1 : +0,035 d'AUROC en moyenne sur cinq bases déjà lues), mais sur MMRDR, base jamais lue, les deux critères ne sont pas atteints : spécificité +0,095 au lieu de +0,10, et AUROC sous le modèle classique (0,906 contre 0,954). Le dépistage servi ne change pas ([plan et résultats](plans/adaptation_green.md)).
+- **Moins de fausses alertes avec le modèle classique, seuil fixé d'avance (24 décembre).** Mesuré comme un vrai dépistage (seuil fixé sur la validation EyePACS, comme le dépistage servi), K1 détecte au moins autant et donne moins de fausses alertes sur trois bases : MMRDR (28,9 → 21,8 pour 100 images), Jichi (28,6 → 23,3 pour 100 examens) et SUSTech-SYSU, jamais lue (11,6 → 8,9, sensibilité 0,993 contre 0,978). Le servir à la place du dépistage actuel demande un accord ([plan et résultats](plans/k1_depistage.md)).
 - **Correction du 16 décembre** : 43 des 516 images d'IDRiD figurent aussi dans l'entraînement
   RFMiD. Avec elles, la sensibilité était de 0,957 ; la conclusion ne change pas. Aucun doublon
   de ce type sur Messidor-2, DeepDRiD et FDR26
@@ -172,8 +174,9 @@ fausses alertes ; il avertit, ne bloque pas.
 - **Le classement lui-même, pour le glaucome** : l'AUROC va de 0,849 (ODIR) à 0,650 (Chákṣu).
   Recaler le seuil ne corrige pas cela, et apprendre sur plus de bases n'a pas suffi.
 - **La calibration** : un score n'est pas une probabilité sur un nouveau site.
-- **L'avantage d'un grand modèle figé** : sur Jichi, un modèle classique réentraîné fait mieux
-  que le dépistage servi. Le socle apporte la modularité, pas une meilleure précision.
+- **L'avantage d'un grand modèle, figé ou adapté** : sur Jichi, MMRDR et SUSTech-SYSU, un modèle
+  classique réentraîné fait mieux que le dépistage servi ; RETFound-Green adapté reste en dessous.
+  Le socle apporte la modularité, pas une meilleure précision.
 - **Le type d'image** : la peau hors dermoscopie ; le logiciel ne sait pas reconnaître seul
   une dermoscopie d'une photo ordinaire.
 - **La tête glaucome** reste locale.
@@ -214,8 +217,10 @@ registre.
   ([proposition](plans/fausses_alertes.md)). Le 22 décembre, la piste C a été écartée et la piste B
   (une tête plus riche sur le même modèle figé) essayée puis arrêtée : gain moyen d'AUROC de +0,002
   sur cinq bases déjà lues, sous la règle de +0,02 ([plan et résultat](plans/tete_riche.md)). Les
-  fausses alertes viennent des représentations figées, pas de la tête : la suite (adaptation légère
-  de RETFound-Green) demande un nouveau plan, évalué sur BRSET seulement.
+  fausses alertes viennent des représentations figées, pas de la tête. RETFound-Green adapté (23-24
+  décembre) ne passe pas les critères sur MMRDR ; le modèle classique K1, à seuil fixé d'avance,
+  réduit les fausses alertes sur trois bases dont une jamais lue : **le servir pour le dépistage est
+  la suite proposée, après accord** ([plan et résultats](plans/k1_depistage.md)).
 - **Pilote rétrospectif sur un site partenaire** : vérifier puis recaler le seuil du dépistage
   sur ses images (une centaine de patients annotés), recaler les probabilités sur les mêmes
   patients si le site le souhaite, et mesurer alertes et cas ratés pour 100 examens.
