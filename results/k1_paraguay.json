@@ -1,0 +1,255 @@
+{
+  "plan": "docs/plans/k1_paraguay.md",
+  "status": "externe indépendant : base jamais lue, seuils fixés d'avance sur EyePACS",
+  "dataset": "Paraguay, Zenodo 4891308 (Hôpital de Clínicas, Asunción), unité : image",
+  "run": {
+    "git_commit": "50e462f",
+    "python": "3.12.10",
+    "versions": {
+      "numpy": "2.5.5",
+      "scikit-learn": "1.9.1",
+      "torch": "2.15.0+cpu",
+      "timm": "1.0.31"
+    }
+  },
+  "labels_fingerprint": "bfca09ba5a071b83",
+  "k1_fingerprint": "3ba3997dfb046538",
+  "served_head": {
+    "head_file": "dr_screening_green_head.pt",
+    "head_sha256": "99ffd6c6b739a059b11b8cb99c19113aee2216a2933cd417ebbb59788ff7f4e5",
+    "head_contract": {
+      "backbone": "green",
+      "checkpoint_sha256": "431de5dbc1bebbb3",
+      "preprocess": "crop-mask",
+      "preprocess_version": 1,
+      "image_size": 392,
+      "class_names": [
+        "DR"
+      ],
+      "modality": "fundus",
+      "transform": null
+    },
+    "checkpoint_sha256": "431de5dbc1bebbb3",
+    "thresholds_file": "decision_dr_screening.json",
+    "thresholds_fingerprint": "eae50efc4d35443a"
+  },
+  "thresholds_fixed_on_eyepacs_validation": {
+    "A_any_dr": {
+      "V": 0.12375836074352264,
+      "K1": 0.045183755457401276
+    },
+    "B_referable": {
+      "V": 0.1564958244562149,
+      "K1": 0.12929275631904602
+    }
+  },
+  "structure": {
+    "images": 1437,
+    "by_category": {
+      "No DR signs": 711,
+      "Mild (or early) NPDR": 6,
+      "Moderate NPDR": 110,
+      "Severe NPDR": 210,
+      "Very Severe NPDR": 139,
+      "PDR": 116,
+      "Advanced PDR": 145
+    },
+    "by_grade": {
+      "0": 711,
+      "1": 6,
+      "2": 110,
+      "3": 349,
+      "4": 261
+    },
+    "any_dr": 726,
+    "referable": 720
+  },
+  "removed_exact_duplicates_of_used_bases": 0,
+  "any_dr": {
+    "unit": "image",
+    "n": 1437,
+    "with_dr": 726,
+    "point": {
+      "sensitivity_V": 0.9077134986225895,
+      "specificity_V": 0.6483825597749648,
+      "false_alerts_per_100_V": 17.3973556019485,
+      "missed_per_100_V": 4.662491301322199,
+      "sensitivity_K1": 0.9765840220385675,
+      "specificity_K1": 0.5611814345991561,
+      "false_alerts_per_100_K1": 21.711899791231733,
+      "missed_per_100_K1": 1.1830201809324983,
+      "false_alerts_per_100_K1_minus_V": 4.314544189283232,
+      "sensitivity_K1_minus_V": 0.06887052341597799
+    },
+    "ci95_paired_bootstrap": {
+      "sensitivity_V": [
+        0.8867621363162056,
+        0.9283795749704841
+      ],
+      "specificity_V": [
+        0.6129484799257369,
+        0.6847360912981455
+      ],
+      "false_alerts_per_100_V": [
+        15.379262352122478,
+        19.41544885177453
+      ],
+      "missed_per_100_V": [
+        3.6186499652052886,
+        5.775922059846903
+      ],
+      "sensitivity_K1": [
+        0.9655623601662024,
+        0.9863574351978172
+      ],
+      "specificity_K1": [
+        0.5273948000314911,
+        0.5986118197278911
+      ],
+      "false_alerts_per_100_K1": [
+        19.554627696590117,
+        23.799582463465555
+      ],
+      "missed_per_100_K1": [
+        0.6958942240779402,
+        1.7397355601948505
+      ],
+      "false_alerts_per_100_K1_minus_V": [
+        2.157272094641616,
+        6.40222686151705
+      ],
+      "sensitivity_K1_minus_V": [
+        0.048498149841189754,
+        0.08819650063392916
+      ]
+    },
+    "use_condition_met": true,
+    "false_alerts_reduced": false
+  },
+  "any_dr_verdict": {
+    "use_condition_both": true,
+    "false_alerts_reduced_both": false,
+    "statement": "pas de réduction démontrée en service",
+    "consequence": "V reste servi"
+  },
+  "referable": {
+    "denominators": {
+      "all": 1437,
+      "referable": 720,
+      "not_referable": 717,
+      "without_dr": 711
+    },
+    "A_any_dr": {
+      "V": {
+        "point": {
+          "sensitivity_referable": 0.9097222222222222,
+          "specificity_not_referable": 0.6457461645746164,
+          "specificity_without_dr": 0.6483825597749648,
+          "referred_per_100": 63.25678496868476
+        },
+        "ci95": {
+          "sensitivity_referable": [
+            0.8890468917320632,
+            0.929833980925468
+          ],
+          "specificity_not_referable": [
+            0.6105466766604608,
+            0.6814383116883116
+          ],
+          "specificity_without_dr": [
+            0.6129484799257369,
+            0.6847360912981455
+          ],
+          "referred_per_100": [
+            60.75156576200418,
+            65.76200417536533
+          ]
+        },
+        "at_published_level": false
+      },
+      "K1": {
+        "point": {
+          "sensitivity_referable": 0.9791666666666666,
+          "specificity_not_referable": 0.5592747559274756,
+          "specificity_without_dr": 0.5611814345991561,
+          "referred_per_100": 71.05080027835768
+        },
+        "ci95": {
+          "sensitivity_referable": [
+            0.9679185785085489,
+            0.9889807162534435
+          ],
+          "specificity_not_referable": [
+            0.526162804138618,
+            0.5962416729814403
+          ],
+          "specificity_without_dr": [
+            0.5273948000314911,
+            0.5986118197278911
+          ],
+          "referred_per_100": [
+            68.6830201809325,
+            73.34725121781489
+          ]
+        },
+        "at_published_level": false
+      }
+    },
+    "B_referable": {
+      "V": {
+        "point": {
+          "sensitivity_referable": 0.8791666666666667,
+          "specificity_not_referable": 0.7405857740585774,
+          "specificity_without_dr": 0.7426160337552743,
+          "referred_per_100": 56.9937369519833
+        },
+        "ci95": {
+          "sensitivity_referable": [
+            0.856336695015463,
+            0.9023453244457951
+          ],
+          "specificity_not_referable": [
+            0.707453372049891,
+            0.7733203078493928
+          ],
+          "specificity_without_dr": [
+            0.7096169235447577,
+            0.7755681818181818
+          ],
+          "referred_per_100": [
+            54.41718858733473,
+            59.568545581071675
+          ]
+        },
+        "at_published_level": false
+      },
+      "K1": {
+        "point": {
+          "sensitivity_referable": 0.9583333333333334,
+          "specificity_not_referable": 0.7712691771269177,
+          "specificity_without_dr": 0.7735583684950773,
+          "referred_per_100": 59.429366736256085
+        },
+        "ci95": {
+          "sensitivity_referable": [
+            0.944285868080304,
+            0.972027972027972
+          ],
+          "specificity_not_referable": [
+            0.7414279327962272,
+            0.8025260104041617
+          ],
+          "specificity_without_dr": [
+            0.7425400778655674,
+            0.8044692737430168
+          ],
+          "referred_per_100": [
+            56.854558107167705,
+            61.72755741127348
+          ]
+        },
+        "at_published_level": false
+      }
+    }
+  }
+}

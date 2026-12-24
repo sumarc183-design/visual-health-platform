@@ -72,10 +72,11 @@ une probabilité sur un nouveau site.
   Jichi, pas sur Messidor-2. [Adapter à un site](ADAPTATION_SITE.md)
 - [ ] **Réduire les fausses alertes** (priorité du 17 déc.) : piste B arrêtée le 22 déc. ; RETFound-Green
   adapté (G) sous les critères sur MMRDR le 24 ; le modèle classique K1, à seuil fixé d'avance, réduit
-  les fausses alertes sur trois bases dont une jamais lue : **le servir, après accord**.
+  les fausses alertes sur trois bases dont une jamais lue, pas sur le Paraguay (plus d'alertes, meilleure
+  détection) : **le servir avec un seuil vérifié par site, après accord** ([Paraguay](plans/k1_paraguay.md)).
   [Piste B](plans/tete_riche.md), [G](plans/adaptation_green.md), [K1](plans/k1_depistage.md)
 - [x] **Données indépendantes** (priorité du 17 déc.) : BRSET abandonnée (accès payant) ; MMRDR
-  (23 déc.) et SUSTech-SYSU (24 déc.), bases publiques jamais lues, évaluées en passage unique.
+  (23 déc.), SUSTech-SYSU et Paraguay (24 déc.), bases publiques jamais lues, évaluées en passage unique.
   [G sur MMRDR](plans/adaptation_green.md), [K1 sur SUSTech-SYSU](plans/k1_depistage.md)
 - [ ] **Troisième indication** : glaucome retenu le 11 décembre comme démonstration de modularité, à confirmer
   à J90. [Note J90](NOTE_SYNTHESE_J90.md), [choix](TROISIEME_INDICATION.md), [plan](plans/glaucome.md)

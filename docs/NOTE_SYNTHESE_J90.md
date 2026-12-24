@@ -75,7 +75,7 @@ cette mention (accord du tuteur le 9 décembre).
   patients du centre, il monte à 0,905 à 0,922. Aucun écart démontré face à DINOv2-B figé
   ([plan et résultat](plans/valeur_ajoutee.md)).
 - **RETFound-Green entièrement adapté (G, 23-24 décembre)** : mieux que le dépistage servi (étape 1 : +0,035 d'AUROC en moyenne sur cinq bases déjà lues), mais sur MMRDR, base jamais lue, les deux critères ne sont pas atteints : spécificité +0,095 au lieu de +0,10, et AUROC sous le modèle classique (0,906 contre 0,954). Le dépistage servi ne change pas ([plan et résultats](plans/adaptation_green.md)).
-- **Moins de fausses alertes avec le modèle classique, seuil fixé d'avance (24 décembre).** Mesuré comme un vrai dépistage (seuil fixé sur la validation EyePACS, comme le dépistage servi), K1 détecte au moins autant et donne moins de fausses alertes sur trois bases : MMRDR (28,9 → 21,8 pour 100 images), Jichi (28,6 → 23,3 pour 100 examens) et SUSTech-SYSU, jamais lue (11,6 → 8,9, sensibilité 0,993 contre 0,978). Le servir à la place du dépistage actuel demande un accord ([plan et résultats](plans/k1_depistage.md)).
+- **Moins de fausses alertes avec le modèle classique, seuil fixé d'avance (24 décembre).** Mesuré comme un vrai dépistage (seuil fixé sur la validation EyePACS, comme le dépistage servi), K1 détecte au moins autant et donne moins de fausses alertes sur trois bases : MMRDR (28,9 → 21,8 pour 100 images), Jichi (28,6 → 23,3 pour 100 examens) et SUSTech-SYSU, jamais lue (11,6 → 8,9, sensibilité 0,993 contre 0,978). Le servir à la place du dépistage actuel demande un accord ([plan et résultats](plans/k1_depistage.md)). **Sur une quatrième base, du Paraguay, jamais lue, c'est l'inverse** : K1 détecte nettement mieux (0,977 contre 0,908) mais donne plus de fausses alertes (21,7 contre 17,4) ; son seuil, comme celui du dépistage servi, est à vérifier sur chaque site ([Paraguay](plans/k1_paraguay.md)).
 - **Correction du 16 décembre** : 43 des 516 images d'IDRiD figurent aussi dans l'entraînement
   RFMiD. Avec elles, la sensibilité était de 0,957 ; la conclusion ne change pas. Aucun doublon
   de ce type sur Messidor-2, DeepDRiD et FDR26
@@ -219,8 +219,9 @@ registre.
   sur cinq bases déjà lues, sous la règle de +0,02 ([plan et résultat](plans/tete_riche.md)). Les
   fausses alertes viennent des représentations figées, pas de la tête. RETFound-Green adapté (23-24
   décembre) ne passe pas les critères sur MMRDR ; le modèle classique K1, à seuil fixé d'avance,
-  réduit les fausses alertes sur trois bases dont une jamais lue : **le servir pour le dépistage est
-  la suite proposée, après accord** ([plan et résultats](plans/k1_depistage.md)).
+  réduit les fausses alertes sur trois bases dont une jamais lue, mais pas sur une quatrième (Paraguay,
+  plus d'alertes, meilleure détection) : **le servir est la suite proposée, avec un seuil vérifié sur
+  chaque site, après accord** ([K1](plans/k1_depistage.md), [Paraguay](plans/k1_paraguay.md)).
 - **Pilote rétrospectif sur un site partenaire** : vérifier puis recaler le seuil du dépistage
   sur ses images (une centaine de patients annotés), recaler les probabilités sur les mêmes
   patients si le site le souhaite, et mesurer alertes et cas ratés pour 100 examens.

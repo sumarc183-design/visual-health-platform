@@ -43,3 +43,30 @@ l'archive, contrôlée avant d'ouvrir les catégories.
 1. Commit de ce plan.
 2. Structure contrôlée (fichiers, colonnes, effectifs, sans aucun score) ; script et tests commités.
 3. Passage unique sur le PC, publié tel quel ; totaux seulement.
+
+## Résultat (passage unique du 24 décembre 2026)
+
+Lancé une seule fois, sur `50e462f` (dépôt propre). Fichier : `results/k1_paraguay.json`. 1 437
+images, par image (pas d'identifiant patient) ; aucun doublon exact. 726 avec une rétinopathie, 720
+à adresser.
+
+**Toute rétinopathie, seuils A (V 0,124, K1 0,045)** :
+
+| Modèle | Sensibilité [IC 95 %] | Spécificité | Fausses alertes pour 100 | Cas ratés pour 100 |
+|---|---|---:|---:|---:|
+| V | 0,908 [0,887 ; 0,928] | 0,648 | 17,4 | 4,7 |
+| K1 | 0,977 [0,966 ; 0,986] | 0,561 | 21,7 | 1,2 |
+
+- Condition d'usage atteinte (borne basse 0,966). **Fausses alertes non réduites** : K1 − V = +4,3
+  [+2,2 ; +6,4] pour 100 images. Ligne du tableau : « pas de réduction démontrée en service » sur
+  cette base. Ici, le seuil fixé de K1 déplace le compromis : il rate quatre fois moins de cas, au
+  prix de plus d'alertes.
+
+**À adresser** (sensibilité / spécificité sur les stades 0 et 1) : seuils A, V 0,910 / 0,646, K1
+0,979 / 0,559 ; seuils B, V 0,879 / 0,741, K1 0,958 [0,944 ; 0,972] / 0,771 [0,741 ; 0,803]. Aucun
+modèle n'est au niveau des repères publiés.
+
+**Ce que ça change** : sur quatre bases, K1 à seuil fixé réduit les fausses alertes sur trois
+(MMRDR, Jichi, SUSTech-SYSU) et en donne plus sur la quatrième (Paraguay), où il détecte nettement
+mieux. Le seuil de K1 ne se transpose donc pas partout : comme pour V, il doit être vérifié sur
+chaque site ([adapter à un site](../ADAPTATION_SITE.md)).

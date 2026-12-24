@@ -7,7 +7,8 @@ elle ne contient aucune mesure nouvelle.
 
 Le projet ne vend pas encore un dépistage meilleur que l'existant. Ce qui progresse : **le modèle
 classique K1, à seuil fixé d'avance, réduit les fausses alertes de 18 à 25 %** face au dépistage
-servi, sur trois bases dont une jamais lue. La spécificité reste en dessous de celle annoncée par
+servi sur trois bases dont une jamais lue ; **sur une quatrième, du Paraguay, il en donne plus** (et
+détecte mieux) : son seuil est à vérifier sur chaque site. La spécificité reste en dessous de celle annoncée par
 les produits autorisés, mesurée sur un autre critère.
 
 ## Ce qui a été mesuré
@@ -20,6 +21,7 @@ les produits autorisés, mesurée sur un autre critère.
 | MMRDR (Chine), 11 118 images | externe exposé | 0,910 / 0,962 | 0,512 / 0,632 | 28,9 / 21,8 |
 | Jichi (Japon), 1 370 patients | externe exposé | 0,827 / 0,906 | 0,550 / 0,634 | 28,6 / 23,3 |
 | SUSTech-SYSU (Chine), 1 219 images | externe indépendant | 0,978 / 0,993 | 0,777 / 0,827 | 11,6 / 8,9 |
+| Paraguay, 1 437 images ([plan](plans/k1_paraguay.md)) | externe indépendant | 0,908 / 0,977 | 0,648 / 0,561 | **17,4 / 21,7** |
 
 - **Le modèle de fondation adapté** (RETFound-Green, G) fait mieux que le dépistage servi, mais
   moins bien que K1 sur MMRDR (AUROC 0,906 contre 0,954 ; [plan et résultats](plans/adaptation_green.md)).
@@ -31,8 +33,8 @@ les produits autorisés, mesurée sur un autre critère.
   IDx-DR.
 - **Sur le critère des produits** (rétinopathie à adresser, seuil fixé d'avance sur EyePACS pour ce
   critère ; [plan et résultat](plans/k1_a_adresser.md), repère exploratoire) : K1 atteint le niveau
-  publié sur **SUSTech-SYSU** (sensibilité 0,982, spécificité 0,921), pas sur MMRDR ni Jichi
-  (sensibilité 0,95 et 0,96, spécificité 0,70). Le dépistage servi n'y est sur aucune base.
+  publié sur **SUSTech-SYSU** (sensibilité 0,982, spécificité 0,921), pas sur MMRDR, Jichi ni le
+  Paraguay (sensibilité 0,95 à 0,96, spécificité 0,70 à 0,77). Le dépistage servi n'y est sur aucune base.
 
 ## Ce qu'on peut proposer aujourd'hui
 
@@ -54,7 +56,8 @@ les produits autorisés, mesurée sur un autre critère.
 
 ## Décisions à prendre
 
-1. **Servir K1 pour le dépistage de la rétinopathie**, à la place du dépistage actuel ; le modèle de
+1. **Servir K1 pour le dépistage de la rétinopathie**, à la place du dépistage actuel, avec un seuil
+   vérifié sur chaque site (il ne se transpose pas partout, comme celui d'aujourd'hui) ; le modèle de
    fondation reste le socle de la carte de lésions, de la qualité et des autres indications.
 2. **Servir aussi un seuil « à adresser »** pour K1, à côté du seuil « toute rétinopathie » : c'est
    avec lui que K1 approche les produits autorisés (accord nécessaire).

@@ -33,7 +33,7 @@ dermoscopie et glaucome (3e indication retenue le 11 décembre, en démonstratio
   examens, contre 38. Aucun écart démontré face à DINOv2-B figé (0,810)
   ([plan et résultat](plans/valeur_ajoutee.md)).
 - **RETFound-Green entièrement adapté (G, 23-24 décembre)** : mieux que le dépistage servi (étape 1 : +0,035 d'AUROC en moyenne sur cinq bases déjà lues), mais sur MMRDR, base jamais lue, les deux critères ne sont pas atteints : spécificité +0,095 au lieu de +0,10, et AUROC sous le modèle classique (0,906 contre 0,954). Le dépistage servi ne change pas ([plan et résultats](plans/adaptation_green.md)).
-- **Moins de fausses alertes avec le modèle classique, seuil fixé d'avance (24 décembre).** Mesuré comme un vrai dépistage (seuil fixé sur la validation EyePACS, comme le dépistage servi), K1 détecte au moins autant et donne moins de fausses alertes sur trois bases : MMRDR (28,9 → 21,8 pour 100 images), Jichi (28,6 → 23,3 pour 100 examens) et SUSTech-SYSU, jamais lue (11,6 → 8,9, sensibilité 0,993 contre 0,978). Le servir à la place du dépistage actuel demande un accord ([plan et résultats](plans/k1_depistage.md)).
+- **Moins de fausses alertes avec le modèle classique, seuil fixé d'avance (24 décembre).** Mesuré comme un vrai dépistage (seuil fixé sur la validation EyePACS, comme le dépistage servi), K1 détecte au moins autant et donne moins de fausses alertes sur trois bases : MMRDR (28,9 → 21,8 pour 100 images), Jichi (28,6 → 23,3 pour 100 examens) et SUSTech-SYSU, jamais lue (11,6 → 8,9, sensibilité 0,993 contre 0,978). Le servir à la place du dépistage actuel demande un accord ([plan et résultats](plans/k1_depistage.md)). **Sur une quatrième base, du Paraguay, jamais lue, c'est l'inverse** : K1 détecte nettement mieux (0,977 contre 0,908) mais donne plus de fausses alertes (21,7 contre 17,4) ; son seuil, comme celui du dépistage servi, est à vérifier sur chaque site ([Paraguay](plans/k1_paraguay.md)).
 - **Green ou RETFound** : Green est meilleur sur trois bases sur quatre, les trois indépendantes
   (Messidor-2 **+0,080 [+0,048 ; +0,111]**, DeepDRiD **+0,035 [+0,017 ; +0,056]**, FDR26
   **+0,073 [+0,046 ; +0,101]** d'AUROC)
@@ -166,8 +166,9 @@ meilleure précision.
 | MMRDR, 11 118 images | externe exposé | 0,910 / 0,962 | 28,9 / 21,8 | −7,1 [−7,9 ; −6,3] |
 | Jichi « test », 1 370 patients | externe exposé | 0,827 / 0,906 | 28,6 / 23,3 | −5,3 [−7,8 ; −2,7] |
 | SUSTech-SYSU, 1 219 images | **externe indépendant** | 0,978 / 0,993 | 11,6 / 8,9 | −2,6 [−4,8 ; −0,7] |
+| Paraguay, 1 437 images | **externe indépendant** | 0,908 / 0,977 | 17,4 / 21,7 | **+4,3** [+2,2 ; +6,4] |
 
-Les critères du plan sont atteints sur les trois bases ; servir K1 demande un accord ([plan et résultats](plans/k1_depistage.md)). RETFound-Green entièrement adapté (G) fait mieux que V mais moins bien que K1 sur MMRDR (AUROC 0,906 contre 0,954 ; [plan et résultats](plans/adaptation_green.md)).
+Les critères sont atteints sur les trois premières bases, pas sur le Paraguay ([plan](plans/k1_paraguay.md)) ; servir K1 demande un accord ([plan et résultats](plans/k1_depistage.md)). **Sur une quatrième base, du Paraguay, jamais lue, c'est l'inverse** : K1 détecte nettement mieux (0,977 contre 0,908) mais donne plus de fausses alertes (21,7 contre 17,4) ; son seuil, comme celui du dépistage servi, est à vérifier sur chaque site ([Paraguay](plans/k1_paraguay.md)). RETFound-Green entièrement adapté (G) fait mieux que V mais moins bien que K1 sur MMRDR (AUROC 0,906 contre 0,954 ; [plan et résultats](plans/adaptation_green.md)).
 
 **Réduire les fausses alertes : une tête plus riche ne suffit pas (22 décembre, exploratoire).** Une
 tête non linéaire apprise sur les mêmes images que la tête servie, réglée sur la seule validation
