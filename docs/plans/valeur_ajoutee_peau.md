@@ -88,3 +88,16 @@ sa borne haute < 0 dans l'autre sens.
    KP3 sur DERM12345**.
 4. Passage unique. Rapport `results/valeur_ajoutee_peau.json`, totaux seulement, publié quel que
    soit le résultat (README, `docs/RESULTATS.md`, note J90).
+
+## Ajouts datés
+
+**24 décembre 2026, avant toute lecture de DERM12345 et du test ISIC 2019** : tolérance du contrôle
+« figer » de KP1. Le 23, le contrôle a refusé KP1 : écart maximal de 7,4e-3 entre les scores de
+validation calculés sur Kaggle (GPU, demi-précision) et sur le PC (simple précision), pour une
+tolérance de 1e-3 fixée sans mesure. L'écart est le bruit de la demi-précision : médiane 3,5e-6,
+moyenne signée 1,4e-5, 99 % des écarts sous 1,65e-3 ; AUROC macro de validation identique au
+5e chiffre (0,94389) ; la demi-précision simulée sur le PC donne jusqu'à 1,1e-2. Mêmes pixels, même
+découpage (21 712 images), même modèle. **Nouveau contrôle** : écart maximal par score ≤ 1e-2, et
+AUROC macro de validation du PC égale, à 1e-4 près, à celle enregistrée sur Kaggle pour l'époque
+retenue. Ce contrôle ne lit que la validation ISIC 2019 ; mesures, critères et passage unique
+inchangés.

@@ -60,7 +60,8 @@ EMBEDDINGS_19 = Path("embeddings_derm")
 DERM_PANDERM = Path("embeddings/derm12345_panderm_large.npz")
 DERM_DINOV2 = Path("embeddings/derm12345_dinov2_vitb14.npz")
 TARGET = 0.90
-VALIDATION_GAP = 1e-3  # GPU en demi-précision sur Kaggle, CPU en simple précision ici
+VALIDATION_GAP = 1e-2  # GPU en demi-précision sur Kaggle, CPU en simple précision ici (ajout daté du 24 déc.)
+AUROC_GAP = 1e-4  # AUROC macro de validation : PC contre Kaggle, époque retenue
 P_STUDY = Path("results/panderm_derm12345.json")  # AUROC du mélanome de P publiée le 19 nov.
 
 
@@ -105,6 +106,9 @@ def freeze(kp1_dir: Path, isic_root: Path) -> None:
     if gap > VALIDATION_GAP:
         raise ValueError(f"KP1 ne redonne pas ses scores de validation sur ce PC (écart {gap:.2e})")
     y_val = val.df[CLASS_NAMES].to_numpy(np.float32)
+    kaggle_auroc = next(h["validation_macro_auroc"] for h in report["history"] if h["epoch"] == report["best_epoch"])
+    if abs(macro_auroc(y_val, here) - kaggle_auroc) > AUROC_GAP:
+        raise ValueError("KP1 ne redonne pas son AUROC de validation sur ce PC")
     frozen = {
         "plan": "docs/plans/valeur_ajoutee_peau.md",
         "kp1_sha256": file_fingerprint(kp1_dir / "kp1_convnext_tiny.pt"),

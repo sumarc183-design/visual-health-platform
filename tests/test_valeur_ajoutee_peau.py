@@ -91,3 +91,9 @@ def test_report_refuses_weights_other_than_the_frozen_ones(tmp_path, monkeypatch
 
     with pytest.raises(ValueError, match="figés"):
         vap.report(Args())
+
+
+def test_figer_tolerances_of_the_dated_addition():
+    # Ajout daté du 24 décembre : bruit de la demi-précision de Kaggle, AUROC de validation identique.
+    assert vap.VALIDATION_GAP == 1e-2
+    assert vap.AUROC_GAP == 1e-4
