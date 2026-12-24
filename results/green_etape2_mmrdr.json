@@ -1,0 +1,142 @@
+{
+  "plan": "docs/plans/adaptation_green.md, ajout daté du 23 décembre 2026 (MMRDR)",
+  "status": "preuve : base jamais lue, passage unique",
+  "dataset": "MMRDR (figshare 29423747), photos couleur, unité : image (pas d'identifiant patient)",
+  "run": {
+    "git_commit": "5627069",
+    "python": "3.12.10",
+    "versions": {
+      "numpy": "2.5.5",
+      "scikit-learn": "1.9.1",
+      "torch": "2.15.0+cpu",
+      "timm": "1.0.31"
+    }
+  },
+  "labels_fingerprint": "26ed97a9d428b8d6",
+  "g": {
+    "fingerprint": "aaf81eae62d31047",
+    "lr": 1e-05,
+    "best_epoch": 9,
+    "threshold": 0.015603534877300262
+  },
+  "k1_fingerprint": "3ba3997dfb046538",
+  "served_head": {
+    "head_file": "dr_screening_green_head.pt",
+    "head_sha256": "99ffd6c6b739a059b11b8cb99c19113aee2216a2933cd417ebbb59788ff7f4e5",
+    "head_contract": {
+      "backbone": "green",
+      "checkpoint_sha256": "431de5dbc1bebbb3",
+      "preprocess": "crop-mask",
+      "preprocess_version": 1,
+      "image_size": 392,
+      "class_names": [
+        "DR"
+      ],
+      "modality": "fundus",
+      "transform": null
+    },
+    "checkpoint_sha256": "431de5dbc1bebbb3",
+    "thresholds_file": "decision_dr_screening.json",
+    "thresholds_fingerprint": "eae50efc4d35443a"
+  },
+  "structure": {
+    "images": 11118,
+    "by_part": {
+      "tr": 8893,
+      "ts": 2225
+    },
+    "by_grade": {
+      "0": 6579,
+      "1": 1302,
+      "2": 1959,
+      "3": 603,
+      "4": 675
+    },
+    "any_dr": 4539,
+    "excluded": {
+      "without_valid_grade": 0,
+      "file_missing": 0
+    }
+  },
+  "removed_exact_duplicates_of_used_bases": 0,
+  "evaluated": {
+    "images": 11118,
+    "any_dr": 4539
+  },
+  "point": {
+    "auroc_V": 0.8663207865520155,
+    "auroc_K1": 0.95352678200826,
+    "auroc_G": 0.9059699657234203,
+    "specificity_V": 0.5427876576987384,
+    "specificity_K1": 0.8858489132086943,
+    "specificity_G": 0.6379388964888281,
+    "auroc_G_minus_V": 0.03964917917140476,
+    "auroc_G_minus_K1": -0.047556816284839765,
+    "specificity_G_minus_V": 0.09515123879008969,
+    "specificity_G_minus_K1": -0.24791001671986623,
+    "sensitivity_G_at_eyepacs_threshold": 0.9246530072703238,
+    "specificity_G_at_eyepacs_threshold": 0.517859857121143
+  },
+  "ci95_paired_bootstrap": {
+    "auroc_V": [
+      0.8592037173116572,
+      0.8733530533386834
+    ],
+    "auroc_K1": [
+      0.9497421375873893,
+      0.9573635698430725
+    ],
+    "auroc_G": [
+      0.8996251784357948,
+      0.9123378636825054
+    ],
+    "specificity_V": [
+      0.5147612143218874,
+      0.5750494259348677
+    ],
+    "specificity_K1": [
+      0.867339281073254,
+      0.9027356116022877
+    ],
+    "specificity_G": [
+      0.5976402245261966,
+      0.6844419020590988
+    ],
+    "auroc_G_minus_V": [
+      0.03339588446379028,
+      0.04534600238037602
+    ],
+    "auroc_G_minus_K1": [
+      -0.05279065465729951,
+      -0.042465194108424635
+    ],
+    "specificity_G_minus_V": [
+      0.0543143222773293,
+      0.13488246983247412
+    ],
+    "specificity_G_minus_K1": [
+      -0.2859713117953691,
+      -0.20463810290236142
+    ],
+    "sensitivity_G_at_eyepacs_threshold": [
+      0.9167596365170055,
+      0.9320823664480581
+    ],
+    "specificity_G_at_eyepacs_threshold": [
+      0.5059454136582877,
+      0.529850597607716
+    ]
+  },
+  "false_alerts_per_100_at_sensitivity_0_90": {
+    "V": 27.1,
+    "K1": 6.8,
+    "G": 21.4
+  },
+  "verdict": {
+    "criterion_1_false_alerts": false,
+    "criterion_2_vs_classical": false,
+    "use_condition_eyepacs_threshold": true,
+    "statement": "pas de réduction démontrée des fausses alertes",
+    "consequence": "V reste servi"
+  }
+}
