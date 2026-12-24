@@ -6,6 +6,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 ## [Non publié]
 
 ### Ajouté
+- Réponse aux demandes du 23 décembre (24 déc., `docs/REPONSE_DEMANDES_23_DEC.md`) : adaptation de RETFound-Green, faux positifs, valeur ajoutée face aux modèles classiques et aux produits autorisés, validation indépendante, décisions à prendre ; aucune mesure nouvelle.
 - Seuil recalé sur place au Paraguay, résultat (24 déc., passage unique, adaptation locale, publié tel quel, `results/k1_paraguay_seuil_local.json`) : seuils de V et K1 réglés sur 718 images, mesure sur 719 ; K1 3,2 fausses alertes pour 100 contre 13,6 pour V (écart −10,4 [−12,9 ; −8,1]), sensibilité 0,898 contre 0,884 ; avec 50 à 100 images annotées, même résultat (médianes 2,6 à 3,2 contre 13,2 à 13,6). Docs et note de valeur commerciale mises à jour.
 - Seuil recalé sur place au Paraguay, avant le calcul (24 déc., plan `docs/plans/k1_paraguay_seuil_local.md`) : `scripts/k1_paraguay_seuil_local.py` (moitiés stratifiées, seuils de V et K1 sur « réglage », mesure sur « test », courbe selon le nombre d'images annotées), passage unique ; tests sur données fictives.
 - Plan du seuil recalé sur place au Paraguay (24 déc., commité avant le calcul, `docs/plans/k1_paraguay_seuil_local.md`) : moitiés « réglage » et « test » stratifiées par stade, seuil de V et de K1 à sensibilité 0,90 sur la moitié « réglage », fausses alertes K1 − V sur la moitié « test » ; nombre d'images annotées nécessaire (50, 100, 200) ; statut adaptation locale.

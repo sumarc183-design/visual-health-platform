@@ -1,0 +1,76 @@
+# Visual Health : réponse aux demandes du 23 décembre 2026
+
+Point du 24 décembre 2026. Chaque mesure a été fixée dans un plan commité avant le calcul, faite en
+un seul passage et publiée telle quelle, y compris quand elle est défavorable.
+
+## En bref
+
+- **Adapter RETFound-Green ne suffit pas** : il fait mieux que le dépistage servi, mais moins bien
+  qu'un modèle classique réentraîné sur les mêmes images.
+- **Le modèle classique (K1) réduit nettement les faux positifs**, sur des bases indépendantes,
+  à condition de recaler son seuil sur chaque site.
+- **La valeur ajoutée du modèle de fondation n'est pas démontrée pour ce dépistage.** Elle reste
+  dans la modularité (plusieurs indications sur une même chaîne) et la qualité de l'évaluation.
+- **Proposition** : servir K1 pour le dépistage de la rétinopathie, avec un seuil recalé par site.
+
+## 1. Adaptation directe de RETFound-Green
+
+J'ai réentraîné tous les poids de RETFound-Green (G), avec les mêmes images que le dépistage servi
+(V) et la même recette que le modèle classique (K1).
+
+- Sur cinq bases déjà lues, G gagne +0,035 d'AUROC sur V : l'étape suivante était autorisée.
+- Sur MMRDR (Chine, 11 118 images, jamais lue) : AUROC 0,906 pour G, 0,866 pour V, **0,954 pour
+  K1**. G réduit les fausses alertes d'environ un quart, sous le seuil fixé d'avance (+0,095 de
+  spécificité au lieu de +0,10). Les deux critères ne sont pas atteints : V reste servi.
+
+[Plan et résultats](plans/adaptation_green.md)
+
+## 2. Réduction des faux positifs
+
+J'ai mesuré K1 comme un vrai dépistage, avec un seuil fixé d'avance sur EyePACS, comme pour V.
+
+| Base | Statut | Fausses alertes pour 100, V → K1 | Sensibilité, V → K1 |
+|---|---|---|---|
+| MMRDR (Chine) | déjà lue | 28,9 → 21,8 | 0,910 → 0,962 |
+| Jichi (Japon) | déjà lue | 28,6 → 23,3 | 0,827 → 0,906 |
+| SUSTech-SYSU (Chine) | jamais lue | 11,6 → 8,9 | 0,978 → 0,993 |
+| Paraguay | jamais lue | **17,4 → 21,7** | 0,908 → 0,977 |
+
+Sur trois bases sur quatre, K1 détecte plus et alerte moins. Au Paraguay, il détecte nettement
+mieux mais alerte plus : son seuil ne se transpose pas, comme celui de V. **Une fois le seuil
+recalé sur place avec une centaine d'images annotées, K1 y fait 3,2 fausses alertes pour 100
+contre 13,6 pour V, à sensibilité égale** (0,898 et 0,884).
+
+[K1 comme dépistage](plans/k1_depistage.md), [Paraguay](plans/k1_paraguay.md),
+[seuil recalé](plans/k1_paraguay_seuil_local.md)
+
+## 3. Valeur ajoutée face aux modèles classiques
+
+- **Rétine : non démontrée.** Le modèle classique fait mieux que RETFound-Green figé sur les quatre
+  bases indépendantes (au Paraguay, une fois le seuil recalé), et mieux que RETFound-Green adapté
+  sur MMRDR, la seule base où ce dernier a été mesuré.
+- **Face aux produits autorisés** (IDx-DR, EyeArt, Medios), sur leur critère (rétinopathie à
+  adresser) : K1 atteint leur niveau publié sur SUSTech-SYSU (sensibilité 0,982, spécificité
+  0,921), pas sur les trois autres bases (spécificité 0,70 à 0,77). Ce n'est pas une comparaison
+  directe : les patients ne sont pas les mêmes.
+- **Peau** : la comparaison du modèle de fondation (PanDerm) au modèle classique (KP1) sur
+  DERM12345 est en cours de calcul ; résultat à suivre.
+
+[À adresser](plans/k1_a_adresser.md), [valeur commerciale](VALEUR_COMMERCIALE.md)
+
+## 4. Validation indépendante sur une base préservée
+
+BRSET étant payante, je l'ai remplacée par des bases publiques jamais utilisées dans le projet :
+MMRDR (Chine), SUSTech-SYSU (Chine) et une base du Paraguay. Chaque remplacement a été écrit dans
+le plan avant toute lecture, et aucune image de ces bases n'a servi à régler un modèle avant sa
+mesure. Limite : aucune ne donne d'identifiant patient, la mesure est donc faite par image.
+
+## Décisions à prendre
+
+1. **Servir K1** pour le dépistage de la rétinopathie à la place de V, avec un **recalage du seuil
+   sur chaque site** (une centaine d'images annotées). RETFound-Green reste le socle de la carte de
+   lésions, de la qualité d'image et des autres indications.
+2. **Ajouter un seuil « à adresser »** à côté du seuil « toute rétinopathie », pour se rapprocher
+   du critère des produits autorisés.
+3. **Positionnement commercial** : proposer K1 avec un service d'adaptation au site, plutôt qu'un
+   modèle de fondation présenté comme plus précis.
