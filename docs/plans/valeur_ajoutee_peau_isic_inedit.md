@@ -104,3 +104,13 @@ connu, sinon la lésion, sinon l'image.
    rapport : elles ne lisent aucune étiquette.
 4. Passage unique. Rapport `results/valeur_ajoutee_peau_isic_inedit.json`, totaux seulement, publié
    quel que soit le résultat.
+
+## Ajouts datés
+
+**24 décembre 2026, 14 h, avant toute lecture des étiquettes et des scores** (audit du 24, P1-2) :
+le rapport ne peut plus s'arrêter après la lecture des étiquettes. Une collection sans mélanome, ou
+sans tirage à deux classes, est notée « non calculable » ; une valeur non finie est écrite vide. Les
+scores de P et de KP1 sont enregistrés hors dépôt avant toute mesure : si le calcul s'arrêtait
+malgré tout, la reprise relirait ces scores sans les recalculer, et l'arrêt serait signalé ici.
+Le téléchargement vérifie que chaque image se décode, car la taille annoncée par l'API diffère
+parfois du fichier servi. Mesures, critères et passage unique inchangés.

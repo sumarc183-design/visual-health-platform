@@ -65,6 +65,7 @@ CACHE = Path("embeddings/isic_inedit_panderm_large.npz")
 ISIC2020_CACHE = Path("embeddings/isic2020_panderm_large.npz")
 EMBEDDINGS_19 = Path("embeddings_derm")
 REPORT = Path("results/valeur_ajoutee_peau_isic_inedit.json")
+SCORES = Path("embeddings/isic_inedit_scores.npz")  # hors dépôt : scores P et KP1, écrits avant toute mesure
 TARGET = 0.90
 N_BOOT, SEED = 1000, 42
 
@@ -221,7 +222,12 @@ def false_alerts_at(y: np.ndarray, p: np.ndarray, target: float = TARGET) -> tup
 
 
 def criteria(y: np.ndarray, p: np.ndarray, q: np.ndarray, groups: list[str]) -> dict:
-    """Critères 1 et 2 du plan, P (p) contre KP1 (q), sur les mêmes tirages."""
+    """Critères 1 et 2 du plan, P (p) contre KP1 (q), sur les mêmes tirages.
+
+    Rend « non calculable » plutôt que de s'arrêter (audit du 24 déc., P1-2) : sans mélanome ou
+    sans non-mélanome, ou sans tirage à deux classes, le rapport doit quand même s'écrire."""
+    if not 0 < y.sum() < len(y):
+        return {"computable": False, "reason": "une seule classe"}
     fa_p, fa_q = false_alerts_at(y, p)[1], false_alerts_at(y, q)[1]
     au_p, au_q = _auroc(y, p), _auroc(y, q)
     d_fa, d_au = [], []
@@ -231,8 +237,11 @@ def criteria(y: np.ndarray, p: np.ndarray, q: np.ndarray, groups: list[str]) -> 
             continue
         d_fa.append(false_alerts_at(yy, p[idx])[1] - false_alerts_at(yy, q[idx])[1])
         d_au.append(_auroc(yy, p[idx]) - _auroc(yy, q[idx]))
+    if not d_fa:
+        return {"computable": False, "reason": "aucun tirage à deux classes"}
     ci = lambda d: [float(v) for v in np.percentile(d, [2.5, 97.5])]  # noqa: E731
     return {
+        "computable": True,
         "false_alerts_per_100": {
             "P": round(fa_p, 1),
             "KP1": round(fa_q, 1),
@@ -246,6 +255,8 @@ def criteria(y: np.ndarray, p: np.ndarray, q: np.ndarray, groups: list[str]) -> 
 
 def verdict(c: dict) -> dict:
     """Lecture du tableau du plan, procédure séquentielle."""
+    if not c["computable"]:
+        return {"criterion_1": False, "criterion_2": False, "plan_line": "non calculable"}
     fa_low, fa_high = c["false_alerts_per_100"]["P_minus_KP1"]["ci"]
     one = fa_high < 0
     two = one and c["melanoma_auroc"]["P_minus_KP1"]["ci"][0] > 0
@@ -269,6 +280,17 @@ def macro(y: np.ndarray, scores: dict[str, np.ndarray], groups: list[str]) -> di
         **{m: macro_auroc(y[:, cols], s[:, cols]) for m, s in scores.items()},
         "P_minus_KP1": diff["macro"],
     }
+
+
+def finite(obj):
+    """Valeurs non finies -> None, pour que le rapport s'écrive toujours."""
+    if isinstance(obj, dict):
+        return {k: finite(v) for k, v in obj.items()}
+    if isinstance(obj, list | tuple):
+        return [finite(v) for v in obj]
+    if isinstance(obj, float | np.floating) and not np.isfinite(obj):
+        return None
+    return obj
 
 
 def report(args: argparse.Namespace) -> None:
@@ -296,11 +318,18 @@ def report(args: argparse.Namespace) -> None:
 
     y_all, groups = derm_targets(df["diagnosis_3"]), clusters(df)
     head_p = load_served_head(P_HEAD, KNOWN_CHECKPOINTS["panderm"]).head
-    print("Scores de KP1...", flush=True)
-    scores = {
-        "P": sigmoid_scores(head_p, X),
-        "KP1": kp1_scores(load_kp1(args.kp1_dir), [ROOT / "images" / f"{i}.jpg" for i in df["isic_id"]]),
-    }
+    if SCORES.exists():  # reprise après un arrêt : scores déjà calculés, à signaler dans le plan
+        saved = np.load(SCORES, allow_pickle=False)
+        if list(saved["isic_id"]) != list(df["isic_id"]):
+            raise ValueError("scores enregistrés pour d'autres images")
+        scores = {"P": saved["P"], "KP1": saved["KP1"]}
+    else:
+        print("Scores de KP1...", flush=True)
+        scores = {
+            "P": sigmoid_scores(head_p, X),
+            "KP1": kp1_scores(load_kp1(args.kp1_dir), [ROOT / "images" / f"{i}.jpg" for i in df["isic_id"]]),
+        }
+        np.savez(SCORES, isic_id=df["isic_id"].to_numpy(str), **scores)
     y = y_all[:, MEL].astype(int)
     primary = criteria(y, scores["P"][:, MEL], scores["KP1"][:, MEL], groups)
     by_collection = {}
@@ -331,10 +360,11 @@ def report(args: argparse.Namespace) -> None:
         "by_collection": by_collection,
         "duration_s": round(time.time() - start),
     }
-    REPORT.write_text(json.dumps(result, indent=1, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8")
+    text = json.dumps(finite(result), indent=1, ensure_ascii=False, allow_nan=False)
+    REPORT.write_text(text + "\n", encoding="utf-8")
     print(
         json.dumps(
-            {k: result[k] for k in ("images", "false_alerts_per_100", "melanoma_auroc", "verdict")},
+            {k: result.get(k) for k in ("images", "false_alerts_per_100", "melanoma_auroc", "verdict")},
             indent=1,
             ensure_ascii=False,
         )

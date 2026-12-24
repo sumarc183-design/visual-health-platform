@@ -86,7 +86,11 @@ def test_criteria_and_verdict_when_p_is_better():
 
 def test_verdict_is_sequential():
     def c(fa, au):
-        return {"false_alerts_per_100": {"P_minus_KP1": {"ci": fa}}, "melanoma_auroc": {"P_minus_KP1": {"ci": au}}}
+        return {
+            "computable": True,
+            "false_alerts_per_100": {"P_minus_KP1": {"ci": fa}},
+            "melanoma_auroc": {"P_minus_KP1": {"ci": au}},
+        }
 
     assert vi.verdict(c([-3, 1], [0.01, 0.02]))["criterion_2"] is False  # 2 non lu sans 1
     assert vi.verdict(c([-3, -1], [-0.01, 0.02]))["plan_line"] == "1 seul démontré"
@@ -99,3 +103,23 @@ def test_report_refuses_a_second_run(tmp_path, monkeypatch):
     monkeypatch.setattr(vi, "REPORT", report)
     with pytest.raises(SystemExit):
         vi.report(None)
+
+
+def test_a_collection_without_melanoma_is_not_computable_and_does_not_stop_the_report():
+    y, p, q, g = _scores()
+    none = np.zeros_like(y)
+    c = vi.criteria(none, p, q, g)
+    assert c == {"computable": False, "reason": "une seule classe"}
+    assert vi.verdict(c)["plan_line"] == "non calculable"
+    one = np.zeros_like(y)
+    one[0] = 1  # un seul mélanome : il manque dans une partie des tirages, le calcul tient
+    assert vi.criteria(one, p, q, g)["computable"] is True
+    assert vi.criteria(y, p, q, g)["computable"] is True
+
+
+def test_finite_replaces_nan_so_the_report_is_written():
+    import json
+
+    out = vi.finite({"a": float("nan"), "b": [np.float64("inf"), 1.0], "c": (2, np.nan)})
+    assert out == {"a": None, "b": [None, 1.0], "c": [2, None]}
+    json.dumps(out, allow_nan=False)
