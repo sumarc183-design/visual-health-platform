@@ -42,3 +42,25 @@ est publié tel quel.
 1. Commit de ce plan.
 2. Script et tests, commités avant le calcul.
 3. Passage unique sur le PC, publié tel quel.
+
+## Résultat (passage unique du 24 décembre 2026, repère exploratoire)
+
+Lancé une seule fois, sur `44bbf2e` (dépôt propre). Fichier : `results/k1_a_adresser.json`. Seuils
+fixés sur la validation EyePACS : A (« toute rétinopathie ») V 0,124, K1 0,045 ; B (« à adresser »)
+V 0,156, K1 0,129. SUSTech-SYSU : 68 images de stade 5 exclues.
+
+Sensibilité « à adresser » [IC 95 %] / spécificité sur les stades 0 et 1 [IC 95 %] :
+
+| Base | V, seuil A (servi) | K1, seuil A | V, seuil B | **K1, seuil B** |
+|---|---|---|---|---|
+| MMRDR, 3 237 / 7 881 images | 0,930 / 0,451 | 0,970 / 0,537 | 0,904 / 0,546 | **0,946** [0,938 ; 0,954] / **0,705** [0,695 ; 0,715] |
+| Jichi « test », 195 / 1 175 patients | 0,985 / 0,479 | 0,969 / 0,506 | 0,974 / 0,568 | **0,964** [0,934 ; 0,986] / **0,696** [0,670 ; 0,722] |
+| SUSTech-SYSU, 496 / 655 images | 0,988 / 0,759 | 0,996 / 0,800 | 0,984 / 0,843 | **0,982** [0,969 ; 0,994] / **0,921** [0,898 ; 0,941] |
+
+- **Lecture fixée d'avance** : K1 au seuil B est « au niveau des repères publiés » sur
+  **SUSTech-SYSU** (bornes basses 0,969 et 0,898, au-dessus de 0,87 et 0,85). Pas sur MMRDR ni Jichi
+  (spécificité vers 0,70). V n'y est sur aucune base.
+- Avec le seuil « à adresser », K1 adresse 40 à 48 patients ou images pour 100, contre 51 à 59 pour V
+  au même seuil et 56 à 66 au seuil servi.
+- Ce que ça ne dit pas : autres patients que les études des produits ; MMRDR et SUSTech-SYSU par
+  image, les produits par patient ou par œil ; bases déjà lues pour K1. Le seuil B n'est pas servi.

@@ -29,6 +29,10 @@ les produits autorisés, mesurée sur un autre critère.
   rétinopathie **à adresser** (plus que légère), sur d'autres patients ; le nôtre est **toute**
   rétinopathie, plus difficile à séparer des yeux sains. Une étude indépendante trouve 0,689 pour
   IDx-DR.
+- **Sur le critère des produits** (rétinopathie à adresser, seuil fixé d'avance sur EyePACS pour ce
+  critère ; [plan et résultat](plans/k1_a_adresser.md), repère exploratoire) : K1 atteint le niveau
+  publié sur **SUSTech-SYSU** (sensibilité 0,982, spécificité 0,921), pas sur MMRDR ni Jichi
+  (sensibilité 0,95 et 0,96, spécificité 0,70). Le dépistage servi n'y est sur aucune base.
 
 ## Ce qu'on peut proposer aujourd'hui
 
@@ -43,7 +47,7 @@ les produits autorisés, mesurée sur un autre critère.
 
 | Manque | Ce qu'il faudrait | Effort |
 |---|---|---|
-| Comparaison sur le critère des produits | K1 mesuré pour la rétinopathie **à adresser**, seuil fixé d'avance, sur les bases déjà lues puis une base jamais lue | Un plan, quelques heures de calcul |
+| Comparaison sur le critère des produits | Fait le 24 décembre (repère) : au niveau sur une base sur trois ; à confirmer sur une base jamais lue, par patient | Données à trouver |
 | Décision par patient sur base indépendante | Une base jamais lue avec identifiant patient | Données à trouver |
 | Spécificité au niveau des produits | Plus de données d'apprentissage, ou réglage par site | Plusieurs semaines |
 | Cadre réglementaire | Marquage CE en classe IIa au moins, étude clinique, système qualité | Plusieurs années, hors du projet |
@@ -52,5 +56,5 @@ les produits autorisés, mesurée sur un autre critère.
 
 1. **Servir K1 pour le dépistage de la rétinopathie**, à la place du dépistage actuel ; le modèle de
    fondation reste le socle de la carte de lésions, de la qualité et des autres indications.
-2. **Mesurer K1 sur le critère des produits autorisés** (rétinopathie à adresser), pour savoir à
-   quelle distance on en est vraiment.
+2. **Servir aussi un seuil « à adresser »** pour K1, à côté du seuil « toute rétinopathie » : c'est
+   avec lui que K1 approche les produits autorisés (accord nécessaire).
