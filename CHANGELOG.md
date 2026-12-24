@@ -6,6 +6,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 ## [Non publié]
 
 ### Ajouté
+- `predict.py --help` et une option fausse répondent en 0,1 s au lieu de 20 s (24 déc., audit du 24, P2-4) : torch, timm et les modèles sont importés après la lecture des options ; prédictions et sortie identiques sur une image IDRiD et une dermoscopie ; test ajouté.
 - Test de la planche des lésions accéléré, de 1 000 s à 14 s avec un seul fil (24 déc., audit du 24, P2-5) : occlusion remplacée par un résultat factice dans ce seul test, l'occlusion servie reste couverte par deux autres tests.
 - BRSET signalée comme abandonnée le 23 décembre (accès PhysioNet non obtenu) dans `docs/DROITS_DONNEES.md` et `docs/QUALITE_EXPOSITION.md` (24 déc., audit du 24, P2-6).
 - Passage unique sur les dermoscopies ISIC jamais lues, rendu sûr avant le calcul (24 déc., audit du 24, P1-2) : une collection sans mélanome est « non calculable » au lieu d'arrêter le rapport, valeurs non finies écrites vides, scores enregistrés hors dépôt avant toute mesure ; ajout daté au plan, tests.

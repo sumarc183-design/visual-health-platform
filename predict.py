@@ -112,46 +112,118 @@ Durée : voir docs/guide/prediction.md.
 from __future__ import annotations
 
 import argparse
+import importlib
 import json
 import sys
 from pathlib import Path
-
-import torch
+from typing import TYPE_CHECKING
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from src.eval.provenance import run_info  # noqa: E402
-from src.explainability.lesion_cells import LESION_MODEL, LesionCells  # noqa: E402
-from src.models.embedding_cache import file_fingerprint  # noqa: E402
-from src.pipeline.image_check import read_error  # noqa: E402
-from src.pipeline.inference import DISCLAIMER, SCORE_NOTE, THRESHOLD_POLICIES, Prediction, Predictor  # noqa: E402
-from src.pipeline.patient_decision import EYES, load_patient_rule  # noqa: E402
-from src.pipeline.quality_warning import MESSAGE as QUALITY_MESSAGE  # noqa: E402
-from src.pipeline.registry import DERMOSCOPY_REQUIRED, LOCAL_ONLY, REGISTRY, head_warning  # noqa: E402
-from src.pipeline.review_band import MESSAGE as REVIEW_MESSAGE  # noqa: E402
-from src.pipeline.review_band import load_review_band  # noqa: E402
-from src.pipeline.serving import (  # noqa: E402, F401 (noms gardés : importés par les tests et la doc)
-    MAPS_HIDDEN,
-    NO_COLOUR_MESSAGE,
-    POLICY_NOTES,
-    analyse,
-    explain,
-    lesion_map,
-    map_name,
-    maps_hidden,
-    no_colour_warning,
-    recalibrate,
-)
+if TYPE_CHECKING:  # pour la lecture du code ; à l'exécution, `_load()` importe ces noms
+    import torch
+
+    from src.eval.provenance import run_info
+    from src.explainability.lesion_cells import LESION_MODEL, LesionCells
+    from src.models.embedding_cache import file_fingerprint
+    from src.pipeline.image_check import read_error
+    from src.pipeline.inference import DISCLAIMER, SCORE_NOTE, THRESHOLD_POLICIES, Prediction, Predictor
+    from src.pipeline.patient_decision import EYES, load_patient_rule
+    from src.pipeline.quality_warning import MESSAGE as QUALITY_MESSAGE
+    from src.pipeline.registry import DERMOSCOPY_REQUIRED, LOCAL_ONLY, REGISTRY, head_warning
+    from src.pipeline.review_band import MESSAGE as REVIEW_MESSAGE
+    from src.pipeline.review_band import load_review_band
+    from src.pipeline.serving import (  # noqa: F401 (noms gardés : importés par les tests et la doc)
+        MAPS_HIDDEN,
+        NO_COLOUR_MESSAGE,
+        POLICY_NOTES,
+        analyse,
+        explain,
+        lesion_map,
+        map_name,
+        maps_hidden,
+        no_colour_warning,
+        recalibrate,
+    )
+
+    DR_SCREENING: dict = {}
+    SKIN: dict = {}
+    GLAUCOMA: dict = {}
 
 # Format de --out (constat N3, audit du 23 nov.) : {"schema", "provenance" du run (tête, checkpoint,
 # seuils et leurs empreintes, préparation, commit), "predictions" : une entrée par image}.
 OUTPUT_SCHEMA = "visual-health/predictions-v3"
 
+# Choix des options, connus sans charger torch ; vérifiés contre leur source par `_load()`.
+POLICY_CHOICES = ("f1", "sensitivity")
+EYE_CHOICES = ("D", "G")
+
+_HEAVY = {
+    # nom : (module, attribut) ; attribut None = le module lui-même
+    "torch": ("torch", None),
+    "run_info": ("src.eval.provenance", "run_info"),
+    "LESION_MODEL": ("src.explainability.lesion_cells", "LESION_MODEL"),
+    "LesionCells": ("src.explainability.lesion_cells", "LesionCells"),
+    "file_fingerprint": ("src.models.embedding_cache", "file_fingerprint"),
+    "read_error": ("src.pipeline.image_check", "read_error"),
+    "DISCLAIMER": ("src.pipeline.inference", "DISCLAIMER"),
+    "SCORE_NOTE": ("src.pipeline.inference", "SCORE_NOTE"),
+    "THRESHOLD_POLICIES": ("src.pipeline.inference", "THRESHOLD_POLICIES"),
+    "Prediction": ("src.pipeline.inference", "Prediction"),
+    "Predictor": ("src.pipeline.inference", "Predictor"),
+    "EYES": ("src.pipeline.patient_decision", "EYES"),
+    "load_patient_rule": ("src.pipeline.patient_decision", "load_patient_rule"),
+    "QUALITY_MESSAGE": ("src.pipeline.quality_warning", "MESSAGE"),
+    "DERMOSCOPY_REQUIRED": ("src.pipeline.registry", "DERMOSCOPY_REQUIRED"),
+    "LOCAL_ONLY": ("src.pipeline.registry", "LOCAL_ONLY"),
+    "REGISTRY": ("src.pipeline.registry", "REGISTRY"),
+    "head_warning": ("src.pipeline.registry", "head_warning"),
+    "REVIEW_MESSAGE": ("src.pipeline.review_band", "MESSAGE"),
+    "load_review_band": ("src.pipeline.review_band", "load_review_band"),
+    **{
+        name: ("src.pipeline.serving", name)
+        for name in (
+            "MAPS_HIDDEN",
+            "NO_COLOUR_MESSAGE",
+            "POLICY_NOTES",
+            "analyse",
+            "explain",
+            "lesion_map",
+            "map_name",
+            "maps_hidden",
+            "no_colour_warning",
+            "recalibrate",
+        )
+    },
+}
 # Préréglages des options --dr-screening et --skin : registre des têtes servies
 # (src/pipeline/registry.py, origine et décision de chaque tête).
-DR_SCREENING = REGISTRY["dr_screening"].preset()
-SKIN = REGISTRY["skin"].preset()
-GLAUCOMA = REGISTRY["glaucoma"].preset()
+_PRESETS = {"DR_SCREENING": "dr_screening", "SKIN": "skin", "GLAUCOMA": "glaucoma"}
+_loaded = False
+
+
+def _load() -> None:
+    """Imports lourds (torch, timm, modèles), une seule fois, après la lecture des options : `--help` et
+    une option fausse répondent sans attendre (audit du 24 déc., P2-4). Sorties inchangées."""
+    global _loaded  # noqa: PLW0603
+    if _loaded:
+        return
+    for name, (module, attribute) in _HEAVY.items():
+        imported = importlib.import_module(module)
+        globals()[name] = imported if attribute is None else getattr(imported, attribute)
+    for name, key in _PRESETS.items():
+        globals()[name] = REGISTRY[key].preset()
+    if tuple(THRESHOLD_POLICIES) != POLICY_CHOICES or tuple(sorted(EYES)) != EYE_CHOICES:
+        raise RuntimeError("choix des options de predict.py différents de leur source")
+    _loaded = True
+
+
+def __getattr__(name: str):
+    """Noms lourds demandés par les tests, la démo et la doc : chargés à la première demande."""
+    if name in _HEAVY or name in _PRESETS:
+        _load()
+        return globals()[name]
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
 def finding_line(name: str, finding: dict, missing: str) -> str:
@@ -188,7 +260,7 @@ def main() -> None:
     parser.add_argument("--head", type=Path, default=None, help="Tête sauvegardée par run_baseline.py --save-head")
     parser.add_argument("--checkpoint", type=Path, default=None, help="Checkpoint du modèle (celui de la tête)")
     parser.add_argument("--thresholds", type=Path, default=None, help="results/decision_<dataset>.json")
-    parser.add_argument("--policy", choices=THRESHOLD_POLICIES, default=None, help="f1 par défaut")
+    parser.add_argument("--policy", choices=POLICY_CHOICES, default=None, help="f1 par défaut")
     parser.add_argument(
         "--dr-screening",
         action="store_true",
@@ -209,7 +281,7 @@ def main() -> None:
         action="store_true",
         help="Tête peau (--skin ou --head), obligatoire : déclare que l'image a été prise avec un dermatoscope",
     )
-    parser.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
+    parser.add_argument("--device", default=None, help="cuda si disponible, sinon cpu")
     parser.add_argument("--trust-checkpoint", action="store_true", help="Voir run_baseline.py --trust-checkpoint")
     parser.add_argument(
         "--reject-unusable", action="store_true", help="Pas de prédiction si le contrôle qualité échoue"
@@ -236,7 +308,7 @@ def main() -> None:
     parser.add_argument(
         "--patient-eyes",
         nargs="+",
-        choices=sorted(EYES),
+        choices=EYE_CHOICES,
         default=None,
         metavar="G|D",
         help="Avec --dr-screening : images d'un même patient, un œil par image ; ajoute la décision par patient",
@@ -262,6 +334,9 @@ def main() -> None:
     )
     parser.add_argument("--explain-max", type=int, default=3, help="Nombre maximal de cartes par image (3)")
     args = parser.parse_args()
+    _load()
+    if args.device is None:
+        args.device = "cuda" if torch.cuda.is_available() else "cpu"
     if args.explain_max < 1:
         parser.error("--explain-max doit valoir au moins 1")
     if sum((args.dr_screening, args.skin, args.glaucoma)) > 1:
