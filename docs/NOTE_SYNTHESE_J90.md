@@ -176,6 +176,8 @@ fausses alertes ; il avertit, ne bloque pas.
 - **La calibration** : un score n'est pas une probabilité sur un nouveau site.
 - **L'avantage d'un grand modèle, figé ou adapté** : sur Jichi, MMRDR et SUSTech-SYSU, un modèle
   classique réentraîné fait mieux que le dépistage servi ; RETFound-Green adapté reste en dessous.
+  En peau, PanDerm et un modèle classique réentraîné font jeu égal sur DERM12345 (0,947 contre 0,929,
+  écart non démontré) ([plan et résultat](plans/valeur_ajoutee_peau.md)).
   Le socle apporte la modularité, pas une meilleure précision.
 - **Le type d'image** : la peau hors dermoscopie ; le logiciel ne sait pas reconnaître seul
   une dermoscopie d'une photo ordinaire.

@@ -9,7 +9,8 @@ un seul passage et publiée telle quelle, y compris quand elle est défavorable.
   qu'un modèle classique réentraîné sur les mêmes images.
 - **Le modèle classique (K1) réduit nettement les faux positifs**, sur des bases indépendantes,
   à condition de recaler son seuil sur chaque site.
-- **La valeur ajoutée du modèle de fondation n'est pas démontrée pour ce dépistage.** Elle reste
+- **La valeur ajoutée du modèle de fondation n'est pas démontrée**, ni pour la rétine (le classique
+  fait mieux) ni pour la peau (égalité, PanDerm avec moins de fausses alertes). Elle reste
   dans la modularité (plusieurs indications sur une même chaîne) et la qualité de l'évaluation.
 - **Proposition** : servir K1 pour le dépistage de la rétinopathie, avec un seuil recalé par site.
 
@@ -53,8 +54,11 @@ contre 13,6 pour V, à sensibilité égale** (0,898 et 0,884).
   adresser) : K1 atteint leur niveau publié sur SUSTech-SYSU (sensibilité 0,982, spécificité
   0,921), pas sur les trois autres bases (spécificité 0,70 à 0,77). Ce n'est pas une comparaison
   directe : les patients ne sont pas les mêmes.
-- **Peau** : la comparaison du modèle de fondation (PanDerm) au modèle classique (KP1) sur
-  DERM12345 est en cours de calcul ; résultat à suivre.
+- **Peau : non démontrée non plus, mais pas d'infériorité.** Sur DERM12345 (Turquie, 400 mélanomes),
+  PanDerm figé fait 0,947 d'AUROC du mélanome, le modèle classique réentraîné 0,929 : écart +0,017
+  [−0,007 ; +0,043], non démontré. À sensibilité 0,90, PanDerm donne moins de fausses alertes (13,8
+  contre 22,3 pour 100 lésions non mélaniques, sans verdict). Contrairement à la rétine, le modèle
+  de fondation reste au moins au niveau du modèle classique ([plan et résultat](plans/valeur_ajoutee_peau.md)).
 
 [À adresser](plans/k1_a_adresser.md), [valeur commerciale](VALEUR_COMMERCIALE.md)
 

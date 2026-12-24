@@ -101,3 +101,31 @@ découpage (21 712 images), même modèle. **Nouveau contrôle** : écart maxima
 AUROC macro de validation du PC égale, à 1e-4 près, à celle enregistrée sur Kaggle pour l'époque
 retenue. Ce contrôle ne lit que la validation ISIC 2019 ; mesures, critères et passage unique
 inchangés.
+
+## Résultat (passage unique du 24 décembre 2026)
+
+Rapport lancé une seule fois, le 24 décembre vers 10 h 14, sur `826a62c` (dépôt propre, KP1 figé) ;
+fin à 11 h 59 (1 h 47). Le champ `run` du rapport indique `eca4072`, la révision lue au moment de
+l'écriture : entre les deux, ni le script ni les modules qu'il appelle n'ont changé (seuls des
+documents et d'autres scripts ont été commités). Fichier : `results/valeur_ajoutee_peau.json`.
+DERM12345 : 12 345 images, 1 627 patients, 400 mélanomes, aucun quasi-doublon.
+
+| Modèle | AUROC mélanome [IC 95 %] | AUROC macro | Fausses alertes pour 100 non-mélanomes, à sensibilité 0,90 |
+|---|---|---|---:|
+| **P**, PanDerm figé (tête servie) | 0,947 [0,930 ; 0,962] | 0,944 | 13,8 |
+| KP1, ConvNeXt-Tiny réentraîné sur ISIC 2019 | 0,929 [0,900 ; 0,954] | 0,934 | 22,3 |
+| KP3, DINOv2-B figé | 0,947 [0,930 ; 0,961] | 0,903 | 15,0 |
+
+- **Critère principal** : P − KP1 = +0,017 [−0,007 ; +0,043] ; P − KP3 = −0,000 [−0,017 ; +0,015].
+  Aucun écart démontré. Ligne du tableau fixé d'avance : **« P ne bat pas KP1 » : aucune
+  supériorité démontrée face à un modèle classique réentraîné.** KP1 ne bat pas P non plus.
+- **Utilité, sans verdict** : à sensibilité 0,90 (seuil lu sur DERM12345 pour chacun), P donne
+  13,8 fausses alertes pour 100 lésions non mélaniques, contre 22,3 pour KP1 et 15,0 pour KP3.
+  AUROC macro P − KP1 = +0,009 [+0,001 ; +0,018] ; P − KP3 = +0,040 [+0,031 ; +0,048].
+- **Test ISIC 2019** (même source que l'apprentissage) : mélanome P 0,910, KP1 0,908, KP3 0,874 ;
+  P − KP1 = +0,002 [−0,006 ; +0,010]. Le calcul a signalé que l'empreinte du cache DINOv2 d'ISIC 2019
+  (`isic2019_none_224_dinov2_vitb14_timm.npz`, utilisé pour KP3 sur ce test seulement) n'est pas
+  vérifiable sur ce PC : les chiffres de KP3 sur le test ISIC 2019 sont à lire avec cette réserve.
+- **Lecture** : contrairement à la rétine, le modèle classique ne fait pas mieux que le modèle de
+  fondation sur la peau ; il ne fait pas moins bien de façon démontrée non plus. Le seul avantage
+  mesuré de P, sans verdict, est le nombre de fausses alertes à sensibilité égale.

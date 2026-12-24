@@ -479,6 +479,10 @@ sur DERM12345. En dépistage réel (ISIC 2020), P ne sépare pas assez bien les 
 (AUROC 0,81) pour un point de fonctionnement à la fois sensible et spécifique ; le seuil
 dépend de la population servie. La VPP est donnée sans IC.
 
+## Face à un modèle classique, sur DERM12345 (24 décembre 2026)
+
+**Peau, face à un modèle classique (24 décembre, DERM12345, passage unique)** : PanDerm figé (tête servie) 0,947 d'AUROC du mélanome, ConvNeXt-Tiny réentraîné sur ISIC 2019 (KP1) 0,929, DINOv2-B figé 0,947 ; aucun écart démontré (P − KP1 +0,017 [−0,007 ; +0,043]). À sensibilité 0,90, PanDerm donne 13,8 fausses alertes pour 100 lésions non mélaniques contre 22,3 pour KP1 (sans verdict) ([plan et résultat](plans/valeur_ajoutee_peau.md)).
+
 ## Photos de smartphone : PAD-UFES-20 (12 novembre 2026)
 
 Plan fixé avant tout calcul (`scripts/pad_ufes20_skin.py`, commit `0eee4a0`). PAD-UFES-20
