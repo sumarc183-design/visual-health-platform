@@ -6,6 +6,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 ## [Non publié]
 
 ### Ajouté
+- README raccourci (24 déc., finition de l'interface) : accès rapide en tête, résumé anglais à jour (peau et réseau classique), tableau « Face à l'existant » à la place de quatre paragraphes, section licences réduite (BRSET, abandonnée, retirée de la liste) ; 205 → 180 lignes.
 - README daté du 24 décembre, paragraphes G et K1 coupés à 100 caractères, paragraphe de la peau face au modèle classique ajouté (24 déc., audit du 24, P2-3).
 - Résultat de la peau sur dermoscopies jamais lues reporté (24 déc.) dans `docs/RESULTATS.md`, `docs/DERMATOLOGIE.md`, la réponse au tuteur, la note J90, la feuille de route, et dans la note de valeur commerciale (nouvelle section « Et la peau », audit du 24, P2-2).
 - Valeur ajoutée de la tête peau sur des dermoscopies jamais lues, résultat (24 déc., passage unique, publié tel quel, `results/valeur_ajoutee_peau_isic_inedit.json`) : 17 671 images, 1 876 mélanomes ; à sensibilité 0,90, 23,8 fausses alertes pour 100 non-mélanomes pour PanDerm contre 24,9 pour KP1 (−1,0 [−4,0 ; +1,9]) ; AUROC du mélanome 0,915 contre 0,918 (−0,002 [−0,010 ; +0,006]) : aucune valeur ajoutée démontrée. AUROC macro en faveur de KP1 (sans verdict).

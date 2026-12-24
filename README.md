@@ -12,17 +12,19 @@ des modèles de fondation publics, gardés figés
 [RETFound-Green](https://github.com/justinengelmann/RETFound_Green),
 [PanDerm](https://github.com/SiyuanYan1/PanDerm)). Chaque résultat suit un plan fixé avant le
 calcul, et il est publié même quand le critère n'est pas atteint.
-**Pas un dispositif médical, sans validation clinique.** Code © Marc Su, tous droits réservés
-([LICENSE](LICENSE)) ; usage commercial des modèles et des données de tiers accordé par leurs
-auteurs le 23 décembre 2026 ([DROITS_DONNEES.md](docs/DROITS_DONNEES.md)).
+**Pas un dispositif médical, sans validation clinique.**
+
+**Accès rapide** : [résultats](docs/RESULTATS.md) · [essayer](#essayer) ·
+[fiche partenaires (EN)](docs/PARTNERS.md) · [valeur commerciale](docs/VALEUR_COMMERCIALE.md)
 
 > *In English:* a research tool for retinal fundus photographs and dermoscopy images, built on
 > frozen public foundation models with small linear heads. Analysis plans are fixed before
-> computation and results are published even when they fail. On Japanese data, a conventional
-> network fully retrained on public images ranked patients better than our screening head
-> (AUROC 0.906 vs 0.803), and our specificity is well below that of authorised products. Not a
-> medical device. Code © Marc Su, all rights reserved; commercial use of third-party models and
-> data granted by their authors on 23 December 2026. Summary for partners: [PARTNERS.md](docs/PARTNERS.md).
+> computation and results are published even when they fail. Against conventional networks
+> retrained on public images, the foundation models do no better: on Japanese data a conventional
+> network ranked patients better (AUROC 0.906 vs 0.803), and on 17,671 unseen ISIC dermoscopy
+> images the skin model gave as many false alarms as a conventional one (23.8 vs 24.9 per 100).
+> The conventional retinal network gives fewer false alarms on three of four sites with a
+> pre-set threshold, and the threshold must be checked on each site. Not a medical device.
 
 ## En bref
 
@@ -36,41 +38,24 @@ auteurs le 23 décembre 2026 ([DROITS_DONNEES.md](docs/DROITS_DONNEES.md)).
 | **Glaucome** (`--glaucoma`, démonstration locale) | AUROC 0,849 sur ODIR (critère atteint) ; 0,764 sur HYGD et 0,650 sur Chákṣu | Ne se transpose pas d'un site à l'autre |
 | Multi-pathologies (RFMiD, ODIR) | AUROC macro 0,846 et 0,848 | Test interne (même cohorte) |
 
-**Face à l'existant : aucune supériorité démontrée.** Sur Jichi, un réseau classique réentraîné
-sur des données publiques classe mieux les patients (AUROC 0,906 contre 0,803) et donne
-22 fausses alertes pour 100 examens à sensibilité 0,90, contre 38. Les systèmes autorisés
-(IDx-DR, EyeArt, Medios) publient une spécificité de 0,85 à 0,91, contre 0,43 à 0,62 ici (une
-étude indépendante trouve 0,689 pour IDx-DR, voir le [contexte](docs/CONTEXTE.md)). Le socle
-apporte la modularité (plusieurs maladies sur une même chaîne) et la transparence des résultats,
-pas une meilleure précision. Pour réduire les fausses alertes, une tête plus riche sur le même
-modèle figé a été essayée le 22 décembre : gain négligeable (+0,002 d'AUROC), piste arrêtée
-([plan et résultat](docs/plans/tete_riche.md)).
+### Face à l'existant : aucune supériorité démontrée
 
-**RETFound-Green entièrement adapté (G, 23-24 décembre)** : mieux que le dépistage servi (étape 1 :
-+0,035 d'AUROC en moyenne sur cinq bases déjà lues), mais sur MMRDR, base jamais lue, les deux
-critères ne sont pas atteints : spécificité +0,095 au lieu de +0,10, et AUROC sous le modèle
-classique (0,906 contre 0,954). Le dépistage servi ne change pas ([plan et
-résultats](docs/plans/adaptation_green.md)).
+Le modèle de fondation fait au mieux aussi bien qu'un réseau classique (ConvNeXt-Tiny) réentraîné
+sur des données publiques, pas mieux. Chaque ligne suit un plan fixé avant le calcul.
 
-**Moins de fausses alertes avec le modèle classique, seuil fixé d'avance (24 décembre).** Mesuré
-comme un vrai dépistage (seuil fixé sur la validation EyePACS, comme le dépistage servi), K1 détecte
-au moins autant et donne moins de fausses alertes sur trois bases : MMRDR (28,9 → 21,8 pour 100
-images), Jichi (28,6 → 23,3 pour 100 examens) et SUSTech-SYSU, jamais lue (11,6 → 8,9, sensibilité
-0,993 contre 0,978). Le servir à la place du dépistage actuel demande un accord ([plan et
-résultats](docs/plans/k1_depistage.md)). **Sur une quatrième base, du Paraguay, jamais lue, c'est
-l'inverse** : K1 détecte nettement mieux (0,977 contre 0,908) mais donne plus de fausses alertes
-(21,7 contre 17,4) ; son seuil, comme celui du dépistage servi, est à vérifier sur chaque site
-([Paraguay](docs/plans/k1_paraguay.md)). **Recalé sur place avec une centaine d'images annotées**
-(même méthode pour les deux), K1 y donne 3,2 fausses alertes pour 100 contre 13,6, à sensibilité
-égale (0,898 et 0,884) ([seuil local](docs/plans/k1_paraguay_seuil_local.md), adaptation locale).
+| Question | Résultat | Plan |
+|---|---|---|
+| Rétine, Jichi (Japon) | Le réseau classique classe mieux les patients : AUROC 0,906 contre 0,803 ; 22 fausses alertes pour 100 examens à sensibilité 0,90, contre 38 | [valeur ajoutée](docs/plans/valeur_ajoutee.md) |
+| Tête plus riche sur le même modèle figé (22 déc.) | +0,002 d'AUROC : piste arrêtée | [tête riche](docs/plans/tete_riche.md) |
+| RETFound-Green entièrement adapté (23-24 déc.) | +0,035 d'AUROC sur cinq bases déjà lues ; sur MMRDR, jamais lue, critères non atteints (spécificité +0,095 au lieu de +0,10 ; AUROC 0,906 contre 0,954 au modèle classique) | [adaptation](docs/plans/adaptation_green.md) |
+| Réseau classique, seuil fixé d'avance (24 déc.) | Moins de fausses alertes pour 100 sur MMRDR (28,9 → 21,8), Jichi (28,6 → 23,3) et SUSTech-SYSU (11,6 → 8,9) ; au Paraguay, l'inverse (21,7 contre 17,4), puis 3,2 contre 13,6 une fois les deux seuils recalés sur place | [K1](docs/plans/k1_depistage.md), [Paraguay](docs/plans/k1_paraguay.md), [seuil local](docs/plans/k1_paraguay_seuil_local.md) |
+| Peau, 17 671 dermoscopies ISIC jamais lues (24 déc.) | PanDerm 23,8 fausses alertes pour 100 non-mélanomes, réseau classique 24,9 : écart −1,0 [−4,0 ; +1,9], non démontré ; AUROC du mélanome 0,915 contre 0,918 | [démonstration](docs/plans/valeur_ajoutee_peau_isic_inedit.md) |
 
-**Peau, face au modèle classique (24 décembre).** PanDerm figé et un ConvNeXt-Tiny réentraîné sur
-ISIC 2019 font jeu égal sur DERM12345 (AUROC du mélanome 0,947 contre 0,929, écart non démontré).
-Pour démontrer l'avantage de PanDerm sur les fausses alertes vu sur cette base, une démonstration
-sur 17 671 dermoscopies ISIC jamais lues (1 876 mélanomes) a été fixée d'avance : il ne se retrouve
-pas (23,8 contre 24,9 fausses alertes pour 100 non-mélanomes, écart −1,0 [−4,0 ; +1,9] ; AUROC 0,915
-contre 0,918). **Aucune valeur ajoutée démontrée** ([DERM12345](docs/plans/valeur_ajoutee_peau.md),
-[démonstration](docs/plans/valeur_ajoutee_peau_isic_inedit.md)).
+Les systèmes autorisés (IDx-DR, EyeArt, Medios) publient une spécificité de 0,85 à 0,91, contre
+0,43 à 0,62 ici (une étude indépendante trouve 0,689 pour IDx-DR, voir le
+[contexte](docs/CONTEXTE.md)). Le socle apporte la modularité (plusieurs maladies sur une même
+chaîne) et la transparence des résultats, pas une meilleure précision. Servir le réseau classique
+à la place du dépistage actuel demande un accord.
 
 [![Occlusion de RETFound et de RETFound-Green comparée aux masques d'experts, sur quatre images tirées au hasard](results/localization_examples.png)](docs/RESULTATS.md#localisation-des-lésions)
 
@@ -188,17 +173,8 @@ Index complet, par thème : [docs/README.md](docs/README.md).
 
 ## Licences et attributions
 
-**Ce dépôt (© 2026 Marc Su) est sous tous droits réservés ([LICENSE](LICENSE))** : il
-peut être consulté, mais toute réutilisation, commerciale ou non, demande l'accord écrit de
-l'auteur. Les deux fichiers adaptés de RETFound (`src/models/retfound_backbone.py`,
-`src/models/pos_embed.py`) restent attribués à RETFound.
-
-**Usage commercial** : le 23 décembre 2026, les auteurs et les organismes de tous les
-modèles et de tous les jeux de données utilisés (RETFound, RETFound-Green, PanDerm, ISIC,
-APTOS, EyePACS, DDR, AIROGS, Messidor-2, DDI, BRSET…) ont accordé l'usage commercial.
-Les citations et l'interdiction de redistribuer les données restent dues. Détails :
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), [DROITS_DONNEES.md](docs/DROITS_DONNEES.md).
-Les poids de RETFound-Green ne sont pas distribués ici. Pour citer ce travail :
-[CITATION.cff](CITATION.cff).
-
-Projet de recherche, pas un dispositif médical.
+Code © 2026 Marc Su, tous droits réservés ([LICENSE](LICENSE)) ; les deux fichiers adaptés de
+RETFound (`src/models/retfound_backbone.py`, `src/models/pos_embed.py`) restent attribués à
+RETFound. Modèles et données de tiers, citations dues : [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md),
+[DROITS_DONNEES.md](docs/DROITS_DONNEES.md). Les poids des modèles ne sont pas distribués ici.
+Pour citer ce travail : [CITATION.cff](CITATION.cff).
