@@ -10,7 +10,8 @@ un seul passage et publiée telle quelle, y compris quand elle est défavorable.
 - **Le modèle classique (K1) réduit nettement les faux positifs**, sur des bases indépendantes,
   à condition de recaler son seuil sur chaque site.
 - **La valeur ajoutée du modèle de fondation n'est pas démontrée**, ni pour la rétine (le classique
-  fait mieux) ni pour la peau (égalité, PanDerm avec moins de fausses alertes). Elle reste
+  fait mieux) ni pour la peau (égalité sur DERM12345, puis sur 17 671 dermoscopies jamais lues, sans
+  avantage de PanDerm sur les fausses alertes). Elle reste
   dans la modularité (plusieurs indications sur une même chaîne) et la qualité de l'évaluation.
 - **Proposition** : servir K1 pour le dépistage de la rétinopathie, avec un seuil recalé par site.
 
@@ -57,8 +58,14 @@ contre 13,6 pour V, à sensibilité égale** (0,898 et 0,884).
 - **Peau : non démontrée non plus, mais pas d'infériorité.** Sur DERM12345 (Turquie, 400 mélanomes),
   PanDerm figé fait 0,947 d'AUROC du mélanome, le modèle classique réentraîné 0,929 : écart +0,017
   [−0,007 ; +0,043], non démontré. À sensibilité 0,90, PanDerm donne moins de fausses alertes (13,8
-  contre 22,3 pour 100 lésions non mélaniques, sans verdict). Contrairement à la rétine, le modèle
-  de fondation reste au moins au niveau du modèle classique ([plan et résultat](plans/valeur_ajoutee_peau.md)).
+  contre 22,3 pour 100 lésions non mélaniques, sans verdict) ([plan et résultat](plans/valeur_ajoutee_peau.md)).
+- **Peau, démonstration sur une base jamais lue : non démontrée.** Pour le démontrer, j'ai pris
+  17 671 dermoscopies ISIC jamais lues (1 876 mélanomes), avec un critère fixé d'avance : moins de
+  fausses alertes à sensibilité égale. Résultat : 23,8 contre 24,9 pour 100 non-mélanomes, écart
+  −1,0 [−4,0 ; +1,9] ; AUROC du mélanome 0,915 contre 0,918. L'avantage vu sur DERM12345 ne se
+  retrouve pas, et le modèle classique classe mieux l'ensemble des classes (sans verdict). Le modèle
+  de fondation est au niveau du modèle classique, pas au-dessus
+  ([plan et résultat](plans/valeur_ajoutee_peau_isic_inedit.md)).
 
 [À adresser](plans/k1_a_adresser.md), [valeur commerciale](VALEUR_COMMERCIALE.md)
 

@@ -66,7 +66,10 @@ une probabilité sur un nouveau site.
   [Détail](plans/references_simples.md)
 - [x] **Valeur ajoutée face à l'existant** (priorité fixée le 17 déc.) : mesurée sur Jichi le 20 déc.,
   **pas de supériorité** ; un réseau classique réentraîné classe mieux (AUROC 0,906 contre 0,803).
-  [Plan et résultat](plans/valeur_ajoutee.md), [systèmes autorisés](plans/comparaison_existant.md)
+  Peau (24 déc.) : jeu égal sur DERM12345, puis sur 17 671 dermoscopies jamais lues, **aucune valeur
+  ajoutée démontrée** (fausses alertes 23,8 contre 24,9 pour 100, AUROC du mélanome 0,915 contre 0,918).
+  [Plan et résultat](plans/valeur_ajoutee.md), [systèmes autorisés](plans/comparaison_existant.md),
+  [peau](plans/valeur_ajoutee_peau_isic_inedit.md)
 - [x] **Calibration par site** (priorité du 17 déc.) : outil livré le 22 déc. (`scripts/recaler_site.py`,
   `predict.py --site-calibration`, démo), décisions inchangées ; ECE sous 0,05 sur DeepDRiD, IDRiD et
   Jichi, pas sur Messidor-2. [Adapter à un site](ADAPTATION_SITE.md)

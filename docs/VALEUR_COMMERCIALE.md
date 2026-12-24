@@ -38,6 +38,22 @@ les produits autorisés, mesurée sur un autre critère.
   publié sur **SUSTech-SYSU** (sensibilité 0,982, spécificité 0,921), pas sur MMRDR, Jichi ni le
   Paraguay (sensibilité 0,95 à 0,96, spécificité 0,70 à 0,77). Le dépistage servi n'y est sur aucune base.
 
+## Et la peau
+
+La tête peau servie (PanDerm figé) a été comparée au même type de modèle classique réentraîné
+(KP1, ConvNeXt-Tiny, sur ISIC 2019), en dermoscopie :
+
+| Base | Mélanomes | AUROC du mélanome, PanDerm / KP1 | Fausses alertes pour 100 non-mélanomes à sensibilité 0,90, PanDerm / KP1 |
+|---|---:|---|---|
+| DERM12345 (Turquie) ([plan](plans/valeur_ajoutee_peau.md)) | 400 | 0,947 / 0,929 | 13,8 / 22,3 (sans verdict) |
+| 17 671 dermoscopies ISIC jamais lues ([plan](plans/valeur_ajoutee_peau_isic_inedit.md)) | 1 876 | 0,915 / 0,918 | 23,8 / 24,9 (écart −1,0 [−4,0 ; +1,9]) |
+
+**Aucune valeur ajoutée démontrée** : l'avantage vu sur DERM12345 ne se retrouve pas sur une base
+plus grande, jamais lue, avec un critère fixé d'avance. Le modèle de fondation est au niveau du
+modèle classique pour le mélanome, pas au-dessus ; le classique classe mieux l'ensemble des classes
+(sans verdict). Un argument de vente « plus précis grâce au modèle de fondation » n'est donc pas
+soutenu, pour la peau comme pour la rétine.
+
 ## Ce qu'on peut proposer aujourd'hui
 
 - **Une évaluation honnête sur les images d'un site** : plans fixés avant calcul, passage unique,

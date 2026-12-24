@@ -177,7 +177,9 @@ fausses alertes ; il avertit, ne bloque pas.
 - **L'avantage d'un grand modèle, figé ou adapté** : sur Jichi, MMRDR et SUSTech-SYSU, un modèle
   classique réentraîné fait mieux que le dépistage servi ; RETFound-Green adapté reste en dessous.
   En peau, PanDerm et un modèle classique réentraîné font jeu égal sur DERM12345 (0,947 contre 0,929,
-  écart non démontré) ([plan et résultat](plans/valeur_ajoutee_peau.md)).
+  écart non démontré) ([plan et résultat](plans/valeur_ajoutee_peau.md)), puis sur 17 671 dermoscopies
+  jamais lues, où l'avantage de PanDerm sur les fausses alertes ne se retrouve pas (23,8 contre 24,9
+  pour 100, écart non démontré) ([démonstration](plans/valeur_ajoutee_peau_isic_inedit.md)).
   Le socle apporte la modularité, pas une meilleure précision.
 - **Le type d'image** : la peau hors dermoscopie ; le logiciel ne sait pas reconnaître seul
   une dermoscopie d'une photo ordinaire.

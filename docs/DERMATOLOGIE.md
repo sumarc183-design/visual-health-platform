@@ -481,7 +481,7 @@ dépend de la population servie. La VPP est donnée sans IC.
 
 ## Face à un modèle classique, sur DERM12345 (24 décembre 2026)
 
-**Peau, face à un modèle classique (24 décembre, DERM12345, passage unique)** : PanDerm figé (tête servie) 0,947 d'AUROC du mélanome, ConvNeXt-Tiny réentraîné sur ISIC 2019 (KP1) 0,929, DINOv2-B figé 0,947 ; aucun écart démontré (P − KP1 +0,017 [−0,007 ; +0,043]). À sensibilité 0,90, PanDerm donne 13,8 fausses alertes pour 100 lésions non mélaniques contre 22,3 pour KP1 (sans verdict) ([plan et résultat](plans/valeur_ajoutee_peau.md)).
+**Peau, face à un modèle classique (24 décembre, DERM12345, passage unique)** : PanDerm figé (tête servie) 0,947 d'AUROC du mélanome, ConvNeXt-Tiny réentraîné sur ISIC 2019 (KP1) 0,929, DINOv2-B figé 0,947 ; aucun écart démontré (P − KP1 +0,017 [−0,007 ; +0,043]). À sensibilité 0,90, PanDerm donne 13,8 fausses alertes pour 100 lésions non mélaniques contre 22,3 pour KP1 (sans verdict) ([plan et résultat](plans/valeur_ajoutee_peau.md)). **Sur 17 671 dermoscopies ISIC jamais lues (1 876 mélanomes, 24 décembre, passage unique), l'hypothèse née de DERM12345 n'est pas confirmée** : à sensibilité 0,90, 23,8 fausses alertes pour 100 non-mélanomes pour PanDerm contre 24,9 pour KP1 (−1,0 [−4,0 ; +1,9]) ; AUROC du mélanome 0,915 contre 0,918 (−0,002 [−0,010 ; +0,006]) : **aucune valeur ajoutée démontrée face au modèle classique**, qui classe mieux l'ensemble des classes (AUROC macro 0,916 contre 0,896, sans verdict) ([plan et résultat](plans/valeur_ajoutee_peau_isic_inedit.md)).
 
 ## Photos de smartphone : PAD-UFES-20 (12 novembre 2026)
 
