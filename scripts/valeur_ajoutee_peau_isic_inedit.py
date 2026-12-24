@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures
+import io
 import json
 import re
 import sys
@@ -139,14 +140,25 @@ def download(df: pd.DataFrame, folder: Path, workers: int = 8) -> None:
     folder.mkdir(parents=True, exist_ok=True)
 
     def one(row) -> None:
+        # La taille annoncée par l'API diffère parfois du fichier servi (24 déc.) : on vérifie que
+        # l'image se décode, et on écrit sous un nom provisoire renommé à la fin.
         target = folder / f"{row.isic_id}.jpg"
-        if target.exists() and target.stat().st_size == row.size:
+        if target.exists():
             return
-        with urllib.request.urlopen(row.url, timeout=300) as r:  # noqa: S310 (adresses de l'API ISIC)
-            data = r.read()
-        if len(data) != row.size:
-            raise OSError(f"{row.isic_id} : {len(data)} octets, attendu {row.size}")
-        target.write_bytes(data)
+        for attempt in range(3):
+            try:
+                with urllib.request.urlopen(row.url, timeout=300) as r:  # noqa: S310 (adresses de l'API ISIC)
+                    data = r.read()
+                with Image.open(io.BytesIO(data)) as im:
+                    im.verify()
+                break
+            except OSError:
+                if attempt == 2:
+                    raise
+                time.sleep(5)
+        partial = target.with_suffix(".part")
+        partial.write_bytes(data)
+        partial.replace(target)
 
     rows = list(df.itertuples())
     with concurrent.futures.ThreadPoolExecutor(workers) as pool:
