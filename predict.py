@@ -253,8 +253,7 @@ def safe_console() -> None:
             stream.reconfigure(errors="replace")
 
 
-def main() -> None:
-    safe_console()
+def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("images", type=Path, nargs="+", help="Images (fond d'œil, ou peau avec une tête peau)")
     parser.add_argument("--head", type=Path, default=None, help="Tête sauvegardée par run_baseline.py --save-head")
@@ -333,8 +332,11 @@ def main() -> None:
         help="Enregistre la carte d'occlusion (zones qui font monter le score) des maladies positives",
     )
     parser.add_argument("--explain-max", type=int, default=3, help="Nombre maximal de cartes par image (3)")
-    args = parser.parse_args()
-    _load()
+    return parser
+
+
+def check_args(parser: argparse.ArgumentParser, args: argparse.Namespace) -> None:
+    """Contrôle les options et applique le préréglage choisi (après `_load()`)."""
     if args.device is None:
         args.device = "cuda" if torch.cuda.is_available() else "cpu"
     if args.explain_max < 1:
@@ -365,6 +367,113 @@ def main() -> None:
         parser.error("--review-band : avec --skin seulement (zone mesurée pour le mélanome de cette tête)")
     if args.head is None or args.checkpoint is None:
         parser.error("--head et --checkpoint sont requis (ou --dr-screening, --skin, --glaucoma)")
+
+
+def run_provenance(args, predictor, site, lesions) -> dict:
+    """Provenance du lot ; le routeur et l'avertissement qualité la complètent ensuite."""
+    provenance = {
+        **predictor.provenance,
+        "router_head": None,
+        "router_head_sha256": None,
+        "router_checkpoint_sha256": None,
+        "router_checkpoint_check": "non demandé",
+        "quality_warning": None,
+        "site_calibration": None if site is None else str(site.path),
+        "site_calibration_sha256": None if site is None else file_fingerprint(site.path),
+        "site": None if site is None else site.site,
+        "reject_unusable": args.reject_unusable,
+        "declared_image_type": "dermoscopie" if args.dermoscopie else None,
+        "lesion_model": None if lesions is None else str(lesions.path),
+        "lesion_model_sha256": None if lesions is None else file_fingerprint(lesions.path),
+        "run": run_info(),
+    }
+    return provenance
+
+
+def modality_router(args, provenance: dict, extra: list):
+    """Routeur de modalité s'il est demandé et ses poids présents, sinon un avertissement."""
+    check = None
+    if args.modality_check:
+        from src.pipeline.modality_check import ModalityCheck
+
+        if args.router_checkpoint.exists() and args.router_head.exists():
+            check = ModalityCheck(args.router_head, args.router_checkpoint)
+            provenance["router_head"] = str(args.router_head)
+            provenance["router_head_sha256"] = file_fingerprint(args.router_head)
+            provenance["router_checkpoint_sha256"] = check.checkpoint_sha256
+            provenance["router_checkpoint_check"] = check.checkpoint_check
+        else:
+            provenance["router_checkpoint_check"] = "impossible : poids du routeur absents"
+            extra.append(f"Type d'image non vérifié : poids du routeur absents ({args.router_checkpoint}).")
+    return check
+
+
+def process_image(image, args, predictor, warnings, check, quality, review, lesions, site) -> dict:
+    """Analyse une image et affiche son résultat ; renvoie l'entrée du JSON."""
+    if (error := read_error(image)) is not None:
+        quality_report = {"usable": False, "blur_score": None, "reasons": [error]}
+        unread = Prediction(image=str(image), quality=quality_report, findings={}, rejected=True, error=error)
+        print(f"\n{image} : non lue ({error}), aucun score")
+        return unread.to_dict()
+    prediction = analyse(predictor, image, warnings, check, args.reject_unusable)
+    if quality is not None and not prediction.rejected:
+        opinion = quality(image)
+        prediction.quality["learned_warning"] = opinion.to_dict()
+        if opinion.flagged:
+            prediction.warnings.append(QUALITY_MESSAGE)
+    if prediction.rejected:  # contrôle qualité échoué : pas passée dans le modèle
+        print(f"\n{image} : refusée par le contrôle qualité ({' ; '.join(prediction.quality['reasons'])})")
+        return prediction.to_dict()
+    band = None
+    if review is not None:
+        melanoma = prediction.findings[review.provenance["class"]]
+        if melanoma.get("threshold") != review.threshold:
+            raise ValueError("zone « à revoir » : seuil appliqué différent de celui de la zone")
+        band = review.check(melanoma["probability"])
+        if band["to_review"]:
+            prediction.warnings.append(REVIEW_MESSAGE)
+    if args.explain is not None and maps_hidden(prediction):
+        prediction.warnings.append(MAPS_HIDDEN)
+    elif args.explain is not None:
+        prediction.explanations = explain(predictor, prediction, image, args.explain, args.explain_max, lesions)
+        if (message := no_colour_warning(prediction.explanations)) is not None:
+            prediction.warnings.append(message)
+    recalibrate(prediction, site)
+    result = prediction.to_dict(review_band=band)
+    print(f"\n{image} : {result['status']}")
+    for warning in prediction.warnings:
+        print(f"  ⚠ {warning}")
+    for item in prediction.explanations or []:
+        share = item["outside_retina_share"]
+        outside = "" if share is None else f", {share:.0%} de l'effet hors de la rétine"
+        print(f"  Carte {item['class']} ({item['why']}{outside}) : {item['file']}")
+    if args.thresholds is not None and args.policy in POLICY_NOTES:
+        print(f"  {POLICY_NOTES[args.policy]}")
+    missing = "score seul (pas de seuil)" if args.thresholds is None else "pas de décision (preuve insuffisante)"
+    print(f"  {SCORE_NOTE}")
+    for name, finding in sorted(prediction.findings.items(), key=lambda kv: -kv[1]["probability"]):
+        print(finding_line(name, finding, missing))
+    if site is not None:
+        recaled = result["findings"]["DR"]["site_probability"]
+        print(f"  Probabilité recalée sur le site ({site.site}) : {recaled:.3f} ; décision inchangée")
+    return result
+
+
+def write_output(path: Path, provenance: dict, results: list, patient) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    export = {"schema": OUTPUT_SCHEMA, "provenance": provenance, "predictions": results}
+    if patient is not None:
+        export["patient_decision"] = patient
+    path.write_text(json.dumps(export, indent=2, ensure_ascii=False, allow_nan=False), encoding="utf-8")
+    print(f"Résultats : {path}")
+
+
+def main() -> None:
+    safe_console()
+    parser = build_parser()
+    args = parser.parse_args()
+    _load()
+    check_args(parser, args)
 
     predictor = Predictor(
         args.head,
@@ -397,35 +506,9 @@ def main() -> None:
         if (reason := lesions.incompatibility(predictor.provenance)) is not None:
             print(f"Seconde planche de --explain non produite : {reason}.")
             lesions = None
-    check, extra = None, []
-    provenance = {
-        **predictor.provenance,
-        "router_head": None,
-        "router_head_sha256": None,
-        "router_checkpoint_sha256": None,
-        "router_checkpoint_check": "non demandé",
-        "quality_warning": None,
-        "site_calibration": None if site is None else str(site.path),
-        "site_calibration_sha256": None if site is None else file_fingerprint(site.path),
-        "site": None if site is None else site.site,
-        "reject_unusable": args.reject_unusable,
-        "declared_image_type": "dermoscopie" if args.dermoscopie else None,
-        "lesion_model": None if lesions is None else str(lesions.path),
-        "lesion_model_sha256": None if lesions is None else file_fingerprint(lesions.path),
-        "run": run_info(),
-    }
-    if args.modality_check:
-        from src.pipeline.modality_check import ModalityCheck
-
-        if args.router_checkpoint.exists() and args.router_head.exists():
-            check = ModalityCheck(args.router_head, args.router_checkpoint)
-            provenance["router_head"] = str(args.router_head)
-            provenance["router_head_sha256"] = file_fingerprint(args.router_head)
-            provenance["router_checkpoint_sha256"] = check.checkpoint_sha256
-            provenance["router_checkpoint_check"] = check.checkpoint_check
-        else:
-            provenance["router_checkpoint_check"] = "impossible : poids du routeur absents"
-            extra.append(f"Type d'image non vérifié : poids du routeur absents ({args.router_checkpoint}).")
+    extra = []
+    provenance = run_provenance(args, predictor, site, lesions)
+    check = modality_router(args, provenance, extra)
     quality = None
     if args.quality_warning:
         if predictor.modality != "fundus":
@@ -445,54 +528,7 @@ def main() -> None:
         provenance["review_band"] = review.provenance
     results = []
     for image in args.images:
-        if (error := read_error(image)) is not None:
-            quality_report = {"usable": False, "blur_score": None, "reasons": [error]}
-            unread = Prediction(image=str(image), quality=quality_report, findings={}, rejected=True, error=error)
-            print(f"\n{image} : non lue ({error}), aucun score")
-            results.append(unread.to_dict())
-            continue
-        prediction = analyse(predictor, image, (*extra, caution), check, args.reject_unusable)
-        if quality is not None and not prediction.rejected:
-            opinion = quality(image)
-            prediction.quality["learned_warning"] = opinion.to_dict()
-            if opinion.flagged:
-                prediction.warnings.append(QUALITY_MESSAGE)
-        if prediction.rejected:  # contrôle qualité échoué : pas passée dans le modèle
-            print(f"\n{image} : refusée par le contrôle qualité ({' ; '.join(prediction.quality['reasons'])})")
-            results.append(prediction.to_dict())
-            continue
-        band = None
-        if review is not None:
-            melanoma = prediction.findings[review.provenance["class"]]
-            if melanoma.get("threshold") != review.threshold:
-                raise ValueError("zone « à revoir » : seuil appliqué différent de celui de la zone")
-            band = review.check(melanoma["probability"])
-            if band["to_review"]:
-                prediction.warnings.append(REVIEW_MESSAGE)
-        if args.explain is not None and maps_hidden(prediction):
-            prediction.warnings.append(MAPS_HIDDEN)
-        elif args.explain is not None:
-            prediction.explanations = explain(predictor, prediction, image, args.explain, args.explain_max, lesions)
-            if (message := no_colour_warning(prediction.explanations)) is not None:
-                prediction.warnings.append(message)
-        recalibrate(prediction, site)
-        results.append(prediction.to_dict(review_band=band))
-        print(f"\n{image} : {results[-1]['status']}")
-        for warning in prediction.warnings:
-            print(f"  ⚠ {warning}")
-        for item in prediction.explanations or []:
-            share = item["outside_retina_share"]
-            outside = "" if share is None else f", {share:.0%} de l'effet hors de la rétine"
-            print(f"  Carte {item['class']} ({item['why']}{outside}) : {item['file']}")
-        if args.thresholds is not None and args.policy in POLICY_NOTES:
-            print(f"  {POLICY_NOTES[args.policy]}")
-        missing = "score seul (pas de seuil)" if args.thresholds is None else "pas de décision (preuve insuffisante)"
-        print(f"  {SCORE_NOTE}")
-        for name, finding in sorted(prediction.findings.items(), key=lambda kv: -kv[1]["probability"]):
-            print(finding_line(name, finding, missing))
-        if site is not None:
-            recaled = results[-1]["findings"]["DR"]["site_probability"]
-            print(f"  Probabilité recalée sur le site ({site.site}) : {recaled:.3f} ; décision inchangée")
+        results.append(process_image(image, args, predictor, (*extra, caution), check, quality, review, lesions, site))
     patient = None
     if patient_rule is not None:
         scores = [None if r["rejected"] else r["findings"]["DR"]["probability"] for r in results]
@@ -501,12 +537,7 @@ def main() -> None:
         print_patient(patient)
     print(f"\n{DISCLAIMER}")
     if args.out is not None:
-        args.out.parent.mkdir(parents=True, exist_ok=True)
-        export = {"schema": OUTPUT_SCHEMA, "provenance": provenance, "predictions": results}
-        if patient is not None:
-            export["patient_decision"] = patient
-        args.out.write_text(json.dumps(export, indent=2, ensure_ascii=False, allow_nan=False), encoding="utf-8")
-        print(f"Résultats : {args.out}")
+        write_output(args.out, provenance, results, patient)
     if unreadable := sum("error" in r for r in results):
         raise SystemExit(f"{unreadable} image(s) non lue(s) sur {len(results)}")  # code de sortie 1
 
