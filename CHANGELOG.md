@@ -6,6 +6,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 ## [Non publié]
 
 ### Ajouté
+- BRSET signalée comme abandonnée le 23 décembre (accès PhysioNet non obtenu) dans `docs/DROITS_DONNEES.md` et `docs/QUALITE_EXPOSITION.md` (24 déc., audit du 24, P2-6).
 - Passage unique sur les dermoscopies ISIC jamais lues, rendu sûr avant le calcul (24 déc., audit du 24, P1-2) : une collection sans mélanome est « non calculable » au lieu d'arrêter le rapport, valeurs non finies écrites vides, scores enregistrés hors dépôt avant toute mesure ; ajout daté au plan, tests.
 - Valeur ajoutée de la tête peau sur des dermoscopies jamais lues, avant le calcul (24 déc., plan `docs/plans/valeur_ajoutee_peau_isic_inedit.md`) : `scripts/valeur_ajoutee_peau_isic_inedit.py` (étapes `preparer`, `representations` sans étiquettes, `rapport` en passage unique) ; fausses alertes à sensibilité 0,90 et AUROC du mélanome P − KP1, dans un ordre fixé, bootstrap par grappes ; tests sur données fictives.
 - Plan pour démontrer la valeur ajoutée de la tête peau sur des dermoscopies jamais lues (24 déc., commité avant tout téléchargement, `docs/plans/valeur_ajoutee_peau_isic_inedit.md`) : collections ISIC 294, 469 et 482, images, lésions et patients déjà vus exclus (18 412 images, 1 926 mélanomes au repérage) ; P contre KP1 ; critère 1 fausses alertes à sensibilité 0,90, critère 2 AUROC du mélanome, dans un ordre fixé ; bootstrap apparié par patient, lésion ou image.

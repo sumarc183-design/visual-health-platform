@@ -194,6 +194,10 @@ confirmation si l'accréditation PhysioNet est obtenue. Les deux licences sont n
 commerciales à l'origine ; usage commercial accordé le 23 décembre 2026.
 Rien n'a été téléchargé ni demandé.
 
+**Mise à jour du 24 décembre 2026** : BRSET abandonnée le 23 décembre (accès PhysioNet non
+obtenu). Les confirmations indépendantes se font sur des bases en accès libre (MMRDR,
+SUSTech-SYSU, Paraguay), voir [`RESULTATS.md`](RESULTATS.md).
+
 ## Questions à trancher
 
 1. ~~Le projet est-il un « projet impliquant une entreprise » au sens de la licence de

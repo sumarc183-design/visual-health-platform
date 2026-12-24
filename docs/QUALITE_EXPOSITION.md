@@ -327,6 +327,9 @@ réel, il faudrait le recalibrer sur le site concerné.
 
 ## Bases annotées en qualité : EyeQ écartée, BRSET candidate (12 novembre 2026)
 
+**Mise à jour du 24 décembre 2026** : BRSET abandonnée le 23 décembre (accès PhysioNet non
+obtenu). Ce qui suit est gardé tel qu'écrit le 12 novembre.
+
 **Pour réunir plus de vrais défauts annotés, BRSET est la meilleure piste ; EyeQ ne
 l'est pas.**
 
