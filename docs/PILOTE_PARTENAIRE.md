@@ -18,7 +18,7 @@ Prioriser ce périmètre sur une proposition multi-indications. La HAS décrit d
 
 | Priorité | Interlocuteur | Demande |
 |---|---|---|
-| 1 | Référent médical ou coordination OPHDIAT, via une introduction du tuteur | 20 minutes sur les reprises de clichés, les appareils utilisés et l’existence d’un historique des images difficiles à lire. [Réseau AP-HP](https://reseau-ophdiat.aphp.fr/nos-sites-de-depistage-ophdiat/) |
+| 1 | Référent médical ou coordination OPHDIAT, via une introduction du tuteur | 20 minutes sur les reprises de clichés, les appareils utilisés et l’existence d’un historique des images difficiles à lire. [Réseau AP-HP](https://reseau-ophdiat.aphp.fr/nos-sites-de-depistage-ophdiat/) (site injoignable le 24 déc. 2026), [présentation du réseau, SFE 2023](https://www.sfendocrino.org/wp-content/uploads/2023/10/13_Pascale_MASSIN_p177a182.pdf) |
 | 2 | Un autre site du réseau équipé différemment | Entretien de comparaison. En cas d’intérêt, identifier une possibilité de confirmation sur un deuxième appareil. |
 | 3 | Promoteur ou unité de recherche du site retenu, puis DPO et DSI | Définir le cadre, les responsabilités et la faisabilité d’une exécution sur site, avant tout accès aux données. |
 

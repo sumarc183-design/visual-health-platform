@@ -6,6 +6,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 ## [Non publié]
 
 ### Ajouté
+- Dossier de pilote : seconde source pour le réseau OPHDIAT (présentation SFE 2023), le site du réseau ne répondant pas le 24 décembre (audit du 24).
 - `predict.py --help` et une option fausse répondent en 0,1 s au lieu de 20 s (24 déc., audit du 24, P2-4) : torch, timm et les modèles sont importés après la lecture des options ; prédictions et sortie identiques sur une image IDRiD et une dermoscopie ; test ajouté.
 - Test de la planche des lésions accéléré, de 1 000 s à 14 s avec un seul fil (24 déc., audit du 24, P2-5) : occlusion remplacée par un résultat factice dans ce seul test, l'occlusion servie reste couverte par deux autres tests.
 - BRSET signalée comme abandonnée le 23 décembre (accès PhysioNet non obtenu) dans `docs/DROITS_DONNEES.md` et `docs/QUALITE_EXPOSITION.md` (24 déc., audit du 24, P2-6).
