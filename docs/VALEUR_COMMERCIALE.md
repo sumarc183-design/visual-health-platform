@@ -8,7 +8,9 @@ elle ne contient aucune mesure nouvelle.
 Le projet ne vend pas encore un dépistage meilleur que l'existant. Ce qui progresse : **le modèle
 classique K1, à seuil fixé d'avance, réduit les fausses alertes de 18 à 25 %** face au dépistage
 servi sur trois bases dont une jamais lue ; **sur une quatrième, du Paraguay, il en donne plus** (et
-détecte mieux) : son seuil est à vérifier sur chaque site. La spécificité reste en dessous de celle annoncée par
+détecte mieux) : son seuil est à vérifier sur chaque site. **Une fois recalé sur place avec une
+centaine d'images annotées, K1 y divise les fausses alertes par quatre** (3,2 contre 13,6 pour 100,
+spécificité 0,935 à sensibilité 0,898 ; [seuil local](plans/k1_paraguay_seuil_local.md)). La spécificité reste en dessous de celle annoncée par
 les produits autorisés, mesurée sur un autre critère.
 
 ## Ce qui a été mesuré
@@ -41,7 +43,9 @@ les produits autorisés, mesurée sur un autre critère.
 - **Une évaluation honnête sur les images d'un site** : plans fixés avant calcul, passage unique,
   intervalles de confiance, contrôle des doublons. C'est rare dans les offres du marché.
 - **L'adaptation au site** : seuil et calibration vérifiés ou recalés sur place
-  ([adapter à un site](ADAPTATION_SITE.md)).
+  ([adapter à un site](ADAPTATION_SITE.md)). Au Paraguay, 50 à 100 images annotées suffisent pour que
+  K1 passe de 21,7 à environ 3 fausses alertes pour 100, sans perdre en sensibilité : **le produit
+  le plus crédible aujourd'hui est K1 plus un recalage du seuil par site**.
 - **Un coût de calcul faible** : tout tourne sur un ordinateur sans carte graphique.
 - **Plusieurs indications sur une même chaîne** (rétine, peau, glaucome en démonstration).
 
