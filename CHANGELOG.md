@@ -6,6 +6,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 ## [Non publié]
 
 ### Ajouté
+- Test de la planche des lésions accéléré, de 1 000 s à 14 s avec un seul fil (24 déc., audit du 24, P2-5) : occlusion remplacée par un résultat factice dans ce seul test, l'occlusion servie reste couverte par deux autres tests.
 - BRSET signalée comme abandonnée le 23 décembre (accès PhysioNet non obtenu) dans `docs/DROITS_DONNEES.md` et `docs/QUALITE_EXPOSITION.md` (24 déc., audit du 24, P2-6).
 - Passage unique sur les dermoscopies ISIC jamais lues, rendu sûr avant le calcul (24 déc., audit du 24, P1-2) : une collection sans mélanome est « non calculable » au lieu d'arrêter le rapport, valeurs non finies écrites vides, scores enregistrés hors dépôt avant toute mesure ; ajout daté au plan, tests.
 - Valeur ajoutée de la tête peau sur des dermoscopies jamais lues, avant le calcul (24 déc., plan `docs/plans/valeur_ajoutee_peau_isic_inedit.md`) : `scripts/valeur_ajoutee_peau_isic_inedit.py` (étapes `preparer`, `representations` sans étiquettes, `rapport` en passage unique) ; fausses alertes à sensibilité 0,90 et AUROC du mélanome P − KP1, dans un ordre fixé, bootstrap par grappes ; tests sur données fictives.

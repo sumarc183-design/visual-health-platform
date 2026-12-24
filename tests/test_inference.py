@@ -344,6 +344,16 @@ def test_cli_explain_adds_the_lesion_panel_for_its_own_model_only(setup, green_h
     model = tmp_path / "lesions.pt"
     _lesion_model(model, checkpoint, np.random.default_rng(0))
     monkeypatch.setattr(predict, "LESION_MODEL", model)
+
+    # Ce test porte sur la planche des lésions : l'occlusion réelle (169 passages du modèle, plus de
+    # 1 000 s avec un seul fil) est couverte par les deux tests précédents (audit du 24 déc., P2-5).
+    def quick_occlusion(self, image_path, class_name, batch_size=16):
+        image = self.image_tensor(image_path)
+        size = image.shape[-1]
+        heat = np.zeros(image.shape[-2:], np.float32)
+        return {"heat": heat, "image": image, "logit": 0.0, "patch": size // 7, "stride": size // 14}
+
+    monkeypatch.setattr(Predictor, "explain", quick_occlusion)
     out, maps = tmp_path / "predictions.json", tmp_path / "cartes"
     argv = ["predict.py", str(setup["image"]), "--head", str(path), "--checkpoint", str(checkpoint)]
     argv += ["--no-modality-check", "--device", "cpu", "--out", str(out), "--explain", str(maps), "--explain-max", "1"]
