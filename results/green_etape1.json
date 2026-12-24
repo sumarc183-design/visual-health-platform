@@ -1,0 +1,167 @@
+{
+  "plan": "docs/plans/adaptation_green.md",
+  "status": "exploratoire : bases déjà lues, aucune preuve",
+  "run": {
+    "git_commit": "5627069",
+    "python": "3.12.10",
+    "versions": {
+      "numpy": "2.5.5",
+      "scikit-learn": "1.9.1",
+      "torch": "2.15.0+cpu",
+      "timm": "1.0.31"
+    }
+  },
+  "g": {
+    "fingerprint": "aaf81eae62d31047",
+    "lr": 1e-05,
+    "best_epoch": 9,
+    "threshold": 0.015603534877300262
+  },
+  "k1_fingerprint": "3ba3997dfb046538",
+  "bases": {
+    "messidor2": {
+      "images": 1744,
+      "with_dr": 727,
+      "auroc": {
+        "V": 0.7518945464922995,
+        "K1": 0.8800231010916212,
+        "G": 0.8437808966956512,
+        "G_minus_V": 0.09188635020335167,
+        "G_minus_K1": -0.036242204395970035
+      },
+      "at_sensitivity_0_90": {
+        "V": {
+          "false_alerts_per_100": 43.5,
+          "specificity": 0.25467059980334317,
+          "sensitivity": 0.9009628610729024
+        },
+        "K1": {
+          "false_alerts_per_100": 25.1,
+          "specificity": 0.5703048180924287,
+          "sensitivity": 0.9009628610729024
+        },
+        "G": {
+          "false_alerts_per_100": 33.7,
+          "specificity": 0.4218289085545723,
+          "sensitivity": 0.9009628610729024
+        }
+      }
+    },
+    "deepdrid": {
+      "images": 2000,
+      "with_dr": 1086,
+      "auroc": {
+        "V": 0.8889708282457052,
+        "K1": 0.9010944948841633,
+        "G": 0.9011191774363191,
+        "G_minus_V": 0.012148349190613916,
+        "G_minus_K1": 2.468255215581916e-05
+      },
+      "at_sensitivity_0_90": {
+        "V": {
+          "false_alerts_per_100": 16.2,
+          "specificity": 0.6455142231947484,
+          "sensitivity": 0.9005524861878453
+        },
+        "K1": {
+          "false_alerts_per_100": 12.2,
+          "specificity": 0.7319474835886215,
+          "sensitivity": 0.9005524861878453
+        },
+        "G": {
+          "false_alerts_per_100": 14.4,
+          "specificity": 0.6849015317286652,
+          "sensitivity": 0.9005524861878453
+        }
+      }
+    },
+    "idrid": {
+      "images": 516,
+      "with_dr": 348,
+      "auroc": {
+        "V": 0.9344126299945266,
+        "K1": 0.9752753831417623,
+        "G": 0.961540435139573,
+        "G_minus_V": 0.027127805145046424,
+        "G_minus_K1": -0.013734948002189329
+      },
+      "at_sensitivity_0_90": {
+        "V": {
+          "false_alerts_per_100": 6.4,
+          "specificity": 0.8035714285714286,
+          "sensitivity": 0.9051724137931034
+        },
+        "K1": {
+          "false_alerts_per_100": 0.8,
+          "specificity": 0.9761904761904762,
+          "sensitivity": 0.9022988505747126
+        },
+        "G": {
+          "false_alerts_per_100": 1.6,
+          "specificity": 0.9523809523809523,
+          "sensitivity": 0.9022988505747126
+        }
+      }
+    },
+    "fdr26": {
+      "images": 2999,
+      "with_dr": 2495,
+      "auroc": {
+        "V": 0.7848745109266151,
+        "K1": 0.818855965900054,
+        "G": 0.7915974806756371,
+        "G_minus_V": 0.006722969749021979,
+        "G_minus_K1": -0.027258485224416984
+      },
+      "at_sensitivity_0_90": {
+        "V": {
+          "false_alerts_per_100": 11.2,
+          "specificity": 0.3333333333333333,
+          "sensitivity": 0.9002004008016032
+        },
+        "K1": {
+          "false_alerts_per_100": 12.0,
+          "specificity": 0.2857142857142857,
+          "sensitivity": 0.9002004008016032
+        },
+        "G": {
+          "false_alerts_per_100": 12.1,
+          "specificity": 0.2777777777777778,
+          "sensitivity": 0.9002004008016032
+        }
+      }
+    },
+    "jichi_test": {
+      "images": 2697,
+      "with_dr": 847,
+      "auroc": {
+        "V": 0.8017754235936054,
+        "K1": 0.8873537764446855,
+        "G": 0.8375219375219376,
+        "G_minus_V": 0.03574651392833217,
+        "G_minus_K1": -0.049831838922747895
+      },
+      "at_sensitivity_0_90": {
+        "V": {
+          "false_alerts_per_100": 43.3,
+          "specificity": 0.3681081081081081,
+          "sensitivity": 0.9008264462809917
+        },
+        "K1": {
+          "false_alerts_per_100": 31.1,
+          "specificity": 0.547027027027027,
+          "sensitivity": 0.9008264462809917
+        },
+        "G": {
+          "false_alerts_per_100": 43.6,
+          "specificity": 0.3643243243243243,
+          "sensitivity": 0.9008264462809917
+        }
+      }
+    }
+  },
+  "mean_auroc_gain_G_minus_V": 0.03472639764327323,
+  "mean_auroc_gap_G_minus_K1": -0.025408558798633685,
+  "rule": "gain moyen d'AUROC G − V ≥ +0.02",
+  "rule_met": true
+}
