@@ -95,3 +95,30 @@ fixés sur la validation EyePACS : V 0,124 (seuil servi), K1 0,045.
   usages (carte de lésions, qualité, autres indications).
 - **Ce que ça ne dit pas** : statut externe exposé (bases déjà lues pour K1) ; une base jamais lue
   reste nécessaire avant tout usage clinique.
+
+## Ajouts datés
+
+**24 décembre 2026, après le résultat ci-dessus, avant toute lecture de SUSTech-SYSU** : la
+limite « bases déjà lues » est levée par une base jamais lue. **SUSTech-SYSU**
+([figshare 12570770](https://figshare.com/articles/dataset/12570770), Li Lin et al., 2020 :
+1 219 photos du fond d'œil de patients diabétiques et de témoins, Chine) n'a jamais servi dans le
+projet ; elle n'est ni dans le pré-entraînement de RETFound-Green (AIROGS, DDR, ODIR), ni dans les
+images d'apprentissage de V et de K1 (RFMiD, EyePACS). Archive téléchargée et MD5 de figshare
+vérifié ; seule la fiche figshare a été lue. Ce qui est fixé maintenant :
+
+- **Modèles et seuils** : V et K1 inchangés, aux seuils déjà fixés sur EyePACS (V 0,124, K1 0,045).
+- **Images** : toutes les photos qui ont un stade de rétinopathie.
+- **Étiquette** : la base donne trois protocoles de gradation. On prend l'échelle internationale à
+  5 stades (ICDR) si elle en fait partie, sinon le premier protocole du fichier d'annotations ;
+  « toute rétinopathie » = tout stade au-dessus de « pas de rétinopathie ». Le choix est fait sur
+  les noms de colonnes et le README, avant d'ouvrir les stades.
+- **Unité** : par patient (moyenne par œil, puis maximum des deux yeux) si un identifiant patient
+  existe ; sinon par image. Choix fait sur la structure, avant d'ouvrir les stades.
+- **Doublons** : images identiques octet pour octet à une image d'une base déjà utilisée retirées,
+  nombre publié.
+- **Critères et conséquences** : ceux de ce plan, sur SUSTech-SYSU seule. Statut : **externe
+  indépendant** (base jamais lue). La base est petite : les intervalles seront plus larges, et un
+  critère non atteint sera publié tel quel.
+- **Ordre** : commit de cet ajout ; lecture du README et contrôle de la structure (colonnes,
+  effectifs par stade, sans aucun score) ; script et tests commités ; passage unique, publié tel
+  quel. Calcul sur ce PC ; totaux seulement.
