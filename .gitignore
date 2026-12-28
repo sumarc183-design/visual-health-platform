@@ -64,3 +64,6 @@ dist/
 /k1/
 /k1_k3/
 *_eyepacs_validation.npz
+
+# Exports, diagnostics et paramètres locaux des partenaires
+/site/

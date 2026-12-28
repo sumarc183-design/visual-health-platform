@@ -12,6 +12,7 @@ car ODIR nomme ses images de la même façon. L'historique Git n'est pas inspect
 """
 
 import re
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -122,3 +123,12 @@ def test_detector_reads_whole_arrays_and_text(tmp_path):
     assert restricted_in_text("image,grade\naptos/0a1b2c3d4e5f,2\n")
     assert restricted_in_text("id;grade\n0a1b2c3d4e5f;2\n")
     assert not restricted_in_text("commit 8d5cd74 ; empreinte 431de5dbc1bebbb3 ; 3401_left.jpg")
+
+
+def test_site_exports_are_private():
+    if not shutil.which("git"):
+        pytest.skip("git indisponible")
+    assert not tracked("site")
+    examples = ["site/predictions.json", "site/etiquettes.csv", "site/recalage.json", "site/centre/images/a.jpg"]
+    ignored = subprocess.check_output(["git", "check-ignore", "--no-index", *examples], cwd=ROOT, text=True)
+    assert ignored.splitlines() == examples
