@@ -1,0 +1,252 @@
+{
+  "plan": "docs/plans/k1_par_patient.md",
+  "run": {
+    "git_commit": "69d26c6-dirty",
+    "python": "3.12.10",
+    "versions": {
+      "numpy": "2.5.5",
+      "scikit-learn": "1.9.1",
+      "torch": "2.15.0+cpu",
+      "timm": "1.0.31"
+    }
+  },
+  "served_head": {
+    "head_file": "dr_screening_k1_head.pt",
+    "head_sha256": "ca4a87a66b076040d4181d271be0fdaa74ce7d1760519cb2ebb34580a4cffa17",
+    "checkpoint_sha256": "3ba3997dfb046538",
+    "thresholds_file": "decision_dr_screening_k1.json",
+    "thresholds_fingerprint": "62fe039094eb683f"
+  },
+  "threshold_A_image": 0.045183755457401276,
+  "threshold_B_patient": 0.06418264657258987,
+  "target_sensitivity": 0.9,
+  "bootstrap": {
+    "unit": "patient",
+    "n_boot": 1000,
+    "seed": 42,
+    "paired": true
+  },
+  "eyepacs_validation": {
+    "n_images": 998,
+    "n_patients": 499,
+    "n_positive_patients": 150,
+    "patient_metrics_at_threshold_B": {
+      "threshold": 0.06418264657258987,
+      "tp": 135,
+      "fp": 168,
+      "fn": 15,
+      "tn": 181,
+      "sensitivity": 0.9,
+      "specificity": 0.5186246418338109,
+      "ppv": 0.44554455445544555,
+      "npv": 0.923469387755102,
+      "f1": 0.5960264900662252
+    }
+  },
+  "deepdrid": {
+    "n_patients": 500,
+    "n_positive": 337,
+    "n_eyes": 1000,
+    "rules": {
+      "A": {
+        "tp": 335,
+        "fp": 141,
+        "fn": 2,
+        "tn": 22,
+        "sensitivity": 0.9940652818991098,
+        "specificity": 0.13496932515337423,
+        "ppv": 0.7037815126050421,
+        "npv": 0.9166666666666666,
+        "referred_per_100": 95.19999999999999,
+        "referable_sensitivity": 1.0,
+        "n_referable": 248
+      },
+      "B": {
+        "tp": 332,
+        "fp": 111,
+        "fn": 5,
+        "tn": 52,
+        "sensitivity": 0.9851632047477745,
+        "specificity": 0.31901840490797545,
+        "ppv": 0.7494356659142212,
+        "npv": 0.9122807017543859,
+        "referred_per_100": 88.6,
+        "referable_sensitivity": 1.0,
+        "n_referable": 248
+      },
+      "C": {
+        "tp": 335,
+        "fp": 129,
+        "fn": 2,
+        "tn": 34,
+        "sensitivity": 0.9940652818991098,
+        "specificity": 0.2085889570552147,
+        "ppv": 0.7219827586206896,
+        "npv": 0.9444444444444444,
+        "referred_per_100": 92.80000000000001,
+        "referable_sensitivity": 1.0,
+        "n_referable": 248
+      }
+    },
+    "spec_diff_B_minus_A": 0.18404907975460122,
+    "ci95": {
+      "spec_diff_B_minus_A": [
+        0.13071184995737423,
+        0.24844745222929931
+      ],
+      "sens_B": [
+        0.9705838844413505,
+        0.9970149253731343
+      ],
+      "spec_B": [
+        0.2499630177514793,
+        0.39232142857142854
+      ],
+      "sens_A": [
+        0.9851168199315655,
+        1.0
+      ],
+      "spec_A": [
+        0.08139171511627907,
+        0.18823529411764706
+      ]
+    }
+  },
+  "criteria": {
+    "specificity_gain": {
+      "value": 0.18404907975460122,
+      "ci95": [
+        0.13071184995737423,
+        0.24844745222929931
+      ],
+      "rule": "borne basse > 0",
+      "met": true
+    },
+    "sensitivity_B": {
+      "value": 0.9851632047477745,
+      "ci95": [
+        0.9705838844413505,
+        0.9970149253731343
+      ],
+      "rule": "borne basse >= 0.8",
+      "met": true
+    }
+  },
+  "criteria_met": true,
+  "deepdrid_good_quality_only": {
+    "n_patients": 327,
+    "n_positive": 206,
+    "n_eyes": 472,
+    "rules": {
+      "A": {
+        "tp": 204,
+        "fp": 93,
+        "fn": 2,
+        "tn": 28,
+        "sensitivity": 0.9902912621359223,
+        "specificity": 0.23140495867768596,
+        "ppv": 0.6868686868686869,
+        "npv": 0.9333333333333333,
+        "referred_per_100": 90.82568807339449,
+        "referable_sensitivity": 1.0,
+        "n_referable": 156
+      },
+      "B": {
+        "tp": 201,
+        "fp": 66,
+        "fn": 5,
+        "tn": 55,
+        "sensitivity": 0.9757281553398058,
+        "specificity": 0.45454545454545453,
+        "ppv": 0.7528089887640449,
+        "npv": 0.9166666666666666,
+        "referred_per_100": 81.65137614678899,
+        "referable_sensitivity": 1.0,
+        "n_referable": 156
+      },
+      "C": {
+        "tp": 204,
+        "fp": 81,
+        "fn": 2,
+        "tn": 40,
+        "sensitivity": 0.9902912621359223,
+        "specificity": 0.3305785123966942,
+        "ppv": 0.7157894736842105,
+        "npv": 0.9523809523809523,
+        "referred_per_100": 87.1559633027523,
+        "referable_sensitivity": 1.0,
+        "n_referable": 156
+      }
+    },
+    "spec_diff_B_minus_A": 0.22314049586776857
+  },
+  "messidor2": {
+    "n_patients": 874,
+    "n_positive": 423,
+    "n_eyes": 1744,
+    "rules": {
+      "A": {
+        "tp": 403,
+        "fp": 302,
+        "fn": 20,
+        "tn": 149,
+        "sensitivity": 0.9527186761229315,
+        "specificity": 0.3303769401330377,
+        "ppv": 0.5716312056737589,
+        "npv": 0.8816568047337278,
+        "referred_per_100": 80.66361556064074,
+        "referable_sensitivity": 1.0,
+        "n_referable": 268
+      },
+      "B": {
+        "tp": 394,
+        "fp": 265,
+        "fn": 29,
+        "tn": 186,
+        "sensitivity": 0.9314420803782506,
+        "specificity": 0.4124168514412417,
+        "ppv": 0.5978755690440061,
+        "npv": 0.8651162790697674,
+        "referred_per_100": 75.40045766590389,
+        "referable_sensitivity": 0.996268656716418,
+        "n_referable": 268
+      },
+      "C": {
+        "tp": 394,
+        "fp": 265,
+        "fn": 29,
+        "tn": 186,
+        "sensitivity": 0.9314420803782506,
+        "specificity": 0.4124168514412417,
+        "ppv": 0.5978755690440061,
+        "npv": 0.8651162790697674,
+        "referred_per_100": 75.40045766590389,
+        "referable_sensitivity": 0.996268656716418,
+        "n_referable": 268
+      }
+    },
+    "spec_diff_B_minus_A": 0.08203991130820398,
+    "ci95": {
+      "spec_diff_B_minus_A": [
+        0.055681232276359884,
+        0.10681866744366744
+      ],
+      "sens_B": [
+        0.9051094890510949,
+        0.9550055970149254
+      ],
+      "spec_B": [
+        0.3690084717565458,
+        0.45836460739030016
+      ],
+      "sens_A": [
+        0.9294702666593122,
+        0.972027972027972
+      ],
+      "spec_A": [
+        0.28735632183908044,
+        0.3752780172209645
+      ]
+    }
+  }
+}
