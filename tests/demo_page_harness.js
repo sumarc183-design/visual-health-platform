@@ -51,6 +51,14 @@ const click = async (id) => { el(id).onclick(); await tick(); };
 const eyes = () => JSON.parse(state("JSON.stringify(eyes)"));
 
 const scenarios = {
+  async duplicated_content(){
+    for(const eye of ["G","D"]){await submit(eye);await reply(analysis({image_sha256:"aaa"}));}
+    return {eyes:eyes().length,out:el("out").innerHTML};
+  },
+  async cancelled_analysis(){
+    await submit("G");await click("cancel");await reply(analysis());
+    return {eyes:eyes().length,out:el("out").innerHTML};
+  },
   async eye_changed_during_analysis() {
     await submit("G");
     el("eye").value = "D";

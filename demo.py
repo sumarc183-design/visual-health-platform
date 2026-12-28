@@ -40,6 +40,7 @@ sys.path.insert(0, str(ROOT))
 
 import src.pipeline.registry as registry  # noqa: E402
 from src.pipeline.image_check import read_error  # noqa: E402
+from src.pipeline.patient_decision import PatientRuleUnavailable  # noqa: E402
 from src.pipeline.registry import DERMOSCOPY_REQUIRED, REGISTRY  # noqa: E402
 
 # Une tête « local » (glaucome) n'est pas dans le dépôt : l'exiger empêcherait la démo de démarrer.
@@ -56,15 +57,12 @@ MAX_PATIENT_BYTES = 64 * 1024
 
 
 def available_usages(root: Path) -> dict:
-    """Usages servis, plus les têtes locales dont la tête, les seuils et les poids sont sous `root`."""
-    local = {
+    """N'offrir que les modèles dont les trois fichiers sont installés."""
+    return {
         name: entry
         for name, entry in REGISTRY.items()
-        if entry.flag
-        and entry.status == "local"
-        and all((root / p).exists() for p in (entry.head, entry.thresholds, entry.checkpoint))
+        if entry.flag and all((root / p).is_file() for p in (entry.head, entry.thresholds, entry.checkpoint))
     }
-    return {**USAGES, **local}
 
 
 def missing_artifacts(root: Path) -> list[str]:
@@ -120,7 +118,11 @@ class Analyzer:
             if "zones" in maps:
                 path = self.root / LESION_MODEL
                 lesions = LesionCells(path) if path.exists() else None
-                reason = "modèle absent" if lesions is None else lesions.incompatibility(predictor.provenance)
+                green = self.root / registry.GREEN_CHECKPOINT
+                if lesions is not None and predictor.backbone_name == "convnext" and green.exists():
+                    if not hasattr(predictor, "_lesion_tokens"):  # K1 : carte par Green, chargé une fois
+                        predictor.attach_lesion_tokens(green)
+                reason = "modèle absent" if lesions is None else lesions.incompatibility(predictor.tokens_provenance())
                 if reason is None:
                     items.append(lesion_map(predictor, prediction, image_path, out_dir, lesions))
                 else:
@@ -148,20 +150,23 @@ class Analyzer:
 
     def __call__(self, usage: str, image_path: Path, maps: tuple[str, ...] = ()) -> dict:
         from src.pipeline.inference import DISCLAIMER
+        from src.pipeline.referable import apply_referable
         from src.pipeline.serving import MAPS_HIDDEN, POLICY_NOTES, analyse, maps_hidden, recalibrate
 
         entry = REGISTRY[usage]
         with self._lock:  # un calcul à la fois : CPU et mémoire du poste
             predictor = self._predictor(usage)
             check, missing = self._check()
-            prediction = analyse(predictor, image_path, (missing, entry.warning), check)
+            prediction = analyse(predictor, image_path, (missing, entry.warning), check, require_router=bool(missing))
+            if usage == "dr_screening":  # avant les cartes : elles suivent la décision au seuil du site
+                recalibrate(prediction, self.site)
+                if check is not None:
+                    apply_referable(prediction, self._referable(predictor))
             pictures = []
             if maps and maps_hidden(prediction):
                 prediction.warnings.append(MAPS_HIDDEN)
             elif maps and not prediction.rejected:
                 pictures = self._maps(predictor, prediction, image_path, maps)
-        if usage == "dr_screening":
-            recalibrate(prediction, self.site)
         out = prediction.to_dict()
         out["site"] = None if self.site is None or usage != "dr_screening" else self.site.site
         out["maps"] = pictures
@@ -169,19 +174,41 @@ class Analyzer:
         out["policy_note"] = POLICY_NOTES.get(entry.policy)
         return out
 
+    def _referable(self, predictor):
+        """Seuil « à adresser » de la tête chargée (src/pipeline/referable.py), ou None."""
+        from src.pipeline.referable import find_referable
+
+        provenance = getattr(predictor, "provenance", None) or {}
+        head = provenance.get("head_sha256")
+        return None if head is None else find_referable(head, root=self.root)
+
+    def patient_available(self) -> bool:
+        """Vrai si la règle B est disponible pour le modèle installé."""
+        from src.pipeline.patient_decision import PatientRuleUnavailable
+
+        try:
+            self.patient(["G"], [None], [False])
+        except PatientRuleUnavailable:
+            return False
+        return True
+
     def patient(self, eyes: list[str], scores: list[float | None], flagged: list[bool]) -> dict:
         """Décision par patient du dépistage (règle B de `predict.py --patient-eyes`), à partir
         des scores de rétinopathie déjà calculés par la page pour chaque image (None : refusée)."""
         from src.pipeline.inference import DISCLAIMER
-        from src.pipeline.patient_decision import RESULT, load_patient_rule
+        from src.pipeline.patient_decision import load_patient_rule
 
         entry = REGISTRY["dr_screening"]
         with self._lock:
             if self._patient_rule is None:
                 self._patient_rule = load_patient_rule(
-                    self.root / entry.head, self.root / entry.thresholds, result=self.root / RESULT
+                    self.root / entry.head, self.root / entry.thresholds, root=self.root
                 )
         out = self._patient_rule.decide(eyes, scores, flagged)
+        if self.site is not None and self.site.threshold is not None:
+            from src.pipeline.site_calibration import SITE_PATIENT_NOTE
+
+            out["warnings"].append(SITE_PATIENT_NOTE)
         out["disclaimer"] = DISCLAIMER
         return out
 
@@ -219,9 +246,15 @@ def patient_request(body: bytes) -> tuple[list[str], list[float | None], list[bo
     if not isinstance(images, list) or not 1 <= len(images) <= MAX_PATIENT_IMAGES:
         raise ValueError(f"de 1 à {MAX_PATIENT_IMAGES} images par patient")
     eyes, scores, flagged = [], [], []
+    seen = set()
     for item in images:
         if not isinstance(item, dict) or item.get("eye") not in ("G", "D"):
             raise ValueError("œil inconnu (G ou D)")
+        digest = item.get("image_sha256")
+        if digest is not None:
+            if not isinstance(digest, str) or not digest.strip() or digest in seen:
+                raise ValueError("Image en double ou empreinte invalide")
+            seen.add(digest)
         score = item.get("score")
         if score is not None and (
             isinstance(score, bool) or not isinstance(score, (int, float)) or not 0.0 <= score <= 1.0
@@ -235,7 +268,7 @@ def patient_request(body: bytes) -> tuple[list[str], list[float | None], list[bo
     return eyes, scores, flagged
 
 
-def make_handler(analyze, usages: dict | None = None, patient=None):
+def make_handler(analyze, usages: dict | None = None, patient=None, patient_ready: bool = True):
     usages = USAGES if usages is None else usages
 
     class Handler(BaseHTTPRequestHandler):
@@ -275,7 +308,7 @@ def make_handler(analyze, usages: dict | None = None, patient=None):
         def do_GET(self):  # noqa: N802 (nom imposé par http.server)
             if urlparse(self.path).path != "/":
                 return self._send(404, b"", "text/plain")
-            self._send(200, page(usages).encode(), "text/html; charset=utf-8")
+            self._send(200, page(usages, patient_ready).encode(), "text/html; charset=utf-8")
 
         def do_POST(self):  # noqa: N802
             url = urlparse(self.path)
@@ -321,6 +354,8 @@ def make_handler(analyze, usages: dict | None = None, patient=None):
                 return self._json(400, {"error": str(error)})
             try:
                 result = patient(eyes, scores, flagged)
+            except PatientRuleUnavailable as error:
+                return self._json(404, {"error": str(error)})
             except Exception as error:
                 self.log_error("décision par patient impossible : %r", error)
                 return self._json(500, {"error": f"décision par patient impossible : {error}"})
@@ -332,12 +367,14 @@ def make_handler(analyze, usages: dict | None = None, patient=None):
     return Handler
 
 
-def page(usages: dict | None = None) -> str:
+def page(usages: dict | None = None, patient_ready: bool = True) -> str:
+    """Page servie ; sans décision par patient mesurée pour le dépistage servi, pas de choix de l'œil."""
     options = "".join(
         f'<label><input type="radio" name="usage" value="{name}"{" checked" if i == 0 else ""}> {entry.summary}</label>'
         for i, (name, entry) in enumerate((USAGES if usages is None else usages).items())
     )
-    return PAGE_FILE.read_text(encoding="utf-8").replace("{{OPTIONS}}", options)
+    html = PAGE_FILE.read_text(encoding="utf-8").replace("{{OPTIONS}}", options)
+    return html.replace("{{EYE_HIDDEN}}", "" if patient_ready else " hidden")
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -352,28 +389,38 @@ def main(argv: list[str] | None = None) -> None:
         "--site-calibration",
         type=Path,
         default=None,
-        help="Recalage du dépistage sur le site (scripts/recaler_site.py) : probabilité recalée affichée",
+        help="Recalage du dépistage sur le site (scripts/recaler_site.py) : probabilité recalée et seuil du site",
     )
     args = parser.parse_args(argv)
+    usages = available_usages(args.root)
     missing = missing_artifacts(args.root)
-    if missing:
+    if not usages:
         parser.error(
             f"fichiers absents sous {args.root.resolve()} : {', '.join(missing)}. Lancer depuis la racine du "
             "dépôt (têtes et seuils suivis par Git, poids dans third_party/) ou indiquer --root."
         )
+    if missing:
+        print("Installation partielle. Fichiers absents : " + ", ".join(missing), file=sys.stderr)
     site = None
     if args.site_calibration is not None:
         from src.models.classifier_head import head_sha256
         from src.pipeline.site_calibration import SiteCalibration
 
+        if "dr_screening" not in usages:
+            parser.error("--site-calibration exige le modèle de dépistage")
         head = torch.load(args.root / REGISTRY["dr_screening"].head, map_location="cpu", weights_only=True)
         try:
             site = SiteCalibration(args.site_calibration, head_sha256(head["state_dict"]))
         except ValueError as error:
             parser.error(f"--site-calibration : {error}")
     analyzer = Analyzer(args.device, args.modality_check, root=args.root, site=site)
+    router_ready = args.modality_check and all((args.root / p).is_file() for p in (ROUTER_HEAD, ROUTER_CHECKPOINT))
+    ready = "dr_screening" in usages and router_ready and analyzer.patient_available()
+    if "dr_screening" in usages and not ready:
+        print("Décision patient indisponible. Vérifier le routeur et le rapport de la règle B.", file=sys.stderr)
     server = ThreadingHTTPServer(
-        (HOST, args.port), make_handler(analyzer, available_usages(args.root), analyzer.patient)
+        (HOST, args.port),
+        make_handler(analyzer, usages, analyzer.patient if ready else None, ready),
     )
     print(f"Démo sur http://{HOST}:{args.port} (Ctrl+C pour arrêter)")
     try:

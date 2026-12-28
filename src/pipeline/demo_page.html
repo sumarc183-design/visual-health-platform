@@ -1,89 +1,520 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Visual Health, démo</title>
+<link rel="icon" href="data:,"><title>Visual Health, démo</title>
 <style>
-:root{--bg:#f6f6f3;--fg:#1d1d1b;--muted:#66665f;--card:#fff;--line:#deded8;--accent:#1f5f8b;--pos:#b3261e;--neg:#2e6b3a;--warn:#8a5a00;--warnbg:#fdf3e1;--posbg:#fbe9e7;--negbg:#e8f3ea}
-@media (prefers-color-scheme:dark){:root{--bg:#161615;--fg:#ececea;--muted:#a3a39c;--card:#20201e;--line:#3a3a36;--accent:#7fb6dc;--pos:#ff8a80;--neg:#8fd19e;--warn:#e8b45a;--warnbg:#2e2615;--posbg:#3a1f1c;--negbg:#1b2e1f}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
-main{max-width:780px;margin:0 auto;padding:28px 16px 48px}
-h1{font-size:1.5rem;margin:0}.muted{color:var(--muted);font-size:.9rem}
-.notice{background:var(--warnbg);border-radius:8px;padding:10px 14px;margin:12px 0 4px;font-size:.92rem}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:16px 0}
-fieldset{border:0;margin:0 0 14px;padding:0}legend{font-weight:600;margin-bottom:6px}
-legend .n{display:inline-block;width:1.5em;height:1.5em;line-height:1.5em;text-align:center;border-radius:50%;background:var(--accent);color:var(--card);font-size:.85rem;margin-right:6px}
-label{display:block;margin:5px 0}select,input[type=file]{font:inherit;margin-top:4px}
-button{font:inherit;padding:9px 18px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--card);cursor:pointer}
-button.ghost{background:transparent;color:var(--accent)}button:disabled{opacity:.5}
-table{width:100%;border-collapse:collapse;margin:8px 0}td,th{text-align:left;padding:7px 4px;border-bottom:1px solid var(--line)}th{font-size:.85rem;color:var(--muted);font-weight:600}
-td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
-.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:600;font-size:.9rem}
-.pos{color:var(--pos);font-weight:600}.neg{color:var(--neg)}.badge.pos{background:var(--posbg)}.badge.neg{background:var(--negbg)}.badge.none{background:var(--line)}
-.warn{color:var(--warn)}.result{display:grid;grid-template-columns:minmax(0,200px) 1fr;gap:18px;align-items:start}
-@media (max-width:560px){.result{grid-template-columns:1fr}}
-img{max-width:100%;border-radius:8px}img.map{width:100%}figure{margin:16px 0}figcaption{color:var(--muted);font-size:.9rem}
+:root {
+  --bg: #f6f6f3;
+  --fg: #1d1d1b;
+  --muted: #66665f;
+  --card: #fff;
+  --line: #deded8;
+  --accent: #1f5f8b;
+  --pos: #b3261e;
+  --neg: #2e6b3a;
+  --warn: #8a5a00;
+  --warnbg: #fdf3e1;
+  --posbg: #fbe9e7;
+  --negbg: #e8f3ea;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161615;
+    --fg: #ececea;
+    --muted: #a3a39c;
+    --card: #20201e;
+    --line: #3a3a36;
+    --accent: #7fb6dc;
+    --pos: #ff8a80;
+    --neg: #8fd19e;
+    --warn: #e8b45a;
+    --warnbg: #2e2615;
+    --posbg: #3a1f1c;
+    --negbg: #1b2e1f;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+}
+main {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 28px 16px 48px;
+}
+h1 {
+  font-size: 1.5rem;
+  margin: 0;
+}
+.muted {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.notice {
+  background: var(--warnbg);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 12px 0 4px;
+  font-size: 0.92rem;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin: 16px 0;
+}
+fieldset {
+  border: 0;
+  margin: 0 0 14px;
+  padding: 0;
+}
+legend {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+legend .n {
+  display: inline-block;
+  width: 1.5em;
+  height: 1.5em;
+  line-height: 1.5em;
+  text-align: center;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--card);
+  font-size: 0.85rem;
+  margin-right: 6px;
+}
+label {
+  display: block;
+  margin: 5px 0;
+}
+select,
+input[type="file"] {
+  font: inherit;
+  margin-top: 4px;
+}
+button {
+  font: inherit;
+  padding: 9px 18px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--card);
+  cursor: pointer;
+}
+button.ghost {
+  background: transparent;
+  color: var(--accent);
+}
+button:disabled {
+  opacity: 0.5;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0;
+}
+td,
+th {
+  text-align: left;
+  padding: 7px 4px;
+  border-bottom: 1px solid var(--line);
+}
+th {
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+td.num,
+th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.pos {
+  color: var(--pos);
+  font-weight: 600;
+}
+.neg {
+  color: var(--neg);
+}
+.badge.pos {
+  background: var(--posbg);
+}
+.badge.neg {
+  background: var(--negbg);
+}
+.badge.none {
+  background: var(--line);
+}
+.warn {
+  color: var(--warn);
+}
+.result {
+  display: grid;
+  grid-template-columns: minmax(0, 200px) 1fr;
+  gap: 18px;
+  align-items: start;
+}
+@media (max-width: 560px) {
+  .result {
+    grid-template-columns: 1fr;
+  }
+}
+img {
+  max-width: 100%;
+  border-radius: 8px;
+}
+img.map {
+  width: 100%;
+}
+figure {
+  margin: 16px 0;
+}
+figcaption {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+fieldset,
+.result > * {
+  min-width: 0;
+}
+input,
+select {
+  max-width: 100%;
+}
+button {
+  margin: 4px 0;
+}
+.card {
+  overflow-wrap: anywhere;
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+@media (max-width: 560px) {
+  main {
+    padding: 14px 8px;
+  }
+  .card {
+    padding: 12px;
+  }
+  table {
+    table-layout: fixed;
+    font-size: 0.88rem;
+  }
+  td,
+  th {
+    padding: 6px 2px;
+  }
+  button {
+    min-height: 44px;
+  }
+}
 </style></head><body><main>
 <h1>Visual Health, démo locale</h1>
-<p class="muted">Fond d'œil et dermoscopie, avec des modèles de fondation figés.</p>
+<p class="muted">Fond d'œil et dermoscopie : réseau classique pour le dépistage, modèles de fondation figés pour la peau et les cartes.</p>
 <p class="notice">Outil de recherche, non validé cliniquement : les décisions ne sont pas un diagnostic. L'image reste sur cet ordinateur et est effacée après l'analyse.</p>
 <div class="card"><form id="f">
 <fieldset><legend><span class="n">1</span>Usage</legend>{{OPTIONS}}</fieldset>
 <fieldset><legend><span class="n">2</span>Image</legend>
 <label for="file">Image à analyser</label><input type="file" id="file" accept="image/*" required>
 <label><input type="checkbox" id="dermoscopie"> Peau : l'image a été prise avec un dermatoscope (obligatoire pour la peau)</label>
-<label for="eye">Dépistage : œil de l'image, pour la décision par patient (option)</label><select id="eye"><option value="">non précisé</option><option value="G">œil gauche</option><option value="D">œil droit</option></select>
+<div id="eyebox"{{EYE_HIDDEN}}><label for="eye">Dépistage : œil de l'image, pour la décision par patient (option)</label><select id="eye"><option value="">non précisé</option><option value="G">œil gauche</option><option value="D">œil droit</option></select></div>
 </fieldset>
 <fieldset><legend><span class="n">3</span>Cartes (facultatif)</legend>
-<label><input type="checkbox" name="carte" value="zones"> Rétine : montrer les zones suspectes (quelques secondes)</label>
+<label><input type="checkbox" name="carte" value="zones"> Rétine · Carte de lésions par RETFound-Green, indépendante du calcul de K1</label>
 <label><input type="checkbox" name="carte" value="occlusion"> Montrer ce qui compte pour le score (environ 1 minute)</label>
 </fieldset>
-<button id="go">Analyser</button></form></div>
-<div id="pt" class="card" hidden><p id="ptlist"></p><button id="ptgo" type="button">Décision pour le patient</button> <button id="ptundo" type="button" class="ghost">Retirer la dernière image</button> <button id="ptnew" type="button" class="ghost">Nouveau patient</button><div id="ptout" role="status" aria-live="polite"></div></div>
+<button id="go">Analyser</button> <button type="button" class="ghost" id="cancel" hidden>Ignorer cette analyse</button></form></div>
+<div id="pt" class="card" hidden><p id="ptlist"></p><div id="photos"></div><button id="ptgo" type="button">Décision pour le patient</button> <button id="ptundo" type="button" class="ghost">Retirer la dernière image</button> <button id="ptnew" type="button" class="ghost">Nouveau patient</button><div id="ptout" role="status" aria-live="polite"></div></div>
 <div id="out" role="status" aria-live="polite"></div>
 <script>
-const f=document.getElementById('f'),out=document.getElementById('out'),go=document.getElementById('go');
-const fileIn=document.getElementById('file'),eyeSel=document.getElementById('eye');
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const f = document.getElementById("f"),
+  out = document.getElementById("out"),
+  go = document.getElementById("go");
+const fileIn = document.getElementById("file"),
+  eyeSel = document.getElementById("eye");
+const esc = (s) =>
+  String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 // Dossier patient : `dossier` change à chaque nouveau patient, `version` à chaque changement de la liste ;
 // une réponse arrivée après un tel changement est ignorée (audit du 24 déc., soir).
-let eyes=[],dossier=0,version=0,preview=null;
-const pt=document.getElementById('pt'),ptout=document.getElementById('ptout'),ptgo=document.getElementById('ptgo');
-function setPreview(file){if(preview)URL.revokeObjectURL(preview);preview=file?URL.createObjectURL(file):null;return preview;}
-f.onsubmit=async e=>{e.preventDefault();const file=fileIn.files[0];if(!file)return;
-const form=new FormData(f),usage=form.get('usage'),eye=eyeSel.value,mine=dossier;
-const query='/analyse?usage='+encodeURIComponent(usage)+(document.getElementById('dermoscopie').checked?'&dermoscopie=1':'')+form.getAll('carte').map(c=>'&carte='+encodeURIComponent(c)).join('');
-go.disabled=true;out.innerHTML='<div class="card">Analyse en cours… (premier passage : chargement des poids)</div>';
-try{const r=await fetch(query,{method:'POST',body:file});const d=await r.json();
-if(mine!==dossier){out.innerHTML='<div class="card warn">Patient changé pendant l\'analyse : résultat ignoré, image non ajoutée.</div>';return;}
-if(!r.ok)throw new Error(d.error||r.status);out.innerHTML=render(d,setPreview(file));
-if(usage==='dr_screening'&&eye){const dr=(d.findings||{}).DR;
-eyes.push({eye:eye,score:d.rejected||!dr?null:dr.probability,flagged:!!(d.modality&&d.modality.agrees===false)});eyeSel.value='';showPatient();}}
-catch(err){if(mine===dossier)out.innerHTML='<div class="card warn">'+esc(err.message)+'</div>';}finally{go.disabled=false;}};
-function showPatient(){version++;ptout.innerHTML='';const n={G:0,D:0};for(const e of eyes)n[e.eye]++;pt.hidden=!eyes.length;
-document.getElementById('ptlist').textContent='Patient en cours : '+n.G+' image(s) de l\'œil gauche, '+n.D+' de l\'œil droit.';}
-document.getElementById('ptnew').onclick=()=>{dossier++;eyes=[];out.innerHTML='';setPreview(null);fileIn.value='';eyeSel.value='';showPatient();};
-document.getElementById('ptundo').onclick=()=>{eyes.pop();showPatient();};
-ptgo.onclick=async()=>{const mine=version;ptgo.disabled=true;
-try{const r=await fetch('/patient',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({images:eyes})});
-const d=await r.json();if(mine!==version)return;if(!r.ok)throw new Error(d.error||r.status);const sides=Object.keys(d.eyes||{}).length;
-let h='<p><b>Décision par patient'+(sides===2?' (deux yeux)':sides===1?' (un seul œil fourni)':'')+'</b></p>';
-for(const w of d.warnings||[])h+='<p class="warn">⚠ '+esc(w)+'</p>';
-for(const [k,e] of Object.entries(d.eyes||{}))h+='<p>'+(k==='G'?'Œil gauche':'Œil droit')+' : score moyen '+e.score.toFixed(3)+' ('+e.images+' image(s)'+(e.flagged?', image signalée':'')+')</p>';
-if(d.refer!=null)h+='<p>Rétinopathie, patient : '+d.score.toFixed(3)+' (seuil '+d.threshold.toFixed(3)+') → '+(d.refer?'<span class="pos">à adresser</span>':'<span class="neg">pas d\'adressage</span>')+'</p>';
-ptout.innerHTML=h+'<p class="muted">'+esc(d.disclaimer)+'</p>';}catch(err){if(mine===version)ptout.innerHTML='<p class="warn">'+esc(err.message)+'</p>';}finally{ptgo.disabled=false;}};
-function verdict(d){if(d.rejected)return '<span class="badge none">image refusée</span>';if(d.modality&&d.modality.agrees===false)return '<span class="badge none">type d\'image à vérifier</span>';const v=Object.values(d.findings||{}).map(x=>x.decision);
-if(v.includes('positif'))return '<span class="badge pos">à examiner</span>';if(v.length&&v.every(x=>x==='négatif'))return '<span class="badge neg">négatif</span>';return '<span class="badge none">pas de décision</span>';}
-function render(d,src){let h='<div class="card"><div class="result"><img src="'+src+'" alt="image analysée"><div><p><b>'+esc(d.summary)+'</b></p><p>Décision du modèle : '+verdict(d)+'</p>';
-const q=d.quality||{};h+='<p>Qualité : '+(q.usable?'utilisable':'<span class="warn">insuffisante</span>')+(q.reasons&&q.reasons.length?' ('+esc(q.reasons.join(' ; '))+')':'')+'</p>';
-if(d.status)h+='<p>Statut : <b>'+esc(d.status)+'</b></p>';
-for(const w of d.warnings||[])h+='<p class="warn">⚠ '+esc(w)+'</p>';
-if(d.rejected){h+='<p>Image refusée par le contrôle qualité : pas de prédiction.</p>';}
-else{if(d.policy_note)h+='<p class="muted">'+esc(d.policy_note)+'</p>';
-const rows=Object.entries(d.findings||{}).sort((a,b)=>b[1].probability-a[1].probability);
-h+='<table><tr><th>Classe</th><th class="num">Score du modèle</th><th class="num">Seuil</th><th>Décision</th></tr>';
-for(const [n,x] of rows){const dec=x.decision==='positif'?'<span class="pos">positif, à examiner</span>':x.decision==='négatif'?'<span class="neg">négatif</span>':'pas de décision';
-h+='<tr><td>'+esc(n)+'</td><td class="num">'+x.probability.toFixed(3)+'</td><td class="num">'+(x.threshold==null?'—':x.threshold.toFixed(3))+'</td><td>'+dec+'</td></tr>';}
-h+='</table>';const dr=(d.findings||{}).DR;if(d.site&&dr&&dr.site_probability!=null)h+='<p>Probabilité recalée sur le site ('+esc(d.site)+') : <b>'+dr.site_probability.toFixed(3)+'</b> ; décision inchangée</p>';
-if(d.score_note)h+='<p class="muted">'+esc(d.score_note)+'</p>';}
-h+='</div></div>';for(const m of d.maps||[])h+='<figure><img class="map" src="data:image/png;base64,'+m.png+'" alt="'+esc(m.title)+'"><figcaption>'+esc(m.title)+'</figcaption></figure>';
-return h+'<p class="muted">'+esc(d.disclaimer)+'</p></div>';}
+let eyes = [],
+  dossier = 0,
+  version = 0,
+  preview = null;
+const pt = document.getElementById("pt"),
+  ptout = document.getElementById("ptout"),
+  ptgo = document.getElementById("ptgo");
+function setPreview(file) {
+  if (preview) URL.revokeObjectURL(preview);
+  preview = file ? URL.createObjectURL(file) : null;
+  return preview;
+}
+f.onsubmit = async (e) => {
+  e.preventDefault();
+  const file = fileIn.files[0];
+  if (!file) return;
+  const form = new FormData(f),
+    usage = form.get("usage"),
+    eye = eyeSel.value,
+    mine = dossier;
+  const cancel = document.getElementById("cancel");
+  cancel.hidden = false;
+  const query =
+    "/analyse?usage=" +
+    encodeURIComponent(usage) +
+    (document.getElementById("dermoscopie").checked ? "&dermoscopie=1" : "") +
+    form
+      .getAll("carte")
+      .map((c) => "&carte=" + encodeURIComponent(c))
+      .join("");
+  go.disabled = true;
+  out.innerHTML =
+    '<div class="card"><progress aria-label="Analyse en cours"></progress> Analyse en cours… (premier passage : chargement des poids)</div>';
+  try {
+    const r = await fetch(query, { method: "POST", body: file });
+    const d = await r.json();
+    if (mine !== dossier) {
+      if (!cancel.hidden)
+        out.innerHTML =
+          '<div class="card warn">Patient changé pendant l\'analyse : résultat ignoré, image non ajoutée.</div>';
+      return;
+    }
+    if (!r.ok) throw new Error(d.error || r.status);
+    out.innerHTML = render(d, setPreview(file));
+    if (usage === "dr_screening" && eye) {
+      const dr = (d.findings || {}).DR;
+      if (!dr || d.rejected || !d.quality?.usable || !d.modality?.agrees || !dr.decision) {
+        ptout.innerHTML = "";
+        version++;
+        out.innerHTML += '<p class="warn">Image non ajoutée. Vérifier le type, la qualité et les seuils.</p>';
+        return;
+      }
+      if (eyes.length >= 20) {
+        out.innerHTML += '<p class="warn">Limite de 20 images atteinte.</p>';
+        return;
+      }
+      if (d.image_sha256 && eyes.some((e) => e.image_sha256 === d.image_sha256)) {
+        out.innerHTML += '<p class="warn">Image déjà présente dans ce dossier. Aucun doublon ajouté.</p>';
+        return;
+      }
+      eyes.push({ eye, score: dr.probability, image_sha256: d.image_sha256, flagged: false });
+      eyeSel.value = "";
+      showPatient();
+    }
+  } catch (err) {
+    if (mine === dossier) out.innerHTML = '<div class="card warn">' + esc(err.message) + "</div>";
+  } finally {
+    go.disabled = false;
+    cancel.hidden = true;
+  }
+};
+document.getElementById("cancel").onclick = () => {
+  dossier++;
+  out.innerHTML = "<p>Résultat ignoré. Le calcul local peut encore être en cours.</p>";
+  document.getElementById("cancel").hidden = true;
+};
+function showPatient() {
+  version++;
+  ptout.innerHTML = "";
+  const n = { G: 0, D: 0 };
+  for (const e of eyes) n[e.eye]++;
+  pt.hidden = !eyes.length;
+  const photos = document.getElementById("photos");
+  photos.innerHTML = eyes
+    .map(
+      (e, i) =>
+        '<button type="button" class="ghost" data-index="' +
+        i +
+        '">Retirer image ' +
+        (i + 1) +
+        " · " +
+        e.eye +
+        "</button>",
+    )
+    .join(" ");
+  photos.onclick = (event) => {
+    const index = Number(event.target.dataset.index);
+    if (Number.isInteger(index) && index >= 0 && index < eyes.length) {
+      eyes.splice(index, 1);
+      out.innerHTML = "";
+      setPreview(null);
+      showPatient();
+    }
+  };
+  document.getElementById("ptlist").textContent =
+    "Patient en cours : " + n.G + " image(s) de l'œil gauche, " + n.D + " de l'œil droit.";
+}
+document.getElementById("ptnew").onclick = () => {
+  dossier++;
+  eyes = [];
+  out.innerHTML = "";
+  setPreview(null);
+  fileIn.value = "";
+  eyeSel.value = "";
+  showPatient();
+};
+document.getElementById("ptundo").onclick = () => {
+  eyes.pop();
+  out.innerHTML = "";
+  setPreview(null);
+  showPatient();
+};
+ptgo.onclick = async () => {
+  const mine = version;
+  ptgo.disabled = true;
+  try {
+    const r = await fetch("/patient", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ images: eyes }),
+    });
+    const d = await r.json();
+    if (mine !== version) return;
+    if (!r.ok) throw new Error(d.error || r.status);
+    const sides = Object.keys(d.eyes || {}).length;
+    let h =
+      "<p><b>Décision par patient" +
+      (sides === 2 ? " (deux yeux)" : sides === 1 ? " (un seul œil fourni)" : "") +
+      "</b></p>";
+    for (const w of d.warnings || []) h += '<p class="warn">⚠ ' + esc(w) + "</p>";
+    for (const [k, e] of Object.entries(d.eyes || {}))
+      h +=
+        "<p>" +
+        (k === "G" ? "Œil gauche" : "Œil droit") +
+        " : score moyen " +
+        e.score.toFixed(3) +
+        " (" +
+        e.images +
+        " image(s)" +
+        (e.flagged ? ", image signalée" : "") +
+        ")</p>";
+    if (d.decision != null)
+      h +=
+        "<p>Toute rétinopathie (grade ≥ 1), patient : " +
+        d.score.toFixed(3) +
+        " (seuil " +
+        d.threshold.toFixed(3) +
+        ") → " +
+        "<b>" +
+        esc(d.decision) +
+        "</b></p>";
+    ptout.innerHTML = h + '<p class="muted">' + esc(d.disclaimer) + "</p>";
+  } catch (err) {
+    if (mine === version) ptout.innerHTML = '<p class="warn">' + esc(err.message) + "</p>";
+  } finally {
+    ptgo.disabled = false;
+  }
+};
+function verdict(d) {
+  if (d.rejected) return '<span class="badge none">image refusée</span>';
+  if (d.modality && d.modality.agrees === false)
+    return '<span class="badge none">type d\'image à vérifier</span>';
+  if (!d.quality?.usable || !d.modality?.agrees) return '<span class="badge none">contrôle à vérifier</span>';
+  const v = Object.values(d.findings || {}).map((x) => x.decision);
+  if (v.includes("positif")) return '<span class="badge pos">à examiner</span>';
+  if (v.length && v.every((x) => x === "négatif")) return '<span class="badge neg">négatif</span>';
+  return '<span class="badge none">pas de décision</span>';
+}
+function render(d, src) {
+  let h =
+    '<div class="card"><div class="result"><img src="' +
+    src +
+    '" alt="image analysée"><div><p><b>' +
+    esc(d.summary) +
+    "</b></p><p>Décision du modèle : " +
+    verdict(d) +
+    "</p>";
+  const q = d.quality || {};
+  h +=
+    "<p>Qualité : " +
+    (q.usable ? "utilisable" : '<span class="warn">insuffisante</span>') +
+    (q.reasons && q.reasons.length ? " (" + esc(q.reasons.join(" ; ")) + ")" : "") +
+    "</p>";
+  if (d.status) h += "<p>Statut : <b>" + esc(d.status) + "</b></p>";
+  for (const w of d.warnings || []) h += '<p class="warn">⚠ ' + esc(w) + "</p>";
+  if (d.rejected) {
+    h += "<p>Image refusée par le contrôle qualité : pas de prédiction.</p>";
+  } else {
+    if (d.policy_note) h += '<p class="muted">' + esc(d.policy_note) + "</p>";
+    const rows = Object.entries(d.findings || {}).sort((a, b) => b[1].probability - a[1].probability);
+    h +=
+      '<table><tr><th>Classe</th><th class="num">Score brut</th><th class="num">Seuil</th><th>Décision par image</th></tr>';
+    for (const [n, x] of rows) {
+      const dec =
+        !q.usable || !d.modality?.agrees
+          ? "suspendue"
+          : x.decision === "positif"
+            ? '<span class="pos">positif, à examiner</span>'
+            : x.decision === "négatif"
+              ? '<span class="neg">négatif</span>'
+              : "pas de décision";
+      h +=
+        "<tr><td>" +
+        (n === "DR" ? "Toute rétinopathie" : esc(n)) +
+        '</td><td class="num">' +
+        x.probability.toFixed(3) +
+        '</td><td class="num">' +
+        (x.threshold == null ? "—" : x.threshold.toFixed(3)) +
+        "</td><td>" +
+        dec +
+        "</td></tr>";
+    }
+    h += "</table>";
+    const dr = (d.findings || {}).DR;
+    if (d.site && dr && dr.site_probability != null)
+      h +=
+        "<p>Probabilité recalée sur le site (" +
+        esc(d.site) +
+        ") : <b>" +
+        dr.site_probability.toFixed(3) +
+        "</b> ; " +
+        (dr.threshold_source === "site"
+          ? "décision au seuil du site (seuil servi " + dr.served_threshold.toFixed(3) + ")"
+          : "décision inchangée") +
+        "</p>";
+    if (dr?.referable && q.usable && d.modality?.agrees) {
+      const r = dr.referable;
+      h +=
+        "<p>Grade ≥ 2 par image (exploratoire) · <b>" +
+        esc(r.decision) +
+        "</b> (seuil effectif " +
+        r.threshold.toFixed(5) +
+        ", nominal " +
+        r.nominal_threshold.toFixed(5) +
+        ", source " +
+        esc(r.threshold_source) +
+        ")</p>";
+    }
+    if (d.score_note) h += '<p class="muted">' + esc(d.score_note) + "</p>";
+  }
+  h += "</div></div>";
+  for (const m of d.maps || [])
+    h +=
+      '<figure><img class="map" src="data:image/png;base64,' +
+      m.png +
+      '" alt="' +
+      esc(m.title) +
+      '"><figcaption>' +
+      esc(m.title) +
+      "</figcaption></figure>";
+  return h + '<p class="muted">' + esc(d.disclaimer) + "</p></div>";
+}
 </script></main></body></html>

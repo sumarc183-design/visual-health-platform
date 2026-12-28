@@ -79,3 +79,15 @@ def test_a_router_disagreement_outranks_a_negative():
     out = run("router_disagrees_with_a_negative")["out"]
     assert "type d'image à vérifier" in out
     assert "badge neg" not in out
+
+    assert 'class="neg"' not in out
+
+
+def test_duplicate_content_is_not_added():
+    result = run("duplicated_content")
+    assert result["eyes"] == 1 and "déjà présente" in result["out"]
+
+
+def test_cancelled_result_is_ignored():
+    result = run("cancelled_analysis")
+    assert result["eyes"] == 0 and "ignoré" in result["out"]

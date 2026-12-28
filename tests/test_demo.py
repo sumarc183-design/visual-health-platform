@@ -104,7 +104,7 @@ def test_local_heads_are_not_required_by_the_demo(tmp_path):
 
 
 def test_glaucoma_is_offered_only_when_its_files_are_present(tmp_path):
-    assert demo.available_usages(tmp_path) == demo.USAGES
+    assert demo.available_usages(tmp_path) == {}
     entry = demo.REGISTRY["glaucoma"]
     for file in (entry.head, entry.thresholds, entry.checkpoint):
         assert "glaucoma" not in demo.available_usages(tmp_path)
@@ -217,7 +217,7 @@ def test_no_recaled_probability_when_the_router_disagrees(tmp_path, monkeypatch,
     opinion = SimpleNamespace(to_dict=lambda: {"agrees": agrees}, warning=None if agrees else "Type d'image")
 
     class Site:
-        site = "Site test"
+        site, threshold = "Site test", None
 
         def __call__(self, p):
             return p / 2
@@ -241,7 +241,7 @@ def test_site_calibration_shows_a_recaled_probability_for_screening_only(tmp_pat
     calls = []
 
     class Site:
-        site = "Site test"
+        site, threshold = "Site test", None
 
         def __call__(self, p):
             calls.append(p)
@@ -262,6 +262,39 @@ def test_site_calibration_shows_a_recaled_probability_for_screening_only(tmp_pat
             assert "site_probability" not in dr and out["site"] is None
     assert calls == [0.6]
     assert "décision inchangée" in demo.page()
+
+
+def test_site_threshold_decides_screening_and_comes_before_the_maps(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+
+    from src.pipeline.inference import Prediction
+    from src.pipeline.site_calibration import SITE_PATIENT_NOTE
+
+    image = tmp_path / "image.png"
+    image.write_bytes(png_bytes())
+
+    class Site:
+        site, threshold = "Site test", 0.5
+
+        def __call__(self, p):
+            return p
+
+    finding = {"probability": 0.4, "threshold": 0.3, "decision": "positif"}
+    prediction = Prediction(image="image.png", quality={}, findings={"DR": finding})
+    analyzer = demo.Analyzer("cpu", modality_check=False, site=Site())
+    seen = []
+    monkeypatch.setattr(analyzer, "_predictor", lambda usage: SimpleNamespace(predict=lambda path: prediction))
+    monkeypatch.setattr(analyzer, "_check", lambda: (None, None))
+    monkeypatch.setattr(
+        analyzer, "_maps", lambda predictor, pr, im, maps: seen.append(pr.findings["DR"]["decision"]) or []
+    )
+    dr = analyzer("dr_screening", image, ("zones",))["findings"]["DR"]
+    assert dr["decision"] == "négatif" and dr["threshold"] == 0.5 and dr["served_threshold"] == 0.3
+    assert dr["threshold_source"] == "site" and seen == ["négatif"]
+    assert "décision au seuil du site" in demo.page()
+    rule = SimpleNamespace(decide=lambda eyes, scores, flagged: {"refer": False, "eyes": {}, "warnings": []})
+    analyzer._patient_rule = rule
+    assert SITE_PATIENT_NOTE in analyzer.patient(["droit"], [0.4], [False])["warnings"]
 
 
 @pytest.fixture()
@@ -345,16 +378,72 @@ def test_refusals_keep_their_status_and_message(server, patient_server):
     assert seen == [] and calls == []
 
 
-def test_analyzer_applies_rule_b_of_predict():
-    from src.pipeline.patient_decision import RESULT, load_patient_rule
+def test_patient_decision_is_refused_without_report(tmp_path):
+    import shutil
+
+    from src.pipeline.patient_decision import UNAVAILABLE, PatientRuleUnavailable
 
     entry = demo.REGISTRY["dr_screening"]
+    for path in (entry.head, entry.thresholds):
+        (tmp_path / path).parent.mkdir(exist_ok=True, parents=True)
+        shutil.copyfile(demo.ROOT / path, tmp_path / path)
+    analyzer = demo.Analyzer("cpu", modality_check=False, root=tmp_path)
+    with pytest.raises(PatientRuleUnavailable, match="pas encore mesurée"):
+        analyzer.patient(["G", "D"], [0.1, 0.2], [False, False])
+    assert analyzer.patient_available() is False
+    assert '<div id="eyebox" hidden>' in demo.page(patient_ready=False)
+    assert '<div id="eyebox">' in demo.page() and "{{" not in demo.page()
+
+    def unavailable(*args):
+        raise PatientRuleUnavailable(UNAVAILABLE)
+
+    httpd = ThreadingHTTPServer(("127.0.0.1", 0), demo.make_handler(lambda *a: {}, patient=unavailable))
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    try:
+        url = f"http://127.0.0.1:{httpd.server_address[1]}/patient"
+        status, body = post_json(url, {"images": [{"eye": "G", "score": 0.2, "flagged": False}]})
+        assert (status, body["error"]) == (404, UNAVAILABLE)
+    finally:
+        httpd.shutdown()
+        httpd.server_close()
+
+
+def test_analyzer_applies_rule_b_of_predict(monkeypatch):
+    from src.pipeline.patient_decision import RESULT, load_patient_rule
+
+    entry = demo.REGISTRY["dr_screening_green"]  # la règle B a été mesurée avec ce dépistage
+    monkeypatch.setitem(demo.REGISTRY, "dr_screening", entry)
     rule = load_patient_rule(demo.ROOT / entry.head, demo.ROOT / entry.thresholds, result=demo.ROOT / RESULT)
     analyzer = demo.Analyzer("cpu", modality_check=False)
     low, high = rule.threshold / 2, min(1.0, rule.threshold * 2)
     out = analyzer.patient(["G", "D"], [low, high], [False, False])
     assert out == {**rule.decide(["G", "D"], [low, high], [False, False]), "disclaimer": out["disclaimer"]}
     assert out["refer"] is True and out["decisive_eye"] == "D"
-    assert analyzer.patient(["G"], [low], [False])["refer"] is False
+    assert analyzer.patient(["G"], [low], [False])["refer"] is None
     assert 'id="eye"' in demo.page() and "/patient" in demo.page()
     # l'œil remis à « non précisé » après chaque image : tests/test_demo_page_js.py
+
+
+def test_patient_decision_uses_measured_k1():
+    analyzer = demo.Analyzer("cpu")
+    assert analyzer.patient_available()
+    result = analyzer.patient(["G", "D"], [0.1, 0.1], [False, False])
+    assert result["threshold"] == pytest.approx(0.06418265)
+    assert result["decision"] == "positif" and "toute rétinopathie" in result["criterion"]
+    assert "0,917" not in str(result["warnings"])
+
+
+def test_retina_alone_needs_no_skin_files(tmp_path):
+    entry = demo.REGISTRY["dr_screening"]
+    for file in (entry.head, entry.thresholds, entry.checkpoint):
+        (tmp_path / file).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / file).touch()
+    usages = demo.available_usages(tmp_path)
+    assert list(usages) == ["dr_screening"]
+    assert 'value="skin"' not in demo.page(usages)
+
+
+def test_same_content_twice_is_refused(patient_server):
+    url, calls = patient_server
+    images = [dict(eye=side, score=0.1, image_sha256="same") for side in "GD"]
+    assert post_json(url, {"images": images})[0] == 400 and calls == []
