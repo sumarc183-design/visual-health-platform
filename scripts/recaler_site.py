@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from datetime import date
 from pathlib import Path
@@ -27,16 +28,33 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from src.models.embedding_cache import file_fingerprint  # noqa: E402
-from src.pipeline.site_calibration import ADVISED_PATIENTS, FINDING, MIN_PATIENTS, SCHEMA, fit  # noqa: E402
+from src.pipeline.site_calibration import (  # noqa: E402
+    ADVISED_PATIENTS,
+    FINDING,
+    MIN_PATIENTS,
+    SCHEMA,
+    SiteCalibration,
+    check_params,
+    fit,
+)
 
 EXPORT_SCHEMA = "visual-health/predictions-v3"
 
 
 def matched(predictions: dict, labels: pd.DataFrame) -> pd.DataFrame:
-    """Probabilité, étiquette et patient de chaque image utilisable, appariées par empreinte ou chemin."""
+    """Probabilité, étiquette et patient de chaque image utilisable, appariées par empreinte ou chemin.
+
+    Refus (audit du 24 déc. 2026, soir) : patient absent ou vide, probabilité non finie ou hors de [0, 1],
+    même contenu d'image sous deux noms. Identifiants comparés sans les espaces autour."""
     key = "image_sha256" if "image_sha256" in labels.columns else "image"
     if key not in labels.columns or not {"patient", "dr"} <= set(labels.columns):
         raise SystemExit("étiquettes : colonnes `image` ou `image_sha256`, `patient` et `dr` attendues")
+    labels = labels.copy()
+    for column in (key, "patient"):
+        labels[column] = labels[column].astype("string").str.strip()
+        blank = labels[column].isna() | (labels[column] == "")
+        if blank.any():
+            raise SystemExit(f"étiquettes : {int(blank.sum())} ligne(s) sans `{column}`")
     if labels[key].duplicated().any():
         raise SystemExit(f"étiquettes : une même image (`{key}`) apparaît deux fois")
     if not labels["dr"].isin([0, 1]).all():
@@ -45,10 +63,21 @@ def matched(predictions: dict, labels: pd.DataFrame) -> pd.DataFrame:
     for item in predictions["predictions"]:
         usable = not item.get("rejected") and "error" not in item and FINDING in item.get("findings", {})
         if usable and (item.get("modality") is None or item["modality"].get("agrees", True)):
-            rows.append({key: item[key], "p": item["findings"][FINDING]["probability"]})
-    if len({row[key] for row in rows}) != len(rows):
+            p = item["findings"][FINDING]["probability"]
+            if isinstance(p, bool) or not isinstance(p, int | float) or not 0 <= p <= 1:  # NaN échoue aussi
+                raise SystemExit("export de predict.py : probabilité non finie ou hors de [0, 1]")
+            rows.append({"key": str(item[key]).strip(), "content": item.get("image_sha256"), "p": float(p)})
+    if len({row["key"] for row in rows}) != len(rows):
         raise SystemExit(f"export de predict.py : une même image (`{key}`) apparaît deux fois, elle compterait double")
-    table = pd.DataFrame(rows, columns=[key, "p"]).merge(labels, on=key, how="inner")
+    contents = [row["content"] for row in rows]
+    if None in contents or len(set(contents)) != len(contents):
+        raise SystemExit("export de predict.py : empreinte absente ou même contenu sous deux noms (compterait double)")
+    found = pd.DataFrame(rows, columns=["key", "p"]).rename(columns={"key": key})
+    table = found.merge(labels[[key, "patient", "dr"]], on=key, how="inner")
+    print(
+        f"Appariement : {len(table)} images ; {len(found) - len(table)} prédiction(s) utilisable(s) sans étiquette, "
+        f"{len(labels) - len(table)} étiquette(s) sans prédiction utilisable"
+    )
     return table
 
 
@@ -68,7 +97,11 @@ def main() -> None:
     patients = table["patient"].nunique()
     if patients < MIN_PATIENTS:
         raise SystemExit(f"{patients} patients appariés : au moins {MIN_PATIENTS} pour recaler")
-    params = fit(table["dr"].to_numpy(), table["p"].to_numpy())
+    try:
+        params = fit(table["dr"].to_numpy(), table["p"].to_numpy())
+        check_params(params["a"], params["b"])
+    except ValueError as error:
+        raise SystemExit(f"recalage refusé : {error} ; vérifier l'appariement des étiquettes") from None
     calibration = {
         "schema": SCHEMA,
         "finding": FINDING,
@@ -84,7 +117,14 @@ def main() -> None:
         "note": "Probabilité affichée seulement ; décisions inchangées ; valable pour ce site et ses appareils.",
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(calibration, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    draft = args.out.with_name(args.out.name + ".tmp")  # relu avant de remplacer un recalage existant
+    draft.write_text(json.dumps(calibration, indent=1, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8")
+    try:
+        SiteCalibration(draft, head)
+    except ValueError as error:
+        draft.unlink()
+        raise SystemExit(f"recalage refusé à la relecture : {error}") from None
+    os.replace(draft, args.out)
     print(f"Recalage appris sur {len(table)} images de {patients} patients : {args.out}")
     if patients < ADVISED_PATIENTS:
         print(f"⚠ Moins de {ADVISED_PATIENTS} patients : le recalage peut rester imprécis (mesuré sur Jichi).")

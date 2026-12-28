@@ -116,3 +116,49 @@ def test_script_refuses_too_few_patients_and_bad_labels(tmp_path, monkeypatch):
         run_script(tmp_path, monkeypatch, twice, labels)
     with pytest.raises(SystemExit, match="schéma"):
         run_script(tmp_path, monkeypatch, {**export(p), "schema": "visual-health/predictions-v2"}, labels)
+
+
+def test_script_refuses_what_the_audit_of_24_december_reproduced(tmp_path, monkeypatch):
+    y, p, patients = synthetic(300)
+    labels = pd.DataFrame({"image": [f"im{i}.jpg" for i in range(len(p))], "patient": patients, "dr": y})
+    renamed = export(p)
+    renamed["predictions"][1]["image_sha256"] = renamed["predictions"][0]["image_sha256"]
+    with pytest.raises(SystemExit, match="même contenu sous deux noms"):
+        run_script(tmp_path, monkeypatch, renamed, labels)
+    for blank in (None, "   "):
+        with pytest.raises(SystemExit, match="sans `patient`"):
+            run_script(tmp_path, monkeypatch, export(p), labels.assign(patient=[blank, *patients[1:]]))
+    for bad in (float("nan"), 1.5, -0.1):
+        with pytest.raises(SystemExit, match=r"hors de \[0, 1\]"):
+            run_script(tmp_path, monkeypatch, export(np.array([bad, *p[1:]])), labels)
+    with pytest.raises(SystemExit, match="avec et sans"):
+        run_script(tmp_path, monkeypatch, export(p), labels.assign(dr=0))
+
+
+def test_identifiers_are_compared_without_surrounding_spaces(tmp_path, monkeypatch, capsys):
+    y, p, patients = synthetic(MIN_PATIENTS)
+    names = [str(n) for n in patients]
+    names[-2:] = [f" {patients[0]} "] * 2  # le dernier patient est en réalité le premier : 49 patients réels
+    labels = pd.DataFrame({"image": [f"im{i}.jpg" for i in range(len(p))], "patient": names, "dr": y})
+    with pytest.raises(SystemExit, match=f"{MIN_PATIENTS - 1} patients appariés"):
+        run_script(tmp_path, monkeypatch, export(p), labels)
+    y, p, patients = synthetic(300)
+    labels = pd.DataFrame({"image": [f" im{i}.jpg" for i in range(len(p))], "patient": patients, "dr": y})
+    saved = run_script(
+        tmp_path,
+        monkeypatch,
+        export(p, [{"image": "seule.jpg", "image_sha256": "z" * 16, "findings": {"DR": {"probability": 0.5}}}]),
+        labels,
+    )
+    assert saved["images"] == len(p)
+    assert "1 prédiction(s) utilisable(s) sans étiquette, 0 étiquette(s)" in capsys.readouterr().out
+
+
+def test_inverted_scores_fail_without_replacing_a_valid_calibration(tmp_path, monkeypatch):
+    y, p, patients = synthetic(300)
+    labels = pd.DataFrame({"image": [f"im{i}.jpg" for i in range(len(p))], "patient": patients, "dr": y})
+    valid = run_script(tmp_path, monkeypatch, export(p), labels)
+    with pytest.raises(SystemExit, match="pente positive"):
+        run_script(tmp_path, monkeypatch, export(1 - p), labels)
+    assert json.loads((tmp_path / "recalage.json").read_text(encoding="utf-8")) == valid
+    assert not (tmp_path / "recalage.json.tmp").exists()

@@ -6,6 +6,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 ## [Non publié]
 
 ### Ajouté
+- `scripts/recaler_site.py` (28 déc., audit du 24 au soir) : identifiants comparés sans les espaces autour ; refus d'un patient vide, d'une probabilité non finie ou hors de [0, 1] et d'un même contenu sous deux noms ; nombre d'images appariées affiché ; paramètres vérifiés (finis, pente positive) à l'écriture et à la lecture ; brouillon relu avant de remplacer un recalage existant.
 - Recalage par site (28 déc., audit du 24 au soir) : aucune probabilité recalée pour une image que le routeur signale d'un autre type, dans la démo comme dans `predict.py`, qui le dit ; ces images étaient déjà exclues de l'apprentissage du recalage.
 - Démo (28 déc., audit du 24 au soir) : l'œil est pris à l'envoi de l'image ; un résultat arrivé après « Nouveau patient » est ignoré, sans être ajouté au dossier ; bouton « Retirer la dernière image » ; titre « un seul œil fourni » ou « deux yeux » ; badge « type d'image à vérifier » quand le routeur doute. Dix scénarios de la page testés sous Node (ignorés sans Node).
 - Vitesse (24 déc., finition) : temps de `predict.py` remesurés étape par étape sur le PC sans GPU, sous la seconde par image routeur compris, conformes aux temps publiés ; aucune accélération entreprise (`docs/ADAPTATION_SITE.md`).

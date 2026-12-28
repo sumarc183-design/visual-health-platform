@@ -37,6 +37,15 @@ def fit(y: np.ndarray, p: np.ndarray) -> dict[str, float]:
     return {"a": float(model.coef_[0, 0]), "b": float(model.intercept_[0])}
 
 
+def check_params(a: float, b: float) -> tuple[float, float]:
+    """Paramètres finis et pente positive, sinon le recalage inverserait l'ordre des scores. Partagé par
+    l'écriture (`scripts/recaler_site.py`) et la lecture (`SiteCalibration`)."""
+    a, b = float(a), float(b)
+    if not (np.isfinite(a) and np.isfinite(b) and a > 0):
+        raise ValueError(f"paramètres de recalage invalides (a = {a:.3f}, b = {b:.3f}) : pente positive attendue")
+    return a, b
+
+
 class SiteCalibration:
     """Recalage chargé depuis un fichier, refusé pour une autre tête que la sienne."""
 
@@ -47,9 +56,10 @@ class SiteCalibration:
             raise ValueError(f"{self.path} n'est pas un recalage de site ({SCHEMA}, {FINDING})")
         if data.get("head_sha256") != head_sha256:
             raise ValueError(f"{self.path} a été appris pour une autre tête : recaler avec la tête chargée")
-        a, b = float(data["a"]), float(data["b"])
-        if not (np.isfinite(a) and np.isfinite(b) and a > 0):
-            raise ValueError(f"{self.path} : paramètres de recalage invalides")
+        try:
+            a, b = check_params(data["a"], data["b"])
+        except ValueError as error:
+            raise ValueError(f"{self.path} : {error}") from None
         self.a, self.b, self.site = a, b, data.get("site")
         self.patients = int(data["patients"])
 
