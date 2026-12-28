@@ -1,0 +1,19 @@
+{
+ "schema": "visual-health/referable-threshold-v1",
+ "finding": "DR",
+ "criterion": "rétinopathie à adresser (modérée ou plus, stade ≥ 2)",
+ "head_file": "dr_screening_k1_head.pt",
+ "head_sha256": "ca4a87a66b076040d4181d271be0fdaa74ce7d1760519cb2ebb34580a4cffa17",
+ "threshold": 0.12929275631904602,
+ "target_sensitivity": 0.9,
+ "threshold_from": "validation EyePACS de K1 (998 images, coupée par patient), stades ≥ 2",
+ "eyepacs_validation": {
+  "images": 998,
+  "referable": 202,
+  "sensitivity_referable": 0.900990099009901,
+  "specificity_not_referable": 0.7675879396984925
+ },
+ "same_as": "results/k1_a_adresser.json (seuil B de K1)",
+ "plan": "docs/plans/k1_a_adresser.md",
+ "status": "repère exploratoire : seuil non servi par le plan, servi après accord (décision 2)"
+}

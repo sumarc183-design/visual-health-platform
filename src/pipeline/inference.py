@@ -91,7 +91,11 @@ class Prediction:
             return STATUSES["unreadable"]
         if self.rejected:
             return STATUSES["rejected"]
-        if self.modality is not None and not self.modality.get("agrees", True):
+        if self.modality is not None and self.modality.get("available") is False:
+            return "type d’image non vérifié, décision suspendue"
+        if self.quality.get("usable") is False:
+            return "qualité insuffisante, décision suspendue"
+        if self.modality is not None and self.modality.get("agrees") is not True:
             return STATUSES["modality"]
         if review_band is not None and review_band.get("to_review"):
             return STATUSES["review"]

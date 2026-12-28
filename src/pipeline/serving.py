@@ -42,7 +42,7 @@ def map_name(image: Path, name: str) -> str:
 NO_COLOUR_MESSAGE = "Carte des lésions : aucune zone colorée. Cela ne veut pas dire que l'œil est sain."
 
 # Le routeur avertit sans bloquer (décision du 12 nov.) ; une carte, elle, tromperait. Règle de la démo aussi.
-MAPS_HIDDEN = "Cartes non affichées : le type d'image ne correspond pas à l'usage choisi."
+MAPS_HIDDEN = "Cartes non affichées. Vérifier la qualité et le type de l’image."
 
 
 def explain(
@@ -95,7 +95,7 @@ def lesion_map(predictor: Predictor, prediction: Prediction, image: Path, out_di
     return {
         "kind": "segmentation",
         "class": "lésions de rétinopathie",
-        "why": "où sont probablement les lésions (pas ce qui fait monter le score)",
+        "why": "Localisation par RETFound-Green, indépendante du calcul de K1",
         "file": str(path),
         "model": str(lesions.path),
         "max_probability": float(probabilities.max()),
@@ -115,7 +115,9 @@ def no_colour_warning(explanations: list[dict]) -> str | None:
     return None
 
 
-def analyse(predictor, image: Path, warnings=(), check=None, reject_unusable: bool = False) -> Prediction:
+def analyse(
+    predictor, image: Path, warnings=(), check=None, reject_unusable: bool = False, require_router: bool = False
+) -> Prediction:
     """Prédiction d'une image, avec son empreinte, les avertissements donnés (dans cet ordre, les
     vides omis) puis l'avis du routeur du type d'image (`check` ; None : pas de contrôle)."""
     prediction = predictor.predict(image, reject_unusable=True) if reject_unusable else predictor.predict(image)
@@ -126,17 +128,32 @@ def analyse(predictor, image: Path, warnings=(), check=None, reject_unusable: bo
         prediction.modality = seen.to_dict()
         if seen.warning:
             prediction.warnings.append(seen.warning)
+    if check is None and require_router:
+        prediction.modality = {"agrees": False, "available": False}
+    if maps_hidden(prediction):
+        for finding in prediction.findings.values():
+            finding["decision"] = None
+        prediction.warnings.append("Contrôle non satisfait. Scores techniques seuls, décision suspendue.")
     return prediction
 
 
 def maps_hidden(prediction: Prediction) -> bool:
-    """Vrai si le routeur contredit l'usage choisi : le score reste donné, pas les cartes."""
-    return prediction.modality is not None and not prediction.modality["agrees"]
+    """Masquer les cartes en cas de type incompatible ou de qualité insuffisante."""
+    return prediction.quality.get("usable") is False or (
+        prediction.modality is not None and prediction.modality.get("agrees") is not True
+    )
 
 
 def recalibrate(prediction: Prediction, site) -> None:
-    """Probabilité recalée sur le site (`site_probability`), décision inchangée. Rien si le routeur
-    contredit l'usage : ces images sont exclues de l'apprentissage du recalage (scripts/recaler_site.py)."""
+    """Probabilité recalée sur le site (`site_probability`) et, si le fichier du site a un seuil, décision
+    à ce seuil (`threshold_source` « site », seuil servi gardé dans `served_threshold`). Sans décision
+    servie (preuve insuffisante), aucune n'est créée. Rien si le routeur contredit l'usage : ces images
+    sont exclues de l'apprentissage du recalage (scripts/recaler_site.py) et gardent le seuil servi."""
     if site is not None and "DR" in prediction.findings and not maps_hidden(prediction):
         finding = prediction.findings["DR"]
         finding["site_probability"] = site(finding["probability"])
+        if site.threshold is not None and finding["decision"] is not None:
+            finding["served_threshold"] = finding["threshold"]
+            finding["threshold"] = site.threshold
+            finding["threshold_source"] = "site"
+            finding["decision"] = "positif" if finding["probability"] >= site.threshold else "négatif"

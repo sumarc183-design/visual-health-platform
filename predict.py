@@ -42,9 +42,8 @@ les autres images du lot sont analysées, le JSON est écrit et le code de sorti
 
 Contrôle du type d'image (actif par défaut depuis le 12 novembre, décision du tuteur) :
 le routeur de modalité vérifie que l'image ressemble au type de la tête (fond d'œil ou
-peau) et avertit sinon, sans jamais bloquer (`src/pipeline/modality_check.py`). Sans les
-poids DINOv2-B du routeur, la prédiction se fait avec un avertissement ;
-`--no-modality-check` le désactive.
+peau). En cas de désaccord ou de poids absents, seuls les scores techniques restent.
+`--no-modality-check` est un mode de recherche sans décision patient ni repère de stade ≥ 2.
 
 Avertissement qualité (`--quality-warning`, fonds d'œil, désactivé par défaut) : détecteur
 appris sur les notes d'experts de DeepDRiD (DINOv2-B + régression logistique, seuil 0,989),
@@ -52,22 +51,22 @@ validé sur DDR pour les images non gradables (AUROC 0,80, 67 % signalées, 17 %
 alertes, 44 % sur les rétinopathies proliférantes). N'avertit que ; ne bloque jamais et ne
 change pas le résultat (`src/pipeline/quality_warning.py`, docs/QUALITE_EXPOSITION.md).
 
-Dépistage de la rétinopathie diabétique : `--dr-screening` charge la tête Green
-apprise sur RFMiD + EyePACS (`heads/dr_screening_green_head.pt`) et son seuil choisi sur
-la validation EyePACS (politique `sensitivity`). Sur Messidor-2 (France, vue par aucun
-des modèles, 16 nov.) : 83 % des rétinopathies repérées [80 % ; 86 %], 94 % des cas à
-adresser, mais spécificité 0,41 (plus d'une fausse alerte pour deux images saines) ;
-IDRiD (Inde) : 95 %, spécificité 0,49, sur 473 images après retrait de 43 images communes
-avec l'entraînement (même ville que RFMiD). Sur DDR : 87 %, spécificité 0,52, chiffres
-peut-être optimistes (DDR fait partie du pré-entraînement de Green, découvert le 13 nov.).
+Dépistage de la rétinopathie diabétique : `--dr-screening` charge le réseau classique K1
+(ConvNeXt-Tiny réentraîné sur RFMiD + EyePACS ; corps `third_party/k1/k1_convnext_tiny.pt`, hors
+dépôt, dernière couche `heads/dr_screening_k1_head.pt`) et son seuil choisi sur la validation
+EyePACS (politique `sensitivity`, 0,0452). Au seuil fixé : sensibilité 0,962 et spécificité 0,632 sur
+MMRDR (11 118 images), 0,906 et 0,634 sur Jichi (1 370 patients), 0,993 et 0,827 sur SUSTech-SYSU ;
+au Paraguay 0,977 mais spécificité 0,561 : le seuil se vérifie sur chaque site
+(docs/plans/k1_depistage.md, k1_paraguay_seuil_local.md). Le dépistage précédent (Green figé,
+`heads/dr_screening_green_head.pt`) reste disponible par `--head`. Avec K1, la carte des zones
+(`--explain`) est faite par RETFound-Green, chargé à part sur la même image.
 
 Décision par patient (`--patient-eyes G D ...`, avec `--dr-screening`, désactivée par
 défaut, accordée par le tuteur le 26 nov.) : toutes les images sont celles d'un même
 patient, une lettre par image (G : œil gauche, D : œil droit). Moyenne des scores de chaque
 œil, maximum des deux yeux, seuil choisi par patient sur EyePACS (règle B,
-`src/pipeline/patient_decision.py`). DeepDRiD : sensibilité 0,917, spécificité 0,577 contre
-0,239 ; Messidor-2 : borne basse de la sensibilité 0,779. La décision par image reste
-affichée.
+`src/pipeline/patient_decision.py`). Deux yeux vérifiés sont requis. La décision
+par image reste affichée.
 
 Zone « à revoir » (`--review-band`, avec `--skin`, désactivée par défaut, plan validé par le
 tuteur le 26 nov.) : un score de mélanome proche du seuil est signalé (« Relecture
@@ -128,9 +127,10 @@ if TYPE_CHECKING:  # pour la lecture du code ; à l'exécution, `_load()` import
     from src.models.embedding_cache import file_fingerprint
     from src.pipeline.image_check import read_error
     from src.pipeline.inference import DISCLAIMER, SCORE_NOTE, THRESHOLD_POLICIES, Prediction, Predictor
-    from src.pipeline.patient_decision import EYES, load_patient_rule
+    from src.pipeline.patient_decision import EYES, PatientRuleUnavailable, load_patient_rule
     from src.pipeline.quality_warning import MESSAGE as QUALITY_MESSAGE
-    from src.pipeline.registry import DERMOSCOPY_REQUIRED, LOCAL_ONLY, REGISTRY, head_warning
+    from src.pipeline.referable import apply_referable, find_referable
+    from src.pipeline.registry import DERMOSCOPY_REQUIRED, GREEN_CHECKPOINT, LOCAL_ONLY, REGISTRY, head_warning
     from src.pipeline.review_band import MESSAGE as REVIEW_MESSAGE
     from src.pipeline.review_band import load_review_band
     from src.pipeline.serving import (  # noqa: F401 (noms gardés : importés par les tests et la doc)
@@ -173,9 +173,13 @@ _HEAVY = {
     "Predictor": ("src.pipeline.inference", "Predictor"),
     "EYES": ("src.pipeline.patient_decision", "EYES"),
     "load_patient_rule": ("src.pipeline.patient_decision", "load_patient_rule"),
+    "PatientRuleUnavailable": ("src.pipeline.patient_decision", "PatientRuleUnavailable"),
     "QUALITY_MESSAGE": ("src.pipeline.quality_warning", "MESSAGE"),
+    "apply_referable": ("src.pipeline.referable", "apply_referable"),
+    "find_referable": ("src.pipeline.referable", "find_referable"),
     "DERMOSCOPY_REQUIRED": ("src.pipeline.registry", "DERMOSCOPY_REQUIRED"),
     "LOCAL_ONLY": ("src.pipeline.registry", "LOCAL_ONLY"),
+    "GREEN_CHECKPOINT": ("src.pipeline.registry", "GREEN_CHECKPOINT"),
     "REGISTRY": ("src.pipeline.registry", "REGISTRY"),
     "head_warning": ("src.pipeline.registry", "head_warning"),
     "REVIEW_MESSAGE": ("src.pipeline.review_band", "MESSAGE"),
@@ -233,15 +237,23 @@ def finding_line(name: str, finding: dict, missing: str) -> str:
     return f"  {name:>6s} : {finding['probability']:.3f}{seuil}  {finding['decision'] or missing}"
 
 
+def site_decision_note(result: dict) -> str:
+    """Rappel affiché après la probabilité recalée : seuil du site appliqué, ou décision inchangée."""
+    dr = result["findings"]["DR"]
+    if dr.get("threshold_source") == "site":
+        return f"décision au seuil du site {dr['threshold']:.3g} (seuil servi {dr['served_threshold']:.3g})"
+    return "décision inchangée"
+
+
 def print_patient(patient: dict) -> None:
-    print("\nDécision par patient (deux yeux)")
+    print("\nDépistage par patient — toute rétinopathie (grade ≥ 1)")
     for warning in patient["warnings"]:
         print(f"  ⚠ {warning}")
     for eye, e in patient["eyes"].items():
         odd = ", image signalée" if e.get("flagged") else ""
         print(f"  {EYES[eye]} : score moyen {e['score']:.3f} ({e['images']} image(s){odd})")
     if patient["refer"] is not None:
-        verdict = "à adresser" if patient["refer"] else "pas d'adressage"
+        verdict = patient["decision"]
         print(f"  Rétinopathie, patient : {patient['score']:.3f} (seuil {patient['threshold']:.3f}) → {verdict}")
 
 
@@ -322,7 +334,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--site-calibration",
         type=Path,
         default=None,
-        help="Recalage du site (scripts/recaler_site.py) : probabilité recalée affichée, décisions inchangées",
+        help="Recalage du site (scripts/recaler_site.py) : probabilité recalée et, s'il en a un, seuil du site",
     )
     parser.add_argument(
         "--explain",
@@ -381,10 +393,12 @@ def run_provenance(args, predictor, site, lesions) -> dict:
         "site_calibration": None if site is None else str(site.path),
         "site_calibration_sha256": None if site is None else file_fingerprint(site.path),
         "site": None if site is None else site.site,
+        "site_threshold": None if site is None else site.threshold,
         "reject_unusable": args.reject_unusable,
         "declared_image_type": "dermoscopie" if args.dermoscopie else None,
         "lesion_model": None if lesions is None else str(lesions.path),
         "lesion_model_sha256": None if lesions is None else file_fingerprint(lesions.path),
+        "lesion_tokens_sha256": None if lesions is None else predictor.tokens_provenance()["checkpoint_sha256"],
         "run": run_info(),
     }
     return provenance
@@ -405,17 +419,19 @@ def modality_router(args, provenance: dict, extra: list):
         else:
             provenance["router_checkpoint_check"] = "impossible : poids du routeur absents"
             extra.append(f"Type d'image non vérifié : poids du routeur absents ({args.router_checkpoint}).")
+    if not args.modality_check:
+        extra.append("Contrôle de modalité désactivé. Usage technique seulement.")
     return check
 
 
-def process_image(image, args, predictor, warnings, check, quality, review, lesions, site) -> dict:
+def process_image(image, args, predictor, warnings, check, quality, review, lesions, site, referable=None) -> dict:
     """Analyse une image et affiche son résultat ; renvoie l'entrée du JSON."""
     if (error := read_error(image)) is not None:
         quality_report = {"usable": False, "blur_score": None, "reasons": [error]}
         unread = Prediction(image=str(image), quality=quality_report, findings={}, rejected=True, error=error)
         print(f"\n{image} : non lue ({error}), aucun score")
         return unread.to_dict()
-    prediction = analyse(predictor, image, warnings, check, args.reject_unusable)
+    prediction = analyse(predictor, image, warnings, check, args.reject_unusable, require_router=args.modality_check)
     if quality is not None and not prediction.rejected:
         opinion = quality(image)
         prediction.quality["learned_warning"] = opinion.to_dict()
@@ -424,8 +440,12 @@ def process_image(image, args, predictor, warnings, check, quality, review, lesi
     if prediction.rejected:  # contrôle qualité échoué : pas passée dans le modèle
         print(f"\n{image} : refusée par le contrôle qualité ({' ; '.join(prediction.quality['reasons'])})")
         return prediction.to_dict()
+    recalibrate(prediction, site)  # avant les cartes : elles suivent la décision au seuil du site
+    apply_referable(
+        prediction, referable if check is not None else None
+    )  # après le seuil du site : « à adresser » suit sa décision
     band = None
-    if review is not None:
+    if review is not None and not maps_hidden(prediction):
         melanoma = prediction.findings[review.provenance["class"]]
         if melanoma.get("threshold") != review.threshold:
             raise ValueError("zone « à revoir » : seuil appliqué différent de celui de la zone")
@@ -438,7 +458,6 @@ def process_image(image, args, predictor, warnings, check, quality, review, lesi
         prediction.explanations = explain(predictor, prediction, image, args.explain, args.explain_max, lesions)
         if (message := no_colour_warning(prediction.explanations)) is not None:
             prediction.warnings.append(message)
-    recalibrate(prediction, site)
     result = prediction.to_dict(review_band=band)
     print(f"\n{image} : {result['status']}")
     for warning in prediction.warnings:
@@ -449,15 +468,24 @@ def process_image(image, args, predictor, warnings, check, quality, review, lesi
         print(f"  Carte {item['class']} ({item['why']}{outside}) : {item['file']}")
     if args.thresholds is not None and args.policy in POLICY_NOTES:
         print(f"  {POLICY_NOTES[args.policy]}")
-    missing = "score seul (pas de seuil)" if args.thresholds is None else "pas de décision (preuve insuffisante)"
+    if maps_hidden(prediction) and args.thresholds is not None:
+        missing = "décision suspendue"
+    else:
+        missing = "score seul (pas de seuil)" if args.thresholds is None else "pas de décision (preuve insuffisante)"
     print(f"  {SCORE_NOTE}")
     for name, finding in sorted(prediction.findings.items(), key=lambda kv: -kv[1]["probability"]):
         print(finding_line(name, finding, missing))
     if site is not None and "site_probability" in result["findings"].get("DR", {}):
         recaled = result["findings"]["DR"]["site_probability"]
-        print(f"  Probabilité recalée sur le site ({site.site}) : {recaled:.3f} ; décision inchangée")
+        print(f"  Probabilité recalée sur le site ({site.site}) : {recaled:.3f} ; {site_decision_note(result)}")
     elif site is not None:
         print(f"  Probabilité recalée sur le site ({site.site}) non donnée : type d'image à vérifier")
+    if (refer := result["findings"].get("DR", {}).get("referable")) is not None:
+        print(
+            f"  Grade ≥ 2 par image (exploratoire) : {refer['decision']} "
+            f"(seuil effectif {refer['threshold']:.5g}, nominal {refer['nominal_threshold']:.5g}, "
+            f"source {refer['threshold_source']})"
+        )
     return result
 
 
@@ -494,7 +522,7 @@ def main() -> None:
     caution = head_warning(args.head, predictor.modality)
     site = None
     if args.site_calibration is not None:
-        from src.pipeline.site_calibration import FINDING, SiteCalibration
+        from src.pipeline.site_calibration import FINDING, SITE_PATIENT_NOTE, SiteCalibration
 
         if FINDING not in predictor.class_names:
             parser.error("--site-calibration : recalage du dépistage de la rétinopathie seulement")
@@ -505,11 +533,15 @@ def main() -> None:
     lesions = None
     if args.explain is not None and LESION_MODEL.exists():
         lesions = LesionCells(LESION_MODEL)
-        if (reason := lesions.incompatibility(predictor.provenance)) is not None:
+        if predictor.backbone_name == "convnext" and GREEN_CHECKPOINT.exists():  # K1 : carte par Green
+            predictor.attach_lesion_tokens(GREEN_CHECKPOINT)
+        if (reason := lesions.incompatibility(predictor.tokens_provenance())) is not None:
             print(f"Seconde planche de --explain non produite : {reason}.")
             lesions = None
     extra = []
     provenance = run_provenance(args, predictor, site, lesions)
+    referable = find_referable(predictor.provenance["head_sha256"])
+    provenance["referable"] = None if referable is None else referable.provenance
     check = modality_router(args, provenance, extra)
     quality = None
     if args.quality_warning:
@@ -522,7 +554,10 @@ def main() -> None:
         provenance["quality_warning"] = quality.provenance
     patient_rule = None
     if args.patient_eyes is not None:
-        patient_rule = load_patient_rule(args.head, args.thresholds)
+        try:
+            patient_rule = load_patient_rule(args.head, args.thresholds)
+        except PatientRuleUnavailable as error:
+            raise SystemExit(f"--patient-eyes : {error}") from None
         provenance["patient_decision"] = patient_rule.provenance
     review = None
     if args.review_band:
@@ -530,12 +565,26 @@ def main() -> None:
         provenance["review_band"] = review.provenance
     results = []
     for image in args.images:
-        results.append(process_image(image, args, predictor, (*extra, caution), check, quality, review, lesions, site))
+        results.append(
+            process_image(image, args, predictor, (*extra, caution), check, quality, review, lesions, site, referable)
+        )
     patient = None
     if patient_rule is not None:
-        scores = [None if r["rejected"] else r["findings"]["DR"]["probability"] for r in results]
+        contents = [r["image_sha256"] for r in results if r.get("image_sha256")]
+        if len(set(contents)) != len(contents):
+            raise SystemExit("--patient-eyes : même image fournie plusieurs fois, décision suspendue")
+        scores = [
+            None
+            if r["rejected"] or not r["quality"].get("usable") or r.get("modality") is None
+            else r["findings"]["DR"]["probability"]
+            for r in results
+        ]
         flagged = [r.get("modality") is not None and not r["modality"].get("agrees", True) for r in results]
         patient = patient_rule.decide(args.patient_eyes, scores, flagged)
+        if check is None:
+            patient["warnings"].append("Type non vérifié. Décision patient indisponible.")
+        if site is not None and site.threshold is not None:
+            patient["warnings"].append(SITE_PATIENT_NOTE)
         print_patient(patient)
     print(f"\n{DISCLAIMER}")
     if args.out is not None:

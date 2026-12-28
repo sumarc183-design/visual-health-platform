@@ -487,6 +487,37 @@ def test_cli_site_calibration_changes_the_probability_not_the_decision(setup, mo
         predict.main()
 
 
+def test_cli_site_threshold_changes_the_decision(setup, monkeypatch, tmp_path, capsys):
+    import predict
+    from src.pipeline.site_calibration import SCHEMA
+
+    monkeypatch.setattr(predict, "Predictor", lambda *args, **kwargs: setup["predictor"])
+    state = torch.load(setup["head_path"], map_location="cpu", weights_only=True)["state_dict"]
+    out = tmp_path / "pred.json"
+    base = ["predict.py", str(setup["image"]), "--head", str(setup["head_path"]), "--checkpoint"]
+    base += [str(setup["checkpoint"]), "--thresholds", str(setup["thresholds"]), "--no-modality-check"]
+    base += ["--device", "cpu", "--out", str(out)]
+    monkeypatch.setattr(sys, "argv", base)
+    predict.main()
+    plain = json.loads(out.read_text(encoding="utf-8"))["predictions"][0]["findings"]["DR"]
+    flipped = 1.0 if plain["decision"] == "positif" else 0.0  # seuil du site qui renverse la décision servie
+    site = tmp_path / "recalage.json"
+    calibration = {"schema": SCHEMA, "finding": "DR", "head_sha256": head_sha256(state), "a": 1.0, "b": 0.0}
+    from tests.test_site_calibration import verified
+
+    site.write_text(
+        json.dumps(verified({**calibration, "patients": 120, "site": "S", "threshold": flipped})), encoding="utf-8"
+    )
+    capsys.readouterr()
+    monkeypatch.setattr(sys, "argv", [*base, "--site-calibration", str(site)])
+    predict.main()
+    export = json.loads(out.read_text(encoding="utf-8"))
+    dr = export["predictions"][0]["findings"]["DR"]
+    assert dr["decision"] != plain["decision"] and dr["threshold"] == flipped and dr["threshold_source"] == "site"
+    assert dr["served_threshold"] == plain["threshold"] and export["provenance"]["site_threshold"] == flipped
+    assert "décision au seuil du site" in capsys.readouterr().out
+
+
 def test_cli_gives_no_recaled_probability_when_the_router_disagrees(setup, monkeypatch, tmp_path, capsys):
     # audit du 24 déc. (soir) : image signalée par le routeur, exclue de l'apprentissage du recalage
     from types import SimpleNamespace
