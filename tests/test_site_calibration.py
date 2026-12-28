@@ -7,7 +7,16 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from src.pipeline.site_calibration import MIN_PATIENTS, SCHEMA, SiteCalibration, fit, logit
+from src.pipeline.site_calibration import (
+    MIN_PATIENTS,
+    MIN_THRESHOLD_IMAGES,
+    SCHEMA,
+    SCHEMA_V1,
+    SiteCalibration,
+    fit,
+    logit,
+    site_threshold,
+)
 
 HEAD = "a" * 64
 
@@ -58,7 +67,7 @@ def export(p: np.ndarray, extra: list[dict] | None = None) -> dict:
     }
 
 
-def run_script(tmp_path, monkeypatch, predictions: dict, labels: pd.DataFrame) -> dict:
+def run_script(tmp_path, monkeypatch, predictions: dict, labels: pd.DataFrame, *extra: str) -> dict:
     import scripts.recaler_site as recaler
 
     pred, lab, out = tmp_path / "pred.json", tmp_path / "etiquettes.csv", tmp_path / "recalage.json"
@@ -74,6 +83,7 @@ def run_script(tmp_path, monkeypatch, predictions: dict, labels: pd.DataFrame) -
         "Site test",
         "--out",
         str(out),
+        *extra,
     ]
     monkeypatch.setattr(sys, "argv", argv)
     recaler.main()
@@ -162,3 +172,101 @@ def test_inverted_scores_fail_without_replacing_a_valid_calibration(tmp_path, mo
         run_script(tmp_path, monkeypatch, export(1 - p), labels)
     assert json.loads((tmp_path / "recalage.json").read_text(encoding="utf-8")) == valid
     assert not (tmp_path / "recalage.json.tmp").exists()
+
+
+def test_site_threshold_keeps_the_target_sensitivity():
+    y, p, _ = synthetic(300)
+    threshold = site_threshold(y, p)
+    assert (p[y == 1] >= threshold).mean() >= 0.90
+    assert (p[y == 1] >= np.nextafter(threshold, 1.0)).mean() < 0.90  # le plus strict qui tient la cible
+
+
+def verified(data):
+    proof = dict(
+        threshold=data["threshold"],
+        head_sha256=data["head_sha256"],
+        patients=60,
+        patients_with_dr=30,
+        min_per_class=20,
+        sensitivity=0.92,
+        min_sensitivity=0.90,
+        false_alert_rate=0.15,
+        max_false_alert_rate=0.20,
+    )
+    return {**data, "patients_with_dr": 40, "validation": proof}
+
+
+def test_threshold_is_read_from_v3_files_only_and_checked(tmp_path):
+    path = tmp_path / "recalage.json"
+    data = {"finding": "DR", "head_sha256": HEAD, "a": 1.0, "b": 0.0, "patients": 80, "threshold": 0.4}
+    path.write_text(json.dumps({**data, "schema": SCHEMA}), encoding="utf-8")
+    with pytest.raises(ValueError, match="validation séparée"):
+        SiteCalibration(path, HEAD)
+    path.write_text(json.dumps(verified({**data, "schema": SCHEMA})), encoding="utf-8")
+    assert SiteCalibration(path, HEAD).threshold == 0.4
+    path.write_text(json.dumps({**data, "schema": SCHEMA_V1}), encoding="utf-8")
+    assert SiteCalibration(path, HEAD).threshold is None  # v1 : probabilité seulement, comme avant
+    for bad in (1.5, -0.1, "0.4", True):
+        path.write_text(json.dumps({**data, "schema": SCHEMA, "threshold": bad}), encoding="utf-8")
+        with pytest.raises(ValueError, match="seuil du site invalide"):
+            SiteCalibration(path, HEAD)
+    path.write_text(json.dumps({**data, "schema": SCHEMA}).replace("0.4", "NaN"), encoding="utf-8")
+    with pytest.raises(ValueError, match="seuil du site invalide"):
+        SiteCalibration(path, HEAD)
+
+
+def test_script_writes_a_site_threshold_from_enough_images(tmp_path, monkeypatch, capsys):
+    y, p, patients = synthetic(300)
+    labels = pd.DataFrame({"image": [f"im{i}.jpg" for i in range(len(p))], "patient": patients, "dr": y})
+    saved = run_script(tmp_path, monkeypatch, export(p), labels)
+    assert saved["schema"] == SCHEMA and saved["candidate_threshold"] == pytest.approx(site_threshold(y, p))
+    assert SiteCalibration(tmp_path / "recalage.json", HEAD).threshold is None
+    assert "fausses alertes pour 100 images" in capsys.readouterr().out
+    assert run_script(tmp_path, monkeypatch, export(p), labels, "--sans-seuil")["threshold"] is None
+    y, p, patients = (
+        y[::2][: MIN_THRESHOLD_IMAGES - 1],
+        p[::2][: MIN_THRESHOLD_IMAGES - 1],
+        np.arange(MIN_THRESHOLD_IMAGES - 1),
+    )
+    labels = pd.DataFrame({"image": [f"im{i}.jpg" for i in range(len(p))], "patient": patients, "dr": y})
+    assert run_script(tmp_path, monkeypatch, export(p), labels)["threshold"] is None
+    assert "pas de seuil du site" in capsys.readouterr().out
+
+
+def test_activation_needs_disjoint_patients_and_both_classes(tmp_path, monkeypatch):
+    y = np.arange(100) % 2
+    table = pd.DataFrame({"image": [f"im{i}.jpg" for i in range(100)], "patient": np.arange(100), "dr": y})
+    scores = export(y * 0.8 + 0.1)
+    one = table.assign(dr=[0] * 99 + [1])
+    assert run_script(tmp_path, monkeypatch, scores, one)["threshold"] is None
+    vp, vl = tmp_path / "v.json", tmp_path / "v.csv"
+    other = export(y * 0.8 + 0.1)
+    for i, item in enumerate(other["predictions"]):
+        item["image_sha256"] = f"{i + 1000:016x}"
+    vp.write_text(json.dumps(other), encoding="utf-8")
+    table.to_csv(vl, index=False)
+    opts = [
+        "--validation-predictions",
+        str(vp),
+        "--validation-labels",
+        str(vl),
+        "--min-par-classe",
+        "20",
+        "--sensibilite-min",
+        ".90",
+        "--fausses-alertes-max",
+        ".2",
+    ]
+    with pytest.raises(SystemExit, match="commun"):
+        run_script(tmp_path, monkeypatch, scores, table, *opts)
+    table.assign(patient=table.patient + 100).to_csv(vl, index=False)
+    with pytest.raises(SystemExit, match="effectifs"):
+        run_script(tmp_path, monkeypatch, scores, one, *opts)
+    saved = run_script(tmp_path, monkeypatch, scores, table, *opts)
+    active = tmp_path / "recalage.json"
+    assert SiteCalibration(active, HEAD).threshold == saved["candidate_threshold"]
+    assert saved["validation"]["sensitivity"] == 1 and (tmp_path / "recalage.json.previous").exists()
+    table.assign(patient=table.patient + 100, dr=1 - y).to_csv(vl, index=False)
+    with pytest.raises(SystemExit, match="objectifs"):
+        run_script(tmp_path, monkeypatch, scores, table, *opts)
+    assert json.loads(active.read_text(encoding="utf-8")) == saved
