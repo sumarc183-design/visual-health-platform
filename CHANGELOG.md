@@ -6,6 +6,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 ## [Non publié]
 
 ### Ajouté
+- README (28 déc., audit du 24 au soir) : écart de fausses alertes de la peau dit non concluant dans le résumé anglais ; la démo demande les poids ; seuil de Jichi choisi sur la moitié « test » pour comparer, pas le seuil servi ; unités sur chaque ligne du tableau du seuil fixé d'avance (Paraguay 17,4 et 21,7 fausses alertes pour 100 images).
 - `scripts/recaler_site.py` (28 déc., audit du 24 au soir) : identifiants comparés sans les espaces autour ; refus d'un patient vide, d'une probabilité non finie ou hors de [0, 1] et d'un même contenu sous deux noms ; nombre d'images appariées affiché ; paramètres vérifiés (finis, pente positive) à l'écriture et à la lecture ; brouillon relu avant de remplacer un recalage existant.
 - Recalage par site (28 déc., audit du 24 au soir) : aucune probabilité recalée pour une image que le routeur signale d'un autre type, dans la démo comme dans `predict.py`, qui le dit ; ces images étaient déjà exclues de l'apprentissage du recalage.
 - Démo (28 déc., audit du 24 au soir) : l'œil est pris à l'envoi de l'image ; un résultat arrivé après « Nouveau patient » est ignoré, sans être ajouté au dossier ; bouton « Retirer la dernière image » ; titre « un seul œil fourni » ou « deux yeux » ; badge « type d'image à vérifier » quand le routeur doute. Dix scénarios de la page testés sous Node (ignorés sans Node).

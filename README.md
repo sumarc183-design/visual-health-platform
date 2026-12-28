@@ -22,7 +22,7 @@ calcul, et il est publié même quand le critère n'est pas atteint.
 > computation and results are published even when they fail. Against conventional networks
 > retrained on public images, the foundation models do no better: on Japanese data a conventional
 > network ranked patients better (AUROC 0.906 vs 0.803), and on 17,671 unseen ISIC dermoscopy
-> images the skin model gave as many false alarms as a conventional one (23.8 vs 24.9 per 100).
+> images the difference in false alarms was inconclusive (23.8 vs 24.9 per 100 non-melanomas).
 > The conventional retinal network gives fewer false alarms on three of four sites with a
 > pre-set threshold, and the threshold must be checked on each site. Not a medical device.
 
@@ -45,10 +45,10 @@ sur des données publiques, pas mieux. Chaque ligne suit un plan fixé avant le 
 
 | Question | Résultat | Plan |
 |---|---|---|
-| Rétine, Jichi (Japon) | Le réseau classique classe mieux les patients : AUROC 0,906 contre 0,803 ; 22 fausses alertes pour 100 examens à sensibilité 0,90, contre 38 | [valeur ajoutée](docs/plans/valeur_ajoutee.md) |
+| Rétine, Jichi (Japon) | Le réseau classique classe mieux les patients : AUROC 0,906 contre 0,803 ; 22 fausses alertes pour 100 examens contre 38, à sensibilité 0,90 (seuil choisi sur la moitié « test » pour comparer, pas le seuil servi) | [valeur ajoutée](docs/plans/valeur_ajoutee.md) |
 | Tête plus riche sur le même modèle figé (22 déc.) | +0,002 d'AUROC : piste arrêtée | [tête riche](docs/plans/tete_riche.md) |
 | RETFound-Green entièrement adapté (23-24 déc.) | +0,035 d'AUROC sur cinq bases déjà lues ; sur MMRDR, jamais lue, critères non atteints (spécificité +0,095 au lieu de +0,10 ; AUROC 0,906 contre 0,954 au modèle classique) | [adaptation](docs/plans/adaptation_green.md) |
-| Réseau classique, seuil fixé d'avance (24 déc.) | Moins de fausses alertes pour 100 sur MMRDR (28,9 → 21,8), Jichi (28,6 → 23,3) et SUSTech-SYSU (11,6 → 8,9) ; au Paraguay, l'inverse (21,7 contre 17,4), puis 3,2 contre 13,6 une fois les deux seuils recalés sur place | [K1](docs/plans/k1_depistage.md), [Paraguay](docs/plans/k1_paraguay.md), [seuil local](docs/plans/k1_paraguay_seuil_local.md) |
+| Réseau classique, seuil fixé d'avance (24 déc.) | Fausses alertes, modèle servi puis réseau classique : MMRDR 28,9 et 21,8 pour 100 images, Jichi 28,6 et 23,3 pour 100 examens, SUSTech-SYSU 11,6 et 8,9 pour 100 images. Au Paraguay (1 437 images), l'inverse : 17,4 et 21,7 pour 100 images, avec moins de cas ratés (4,7 et 1,2 pour 100). Seuils recalés sur place, mesurés sur une autre population (les 719 images de la moitié « test ») : 13,6 et 3,2 | [K1](docs/plans/k1_depistage.md), [Paraguay](docs/plans/k1_paraguay.md), [seuil local](docs/plans/k1_paraguay_seuil_local.md) |
 | Peau, 17 671 dermoscopies ISIC jamais lues (24 déc.) | PanDerm 23,8 fausses alertes pour 100 non-mélanomes, réseau classique 24,9 : écart −1,0 [−4,0 ; +1,9], non démontré ; AUROC du mélanome 0,915 contre 0,918 | [démonstration](docs/plans/valeur_ajoutee_peau_isic_inedit.md) |
 
 Les systèmes autorisés (IDx-DR, EyeArt, Medios) publient une spécificité de 0,85 à 0,91, contre
@@ -69,8 +69,9 @@ masquage fait chuter le score de RETFound et de RETFound-Green.*
 
 ## Essayer
 
-**Sans poids ni compte** : la suite de tests (images synthétiques) tourne sur un simple PC, et la
-page de démo se charge ([installation](docs/guide/installation.md)).
+**Sans poids ni compte** : la suite de tests (images synthétiques) tourne sur un simple PC
+([installation](docs/guide/installation.md)). La démo demande les poids : sans eux, `demo.py` dit
+lesquels manquent et s'arrête.
 
 **Avec les poids des modèles** (non inclus, licences de leurs auteurs, à placer sous
 `third_party/` ; les têtes et les seuils sont dans Git) :
