@@ -1,6 +1,6 @@
 [project]
 name = "visual-health-platform"
-version = "1.6.0"
+version = "1.7.0rc1"
 description = "Socle modulaire d'analyse d'images médicales (recherche, non clinique) : fond d'œil (RETFound-Green, RETFound ; multi-pathologies et dépistage de la rétinopathie diabétique), dermoscopie (PanDerm), routeur de modalité, contrôle qualité, localisation par occlusion."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -15,6 +15,7 @@ dynamic = ["dependencies"]
 vh-predict = "predict:main"
 vh-baseline = "run_baseline:main"
 vh-demo = "demo:main"
+vh-check = "src.pipeline.artifacts:main"
 
 [build-system]
 requires = ["setuptools>=77"]
@@ -28,7 +29,7 @@ include = ["src*"]
 
 [tool.setuptools.package-data]
 # Page de la démo (demo.py), lue depuis le paquet installé.
-"src.pipeline" = ["demo_page.html"]
+"src.pipeline" = ["demo_page.html", "artifacts.json"]
 
 [tool.setuptools.dynamic]
 dependencies = { file = ["requirements.txt"] }

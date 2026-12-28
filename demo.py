@@ -401,6 +401,20 @@ def main(argv: list[str] | None = None) -> None:
         )
     if missing:
         print("Installation partielle. Fichiers absents : " + ", ".join(missing), file=sys.stderr)
+    from src.pipeline.artifacts import MANIFEST, verify
+
+    profiles = [name for name in usages if name in MANIFEST["profiles"]]
+    for name in ("router", "patient", "grade", "maps"):
+        if name != "router" and "dr_screening" not in usages:
+            continue
+        if name == "router" and not args.modality_check:
+            continue
+        if all((args.root / p).is_file() for p in MANIFEST["profiles"][name]):
+            profiles.append(name)
+        else:
+            print(f"Fonction indisponible — {name}", file=sys.stderr)
+    if errors := verify(args.root, profiles):
+        parser.error("\n".join(errors))
     site = None
     if args.site_calibration is not None:
         from src.models.classifier_head import head_sha256

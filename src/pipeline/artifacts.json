@@ -1,0 +1,50 @@
+{
+  "version": "1.7.0rc1",
+  "profiles": {
+    "dr_screening": [
+      "heads/dr_screening_k1_head.pt",
+      "results/decision_dr_screening_k1.json",
+      "third_party/k1/k1_convnext_tiny.pt"
+    ],
+    "skin": [
+      "heads/isic2019_panderm_head.pt",
+      "results/decision_isic2019_panderm.json",
+      "third_party/panderm/panderm_large.pth"
+    ],
+    "dr_screening_green": [
+      "heads/dr_screening_green_head.pt",
+      "results/decision_dr_screening.json",
+      "third_party/retfound_green/retfoundgreen_statedict.pth"
+    ],
+    "router": [
+      "heads/modality_router_v2.pt",
+      "third_party/dinov2/dinov2_vitb14_timm.pth"
+    ],
+    "patient": [
+      "results/dr_screening_patient_k1.json"
+    ],
+    "grade": [
+      "results/decision_dr_screening_k1_referable.json"
+    ],
+    "maps": [
+      "heads/lesions_green_cells_v2.pt",
+      "third_party/retfound_green/retfoundgreen_statedict.pth"
+    ]
+  },
+  "sha256": {
+    "heads/dr_screening_green_head.pt": "633166310f1adc3db8b847fe089250d21944827b2db2e32dc1c2c5fa63001d91",
+    "heads/dr_screening_k1_head.pt": "36666290635d54a65c300acaa98898062b21253b14373c5bab9dbea399de3232",
+    "heads/isic2019_panderm_head.pt": "70cbc046c1964a5c2bd8a035228ba80ffe2ffccdd9df5a24555747340941c85e",
+    "heads/lesions_green_cells_v2.pt": "d75e4e519033a752666561c1dbac2aa8fe3b7ebd275ac5badc2b9c3088dbf228",
+    "heads/modality_router_v2.pt": "59ebf1452e79457e849833c875f6ea7e58d1325eded1a48bff581827dbe854af",
+    "results/decision_dr_screening.json": "eae50efc4d35443a76e183e626f662be70e8bc55bbacedafabb2520f31fb9c20",
+    "results/decision_dr_screening_k1.json": "62fe039094eb683f4e9957aaa5f68db5c04014a17a385dacd912c8b420ed0996",
+    "results/decision_dr_screening_k1_referable.json": "31abb896aea6ed8567d6160f5345e65605684fb6ba153a8005b604a206d42b39",
+    "results/decision_isic2019_panderm.json": "f8870837b0e51f212e93122c8c6866306f1dbf80e21350acdf22ca7487f815f0",
+    "results/dr_screening_patient_k1.json": "83571430d996001a5b8f250e665507d7ed18efc038cf9c91a6fb0bdb203a01bf",
+    "third_party/dinov2/dinov2_vitb14_timm.pth": "ba7954cb2db99604051360405eae0c438adaca07de9c5eae2928f1145b38a8c3",
+    "third_party/k1/k1_convnext_tiny.pt": "3ba3997dfb046538245cd7f08ac0710414825d09c57864db9c7a4d3863809b69",
+    "third_party/panderm/panderm_large.pth": "23405e92f853c6f7ac9da80ccf4cfde84d4feb22cd9d7b98c7e850e3875554b2",
+    "third_party/retfound_green/retfoundgreen_statedict.pth": "431de5dbc1bebbb32f60e2c0bcf8daa4f8bcbf06f7cb1e1dc97ec589713942e1"
+  }
+}
