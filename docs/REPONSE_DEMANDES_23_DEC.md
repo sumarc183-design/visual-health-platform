@@ -85,3 +85,25 @@ mesure. Limite : aucune ne donne d'identifiant patient, la mesure est donc faite
    du critère des produits autorisés.
 3. **Positionnement commercial** : proposer K1 avec un service d'adaptation au site, plutôt qu'un
    modèle de fondation présenté comme plus précis.
+
+## Prêt pour les décisions (28 décembre)
+
+Rien de ce qui suit n'est encore servi : chaque élément attend la décision correspondante.
+
+- **Décision 1, K1 avec un seuil recalé par site.** K1 est découpé comme les autres modèles servis
+  (corps figé, dernière couche suivie par Git, seuil 0,045 lié à elle) et redonne exactement ses
+  scores publiés sur cinq bases. Le seuil propre au site est préparé et sera ajouté au code avec la
+  décision : `scripts/recaler_site.py` le fixe sur au moins 100 images annotées du site
+  (sensibilité 0,90, la règle mesurée au Paraguay), puis `predict.py` et la démo l'appliquent.
+  Aujourd'hui, seule la probabilité affichée peut être recalée.
+- **Décision 2, seuil « à adresser ».** Le seuil de K1 déjà mesuré (0,129) est prêt à être affiché
+  à côté du seuil « toute rétinopathie », sans nouveau réglage.
+- **Décision par patient avec K1 : critères du plan atteints** (calcul unique du 28 décembre,
+  [plan et résultat](plans/k1_par_patient.md)). Sur DeepDRiD, la règle B relève la spécificité de
+  +0,184 [+0,131 ; +0,248] par rapport à la règle A, avec une sensibilité de 0,985
+  [0,971 ; 0,997] ; Messidor-2 va dans le même sens. Face à V, K1 est plus sensible mais moins
+  spécifique sur DeepDRiD (0,319 contre 0,577) : le recalage par site reste conseillé. La
+  décision par patient sera servie avec K1 au passage. DeepDRiD et Messidor-2 ont déjà servi :
+  ce n'est pas une validation indépendante.
+- **Validation par patient sur une base jamais lue** : toujours pas de base publique avec
+  identifiants patient utilisable dans un produit ; la mesure indépendante reste par image.
