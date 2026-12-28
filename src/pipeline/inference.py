@@ -57,7 +57,7 @@ from src.pipeline.quality_control import (
 )
 
 THRESHOLD_POLICIES = ("f1", "sensitivity")
-BACKBONES = ("retfound", "green", "dinov2", "panderm")
+BACKBONES = ("retfound", "green", "dinov2", "panderm", "convnext")  # convnext : réseau classique K1
 DISCLAIMER = "Outil de recherche, non validé cliniquement : ces décisions ne sont pas un diagnostic."
 # Audit du 7 déc. 2026 (P1) : la sortie de la tête n'est pas calibrée sur le site qui l'utilise.
 SCORE_NOTE = (
@@ -280,6 +280,10 @@ class Predictor:
             backbone = DINOv2Backbone(checkpoint_path, img_size=self.image_size)
         elif self.backbone_name == "panderm":
             backbone = PanDermBackbone(checkpoint_path, img_size=self.image_size)
+        elif self.backbone_name == "convnext":
+            from src.models.convnext_backbone import ConvNeXtBackbone
+
+            backbone = ConvNeXtBackbone(checkpoint_path, img_size=self.image_size)
         else:
             backbone = RETFoundBackbone(
                 checkpoint_path, img_size=self.image_size, embedding_dim=1024, trust_checkpoint=trust_checkpoint
@@ -337,14 +341,33 @@ class Predictor:
             out["outside_retina_share"] = outside_share(heat, fundus_mask(image).numpy())
         return out
 
+    def attach_lesion_tokens(self, checkpoint_path: str | Path) -> None:
+        """Dépistage servi par un autre modèle que Green (K1) : RETFound-Green figé, chargé à part,
+        donne les tokens de la carte des lésions, sur la même image préparée (fond d'œil seulement)."""
+        if self.modality != "fundus" or self.backbone_name == "green":
+            return
+        green = RETFoundGreenBackbone(checkpoint_path, img_size=self.image_size).to(self.device)
+        self._lesion_tokens = green
+        self._lesion_provenance = {
+            "backbone": "green",
+            "modality": self.modality,
+            "image_size": self.image_size,
+            "checkpoint_sha256": file_fingerprint(checkpoint_path),
+        }
+
+    def tokens_provenance(self) -> dict:
+        """Modèle qui donne les tokens de patch (contrôlé par `LesionCells.incompatibility`)."""
+        return getattr(self, "_lesion_provenance", self.provenance)
+
     @torch.no_grad()
     def patch_tokens(self, image_path: str | Path) -> tuple[np.ndarray, torch.Tensor]:
-        """Tokens de patch (T, D) du modèle servi (RETFound-Green seulement) et image préparée."""
-        if self.backbone_name != "green":
+        """Tokens de patch (T, D) de RETFound-Green (servi, ou chargé à part pour K1) et image préparée."""
+        green = self.backbone if self.backbone_name == "green" else getattr(self, "_lesion_tokens", None)
+        if green is None:
             raise ValueError("tokens de patch : RETFound-Green seulement")
         image = self.image_tensor(image_path)
-        x = (image.unsqueeze(0).to(self.device) - self.input_mean) / self.input_std
-        vit = self.backbone.backbone
+        x = (image.unsqueeze(0).to(self.device) - green.input_mean.to(self.device)) / green.input_std.to(self.device)
+        vit = green.backbone
         return vit.forward_features(x)[0, vit.num_prefix_tokens :].cpu().numpy(), image
 
     @torch.no_grad()

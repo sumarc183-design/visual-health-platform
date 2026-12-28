@@ -1,0 +1,53 @@
+{
+ "dataset": "rfmid+eyepacs",
+ "head_file": "dr_screening_k1_head.pt",
+ "head_sha256": "ca4a87a66b076040d4181d271be0fdaa74ce7d1760519cb2ebb34580a4cffa17",
+ "head_contract": {
+  "backbone": "convnext",
+  "checkpoint_sha256": "3ba3997dfb046538",
+  "preprocess": "crop-mask",
+  "preprocess_version": 1,
+  "image_size": 392,
+  "class_names": [
+   "DR"
+  ],
+  "modality": "fundus",
+  "transform": null
+ },
+ "head_probe": [
+  -0.2425798070319465
+ ],
+ "run": {
+  "git_commit": "e9615a9-dirty",
+  "python": "3.12.10",
+  "versions": {
+   "numpy": "2.5.5",
+   "scikit-learn": "1.9.1",
+   "torch": "2.15.0+cpu",
+   "timm": "1.0.31"
+  }
+ },
+ "target_sensitivity": 0.9,
+ "threshold_from": "validation EyePACS de K1 (998 images, coupée par patient)",
+ "source": "scripts/save_k1_head.py ; seuil identique à scripts/k1_depistage.py (« seuils A »)",
+ "served_policy": "sensitivity",
+ "classes": {
+  "DR": {
+   "insufficient_evidence": false,
+   "threshold_sensitivity": {
+    "threshold": 0.045183755457401276,
+    "tp": 237,
+    "fp": 309,
+    "fn": 26,
+    "tn": 426,
+    "sensitivity": 0.9011406844106464,
+    "specificity": 0.5795918367346938,
+    "ppv": 0.4340659340659341,
+    "npv": 0.9424778761061947,
+    "f1": 0.5859085290482077
+   },
+   "threshold_f1": null
+  }
+ },
+ "split_check_max_abs_diff": 0.0
+}
