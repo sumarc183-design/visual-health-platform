@@ -1,0 +1,59 @@
+{
+  "plan": "docs/plans/k1_paraguay_apparie.md",
+  "plan_fingerprint": "187533188c02284e",
+  "status": "exploratoire par image, base déjà lue, aucune nouvelle validation",
+  "scores_fingerprint": "47e9413332a30276",
+  "seed": 42,
+  "images": 719,
+  "with_dr": 363,
+  "thresholds": [
+    0.045183755457401276,
+    0.3896435499191284
+  ],
+  "fixed": {
+    "sensitivity": 0.9834710743801653,
+    "specificity": 0.550561797752809,
+    "false_alerts_per_100": 22.253129346314328,
+    "missed_per_100": 0.8344923504867872
+  },
+  "local": {
+    "sensitivity": 0.8980716253443526,
+    "specificity": 0.9353932584269663,
+    "false_alerts_per_100": 3.1988873435326846,
+    "missed_per_100": 5.1460361613351875
+  },
+  "local_minus_fixed": {
+    "sensitivity": {
+      "value": -0.08539944903581276,
+      "ci95": [
+        -0.11595675739366085,
+        -0.058819421623397976
+      ],
+      "valid_draws": 1000
+    },
+    "specificity": {
+      "value": 0.3848314606741573,
+      "ci95": [
+        0.3351125519050048,
+        0.4356730902058296
+      ],
+      "valid_draws": 1000
+    },
+    "false_alerts_per_100": {
+      "value": -19.054242002781642,
+      "ci95": [
+        -21.9749652294854,
+        -16.269123783031993
+      ],
+      "valid_draws": 1000
+    },
+    "missed_per_100": {
+      "value": 4.3115438108484,
+      "ci95": [
+        2.920723226703755,
+        5.841446453407511
+      ],
+      "valid_draws": 1000
+    }
+  }
+}
