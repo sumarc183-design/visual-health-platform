@@ -15,6 +15,7 @@ from pathlib import Path
 GREEN_CHECKPOINT = Path("third_party/retfound_green/retfoundgreen_statedict.pth")
 RETFOUND_CHECKPOINT = Path("third_party/retfound/checkpoints/RETFound_mae_natureCFP.pth")
 PANDERM_CHECKPOINT = Path("third_party/panderm/panderm_large.pth")
+K1_CHECKPOINT = Path("third_party/k1/k1_convnext_tiny.pt")  # réseau classique K1 (scripts/save_k1_head.py)
 
 
 @dataclass(frozen=True)
@@ -48,6 +49,14 @@ SKIN_WARNING = (
     "non validée sur des photos de téléphone ni cliniquement."
 )
 
+DR_SCREENING_K1_WARNING = (
+    "Dépistage de recherche, réseau classique (ConvNeXt-Tiny réentraîné), seuil fixé sur EyePACS pour ne pas "
+    "manquer de cas : sur quatre bases externes, sensibilité par image ou par examen 0,91 à 0,99 et "
+    "spécificité 0,56 à 0,83. Le seuil ne se transpose pas à tous les sites (au Paraguay, plus de fausses "
+    "alertes que le modèle précédent) : le vérifier et le recaler sur au moins 100 images annotées du site "
+    "(scripts/recaler_site.py)."
+)
+
 DR_SCREENING_WARNING = (
     "Dépistage de recherche, seuil réglé pour ne pas manquer de cas : sur les bases externes testées, "
     "environ une image sans rétinopathie sur deux déclenche une alerte (spécificité par image 0,41 à "
@@ -73,13 +82,30 @@ REGISTRY: dict[str, ServedHead] = {
         ServedHead(
             name="dr_screening",
             modality="fundus",
+            head=Path("heads/dr_screening_k1_head.pt"),
+            checkpoint=K1_CHECKPOINT,
+            thresholds=Path("results/decision_dr_screening_k1.json"),
+            policy="sensitivity",
+            flag="--dr-screening",
+            warning=DR_SCREENING_K1_WARNING,
+            summary="Dépistage de la rétinopathie diabétique (réseau classique K1, RFMiD + EyePACS)",
+            decided=(
+                "docs/REPONSE_DEMANDES_23_DEC.md, décision 1 : K1 à seuil fixé réduit les fausses alertes "
+                "sur MMRDR, Jichi et SUSTech-SYSU (docs/plans/k1_depistage.md), pas au Paraguay sans "
+                "seuil recalé (docs/plans/k1_paraguay_seuil_local.md)"
+            ),
+        ),
+        ServedHead(
+            name="dr_screening_green",
+            modality="fundus",
             head=Path("heads/dr_screening_green_head.pt"),
             checkpoint=GREEN_CHECKPOINT,
             thresholds=Path("results/decision_dr_screening.json"),
             policy="sensitivity",
-            flag="--dr-screening",
+            flag=None,
             warning=DR_SCREENING_WARNING,
-            summary="Dépistage de la rétinopathie diabétique (Green, RFMiD + EyePACS)",
+            status="sur demande",
+            summary="Dépistage précédent (Green figé, RFMiD + EyePACS), servi jusqu'au passage à K1",
             decided=(
                 "scripts/dr_screening_sensitivity.py : critère atteint le 12 nov. 2026 sur DDR (base du "
                 "pré-entraînement de Green) ; reconfirmé le 16 nov. sur Messidor-2, sensibilité 0,832 "

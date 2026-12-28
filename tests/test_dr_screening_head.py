@@ -1,5 +1,5 @@
 """Réglage « dépistage RD » : la tête commitée et son seuil sont liés, et `--dr-screening`
-les charge avec la politique sensitivity (sans charger Green)."""
+les charge avec la politique sensitivity (sans charger le modèle). Servi : K1 depuis le 27 déc."""
 
 import sys
 from pathlib import Path
@@ -17,7 +17,7 @@ THRESHOLDS = ROOT / predict.DR_SCREENING["thresholds"]
 
 def test_committed_head_and_threshold_are_bound():
     head = torch.load(HEAD, map_location="cpu", weights_only=True)
-    assert head["class_names"] == ["DR"] and head["backbone"] == "green" and head["preprocess"] == "crop-mask"
+    assert head["class_names"] == ["DR"] and head["backbone"] == "convnext" and head["preprocess"] == "crop-mask"
     thresholds, verified = load_thresholds(THRESHOLDS, head["class_names"], "sensitivity", head=head)
     assert verified and 0.0 < thresholds["DR"] < 0.5
     assert load_thresholds(THRESHOLDS, head["class_names"], "f1", head=head)[0] == {"DR": None}

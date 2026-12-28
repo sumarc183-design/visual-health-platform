@@ -7,7 +7,15 @@ import torch
 
 import predict
 from src.pipeline.inference import MODALITIES, THRESHOLD_POLICIES, check_head_pipeline, load_thresholds
-from src.pipeline.registry import DR_SCREENING_WARNING, GLAUCOMA_WARNING, REGISTRY, SKIN_WARNING, by_flag, head_warning
+from src.pipeline.registry import (
+    DR_SCREENING_K1_WARNING,
+    DR_SCREENING_WARNING,
+    GLAUCOMA_WARNING,
+    REGISTRY,
+    SKIN_WARNING,
+    by_flag,
+    head_warning,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -71,6 +79,9 @@ def test_warning_follows_the_loaded_head_not_the_option(tmp_path, monkeypatch):
     # Le dépistage servi prévient de ses fausses alertes, même chargé par `--head`.
     screening = tmp_path / "depistage.pt"
     screening.write_bytes((ROOT / REGISTRY["dr_screening"].head).read_bytes())
-    assert head_warning(screening, "fundus") == DR_SCREENING_WARNING and "une image" in DR_SCREENING_WARNING
+    assert head_warning(screening, "fundus") == DR_SCREENING_K1_WARNING and "vérifier" in DR_SCREENING_K1_WARNING
+    previous = tmp_path / "depistage_green.pt"
+    previous.write_bytes((ROOT / REGISTRY["dr_screening_green"].head).read_bytes())
+    assert head_warning(previous, "fundus") == DR_SCREENING_WARNING and "une image" in DR_SCREENING_WARNING
     if (glaucoma := ROOT / REGISTRY["glaucoma"].head).exists():
         assert head_warning(glaucoma, "fundus") == GLAUCOMA_WARNING
