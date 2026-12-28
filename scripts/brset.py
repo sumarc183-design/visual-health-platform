@@ -194,7 +194,10 @@ def bootstrap(n: int, measure: Callable[[np.ndarray], dict[str, float]]) -> dict
     """IC à 95 % de chaque mesure ; mêmes tirages de patients pour toutes, donc écarts appariés."""
     rng = np.random.default_rng(SEED)
     draws = pd.DataFrame([measure(rng.integers(0, n, n)) for _ in range(N_BOOT)])
-    return {c: np.nanpercentile(draws[c], [2.5, 97.5]).tolist() for c in draws}
+    return {
+        c: np.nanpercentile(draws[c], [2.5, 97.5]).tolist() if draws[c].notna().any() else [float("nan")] * 2
+        for c in draws
+    }
 
 
 # --- 1. Dépistage servi, par image ------------------------------------------------------------

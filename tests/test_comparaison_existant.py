@@ -80,3 +80,11 @@ def test_an_archive_that_does_not_give_back_the_published_figures_is_refused(tmp
     np.savez(archive, p_dr_screening=np.array([0.9, 0.9, 0.2, 0.3]), grade=np.array([2, 1, 0, 0]))
     with pytest.raises(ValueError, match="publiés"):
         ce.check_snapshot(archive, "x", 0.5)
+
+
+@pytest.mark.filterwarnings("error::RuntimeWarning")
+def test_no_events_have_no_estimate_or_interval():
+    people = pd.DataFrame({"score_any": [0.1, 0.3], "grade": [0, 0]})
+    out = ce.evaluate(people, {"A": ("score_any", 0.5)})["A"]
+    assert out["sensitivity_referable"] == {"value": None, "ci95": None, "valid_draws": 0}
+    assert out["specificity_no_retinopathy"]["valid_draws"] == 50

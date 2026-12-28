@@ -62,12 +62,15 @@ def patients(table: pd.DataFrame) -> pd.DataFrame:
 
 
 def measure(grade: np.ndarray, decided: np.ndarray) -> dict[str, float]:
+    def mean(values):
+        return float(values.mean()) if values.size else float("nan")
+
     referable, sick = grade >= REFERABLE, grade >= 1
     return {
-        "sensitivity_referable": float(decided[referable].mean()),
-        "specificity_not_referable": float((~decided[~referable]).mean()),
-        "specificity_no_retinopathy": float((~decided[~sick]).mean()),
-        "referred_per_100": float(100 * decided.mean()),
+        "sensitivity_referable": mean(decided[referable]),
+        "specificity_not_referable": mean(~decided[~referable]),
+        "specificity_no_retinopathy": mean(~decided[~sick]),
+        "referred_per_100": 100 * mean(decided),
     }
 
 
@@ -80,14 +83,30 @@ def denominators(grade: np.ndarray) -> dict[str, int]:
     }
 
 
+def intervals(n, point, sample):
+    """Signaler les tirages sans cas éligible sans les assimiler à des zéros."""
+    valid = dict.fromkeys(point, 0)
+
+    def draw(indices):
+        values = sample(indices)
+        for key, value in values.items():
+            valid[key] += int(np.isfinite(value))
+        return values
+
+    ci = bootstrap(n, draw)
+    return {
+        k: {"value": v if np.isfinite(v) else None, "ci95": ci[k] if valid[k] else None, "valid_draws": valid[k]}
+        for k, v in point.items()
+    }
+
+
 def evaluate(people: pd.DataFrame, rules: dict[str, tuple[str, float]]) -> dict:
     grade = people["grade"].to_numpy()
     out: dict = {"patients": denominators(grade)}
     for name, (column, threshold) in rules.items():
         decided = people[column].to_numpy() >= threshold
         point = measure(grade, decided)
-        ci = bootstrap(len(grade), lambda i, d=decided: measure(grade[i], d[i]))
-        out[name] = {k: {"value": v, "ci95": ci[k]} for k, v in point.items()}
+        out[name] = intervals(len(grade), point, lambda i, d=decided: measure(grade[i], d[i]))
     return out
 
 
@@ -106,8 +125,7 @@ def evaluate_eyes(eyes: pd.DataFrame, threshold: float) -> dict:
         rows = np.concatenate([members[j] for j in i])
         return measure(grade[rows], decided[rows])
 
-    ci = bootstrap(len(members), resampled)
-    return {"eyes": denominators(grade), **{k: {"value": v, "ci95": ci[k]} for k, v in point.items()}}
+    return {"eyes": denominators(grade), **intervals(len(members), point, resampled)}
 
 
 def check_snapshot(path: Path, base: str, threshold: float) -> str:
