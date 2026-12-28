@@ -6,6 +6,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 ## [Non publié]
 
 ### Ajouté
+- Recalage par site (28 déc., audit du 24 au soir) : aucune probabilité recalée pour une image que le routeur signale d'un autre type, dans la démo comme dans `predict.py`, qui le dit ; ces images étaient déjà exclues de l'apprentissage du recalage.
 - Démo (28 déc., audit du 24 au soir) : l'œil est pris à l'envoi de l'image ; un résultat arrivé après « Nouveau patient » est ignoré, sans être ajouté au dossier ; bouton « Retirer la dernière image » ; titre « un seul œil fourni » ou « deux yeux » ; badge « type d'image à vérifier » quand le routeur doute. Dix scénarios de la page testés sous Node (ignorés sans Node).
 - Vitesse (24 déc., finition) : temps de `predict.py` remesurés étape par étape sur le PC sans GPU, sous la seconde par image routeur compris, conformes aux temps publiés ; aucune accélération entreprise (`docs/ADAPTATION_SITE.md`).
 - `predict.py` (24 déc., finition du code servi) : `main()` de 260 lignes découpé en fonctions (options, contrôle des options, provenance, routeur, analyse d'une image, écriture du JSON). Sorties identiques avant et après sur six cas (dépistage sur deux yeux avec avertissement qualité et cartes, peau avec zone « à revoir », glaucome, image illisible, deux options refusées) : texte, JSON hors horodatage, codes de sortie et cartes PNG à l'octet près ; 164 tests réussis.

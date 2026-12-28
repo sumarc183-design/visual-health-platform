@@ -135,7 +135,8 @@ def maps_hidden(prediction: Prediction) -> bool:
 
 
 def recalibrate(prediction: Prediction, site) -> None:
-    """Probabilité recalée sur le site (`site_probability`), décision inchangée."""
-    if site is not None and "DR" in prediction.findings:
+    """Probabilité recalée sur le site (`site_probability`), décision inchangée. Rien si le routeur
+    contredit l'usage : ces images sont exclues de l'apprentissage du recalage (scripts/recaler_site.py)."""
+    if site is not None and "DR" in prediction.findings and not maps_hidden(prediction):
         finding = prediction.findings["DR"]
         finding["site_probability"] = site(finding["probability"])

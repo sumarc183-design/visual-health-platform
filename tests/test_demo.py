@@ -203,6 +203,34 @@ def test_no_map_when_the_router_disagrees(tmp_path, monkeypatch, agrees):
     assert any("Cartes non affichées" in w for w in out["warnings"]) is not agrees
 
 
+@pytest.mark.parametrize("agrees", [True, False])
+def test_no_recaled_probability_when_the_router_disagrees(tmp_path, monkeypatch, agrees):
+    # audit du 24 déc. (soir) : les images signalées sont exclues de l'apprentissage du recalage
+    from types import SimpleNamespace
+
+    from src.pipeline.inference import STATUSES, Prediction
+
+    image = tmp_path / "image.png"
+    image.write_bytes(png_bytes())
+    finding = {"probability": 0.2, "threshold": 0.3, "decision": "négatif"}
+    prediction = Prediction(image="image.png", quality={}, findings={"DR": finding})
+    opinion = SimpleNamespace(to_dict=lambda: {"agrees": agrees}, warning=None if agrees else "Type d'image")
+
+    class Site:
+        site = "Site test"
+
+        def __call__(self, p):
+            return p / 2
+
+    analyzer = demo.Analyzer("cpu", site=Site())
+    predictor = SimpleNamespace(predict=lambda path: prediction, modality="fundus")
+    monkeypatch.setattr(analyzer, "_predictor", lambda usage: predictor)
+    monkeypatch.setattr(analyzer, "_check", lambda: (lambda path, declared: opinion, None))
+    out = analyzer("dr_screening", image)
+    assert ("site_probability" in out["findings"]["DR"]) is agrees
+    assert (out["status"] == STATUSES["modality"]) is not agrees
+
+
 def test_site_calibration_shows_a_recaled_probability_for_screening_only(tmp_path, monkeypatch):
     from types import SimpleNamespace
 

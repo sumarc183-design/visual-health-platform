@@ -485,3 +485,29 @@ def test_cli_site_calibration_changes_the_probability_not_the_decision(setup, mo
     monkeypatch.setattr(sys, "argv", [*base, "--site-calibration", str(site)])
     with pytest.raises(SystemExit):
         predict.main()
+
+
+def test_cli_gives_no_recaled_probability_when_the_router_disagrees(setup, monkeypatch, tmp_path, capsys):
+    # audit du 24 déc. (soir) : image signalée par le routeur, exclue de l'apprentissage du recalage
+    from types import SimpleNamespace
+
+    import predict
+    from src.pipeline.inference import STATUSES
+    from src.pipeline.site_calibration import SCHEMA
+
+    monkeypatch.setattr(predict, "Predictor", lambda *args, **kwargs: setup["predictor"])
+    opinion = SimpleNamespace(to_dict=lambda: {"agrees": False}, warning="Type d'image à vérifier")
+    monkeypatch.setattr(predict, "modality_router", lambda *args: lambda image, declared: opinion)
+    state = torch.load(setup["head_path"], map_location="cpu", weights_only=True)["state_dict"]
+    site = tmp_path / "recalage.json"
+    calibration = {"schema": SCHEMA, "finding": "DR", "head_sha256": head_sha256(state), "a": 1.0, "b": -2.0}
+    site.write_text(json.dumps({**calibration, "patients": 120, "site": "Site test"}), encoding="utf-8")
+    out = tmp_path / "pred.json"
+    argv = ["predict.py", str(setup["image"]), "--head", str(setup["head_path"]), "--checkpoint"]
+    argv += [str(setup["checkpoint"]), "--thresholds", str(setup["thresholds"]), "--device", "cpu"]
+    monkeypatch.setattr(sys, "argv", [*argv, "--out", str(out), "--site-calibration", str(site)])
+    predict.main()
+    result = json.loads(out.read_text(encoding="utf-8"))["predictions"][0]
+    assert result["status"] == STATUSES["modality"]
+    assert "site_probability" not in result["findings"]["DR"]
+    assert "non donnée : type d'image à vérifier" in capsys.readouterr().out

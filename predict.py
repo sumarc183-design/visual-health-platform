@@ -453,9 +453,11 @@ def process_image(image, args, predictor, warnings, check, quality, review, lesi
     print(f"  {SCORE_NOTE}")
     for name, finding in sorted(prediction.findings.items(), key=lambda kv: -kv[1]["probability"]):
         print(finding_line(name, finding, missing))
-    if site is not None:
+    if site is not None and "site_probability" in result["findings"].get("DR", {}):
         recaled = result["findings"]["DR"]["site_probability"]
         print(f"  Probabilité recalée sur le site ({site.site}) : {recaled:.3f} ; décision inchangée")
+    elif site is not None:
+        print(f"  Probabilité recalée sur le site ({site.site}) non donnée : type d'image à vérifier")
     return result
 
 
