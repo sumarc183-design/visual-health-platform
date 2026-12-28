@@ -329,5 +329,4 @@ def test_analyzer_applies_rule_b_of_predict():
     assert out["refer"] is True and out["decisive_eye"] == "D"
     assert analyzer.patient(["G"], [low], [False])["refer"] is False
     assert 'id="eye"' in demo.page() and "/patient" in demo.page()
-    # l'œil est remis à « non précisé » après chaque image : pas deux images « gauche » par oubli
-    assert "getElementById('eye').value=''" in demo.page()
+    # l'œil remis à « non précisé » après chaque image : tests/test_demo_page_js.py
