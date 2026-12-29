@@ -16,8 +16,8 @@ rétiniens ci-dessous sont figés pour l’inférence.
 | Têtes disponibles | RFMiD, ODIR ; glaucome (`--glaucoma`, locale, non distribuée) | Dépistage précédent de la rétinopathie (par `--head`) ; RFMiD ; carte des zones suspectes |
 | Lecture rapide | Référence du projet ; meilleur sur la DMLA de RFMiD | Meilleur classement externe de la rétinopathie |
 
-**Dépistage de la rétinopathie (`--dr-screening`) avec K1, sous réserve de la
-[décision J60](REPONSE_DEMANDES_23_DEC.md) pour la diffusion.**
+**Dépistage de la rétinopathie (`--dr-screening`) avec K1, retenu le 29 décembre pour la
+version de recherche ([décisions](REPONSE_DEMANDES_23_DEC.md#huit-décisions-du-29-décembre)).**
 
 ConvNeXt-Tiny préentraîné sur ImageNet, tous ses poids réappris sur RFMiD + EyePACS (392 px,
 `crop-mask`, [recette](plans/valeur_ajoutee.md)) ; servi comme les autres : corps figé hors dépôt

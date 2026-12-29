@@ -20,6 +20,7 @@ selon [SemVer](https://semver.org/lang/fr/).
   les fausses alertes et augmente les omissions. Détail dans la note commerciale.
 
 ### Ajouté
+- Décisions du 29 décembre (huit propositions J60 validées) : K1 retenu pour la version de recherche avec V comme comparateur, seuil local fixé avec le site, grade ≥ 2 exploratoire, décision patient sur deux yeux, glaucome en démonstration locale, pilote K1 en premier, pistes sans données closes à J90, diffusion de recherche ; README, fiche modèle, note J90, feuille de route, pilotes, troisième indication et note commerciale mis à jour ; lien OPHDIAT injoignable remplacé par l'article publié.
 - Calibration propre à K1 (29 déc., passage unique après le plan) : score brut calibré sur MMRDR, SUSTech-SYSU et le Paraguay (ECE 0,022 à 0,039), pas sur DeepDRiD, Messidor-2 ni Jichi (0,067 à 0,077, scores trop tranchés) ; aucun recalage global ne convient partout ; recalage par site efficace sur MMRDR, SUSTech-SYSU et Messidor-2 ; le score reste affiché comme un score (`results/k1_calibration.json`, `docs/plans/k1_calibration.md`).
 - Plan de la calibration propre à K1 (29 déc., avant tout calcul) : score brut, recalage global appris sur la validation EyePACS de K1 et recalage par site sur six bases déjà lues, ECE ≤ 0,05 comme pour Jichi ; passage unique (`docs/plans/k1_calibration.md`, `scripts/k1_calibration.py`, `tests/test_k1_calibration.py`).
 - Typographie (28 déc.) : points de suspension « … » au lieu de « ... » dans `docs/DERMATOLOGIE.md`, `docs/QUALITE_EXPOSITION.md` et `docs/USE_CASES.md`.

@@ -1,8 +1,8 @@
 # Visual Health : note de synthèse J90 (30 janvier 2027)
 
 **Préparation du 29 décembre 2026.** Les chiffres historiques du dépistage servi
-concernent V (Green figé). La version candidate 1.7.0rc1 teste K1 localement.
-[Décisions attendues à J60](REPONSE_DEMANDES_23_DEC.md). Recherche sans usage clinique.
+concernent V (Green figé). K1 est retenu le 29 décembre pour la version de recherche.
+[Décisions du 29 décembre](REPONSE_DEMANDES_23_DEC.md#huit-décisions-du-29-décembre). Recherche sans usage clinique.
 
 **En bref**
 

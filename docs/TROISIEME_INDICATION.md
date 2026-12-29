@@ -1,5 +1,8 @@
 # Note de synthèse : arbitrage de la 3e indication (J90)
 
+**Décision du 29 décembre 2026 : le glaucome est retenu comme troisième indication, en
+démonstration de modularité locale, sans résultat clinique.** Le texte ci-dessous est l'historique.
+
 **Brouillon du 26 novembre 2026**, état des demandes d'accès mis à jour le 30 novembre ;
 décisions du tuteur des 2 et 3 décembre ajoutées ; état du 7 décembre (nouvelles demandes,
 glaucome dans l'outil). Synthèse J90 : [NOTE_SYNTHESE_J90.md](NOTE_SYNTHESE_J90.md). Le

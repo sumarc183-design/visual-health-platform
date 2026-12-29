@@ -1,7 +1,7 @@
 # Visual Health : réponse aux demandes du 23 décembre 2026
 
-**Point préparé le 29 décembre pour le 31.** V désigne la référence publiée (Green figé).
-K1 est le choix de travail sur la branche locale 1.7.0rc1. La bascule reste à décider.
+**Point du 29 décembre, décisions prises le jour même.** V désigne la référence publiée (Green
+figé). K1 est retenu pour la version de recherche ; V reste le comparateur.
 
 ## En bref
 
@@ -86,17 +86,19 @@ mesure. Limite : aucune ne donne d'identifiant patient, la mesure est donc faite
   K1 signale 443 patients sur 500, dont 111 à tort. Sur Messidor-2, sa sensibilité est de
   0,931 et sa spécificité de 0,412. Ces bases ont déjà servi au projet.
 
-## Huit arbitrages proposés à J60
+## Huit décisions du 29 décembre
 
-| Question | Proposition à confirmer |
+Les huit propositions préparées pour J60 ont été validées le 29 décembre.
+
+| Question | Décision |
 |---|---|
 | Modèle de référence | Conserver V comme comparateur et retenir K1 pour la recette de recherche |
 | Seuil local | Fixer les limites d’alertes, d’omissions et de refus avec le site avant toute analyse |
 | Grade ≥ 2 | Conserver le repère exploratoire par image sans consigne d’orientation |
 | Patient | Exiger les deux yeux et les contrôles de qualité, réserver toute revendication à une nouvelle cohorte |
 | Troisième indication | Retenir le glaucome pour démontrer la modularité, en local uniquement |
-| Premier pilote | Choisir entre l’évaluation de K1 et la qualité des clichés |
-| Pistes sans données | Clôturer les démarches infructueuses à J90 ou fixer une date de reprise |
+| Premier pilote | Évaluation rétrospective de K1 sur un site ([pilote](PILOTE_K1.md)) ; la qualité des clichés vient ensuite |
+| Pistes sans données | Clôturées à J90 ; reprise seulement si une réponse arrive |
 | Diffusion | Limiter le livrable à la recherche et vérifier les droits sur chaque fichier avant partage |
 
 Faute de cohorte autorisée, la confirmation indépendante par patient et le grade ≥ 2 par

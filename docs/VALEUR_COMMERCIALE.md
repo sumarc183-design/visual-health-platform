@@ -85,8 +85,8 @@ soutenu, pour la peau comme pour la rétine.
 | Spécificité au niveau des produits | Plus de données d'apprentissage, ou réglage par site | Plusieurs semaines |
 | Cadre réglementaire | Qualifier la destination, déterminer les exigences applicables et réunir les preuves cliniques | Hors de la recette J90 |
 
-## Décisions à prendre
+## Décisions
 
-Valider avec le tuteur le choix du modèle, l’indication et la première offre de recherche.
-Le [point J60](REPONSE_DEMANDES_23_DEC.md) distingue les options de la version candidate
-des décisions de diffusion. Le grade ≥ 2 reste un repère exploratoire par image.
+Décidé le 29 décembre : K1 pour la version de recherche, pilote rétrospectif K1 en premier,
+livrable de recherche seulement ([décisions](REPONSE_DEMANDES_23_DEC.md#huit-décisions-du-29-décembre)).
+La diffusion de chaque fichier attend la vérification de ses droits. Le grade ≥ 2 reste un repère exploratoire par image.

@@ -9,7 +9,8 @@
 **Version candidate 1.7.0rc1 · Recherche uniquement.** K1 (ConvNeXt-Tiny réentraîné)
 analyse les fonds d’œil. RETFound-Green fournit la carte de lésions. PanDerm traite
 les dermoscopies. Le glaucome reste une démonstration locale. Cette version ne guide
-aucune prise en charge médicale. La bascule de la version publiée reste à décider à J60.
+aucune prise en charge médicale. K1 est retenu le 29 décembre pour la version de recherche, V
+reste le comparateur ([décisions](docs/REPONSE_DEMANDES_23_DEC.md#huit-décisions-du-29-décembre)).
 
 **Accès rapide** : [résultats](docs/RESULTATS.md) · [essayer](#essayer) · [guide](docs/GUIDE.md) ·
 [fiche partenaires (EN)](docs/PARTNERS.md) · [valeur commerciale](docs/VALEUR_COMMERCIALE.md)
