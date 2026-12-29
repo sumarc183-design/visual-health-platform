@@ -54,8 +54,8 @@ rejoint le constat du projet sur les seuils.
 **Ce que cela veut dire pour Visual Health** : le dépistage de la rétinopathie par IA est un
 marché déjà occupé par des produits autorisés, avec des spécificités de 88 à 94 %. Celle de
 Visual Health était de 0,41 à 0,48 par image avec V (0,58 par patient sur DeepDRiD). Avec K1,
-servi depuis le 29 décembre 2026, elle va de 0,56 à 0,83 par image au seuil fixé d'avance (0,63 par
-patient sur Jichi) : **le projet n'est pas un concurrent de ces produits** et ne cherche pas à l'être.
+servi depuis le 29 décembre 2026, elle va de 0,56 à 0,83 par image au seuil fixé d'avance (par patient :
+0,63 sur Jichi, 0,41 sur Messidor-2 et 0,32 sur DeepDRiD avec la règle à deux yeux) : **le projet n'est pas un concurrent de ces produits** et ne cherche pas à l'être.
 
 ## Cadre réglementaire
 
