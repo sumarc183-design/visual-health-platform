@@ -1,5 +1,10 @@
 # Seconde indication : dermatologie (J60)
 
+**État au 29 décembre 2026.** Tête servie : PanDerm P (`--skin --dermoscopie`, depuis le 20 nov.),
+dermoscopie seulement ; mélanome 0,947 sur DERM12345, 0,811 sur ISIC 2020. Face à un réseau classique
+réentraîné, aucune valeur ajoutée démontrée ([24 décembre](#face-à-un-modèle-classique-sur-derm12345-24-décembre-2026)).
+La suite est l'historique, dans l'ordre des analyses.
+
 Note de choix du 8 novembre 2026, avant tout run. Ce n'est pas un avis juridique : les
 licences sont recopiées des pages officielles (voir aussi
 [DROITS_DONNEES.md](DROITS_DONNEES.md)).
@@ -252,8 +257,7 @@ par classe : `results/decision_isic2019_panderm.json`, liés à la tête.
 
 AUROC du mélanome sur DERM12345 : 0,947 [0,930 ; 0,962] (critère J90 atteint). En
 dépistage de population, ce seuil ne repère qu'un mélanome sur deux : d'où l'usage limité
-à la dermoscopie. Poids PanDerm sous CC BY-NC-ND 4.0, données ISIC CC BY-NC ; usage
-commercial accordé le 23 décembre 2026. Le routeur de modalité reste DINOv2-B. L'ancienne tête DINOv2-B (ci-dessous)
+à la dermoscopie. Le routeur de modalité reste DINOv2-B. L'ancienne tête DINOv2-B (ci-dessous)
 reste disponible avec `--head`.
 
 **Sous-groupes (26 nov., plan validé avant calcul,
@@ -371,8 +375,7 @@ ISIC 2020 reste un compromis entre classes ; la tête A reste servie.
 
 **Pourquoi DINOv2-B et pas PanDerm**, meilleur de +0,046 d'AUROC macro : c'est le même
 modèle que le routeur de modalité (un seul calcul d'embedding par image), sous licence
-Apache 2.0 ; PanDerm (CC BY-NC-ND, 1,4 Go) reste l'option de recherche. Les données
-ISIC 2019 sont CC BY-NC ; usage commercial accordé le 23 décembre 2026.
+Apache 2.0 ; PanDerm (CC BY-NC-ND, 1,4 Go) reste alors l'option de recherche.
 
 **Poids DINOv2-B locaux et poids Kaggle : équivalents.** Sur les 2 659 images ISIC 2019
 présentes dans les deux caches (routeur calculé sur le Mac, dermatologie sur Kaggle),
