@@ -91,3 +91,5 @@ def test_duplicate_content_is_not_added():
 def test_cancelled_result_is_ignored():
     result = run("cancelled_analysis")
     assert result["eyes"] == 0 and "ignoré" in result["out"]
+    job = result["sent"].split("job=")[1].split("&")[0]  # la page demande l'arrêt de cette analyse
+    assert len(job) >= 8 and result["stop"] == "/annuler?job=" + job and result["method"] == "POST"

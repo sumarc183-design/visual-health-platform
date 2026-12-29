@@ -261,7 +261,12 @@ const esc = (s) =>
 let eyes = [],
   dossier = 0,
   version = 0,
-  preview = null;
+  preview = null,
+  job = null; // analyse en cours, que « Ignorer cette analyse » arrête sur le poste
+function newJob() {
+  const c = typeof crypto === "undefined" ? null : crypto;
+  return c && c.randomUUID ? c.randomUUID() : Date.now() + "-" + Math.random().toString(36).slice(2);
+}
 const pt = document.getElementById("pt"),
   ptout = document.getElementById("ptout"),
   ptgo = document.getElementById("ptgo");
@@ -280,8 +285,11 @@ f.onsubmit = async (e) => {
     mine = dossier;
   const cancel = document.getElementById("cancel");
   cancel.hidden = false;
+  job = newJob();
   const query =
-    "/analyse?usage=" +
+    "/analyse?job=" +
+    job +
+    "&usage=" +
     encodeURIComponent(usage) +
     (usage === "skin" && document.getElementById("dermoscopie").checked ? "&dermoscopie=1" : "") +
     form
@@ -331,7 +339,9 @@ f.onsubmit = async (e) => {
 };
 document.getElementById("cancel").onclick = () => {
   dossier++;
-  out.innerHTML = "<p>Résultat ignoré. Le calcul local peut encore être en cours.</p>";
+  if (job) fetch("/annuler?job=" + job, { method: "POST" }).catch(() => {});
+  job = null;
+  out.innerHTML = "<p>Analyse ignorée : le poste arrête aussi le calcul à l’étape suivante.</p>";
   document.getElementById("cancel").hidden = true;
 };
 function showPatient() {

@@ -1,10 +1,18 @@
 """Vérifie l'occlusion sur un modèle jouet dont on connaît la zone utile."""
 
 import numpy as np
+import pytest
 import torch
 import torch.nn as nn
 
-from src.explainability.occlusion import background_test, fundus_mask, occlusion_map, outside_share, overlay
+from src.explainability.occlusion import (
+    AnalysisCancelled,
+    background_test,
+    fundus_mask,
+    occlusion_map,
+    outside_share,
+    overlay,
+)
 
 SIZE = 64
 
@@ -46,6 +54,26 @@ def test_occlusion_peaks_on_the_region_the_model_uses():
     assert base > 0
     assert heat[32, 32] > 0
     assert abs(heat[2, 2]) < 1e-6  # coin jamais lu par le modèle
+
+
+def test_occlusion_stops_between_batches_when_asked():
+    model = RegionModel((slice(24, 40), slice(24, 40)))
+    reference, _ = occlusion_map(model, fundus_image(), class_idx=0, patch=16, stride=8, batch_size=4)
+    same, _ = occlusion_map(
+        model, fundus_image(), class_idx=0, patch=16, stride=8, batch_size=4, should_stop=lambda: False
+    )
+    assert np.array_equal(reference, same)
+    calls = []
+
+    def stop_at_third_batch():
+        calls.append(1)
+        return len(calls) >= 3
+
+    with pytest.raises(AnalysisCancelled):
+        occlusion_map(
+            model, fundus_image(), class_idx=0, patch=16, stride=8, batch_size=4, should_stop=stop_at_third_batch
+        )
+    assert len(calls) == 3  # arrêt au troisième lot, pas à la fin de la carte
 
 
 def test_background_test_flags_a_model_that_reads_the_margins():

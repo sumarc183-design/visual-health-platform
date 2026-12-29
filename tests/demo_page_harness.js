@@ -56,8 +56,9 @@ const scenarios = {
     return {eyes:eyes().length,out:el("out").innerHTML};
   },
   async cancelled_analysis(){
-    await submit("G");await click("cancel");await reply(analysis());
-    return {eyes:eyes().length,out:el("out").innerHTML};
+    await submit("G");const sent=pending[0].url;await click("cancel");
+    const stop=pending[pending.length-1];await reply(analysis());
+    return {eyes:eyes().length,out:el("out").innerHTML,sent,stop:stop.url,method:stop.opts.method};
   },
   async eye_changed_during_analysis() {
     await submit("G");

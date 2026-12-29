@@ -286,7 +286,7 @@ def test_site_threshold_decides_screening_and_comes_before_the_maps(tmp_path, mo
     monkeypatch.setattr(analyzer, "_predictor", lambda usage: SimpleNamespace(predict=lambda path: prediction))
     monkeypatch.setattr(analyzer, "_check", lambda: (None, None))
     monkeypatch.setattr(
-        analyzer, "_maps", lambda predictor, pr, im, maps: seen.append(pr.findings["DR"]["decision"]) or []
+        analyzer, "_maps", lambda predictor, pr, im, maps, *stop: seen.append(pr.findings["DR"]["decision"]) or []
     )
     dr = analyzer("dr_screening", image, ("zones",))["findings"]["DR"]
     assert dr["decision"] == "négatif" and dr["threshold"] == 0.5 and dr["served_threshold"] == 0.3
@@ -480,3 +480,97 @@ def test_all_computations_run_in_one_worker_thread(monkeypatch):
     for thread in callers:
         thread.join()
     assert len(seen) == 1 and threading.get_ident() not in seen
+
+
+def test_cancelled_analysis_waiting_in_queue_is_not_computed(monkeypatch, tmp_path):
+    """« Ignorer cette analyse » arrête vraiment le calcul : une analyse arrêtée pendant qu'une autre
+    occupe le poste n'est pas calculée, et l'analyse en cours n'est pas touchée."""
+    from types import SimpleNamespace
+
+    from src.explainability.occlusion import AnalysisCancelled
+    from src.pipeline.inference import Prediction
+
+    image = tmp_path / "image.png"
+    image.write_bytes(png_bytes())
+    analyzer = demo.Analyzer("cpu", modality_check=False)
+    started, release, computed = threading.Event(), threading.Event(), []
+
+    def predict(path):
+        computed.append(threading.current_thread().name)
+        started.set()
+        release.wait(10)
+        return Prediction(image=str(path), quality={}, findings={})
+
+    monkeypatch.setattr(analyzer, "_predictor", lambda usage: SimpleNamespace(predict=predict))
+    monkeypatch.setattr(analyzer, "_check", lambda: (None, None))
+    results = {}
+
+    def run(job):
+        try:
+            results[job] = analyzer("skin", image, (), job)
+        except AnalysisCancelled:
+            results[job] = "arrêtée"
+
+    first = threading.Thread(target=run, args=("analyse-1",))
+    first.start()
+    assert started.wait(10)
+    second = threading.Thread(target=run, args=("analyse-2",))
+    second.start()
+    for _ in range(100):  # la seconde est enregistrée avant d'attendre le poste
+        if analyzer.cancel("analyse-2"):
+            break
+        threading.Event().wait(0.01)
+    else:
+        raise AssertionError("analyse-2 jamais enregistrée")
+    release.set()
+    first.join(10)
+    second.join(10)
+    assert results["analyse-2"] == "arrêtée" and isinstance(results["analyse-1"], dict)
+    assert len(computed) == 1
+    assert not analyzer.cancel("analyse-1") and not analyzer._jobs and not analyzer._cancelled
+
+
+def test_cancel_route_reaches_the_analyzer_and_checks_the_identifier():
+    cancelled = []
+
+    def cancel(job):
+        cancelled.append(job)
+        return True
+
+    httpd = ThreadingHTTPServer(("127.0.0.1", 0), demo.make_handler(lambda *a: {}, cancel=cancel))
+    thread = threading.Thread(target=httpd.serve_forever, daemon=True)
+    thread.start()
+    url = f"http://127.0.0.1:{httpd.server_address[1]}"
+    try:
+        assert post(url + "/annuler?job=analyse-0001", b"") == (200, {"cancelled": True})
+        assert post(url + "/annuler", b"")[0] == 400
+        assert post(url + "/annuler?job=../x", b"")[0] == 400
+        assert post(url + "/analyse?usage=skin&dermoscopie=1&job=a%20b", png_bytes())[0] == 400
+        assert cancelled == ["analyse-0001"]
+    finally:
+        httpd.shutdown()
+        httpd.server_close()
+
+
+def test_server_without_cancel_ignores_the_identifier(server):
+    url, seen = server
+    assert post(url + "/analyse?usage=skin&dermoscopie=1&job=analyse-0003", png_bytes())[0] == 200
+    assert len(seen) == 1
+    assert post(url + "/annuler?job=analyse-0003", b"")[0] == 404
+
+
+def test_cancelled_analysis_answers_409():
+    def analyze(usage, path, maps, job=None):
+        from src.explainability.occlusion import AnalysisCancelled
+
+        raise AnalysisCancelled("analyse arrêtée")
+
+    httpd = ThreadingHTTPServer(("127.0.0.1", 0), demo.make_handler(analyze, cancel=lambda job: True))
+    thread = threading.Thread(target=httpd.serve_forever, daemon=True)
+    thread.start()
+    try:
+        url = f"http://127.0.0.1:{httpd.server_address[1]}/analyse?usage=skin&dermoscopie=1&job=analyse-0002"
+        assert post(url, png_bytes()) == (409, {"error": "analyse arrêtée", "cancelled": True})
+    finally:
+        httpd.shutdown()
+        httpd.server_close()

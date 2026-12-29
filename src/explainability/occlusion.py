@@ -27,6 +27,10 @@ from src.models.retfound_backbone import IMAGENET_MEAN
 FILL = IMAGENET_MEAN.view(3, 1, 1)
 
 
+class AnalysisCancelled(RuntimeError):
+    """Calcul arrêté à la demande de l'utilisateur (bouton « Ignorer cette analyse » de la démo)."""
+
+
 def fundus_mask(image_t: torch.Tensor, dark: float = 0.06, bright: float = 0.94) -> torch.Tensor:
     """(3, H, W) dans [0, 1] -> masque booléen (H, W) du champ rétinien.
 
@@ -38,8 +42,16 @@ def fundus_mask(image_t: torch.Tensor, dark: float = 0.06, bright: float = 0.94)
 
 
 @torch.no_grad()
-def class_logit(model: nn.Module, images: torch.Tensor, class_idx: int, batch_size: int = 32) -> torch.Tensor:
-    return torch.cat([model(images[i : i + batch_size])[:, class_idx] for i in range(0, len(images), batch_size)])
+def class_logit(
+    model: nn.Module, images: torch.Tensor, class_idx: int, batch_size: int = 32, should_stop=None
+) -> torch.Tensor:
+    """Logits d'une classe, lot par lot. `should_stop()` vrai avant un lot : `AnalysisCancelled`."""
+    logits = []
+    for i in range(0, len(images), batch_size):
+        if should_stop is not None and should_stop():
+            raise AnalysisCancelled("analyse arrêtée")
+        logits.append(model(images[i : i + batch_size])[:, class_idx])
+    return torch.cat(logits)
 
 
 @torch.no_grad()
@@ -50,9 +62,11 @@ def occlusion_map(
     patch: int = 32,
     stride: int = 16,
     batch_size: int = 32,
+    should_stop=None,
 ) -> tuple[np.ndarray, float]:
     """Carte (H, W) de la chute moyenne du logit quand chaque pixel est caché,
-    et le logit d'origine. Positif = zone utile à la prédiction."""
+    et le logit d'origine. Positif = zone utile à la prédiction. `should_stop` : voir
+    `class_logit` (vérifié avant chaque lot d'images masquées)."""
     device = next(model.parameters()).device
     _, H, W = image_t.shape
     image_t = image_t.to(device)
@@ -63,7 +77,7 @@ def occlusion_map(
     for n, (y, x) in enumerate(positions):
         occluded[n, :, y : y + patch, x : x + patch] = fill
     base = class_logit(model, image_t[None], class_idx).item()
-    drops = base - class_logit(model, occluded, class_idx, batch_size).cpu().numpy()
+    drops = base - class_logit(model, occluded, class_idx, batch_size, should_stop).cpu().numpy()
 
     heat, count = np.zeros((H, W)), np.zeros((H, W))
     for drop, (y, x) in zip(drops, positions, strict=True):

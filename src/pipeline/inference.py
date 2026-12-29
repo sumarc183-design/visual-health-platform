@@ -337,7 +337,7 @@ class Predictor:
         return load_fundus_image(image_path, self.image_size, self.preprocess)
 
     @torch.no_grad()
-    def explain(self, image_path: str | Path, class_name: str, batch_size: int = 16) -> dict:
+    def explain(self, image_path: str | Path, class_name: str, batch_size: int = 16, should_stop=None) -> dict:
         """Carte d'occlusion (H, W) d'une maladie : chute moyenne du logit quand chaque pixel
         est caché (positif = zone utile à la prédiction), logit d'origine et, pour un fond
         d'œil, part de l'effet positif hors du champ rétinien (raccourci possible)."""
@@ -346,7 +346,13 @@ class Predictor:
         image = self.image_tensor(image_path)
         patch, stride = max(1, self.image_size // 7), max(1, self.image_size // 14)
         heat, logit = occlusion_map(
-            _Logits(self), image, self.class_names.index(class_name), patch=patch, stride=stride, batch_size=batch_size
+            _Logits(self),
+            image,
+            self.class_names.index(class_name),
+            patch=patch,
+            stride=stride,
+            batch_size=batch_size,
+            should_stop=should_stop,
         )
         if not np.isfinite(heat).all() or not math.isfinite(logit):
             raise ValueError(f"{image_path} : carte d'occlusion non finie")

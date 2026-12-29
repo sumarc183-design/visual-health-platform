@@ -52,6 +52,7 @@ def explain(
     out_dir: Path,
     limit: int,
     lesions: LesionCells | None = None,
+    should_stop=None,
 ) -> list[dict]:
     """Cartes d'occlusion des maladies positives (les plus probables d'abord, `limit` au plus) ;
     sans maladie positive, celle de la maladie la plus probable, signalée comme telle. Avec
@@ -64,7 +65,8 @@ def explain(
     out_dir.mkdir(parents=True, exist_ok=True)
     items = []
     for name, why in chosen:
-        result = predictor.explain(image, name)
+        stop = {} if should_stop is None else {"should_stop": should_stop}  # arrêt demandé dans la démo
+        result = predictor.explain(image, name, **stop)
         path = out_dir / map_name(image, name)
         Image.fromarray(overlay(result["image"], result["heat"])).save(path)
         share = result.get("outside_retina_share")

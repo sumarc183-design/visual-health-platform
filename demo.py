@@ -26,6 +26,7 @@ import base64
 import io
 import json
 import os
+import re
 import sys
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
@@ -55,6 +56,7 @@ ROUTER_CHECKPOINT = Path("third_party/dinov2/dinov2_vitb14_timm.pth")
 MAPS = ("zones", "occlusion")  # cartes que la page peut demander
 MAX_PATIENT_IMAGES = 20  # décision par patient : images d'un même patient, deux yeux
 MAX_PATIENT_BYTES = 64 * 1024
+JOB_ID = re.compile(r"[A-Za-z0-9-]{8,64}")  # identifiant d'analyse choisi par la page, pour l'arrêter
 
 
 def available_usages(root: Path) -> dict:
@@ -86,6 +88,7 @@ class Analyzer:
         self._predictors, self._router, self._lock = {}, None, Lock()
         self._worker = ThreadPoolExecutor(max_workers=1, thread_name_prefix="vh-calcul")
         self._patient_rule = None
+        self._jobs, self._cancelled, self._jobs_lock = set(), set(), Lock()  # analyses en cours, à arrêter
         self.site = site  # recalage du dépistage sur le site (SiteCalibration), ou None
 
     def _predictor(self, usage: str):
@@ -137,7 +140,28 @@ class Analyzer:
             self._router = ModalityCheck(head, checkpoint)
         return self._router, None
 
-    def _maps(self, predictor, prediction, image_path: Path, maps: tuple[str, ...]) -> list[dict]:
+    def cancel(self, job: str) -> bool:
+        """Arrête l'analyse `job` (bouton « Ignorer cette analyse ») : en file d'attente, elle n'est pas
+        calculée ; en cours, elle s'arrête avant l'étape suivante ou le lot d'occlusion suivant.
+        Faux si aucune analyse `job` n'est en cours."""
+        with self._jobs_lock:
+            if job not in self._jobs:
+                return False
+            self._cancelled.add(job)
+            return True
+
+    def _stopper(self, job: str | None):
+        """Fonction sans argument, vraie quand `job` est à arrêter ; None sans identifiant."""
+        if job is None:
+            return None
+
+        def stop() -> bool:
+            with self._jobs_lock:
+                return job in self._cancelled
+
+        return stop
+
+    def _maps(self, predictor, prediction, image_path: Path, maps: tuple[str, ...], should_stop=None) -> list[dict]:
         """Cartes demandées, en images intégrées à la réponse ; rien n'est gardé sur le disque."""
         from src.explainability.lesion_cells import LESION_MODEL, LesionCells
         from src.pipeline.serving import explain, lesion_map, no_colour_warning
@@ -162,7 +186,8 @@ class Analyzer:
                         else "Zones suspectes : disponibles pour la rétinopathie seulement."
                     )
             if "occlusion" in maps:
-                items += explain(predictor, prediction, image_path, out_dir, limit=1)
+                stop_if_asked(should_stop)
+                items += explain(predictor, prediction, image_path, out_dir, limit=1, should_stop=should_stop)
             if (message := no_colour_warning(items)) is not None:
                 prediction.warnings.append(message)
             titles = {
@@ -178,17 +203,20 @@ class Analyzer:
                 for item in items
             ]
 
-    def __call__(self, usage: str, image_path: Path, maps: tuple[str, ...] = ()) -> dict:
+    def __call__(self, usage: str, image_path: Path, maps: tuple[str, ...] = (), job: str | None = None) -> dict:
         from src.pipeline.inference import DISCLAIMER
         from src.pipeline.referable import apply_referable
         from src.pipeline.serving import MAPS_HIDDEN, POLICY_NOTES, analyse, maps_hidden, recalibrate
 
         entry = REGISTRY[usage]
+        stop = self._stopper(job)
 
         def compute():
+            stop_if_asked(stop)  # arrêtée pendant l'attente : rien n'est calculé
             predictor = self._predictor(usage)
             check, missing = self._check()
             prediction = analyse(predictor, image_path, (missing, entry.warning), check, require_router=bool(missing))
+            stop_if_asked(stop)
             if usage == "dr_screening":  # avant les cartes : elles suivent la décision au seuil du site
                 recalibrate(prediction, self.site)
                 if check is not None:
@@ -197,11 +225,20 @@ class Analyzer:
             if maps and maps_hidden(prediction):
                 prediction.warnings.append(MAPS_HIDDEN)
             elif maps and not prediction.rejected:
-                pictures = self._maps(predictor, prediction, image_path, maps)
+                pictures = self._maps(predictor, prediction, image_path, maps, stop)
             return prediction, pictures
 
-        with self._lock:  # un calcul à la fois : CPU et mémoire du poste
-            prediction, pictures = self._run(compute)
+        if job is not None:
+            with self._jobs_lock:
+                self._jobs.add(job)
+        try:
+            with self._lock:  # un calcul à la fois : CPU et mémoire du poste
+                prediction, pictures = self._run(compute)
+        finally:
+            if job is not None:
+                with self._jobs_lock:
+                    self._jobs.discard(job)
+                    self._cancelled.discard(job)
         out = prediction.to_dict()
         out["site"] = None if self.site is None or usage != "dr_screening" else self.site.site
         out["maps"] = pictures
@@ -303,7 +340,19 @@ def patient_request(body: bytes) -> tuple[list[str], list[float | None], list[bo
     return eyes, scores, flagged
 
 
-def make_handler(analyze, usages: dict | None = None, patient=None, patient_ready: bool = True):
+def stop_if_asked(should_stop) -> None:
+    """Lève `AnalysisCancelled` si l'utilisateur a arrêté l'analyse."""
+    if should_stop is not None and should_stop():
+        from src.explainability.occlusion import AnalysisCancelled
+
+        raise AnalysisCancelled("analyse arrêtée")
+
+
+def make_handler(analyze, usages: dict | None = None, patient=None, patient_ready: bool = True, cancel=None):
+    """Gestionnaire HTTP de la page. Avec `cancel` (`Analyzer.cancel`), la page peut arrêter une
+    analyse : elle envoie `job=<identifiant>` avec l'image, puis POST /annuler?job=<identifiant>."""
+    from src.explainability.occlusion import AnalysisCancelled
+
     usages = USAGES if usages is None else usages
 
     class Handler(BaseHTTPRequestHandler):
@@ -352,6 +401,19 @@ def make_handler(analyze, usages: dict | None = None, patient=None, patient_read
             maps = tuple(m for m in MAPS if m in query.get("carte", []))
             if url.path == "/patient":
                 return self._patient()
+            job = query.get("job", [None])[0]
+            if job is not None and not JOB_ID.fullmatch(job):
+                return self._json(400, {"error": "identifiant d'analyse invalide"})
+            if cancel is None:  # serveur sans arrêt : l'identifiant envoyé par la page est ignoré
+                if url.path == "/annuler":
+                    return self._json(404, {"error": "arrêt d'une analyse non disponible"})
+                job = None
+            if url.path == "/annuler":
+                if job is None:
+                    return self._json(400, {"error": "identifiant d'analyse absent"})
+                if self._body(0, "requête invalide") is None:  # même contrôle d'origine qu'une analyse
+                    return None
+                return self._json(200, {"cancelled": cancel(job)})
             if url.path != "/analyse" or usage not in usages:
                 return self._json(400, {"error": "usage inconnu"})
             if usage == "skin" and query.get("dermoscopie") != ["1"]:
@@ -368,7 +430,9 @@ def make_handler(analyze, usages: dict | None = None, patient=None, patient_read
             try:
                 with os.fdopen(fd, "wb") as handle:
                     handle.write(data)
-                result = analyze(usage, Path(name), maps)
+                result = analyze(usage, Path(name), maps) if job is None else analyze(usage, Path(name), maps, job)
+            except AnalysisCancelled:
+                return self._json(409, {"error": "analyse arrêtée", "cancelled": True})
             except Exception as error:  # message lisible dans la page, détail dans le terminal
                 self.log_error("analyse impossible : %r", error)
                 return self._json(500, {"error": f"analyse impossible : {error}"})
@@ -478,7 +542,7 @@ def main(argv: list[str] | None = None) -> None:
         print("Décision patient indisponible. Vérifier le routeur et le rapport de la règle B.", file=sys.stderr)
     server = ThreadingHTTPServer(
         (HOST, args.port),
-        make_handler(analyzer, usages, analyzer.patient if ready else None, ready),
+        make_handler(analyzer, usages, analyzer.patient if ready else None, ready, analyzer.cancel),
     )
     print(f"Démo sur http://{HOST}:{args.port} (Ctrl+C pour arrêter)")
     try:
