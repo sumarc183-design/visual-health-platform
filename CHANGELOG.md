@@ -20,6 +20,7 @@ selon [SemVer](https://semver.org/lang/fr/).
   les fausses alertes et augmente les omissions. Détail dans la note commerciale.
 
 ### Ajouté
+- Note J90 (liste J90 points 46 et 48) : section « Validations impossibles avant J90 » — patient sur cohorte jamais lue, stade ≥ 2 par patient, appareil, âge et sexe pour la rétine, calibration de K1 sur un site nouveau, relecture clinique, autre poste et téléphone ; chacune avec sa raison et ce qui la rendrait possible.
 - Guide d'installation (liste J90 points 87 et 88) : procédure de mise à jour dans un nouvel environnement et de retour à la version précédente (ancien environnement ou wheel 1.6.0, V par `--head` dans 1.7.0rc1, recalage `.previous`), commande de V vérifiée le 29 déc.
 - Supports commerciaux (29 déc., liste J90 points 150 à 152) : fiche produit d'une page, exemple de rapport agrégé remis à un centre (chiffres du Paraguay déjà publiés, base déjà lue) et présentation de 10 minutes ; recherche uniquement (`docs/FICHE_PRODUIT.md`, `docs/EXEMPLE_RAPPORT_SITE.md`, `docs/PRESENTATION_COURTE.md`).
 - Seuils par image (`load_thresholds`, liste J90 point 28) : JSON illisible, section « classes » absente, classe sans « insufficient_evidence » ou sans « threshold », seuil booléen, textuel ou non fini refusés avec un message clair ; un seuil booléen valait 1 jusqu'ici. Les six têtes servies chargent toujours leurs seuils vérifiés.

@@ -245,3 +245,17 @@ registre.
 
 Aucun usage clinique, aucun diagnostic, aucun seuil universel ; aucune performance du glaucome
 garantie sur un nouveau site, aucune tête glaucome distribuée ; aucune évaluation de la dermoscopie sur peau très foncée.
+
+## 8. Validations impossibles avant J90
+
+Établi le 29 décembre 2026. Ces mesures restent « non évaluées » à J90, faute de données ou
+d'accès, et ne sont remplacées par aucune estimation.
+
+| Validation | Pourquoi elle est impossible avant J90 | Ce qui la rendrait possible |
+|---|---|---|
+| Dépistage par patient sur une cohorte jamais lue | Aucune base publique avec identifiants patient utilisable dans un produit ; Moorfields DR Dataset 005 : demande à INSIGHT, environnement sécurisé, 2 à 6 mois ; SaNMoD : pas de voie d'accès | Un site partenaire ([pilote K1](PILOTE_K1.md)) ou un accès accordé |
+| Stade ≥ 2 (« à adresser ») par patient | Même raison ; le repère reste exploratoire par image | Idem |
+| Résultats par appareil, âge et sexe pour la rétine | Les bases lues ne donnent ni l'appareil, ni l'âge, ni le sexe ([plan](plans/sous_groupes_phototypes.md)) | Métadonnées d'un site |
+| Calibration de K1 sur un site nouveau | Les six bases mesurées ont déjà servi ([calibration](plans/k1_calibration.md)) | Lots de réglage et de test séparés sur un site |
+| Relecture clinique des résultats et de la démo | Aucun médecin engagé dans le projet à ce jour | Un référent clinique du site |
+| Usage sur un autre poste et sur téléphone | Restauration vérifiée sur ce PC seulement ; aucun téléphone physique testé | Un poste et un téléphone de recette |
