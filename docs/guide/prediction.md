@@ -47,25 +47,41 @@ python predict.py image1.jpg --head heads/rfmid_green_head.pt \
     --thresholds results/decision_rfmid_green.json
 ```
 
-Dépistage RD (tête Green RFMiD + EyePACS ; le script vérifie qu'elle redonne exactement
-le seuil et les mesures sur DDR de `results/dr_screening_sensitivity.json`) :
+Dépistage RD de la version candidate avec le réseau classique K1 (ConvNeXt-Tiny réentraîné sur RFMiD + EyePACS). Son
+corps est `third_party/k1/k1_convnext_tiny.pt` (hors dépôt, empreinte `3ba3997dfb046538`), sa
+dernière couche `heads/dr_screening_k1_head.pt`, son seuil `results/decision_dr_screening_k1.json`
+(sensibilité 0,90 sur la validation EyePACS, 0,0452). `save_k1_head.py` vérifie que corps puis tête
+redonnent exactement la sortie de K1 ; le Predictor servi redonne ses scores publiés sur cinq bases
+(écart ≤ 1,2·10⁻⁷, vérifié le 27 décembre). Le seuil se vérifie sur chaque site : au Paraguay, il
+donne plus de fausses alertes que le dépistage précédent tant qu'il n'est pas recalé.
+
+```bash
+python scripts/save_k1_head.py --checkpoint third_party/k1/k1_convnext_tiny.pt
+python predict.py image1.jpg --dr-screening
+```
+
+Dépistage précédent (tête Green RFMiD + EyePACS), disponible par `--head` ; son script vérifie
+qu'elle redonne exactement le seuil et les mesures sur DDR de `results/dr_screening_sensitivity.json` :
 
 ```bash
 python scripts/save_dr_screening_head.py --rfmid-root data/raw/rfmid --embeddings embeddings \
     --checkpoint third_party/retfound_green/retfoundgreen_statedict.pth
-python predict.py image1.jpg --dr-screening
+python predict.py image1.jpg --head heads/dr_screening_green_head.pt \
+    --checkpoint third_party/retfound_green/retfoundgreen_statedict.pth \
+    --thresholds results/decision_dr_screening.json --policy sensitivity
 ```
 
-Décision par patient (option accordée le 26 novembre, désactivée par défaut) : toutes les
-images sont celles d'un même patient, une lettre par image (G : œil gauche, D : œil droit).
-Le score de chaque œil est la moyenne de ses images, celui du patient le maximum des deux
-yeux, comparé au seuil choisi par patient sur EyePACS (règle B,
-`results/dr_screening_patient.json`). La décision par image reste affichée ; avec `--out`, la
-décision du patient est ajoutée sous `patient_decision`. Sensibilité de la règle B de 0,917
-sur DeepDRiD (IC à 95 % de 0,886 à 0,944) et de 0,813 sur Messidor-2 (de 0,779 à 0,850). Si une
-image de l'œil qui décide est signalée par le contrôle du type d'image, la décision est suspendue
-(`refer` vaut `null`) jusqu'à vérification de cette image ; `usable_eyes`, `flagged_images` et
-`decisive_eye` le détaillent (depuis le 22 décembre).
+**Toute rétinopathie par patient**, en option. Utiliser uniquement des photos distinctes du même
+patient, avec un côté par image. La règle B retient la moyenne par œil, puis le maximum des deux.
+Pour K1, seuil 0,06418 ([mesure](../../results/dr_screening_patient_k1.json)). Sensibilité observée
+de 0,985 sur DeepDRiD et 0,931 sur Messidor-2, spécificité de 0,319 et 0,412. Ces bases ont déjà
+servi. Les chiffres 0,917 et 0,813 de sensibilité concernent l’ancien modèle V.
+
+Dans `patient_decision`, lire `criterion` et `decision`. L’ancien champ `refer` indique la positivité
+du dépistage de **toute** rétinopathie. Il ne prescrit aucune orientation. Les images refusées ou
+inutilisables sont écartées. Si un œil manque, si le routeur est absent ou si une image signalée
+contribue au calcul, la décision est suspendue (`null`). Un doublon de contenu est refusé.
+Le seuil par patient est indépendant du seuil par image du site.
 
 ```bash
 python predict.py og1.jpg og2.jpg od1.jpg od2.jpg --dr-screening --patient-eyes G G D D
@@ -181,8 +197,7 @@ figé, tête, puis décision par maladie.
 - Maladies en preuve insuffisante (moins de 10 cas) : probabilité sans
   décision.
 - `--reject-unusable` : une image qui échoue au contrôle qualité n'est pas
-  passée dans le modèle (par défaut, l'échec est signalé et le résultat
-  donné).
+  passée dans le modèle (par défaut, les scores techniques restent visibles sans verdict).
 - `--quality-warning` (fonds d'œil) demande deux fichiers locaux, non
   versionnés : le checkpoint DINOv2-B (`--quality-checkpoint`) et le
   détecteur `results/quality_deepdrid_detector.npz`. Ce dernier contient aussi des
@@ -208,31 +223,59 @@ figé, tête, puis décision par maladie.
 Outil de recherche, non validé cliniquement : les décisions ne sont pas un
 diagnostic.
 
-### Probabilité recalée sur un site
+### Repère exploratoire de grade ≥ 2
 
-Hors du site d'apprentissage, le score du dépistage n'est pas une probabilité. Un site peut le
-recaler sur ses propres patients annotés (Platt, deux paramètres), sans changer les décisions :
+Repère exploratoire de grade ≥ 2 **par image** pour K1. Le champ `DR.referable` expose
+`nominal_threshold` (0,12929 sur EyePACS), `threshold` (maximum du nominal et du seuil de
+toute rétinopathie appliqué), la source et le résultat « seuil atteint » ou « seuil non atteint ».
+Les [résultats au seuil nominal](../plans/k1_a_adresser.md) ne se généralisent pas à un autre seuil.
+Un type incompatible ou une qualité insuffisante suspend les décisions et les cartes.
+En mode technique explicite `--no-modality-check`, la console conserve les calculs par image,
+sans repère de grade ≥ 2 ni décision patient. La démo exige un routeur pour ces deux fonctions.
+
+### Probabilité et seuil recalés sur un site
+
+Définir `SITE` comme chemin absolu vers un dossier protégé **hors du dépôt**. Les exemples utilisent
+Bash. Utiliser le même appareil, la même tête et les mêmes règles d’inclusion dans les deux lots.
+Conserver un identifiant pseudonyme stable entre lots. Le CSV contient `image_sha256` (empreinte
+de l’export) ou `image`, puis `patient` et `dr` (0 ou 1). Vérifier le bilan des lignes non appariées.
 
 ```bash
-python predict.py --dr-screening images/*.jpg --out site/predictions.json
-python scripts/recaler_site.py --predictions site/predictions.json --labels site/etiquettes.csv \
-    --site "Centre X, rétinographe Y" --out site/recalage.json
-python predict.py --dr-screening --site-calibration site/recalage.json nouvelles/*.jpg
+python predict.py --dr-screening "$SITE"/reglage/*.jpg --out "$SITE/reglage.json"
+python scripts/recaler_site.py --predictions "$SITE/reglage.json" --labels "$SITE/reglage.csv" \
+  --site "Centre X, appareil Y" --out "$SITE/candidat.json"
 ```
 
-- `etiquettes.csv` : colonnes `image` (chemin tel qu'écrit dans l'export) ou `image_sha256`,
-  `patient` et `dr` (1 : toute rétinopathie, 0 : aucune). Les images refusées, non lues ou d'un
-  autre type sont laissées de côté. `image_sha256` est conseillé : un chemin doit être écrit
-  exactement comme dans l'export. Une image présente deux fois dans l'export est refusée, car elle
-  compterait double.
-- **Au moins 50 patients**, refusé en dessous ; **200 conseillés** (sur Jichi, 91 % des tirages
-  sous une ECE de 0,05 à 200 patients, la moitié à 50).
-- L'export ajoute `site_probability` au constat `DR`, et à la provenance le fichier, son empreinte
-  et le nom du site. Le recalage est lié à la tête par l'empreinte de ses poids : une autre tête
-  est refusée.
-- Mesuré : ECE sous 0,05 après recalage sur DeepDRiD, IDRiD et Jichi, **pas sur Messidor-2**
-  (0,075). À vérifier sur d'autres patients du site avant de lire le score comme une probabilité
-  ([adaptation au site](../ADAPTATION_SITE.md)).
+Dès 50 patients appariés, le script estime un recalage de probabilité. Avec 100 images ou plus, il
+propose un seuil visant une sensibilité apparente de 0,90, sauf avec `--sans-seuil`.
+Ces minima techniques ne prouvent pas la précision du résultat. Le fichier candidat ne modifie
+aucune décision. Ne pas interpréter la valeur recalée comme un risque individuel.
+
+Avant de consulter le second lot, fixer le minimum de patients par classe dans chaque lot
+(`MIN_PATIENTS_CLASSE`), la sensibilité minimale et le taux maximal de fausses alertes parmi
+toutes les images évaluables, en fractions de 0 à 1. Les objectifs relèvent du protocole du site.
+Deux patients par classe constituent le plancher logiciel, sans valeur de recommandation médicale.
+
+```bash
+python predict.py --dr-screening "$SITE"/validation/*.jpg --out "$SITE/validation.json"
+python scripts/recaler_site.py --predictions "$SITE/reglage.json" --labels "$SITE/reglage.csv" \
+  --site "Centre X, appareil Y" --out "$SITE/actif.json" \
+  --validation-predictions "$SITE/validation.json" --validation-labels "$SITE/validation.csv" \
+  --min-par-classe "$MIN_PATIENTS_CLASSE" --sensibilite-min "$SENS_MIN" --fausses-alertes-max "$FA_MAX"
+python predict.py --dr-screening --site-calibration "$SITE/actif.json" "$SITE"/nouvelles/*.jpg
+```
+
+L’activation exige un appariement complet des deux lots, y compris les refus, sans patient
+ni contenu commun et avec les contrôles de modalité et de qualité. Corriger les erreurs de lecture
+avant activation et conserver le bilan des exclusions. Les taux portent sur les images évaluables.
+Le champ `bootstrap_ci95` rééchantillonne les patients entiers 1 000 fois. Il précise le nombre
+de tirages avec les deux classes. Les intervalles sont descriptifs, les objectifs logiciels
+s’appliquent aux estimations ponctuelles. Aucun ajustement après lecture du lot réservé. Conserver les intervalles
+et l’analyse des refus dans le dossier du pilote. En cas d’échec, le fichier actif reste intact.
+En cas de remplacement, l’ancienne version est conservée sous `actif.json.previous`. Relancer avec
+ce chemin pour revenir à la version précédente, ou sans `--site-calibration` pour retrouver le
+seuil du modèle. La version v1 reste lisible pour la probabilité seule. Refaire le recalage pour
+les fichiers v2 expérimentaux. La v3 consigne les objectifs et le bilan de validation.
 
 ## Démo locale dans le navigateur
 
@@ -251,8 +294,8 @@ après l'analyse. Premier passage plus lent (chargement des poids), puis quelque
 par image sur ce PC. Deux cases facultatives
 (11 déc.) ajoutent les cartes de `predict.py --explain` : les zones suspectes de la rétine
 (quelques secondes) et la carte d'occlusion (environ une minute). Avec
-`--site-calibration site/recalage.json` (voir plus haut), la page affiche aussi la probabilité
-recalée sur le site pour le dépistage, décision inchangée ; le fichier est vérifié au démarrage
+`--site-calibration "$SITE/actif.json"` (voir plus haut), la page affiche aussi la probabilité
+recalée sur le site pour le dépistage, et décide au seuil du site s'il en a un ; le fichier est vérifié au démarrage
 contre la tête du dépistage. Pour le dépistage, la page propose aussi la décision par patient
 (22 déc.) : on indique l'œil de chaque image analysée, puis « Décision pour le patient »
 applique la règle B de `predict.py --patient-eyes` (moyenne de chaque œil, maximum des deux,
@@ -260,7 +303,7 @@ seuil par patient), avec les mêmes avertissements ; « Nouveau patient » vide 
 
 Le paquet contient le code et la page (`src/pipeline/demo_page.html`), pas les têtes, les
 seuils ni les poids : la démo les lit sous `--root` (par défaut le dossier courant, comme
-`predict.py`) et refuse de démarrer en listant ceux qui manquent. La CI construit la wheel,
+`predict.py`) et ne présente que les usages installés. Sans usage complet, elle indique les fichiers manquants. La CI construit la wheel,
 l'installe dans un environnement neuf hors du dépôt et vérifie que la page répond.
 
 ## Explicabilité (Grad-CAM)

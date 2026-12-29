@@ -4,6 +4,29 @@ Installer le projet, récupérer les poids RETFound, reprendre sur un autre ordi
 
 ## Installation
 
+### Version candidate 1.7.0rc1
+
+Les poids restent hors de la wheel. Vérifier les droits de chaque fichier avant toute installation.
+Sur un poste autorisé, installer la wheel dans un environnement isolé avec les dépendances figées.
+Pour un poste déconnecté, préparer au préalable les wheels correspondant à son OS et à sa version
+de Python. Les chemins ci-dessous utilisent Bash et un dossier privé désigné par `RACINE`.
+
+```bash
+python -m pip install --no-index --find-links "$PAQUETS" visual-health-platform==1.7.0rc1
+vh-check --root "$RACINE" --profiles dr_screening router patient grade maps
+vh-demo --root "$RACINE"
+```
+
+Le [manifeste](../../src/pipeline/artifacts.json) énumère fichiers et SHA-256. Pour la peau seule,
+vérifier `--profiles skin router`. La démo vérifie automatiquement les profils installés. Le
+glaucome est une option locale hors distribution. En cas de divergence, restaurer le fichier
+autorisé depuis une sauvegarde de la même version. Conserver l’environnement, les poids et les
+recalages précédents pour revenir à la version antérieure. Ne pas mélanger les seuils des modèles.
+Pour la recette visuelle facultative, installer Playwright et Chromium séparément puis lancer
+`python scripts/recette_navigateur.py` (ou définir `VH_BROWSER` vers un navigateur Chromium local).
+
+### Développement depuis les sources
+
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements-dev.txt   # dépendances + pytest + ruff
@@ -62,6 +85,7 @@ copier au moins ce qui coûte cher à refaire :
 | Résultats ignorés : `results/*.npz` listés dans `.gitignore`, `results/finetune*/`, `results/localization/localization_*.npz` | 0,4 Go | Relancer les scripts ou notebooks correspondants |
 | `docs/AUDIT.md`, `AGENTS.md` (jamais commités) | < 1 Mo | Perdus : à copier |
 | `third_party/` (DINOv2-B, PanDerm, RETFound-Green) | 1,7 Go | Retélécharger (ci-dessous) |
+| `third_party/k1/k1_convnext_tiny.pt` (réseau classique K1, dépistage servi) | 0,1 Go | **À sauvegarder** : produit par `scripts/modele_classique.py` (GPU), pas téléchargeable ; un réentraînement ne redonne pas forcément les mêmes poids (empreinte `3ba3997dfb046538` exigée). Copie aussi dans `embeddings/k1_k3/` |
 | `data/raw/` | 35 Go | Retélécharger (ci-dessous) |
 
 Sources pour retélécharger :
@@ -85,6 +109,7 @@ Sources pour retélécharger :
 | RETFound | `scripts/download_retfound_checkpoint.py` (jeton Hugging Face) |
 | RETFound-Green | release v0.1 du [dépôt de l'auteur](https://github.com/justinengelmann/RETFound_Green) (SHA-256 vérifié par les notebooks) |
 | DINOv2, PanDerm | [DINOv2](https://github.com/facebookresearch/dinov2), [PanDerm](https://github.com/SiyuanYan1/PanDerm) ; noms de fichiers attendus dans `third_party/` |
+| K1 (ConvNeXt-Tiny réentraîné) | Aucune source publique : copie sauvegardée, ou `scripts/modele_classique.py` puis `scripts/save_k1_head.py` (nouvelle tête et nouveaux seuils si l'empreinte change) |
 
 Les poids DINOv2-B locaux ont l'empreinte `ba7954cb2db99604` : un fichier retéléchargé
 peut en avoir une autre (voir `DERMATOLOGIE.md`). Constaté le 16 novembre : la version
