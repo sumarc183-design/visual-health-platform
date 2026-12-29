@@ -174,7 +174,9 @@ la tête de dépistage est positive ; sinon la planche droite reste assombrie (`
 cet affichage, 26 % des images saines ont encore au moins une case colorée (90 % des
 rétinopathies modérées ou plus). Sur FDR26 (Maroc), aucune case n'est colorée sur 31 % des
 rétinopathies modérées ou plus : **une planche sans couleur ne veut pas dire que l'œil est sain**
-([résultat du 11 décembre](../plans/carte_lesions_v1_v2_fdr26.md)), et `predict.py` le rappelle. Quelques secondes de plus par image. Avec une
+([résultat du 11 décembre](../plans/carte_lesions_v1_v2_fdr26.md)), et `predict.py` le rappelle. Quelques secondes de plus par image. Avec K1
+(`--dr-screening`), la carte est calculée par RETFound-Green, chargé à part sur la même image, et ne
+se colore que si K1 est positif ; ses mesures ci-dessus ont été faites avec la tête Green. Avec une
 autre tête (RETFound, peau), elle n'est pas produite et un message le dit.
 
 ```bash
@@ -293,8 +295,8 @@ ont une option dans `predict.py`). Même calcul que `predict.py --dr-screening`,
 contrôle qualité, routeur de modalité, seuils « sensibilité » et avertissements ; contrôlé
 le 24 nov. sur une image ISIC 2019 (probabilités identiques à `predict.py`). La page n'écoute
 que sur la machine locale ; l'image est écrite dans un fichier temporaire puis supprimée
-après l'analyse. Premier passage plus lent (chargement des poids), puis quelques secondes
-par image sur ce PC. Deux cases facultatives
+après l'analyse. Premier passage plus lent (13 à 37 s selon l'usage, chargement des poids), puis
+environ 2 s par image sur ce PC ([mesures](installation.md#poste-mesuré--temps-et-mémoire)). Deux cases facultatives
 (11 déc.) ajoutent les cartes de `predict.py --explain` : les zones suspectes de la rétine
 (quelques secondes) et la carte d'occlusion (environ une minute). Avec
 `--site-calibration "$SITE/actif.json"` (voir plus haut), la page affiche aussi la probabilité
