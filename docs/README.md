@@ -50,7 +50,7 @@ Retour au [README du projet](../README.md). La documentation est en français ; 
 
 | Document | Contenu |
 |---|---|
-| [DROITS_DONNEES.md](DROITS_DONNEES.md) | Licences des modèles et des données |
+| [DROITS_DONNEES.md](DROITS_DONNEES.md) | Droits des modèles et des données : sources, accords, points restants |
 | [CONTEXTE.md](CONTEXTE.md) | Besoin, produits existants, cadre réglementaire (sources datées) |
 | [USE_CASES.md](USE_CASES.md) | Arbitrage entre fond d'œil, dermatologie et TSA |
 | [TROISIEME_INDICATION.md](TROISIEME_INDICATION.md) | Arbitrage de la 3e indication (glaucome) |

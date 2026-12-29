@@ -51,7 +51,7 @@ ni supériorité ni équivalence des modèles de fondation. Chaque ligne suit un
 | Rétine, Jichi (Japon) | Le réseau classique classe mieux les patients : AUROC 0,906 contre 0,803 ; 22 fausses alertes pour 100 examens contre 38, à sensibilité 0,90 (seuil choisi sur la moitié « test » pour comparer, pas le seuil servi) | [valeur ajoutée](docs/plans/valeur_ajoutee.md) |
 | Tête plus riche sur le même modèle figé (22 déc.) | +0,002 d'AUROC : piste arrêtée | [tête riche](docs/plans/tete_riche.md) |
 | RETFound-Green entièrement adapté (23-24 déc.) | +0,035 d'AUROC sur cinq bases déjà lues ; sur MMRDR, jamais lue, critères non atteints (spécificité +0,095 au lieu de +0,10 ; AUROC 0,906 contre 0,954 au modèle classique) | [adaptation](docs/plans/adaptation_green.md) |
-| Réseau classique, seuil fixé d'avance (24 déc.) | Fausses alertes, V puis K1 : MMRDR 28,9 et 21,8 pour 100 images, Jichi 28,6 et 23,3 pour 100 examens, SUSTech-SYSU 11,6 et 8,9 pour 100 images. Au Paraguay (1 437 images), l'inverse : 17,4 et 21,7 pour 100 images, avec moins de cas ratés (4,7 et 1,2 pour 100). Seuils recalés sur place, mesurés sur une autre population (les 719 images de la moitié « test ») : 13,6 et 3,2 | [K1](docs/plans/k1_depistage.md), [Paraguay](docs/plans/k1_paraguay.md), [seuil local](docs/plans/k1_paraguay_seuil_local.md) |
+| Réseau classique, seuil fixé d'avance (24 déc.) | Fausses alertes, V puis K1 : MMRDR 28,9 et 21,8 pour 100 images, Jichi 28,6 et 23,3 pour 100 examens, SUSTech-SYSU 11,6 et 8,9 pour 100 images. Au Paraguay (1 437 images), l'inverse : 17,4 et 21,7 pour 100 images, avec moins de cas ratés (4,7 et 1,2 pour 100). Seuils recalés sur 718 images du Paraguay, mesurés sur les 719 autres : 13,6 et 3,2 | [K1](docs/plans/k1_depistage.md), [Paraguay](docs/plans/k1_paraguay.md), [seuil local](docs/plans/k1_paraguay_seuil_local.md) |
 | Peau, 17 671 dermoscopies ISIC jamais lues (24 déc.) | PanDerm 23,8 fausses alertes pour 100 non-mélanomes, réseau classique 24,9 : écart −1,0 [−4,0 ; +1,9], non démontré ; AUROC du mélanome 0,915 contre 0,918 | [démonstration](docs/plans/valeur_ajoutee_peau_isic_inedit.md) |
 
 </details>
@@ -66,7 +66,7 @@ sur une base déjà lue. Un seuil proposé reste inactif sans vérification sur 
 ([installation](docs/guide/installation.md)). La démo demande les poids : sans eux, `demo.py` dit
 lesquels manquent et s'arrête.
 
-**Avec les poids des modèles** (non inclus, licences de leurs auteurs, à placer sous
+**Avec les poids des modèles** (non inclus, à obtenir auprès de leurs auteurs et à placer sous
 `third_party/` ; les têtes et les seuils sont dans Git ; K1 : [installation](docs/guide/installation.md)) :
 
 ```bash
@@ -133,7 +133,7 @@ run_baseline.py         entraînement d'une tête : contrôle qualité -> RETFou
 predict.py              prédiction sur une image nouvelle (K1, RETFound, RETFound-Green et PanDerm)
 src/pipeline/           contrôle qualité, identification de modalité, inférence
 src/data/               RFMiD, ODIR, APTOS, EyePACS, IDRiD, prétraitement crop-mask
-src/models/             RETFound, RETFound-Green, fine-tuning, tête, cache d'embeddings
+src/models/             RETFound, RETFound-Green, K1 (ConvNeXt), fine-tuning, tête, cache d'embeddings
 src/explainability/     occlusion, localisation, Grad-CAM
 src/eval/               métriques, décisions, doublons, provenance des runs
 scripts/                validations externes, analyses, poids, données
@@ -161,7 +161,7 @@ Index complet, par thème : [docs/README.md](docs/README.md).
 | [CONFIANCE.md](docs/CONFIANCE.md) | Score de confiance : cas manqués et fausses alertes pour 1 000 images (yeux), par maladie et par sensibilité visée |
 | [MODALITE.md](docs/MODALITE.md) | Routeur de modalité : fond d'œil, dermoscopie ou inconnu ; 998/1 000 images bien routées sur d'autres sources, un critère non atteint |
 | [DERMATOLOGIE.md](docs/DERMATOLOGIE.md) | Seconde indication : plan fixé avant le run et résultats ISIC 2019 ; gain d'AUROC macro de PanDerm sur DINOv2-L de +0,037 [+0,030 ; +0,043] |
-| [DROITS_DONNEES.md](docs/DROITS_DONNEES.md) | Licences des modèles et des données, points à trancher pour un usage en entreprise |
+| [DROITS_DONNEES.md](docs/DROITS_DONNEES.md) | Droits des modèles et des données : sources, accords, points restants |
 | [PARTNERS.md](docs/PARTNERS.md) | Fiche en anglais pour les partenaires de recherche : méthode, résultats, limites, ce qu'une collaboration demande |
 | [VALEUR_COMMERCIALE.md](docs/VALEUR_COMMERCIALE.md) | Valeur commerciale du dépistage : résultats face à l'existant, ce qu'on peut proposer, ce qui manque |
 | [PILOTE_K1.md](docs/PILOTE_K1.md) | Évaluation rétrospective de K1, critères à fixer et budget de travail |
@@ -177,5 +177,4 @@ Code © 2026 Marc Su, tous droits réservés ([LICENSE](LICENSE)) ; les deux fic
 RETFound (`src/models/retfound_backbone.py`, `src/models/pos_embed.py`) restent attribués à
 RETFound. Modèles et données de tiers, citations dues : [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md),
 [DROITS_DONNEES.md](docs/DROITS_DONNEES.md). Les poids de base sont à obtenir séparément.
-Les accords commerciaux annoncés restent distincts des autorisations de redistribution.
 Pour citer ce travail : [CITATION.cff](CITATION.cff).
