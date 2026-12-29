@@ -25,6 +25,24 @@ recalages précédents pour revenir à la version antérieure. Ne pas mélanger 
 Pour la recette visuelle facultative, installer Playwright et Chromium séparément puis lancer
 `python scripts/recette_navigateur.py` (ou définir `VH_BROWSER` vers un navigateur Chromium local).
 
+### Mise à jour et retour à la version précédente
+
+1. **Avant la mise à jour**, garder l'environnement Python en place (ou sa liste figée), les poids,
+   les têtes et seuils de la version en service, et chaque recalage actif avec sa copie
+   `.previous`. Noter la version (`pip show visual-health-platform`) et le résultat de `vh-check`.
+2. **Mettre à jour** dans un nouvel environnement isolé, avec la wheel de la nouvelle version, puis
+   lancer `vh-check` sur les profils utilisés. Ne passer en service qu'après ce contrôle.
+3. **Revenir en arrière**, selon le problème :
+   - autre version du logiciel : réactiver l'ancien environnement, ou réinstaller la wheel
+     précédente (`visual-health-platform==1.6.0` pour le dépistage V), puis `vh-check` ;
+   - dépistage seulement, sans changer de logiciel : V reste disponible dans 1.7.0rc1 avec
+     `--head heads/dr_screening_green_head.pt --checkpoint third_party/retfound_green/retfoundgreen_statedict.pth
+     --thresholds results/decision_dr_screening.json --policy sensitivity` (vérifié le 29 déc.) ;
+   - recalage d'un site : relancer avec la copie `actif.json.previous`, ou sans
+     `--site-calibration` ([guide de prédiction](prediction.md)).
+4. **Après tout retour**, relancer `vh-check` et une image de contrôle dont le score est connu, puis
+   noter la version, la date et la raison.
+
 ### Développement depuis les sources
 
 ```bash
