@@ -147,7 +147,7 @@ def huge_png() -> bytes:
 def test_huge_image_gets_a_clean_error(server):
     url, seen = server
     status, body = post(url + "/analyse?usage=dr_screening", huge_png())
-    assert status == 400 and "illisible" in body["error"] and seen == []
+    assert status == 400 and "trop grande" in body["error"] and seen == []
 
 
 @pytest.mark.parametrize("length", ["abc", "-1", ""])
