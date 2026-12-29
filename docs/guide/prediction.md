@@ -306,7 +306,9 @@ contre la tête du dépistage. Pour le dépistage, la page propose aussi la déc
 applique la règle B de `predict.py --patient-eyes` (moyenne de chaque œil, maximum des deux,
 seuil par patient), avec les mêmes avertissements ; « Nouveau patient » vide la liste. Changer d’usage
 efface également le dossier et les contrôles sélectionnés. Une réponse encore en attente sera
-ignorée. Le choix de l’œil est réservé au dépistage avec règle patient disponible. Pour la
+ignorée. « Ignorer cette analyse » arrête aussi le calcul sur le poste (29 déc.) : une analyse en
+attente n'est pas calculée, une analyse en cours s'arrête avant l'étape suivante ou, pendant la carte
+d'occlusion, avant le lot d'images suivant (essai sur ce PC : arrêt 0,4 s après la demande). Le choix de l’œil est réservé au dépistage avec règle patient disponible. Pour la
 peau, la déclaration de dermoscopie est obligatoire.
 
 Le paquet contient le code et la page (`src/pipeline/demo_page.html`), pas les têtes, les

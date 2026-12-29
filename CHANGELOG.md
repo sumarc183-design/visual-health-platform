@@ -12,6 +12,9 @@ selon [SemVer](https://semver.org/lang/fr/).
   les fils de calcul de PyTorch ; le test de charge du 29 décembre a fini en `MemoryError` après
   environ 230 analyses (2 965 fils). Après correction : 300 demandes sur 300, 4 en parallèle,
   nombre de fils et mémoire stables.
+- Démo : « Ignorer cette analyse » arrête le calcul sur le poste, et plus seulement l’affichage.
+  Une analyse en attente n’est pas calculée ; la carte d’occlusion (environ 1 min) s’arrête au lot
+  suivant (0,4 s après la demande sur le PC du projet).
 - `demo.py --precharger` : modèles et routeur chargés avant l’ouverture de la page ; première
   analyse de rétine en 1,8 s au lieu de 17 s sur le PC du projet. Temps et mémoire mesurés par
   usage dans le [guide d’installation](docs/guide/installation.md#poste-mesuré--temps-et-mémoire).
