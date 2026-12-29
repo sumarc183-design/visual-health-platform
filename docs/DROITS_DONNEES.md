@@ -52,6 +52,9 @@ trancher. Une licence peut changer : vérifier à nouveau avant toute diffusion.
 | Jichi (Jichi Medical University, Japon) | Plans Jichi et valeur ajoutée du 17 déc. : base externe du dépistage | CC BY 4.0 (métadonnées DataCite du DOI, lues le 17 déc. ; la page figshare ne montre pas de licence) | Possible avec attribution | [figshare](https://doi.org/10.6084/m9.figshare.4879853.v1), doi:10.1371/journal.pone.0179790 | Accès libre ; 9 939 photos téléchargées le 17 déc., empreinte MD5 de l'archive vérifiée. Avant un usage commercial, faire confirmer la licence par les auteurs |
 | FDR26 (Maroc) | Dépistage (7 déc.), adaptation du seuil, carte de lésions v1/v2 (11 déc.) : rien n'est appris par les modèles ; un seuil est recalé sur une moitié des patients | CC BY 4.0 et MIT (page Zenodo, v3) | Possible avec attribution | [Zenodo](https://doi.org/10.5281/zenodo.23101200) | Accès libre ; images et grades gardés en local. La fiche cite des personnes non diabétiques, les métadonnées du lot un diabète pour toutes les images : à éclaircir avant de décrire la population |
 | TJDR (Chine, hôpital Tongji) | Test de localisation des cartes de lésions : rien n'y est appris | Apache 2.0 (licence du dépôt GitHub, vue le 11 déc. ; rien de distinct pour les images) | Possible a priori ; portée sur les images à confirmer | [dépôt](https://github.com/NekoPii/TJDR) | Images gardées en local |
+| MMRDR (Chine, Tang et al., 2025) | Base jamais lue : G, V et K1 (23-24 déc.), calibration de K1 (29 déc.) ; rien n'y est appris | Aucune licence affichée (API figshare, lue le 29 déc.) | Non établi : à demander aux auteurs | [figshare](https://doi.org/10.6084/m9.figshare.29423747.v2) | Téléchargée le 23 déc., MD5 de figshare vérifiés ; images et grades gardés en local |
+| SUSTech-SYSU (Chine, Lin et al., 2020) | Base jamais lue : V et K1 (24 déc.), calibration de K1 (29 déc.) ; rien n'y est appris | Aucune licence affichée (API figshare, lue le 29 déc.) | Non établi : à demander aux auteurs | [figshare](https://doi.org/10.6084/m9.figshare.12570770.v1) | Téléchargée le 24 déc., MD5 vérifié ; images et grades gardés en local |
+| Paraguay (Hôpital de Clínicas, Asunción ; Castillo Benítez et al., 2021) | Base jamais lue : V et K1 (24 déc.), seuil local de K1 (exploratoire), calibration de K1 (29 déc.) | CC BY 4.0 (page Zenodo) | Possible avec attribution (*Data in Brief* 36, 2021) | [Zenodo](https://zenodo.org/records/4891308) | Téléchargée le 24 déc., MD5 vérifié ; images gardées en local |
 
 Les pages IEEE DataPort indiquent à la fois un accès ouvert aux utilisateurs connectés et
 un abonnement requis : à vérifier sur la page de téléchargement.
@@ -88,7 +91,8 @@ duplicate, publish, redistribute or otherwise provide or make available the Data
 party not participating in the Competition. » Et : « participation in the Competition shall
 not be construed as having or being granted a license [...] in any of the Data. »
 
-Conséquences à trancher :
+Conséquences relevées le 8 novembre (usage réglé le 23 décembre 2026 par l'accord des auteurs, voir
+le tableau ; la redistribution reste exclue) :
 - EyePACS : le texte ne prévoit aucun usage après la compétition, même de recherche. Notre
   validation externe sort a priori de ce cadre, comme l'apprentissage de la tête de dépistage
   servie et des modèles de comparaison K1 et K3 (ajouté le 18 décembre 2026).
@@ -151,7 +155,7 @@ accordé le 23 décembre 2026 :
 - aucun poids de PanDerm affiné (fine-tuning) n'est produit ni publié par le projet.
 
 **Confirmation écrite demandée aux auteurs** (brouillon préparé le 1er décembre, envoyé par
-Marc). Si les auteurs s'opposent à la publication de la tête, elle est retirée du dépôt et
+Marc) ; usage couvert par l'accord du 23 décembre 2026. Si les auteurs s'opposent à la publication de la tête, elle est retirée du dépôt et
 gardée en local, comme la tête glaucome.
 
 ## Fichiers dérivés de DDR (20 novembre 2026)
@@ -216,5 +220,7 @@ SUSTech-SYSU, Paraguay), voir [`RESULTATS.md`](RESULTATS.md).
    versions et des 13 archives NPZ encore suivies, dont trois ODIR. Décider avec les
    responsables des données des mesures d’accès et du traitement des copies. Pour les
    partenaires, préparer un export relu et limité aux documents autorisés.
-4. Pour la dermatologie : partir de SLICE-3D Permissive (compatible a priori) ou des jeux
-   CC BY-NC (plus proches de la dermoscopie classique) ?
+4. ~~Pour la dermatologie : partir de SLICE-3D Permissive ou des jeux CC BY-NC ?~~ Réglé : tête
+   apprise sur ISIC 2019 (20 nov.), usage commercial accordé le 23 décembre 2026.
+5. MMRDR et SUSTech-SYSU (ajoutées le 29 décembre) : aucune licence affichée sur figshare ;
+   conditions à demander aux auteurs avant un usage commercial.
