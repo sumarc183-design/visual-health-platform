@@ -458,3 +458,25 @@ def test_preload_loads_each_usage_and_the_router_once(monkeypatch):
     durations = analyzer.preload(["dr_screening", "skin"])
     assert loaded == ["dr_screening", "skin"] and set(durations) == {"dr_screening", "skin", "router"}
     assert all(d >= 0 for d in durations.values())
+
+
+def test_all_computations_run_in_one_worker_thread(monkeypatch):
+    """Test de charge du 29 déc. : un fil neuf par demande laissait derrière lui l'équipe OpenMP de
+    PyTorch (2 965 fils après ~230 analyses, puis MemoryError). Toute demande, quel que soit son fil,
+    doit être calculée dans le même fil de calcul."""
+    import threading
+
+    analyzer = demo.Analyzer("cpu", modality_check=False)
+    seen = set()
+
+    def fake_predictor(usage):
+        seen.add(threading.get_ident())
+        return object()
+
+    monkeypatch.setattr(analyzer, "_predictor", fake_predictor)
+    callers = [threading.Thread(target=analyzer.preload, args=(["skin"],)) for _ in range(8)]
+    for thread in callers:
+        thread.start()
+    for thread in callers:
+        thread.join()
+    assert len(seen) == 1 and threading.get_ident() not in seen

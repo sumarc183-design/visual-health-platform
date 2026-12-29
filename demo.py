@@ -30,6 +30,7 @@ import sys
 import tempfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
 from threading import Lock
 from urllib.parse import parse_qs, urlparse
 
@@ -73,11 +74,17 @@ def missing_artifacts(root: Path) -> list[str]:
 
 
 class Analyzer:
-    """Charge chaque tête à la première demande (plusieurs Go de poids) et la garde."""
+    """Charge chaque tête à la première demande (plusieurs Go de poids) et la garde.
+
+    Tous les calculs passent par un seul fil dédié : le serveur ouvre un fil par demande, et
+    PyTorch (OpenMP) garde une équipe de fils pour chaque fil appelant, jamais libérée. Sans ce
+    fil unique, le nombre de fils croît d'environ 13 à 19 par demande jusqu'au refus du serveur
+    (test de charge du 29 décembre 2026 : ~230 analyses, 2 965 fils, `MemoryError`)."""
 
     def __init__(self, device: str, modality_check: bool = True, root: Path = ROOT, site=None):
         self.device, self.modality_check, self.root = device, modality_check, Path(root)
         self._predictors, self._router, self._lock = {}, None, Lock()
+        self._worker = ThreadPoolExecutor(max_workers=1, thread_name_prefix="vh-calcul")
         self._patient_rule = None
         self.site = site  # recalage du dépistage sur le site (SiteCalibration), ou None
 
@@ -100,8 +107,8 @@ class Analyzer:
         première analyse d'une présentation ne paie pas le chargement des poids. Renvoie les durées."""
         import time
 
-        durations = {}
-        with self._lock:
+        def load() -> dict[str, float]:
+            durations = {}
             for usage in usages:
                 start = time.perf_counter()
                 self._predictor(usage)
@@ -109,7 +116,14 @@ class Analyzer:
             start = time.perf_counter()
             self._check()
             durations["router"] = time.perf_counter() - start
-        return durations
+            return durations
+
+        with self._lock:
+            return self._run(load)
+
+    def _run(self, function):
+        """Exécute `function` dans le fil de calcul unique et renvoie son résultat."""
+        return self._worker.submit(function).result()
 
     def _check(self):
         if not self.modality_check:
@@ -170,7 +184,7 @@ class Analyzer:
         from src.pipeline.serving import MAPS_HIDDEN, POLICY_NOTES, analyse, maps_hidden, recalibrate
 
         entry = REGISTRY[usage]
-        with self._lock:  # un calcul à la fois : CPU et mémoire du poste
+        def compute():
             predictor = self._predictor(usage)
             check, missing = self._check()
             prediction = analyse(predictor, image_path, (missing, entry.warning), check, require_router=bool(missing))
@@ -183,6 +197,10 @@ class Analyzer:
                 prediction.warnings.append(MAPS_HIDDEN)
             elif maps and not prediction.rejected:
                 pictures = self._maps(predictor, prediction, image_path, maps)
+            return prediction, pictures
+
+        with self._lock:  # un calcul à la fois : CPU et mémoire du poste
+            prediction, pictures = self._run(compute)
         out = prediction.to_dict()
         out["site"] = None if self.site is None or usage != "dr_screening" else self.site.site
         out["maps"] = pictures
