@@ -26,7 +26,12 @@ médecin ni spécialiste de l'apprentissage automatique.
   transforme une image en une liste de nombres (sa **représentation**). RETFound et
   RETFound-Green pour la rétine, PanDerm pour la peau.
 - **Modèle figé** : modèle utilisé tel quel, sans réapprentissage. Visual Health n'entraîne
-  aucun grand modèle.
+  aucun modèle de fondation ; seul K1, un réseau classique de taille moyenne, est réappris.
+- **K1** : réseau classique (ConvNeXt-Tiny) dont tous les poids ont été réappris sur des photos
+  publiques de fond d'œil ; dépistage de la rétinopathie servi depuis le 29 décembre 2026.
+- **V** : modèle de dépistage précédent (RETFound-Green figé et tête linéaire), gardé comme
+  référence et disponible sur demande.
+- **G** : RETFound-Green entièrement réappris (23-24 décembre 2026), essayé et non retenu.
 - **Tête linéaire** : petit classifieur appris sur les représentations ; une sortie par
   maladie. Elle s'apprend en quelques secondes sur un ordinateur portable.
 - **Pré-entraînement** : apprentissage initial du modèle de fondation. Une base qui en a fait
