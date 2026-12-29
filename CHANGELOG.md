@@ -20,6 +20,7 @@ selon [SemVer](https://semver.org/lang/fr/).
   les fausses alertes et augmente les omissions. Détail dans la note commerciale.
 
 ### Ajouté
+- README : ligne « Score de K1 » (calibration du 29 déc.) dans « En bref » ; fiche produit : la calibration est « nettement améliorée » par un réglage sur le site sur 3 bases sur 5, pas « lisible » sur 3 sur 5 seulement (elle l'est sur les cinq après réglage).
 - Images très grandes (liste J90 point 30) : au-delà de la limite de Pillow, l'image est refusée comme « trop grande », avec la limite, au lieu de « illisible » ; vérifié sur une image de 20 000 × 20 000 pixels. Une image de 9 500 × 9 500 pixels est analysée.
 - Note J90 (liste J90 points 46 et 48) : section « Validations impossibles avant J90 » — patient sur cohorte jamais lue, stade ≥ 2 par patient, appareil, âge et sexe pour la rétine, calibration de K1 sur un site nouveau, relecture clinique, autre poste et téléphone ; chacune avec sa raison et ce qui la rendrait possible.
 - Guide d'installation (liste J90 points 87 et 88) : procédure de mise à jour dans un nouvel environnement et de retour à la version précédente (ancien environnement ou wheel 1.6.0, V par `--head` dans 1.7.0rc1, recalage `.previous`), commande de V vérifiée le 29 déc.

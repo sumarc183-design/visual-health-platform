@@ -26,7 +26,7 @@ Aucun score individuel n'est transmis. Le circuit de soins ne change pas.
 |---|---|---|
 | Fausses alertes du modèle classique K1 face au modèle de fondation figé | Moins sur 3 bases sur 4, à seuil fixé | Bases publiques, par image |
 | Seuil propre au site, Paraguay, 719 images | Fausses alertes 160 → 23, cas manqués 6 → 37 | Exploratoire, base déjà lue |
-| Score lisible comme une probabilité après réglage sur le site | Sur 3 bases sur 5 | Exploratoire |
+| Calibration du score nettement améliorée par un réglage sur le site | Sur 3 bases sur 5 | Exploratoire |
 
 Le gain sur les fausses alertes se paie en cas manqués : c'est au centre de fixer le compromis
 **avant** l'analyse. [Résultats détaillés](RESULTATS.md).

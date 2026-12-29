@@ -32,6 +32,7 @@ reste le comparateur ([décisions](docs/REPONSE_DEMANDES_23_DEC.md#huit-décisio
 |---|---|---|
 | **Toute rétinopathie, K1** (`--dr-screening`) | Au seuil de 0,04518, moins de fausses alertes que Green sur MMRDR, Jichi et SUSTech-SYSU, davantage au Paraguay | La performance dépend du site et de l’appareil |
 | **Règle par patient K1** | DeepDRiD, 332 cas repérés sur 337 et 111 fausses alertes sur 163 patients indemnes | Deux yeux requis. Cohorte inédite encore nécessaire |
+| **Score de K1** (calibration, 29 déc.) | Score brut calibré (erreur ≤ 0,05) sur 3 bases sur 6 ; un recalage par site l'améliore nettement sur 3 bases sur 5 | Affiché comme un score, pas comme une probabilité ([plan et résultat](docs/plans/k1_calibration.md)) |
 | **Ancien dépistage V** | Sensibilité 0,621 au Maroc et 0,758 au Japon au seuil initial | Résultats historiques de RETFound-Green |
 | **Peau, aide en dermoscopie** (`--skin`) | AUROC du mélanome 0,947 sur DERM12345 (Turquie) ; 0,811 sur ISIC 2020, sous le critère | Dermoscopie seulement : sur photos de smartphone, 0,594 |
 | **Glaucome** (`--glaucoma`, démonstration locale) | AUROC 0,849 sur ODIR (critère atteint) ; 0,764 sur HYGD et 0,650 sur Chákṣu | Ne se transpose pas d'un site à l'autre |
