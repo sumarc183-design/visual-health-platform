@@ -126,6 +126,18 @@ identique pour toutes les images :
 Le prétraitement est enregistré dans la tête (`--save-head`) : Grad-CAM et
 l'occlusion rechargent les images de la même façon.
 
+## Réseau classique K1 (tous les poids réappris)
+
+K1, servi par `--dr-screening` depuis le 29 décembre 2026, est le seul modèle réappris en entier.
+Recette fixée avant calcul ([plan](../plans/valeur_ajoutee.md), docstring de
+`scripts/modele_classique.py`) : ConvNeXt-Tiny pré-entraîné sur ImageNet, une sortie « toute
+rétinopathie », images RFMiD et EyePACS en 392 px `crop-mask`, AdamW (taux 1e-4, weight decay 0,05),
+mini-batchs de 16, 10 époques (une de montée, puis décroissance en cosinus), époque retenue sur la
+validation EyePACS. Le calcul se fait sur GPU (`notebooks/kaggle_modele_classique.ipynb`) ; le
+réseau obtenu est ensuite coupé en corps figé et dernière couche par `scripts/save_k1_head.py`
+([guide de prédiction](prediction.md)). Un nouvel entraînement ne redonne pas forcément les mêmes
+poids : la version servie est reconnue à son empreinte `3ba3997dfb046538`.
+
 ## Notebooks et dépôt privé
 
 Les notebooks clonent le dépôt GitHub. Si le dépôt est privé, créer un jeton GitHub à
