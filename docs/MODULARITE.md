@@ -15,7 +15,8 @@ ligne de commande, avertissement et décision qui l'a retenue.
 
 | Entrée | Type d'image | Option | Statut |
 |---|---|---|---|
-| `dr_screening` | fond d'œil | `--dr-screening` | servi |
+| `dr_screening` | fond d'œil | `--dr-screening` | servi (K1 depuis le 29 déc.) |
+| `dr_screening_green` | fond d'œil | `--head` explicite | sur demande (V, dépistage précédent) |
 | `skin` | dermoscopie | `--skin` | servi |
 | `glaucoma` | fond d'œil | `--glaucoma` | local (tête non distribuée, 7 déc.) |
 | `retina_rfmid` | fond d'œil | `--head` explicite | sur demande |
@@ -23,7 +24,7 @@ ligne de commande, avertissement et décision qui l'a retenue.
 
 `tests/test_registry.py` vérifie pour chaque entrée que la tête existe, que son type d'image
 est celui déclaré, qu'elle correspond au prétraitement exécuté et que ses seuils lui sont
-liés (`head_sha256`). Une entrée « local » (tête hors du dépôt pour une raison de licence)
+liés (`head_sha256`). Une entrée « local » (tête gardée hors du dépôt)
 est contrôlée sur le poste qui la possède et sautée ailleurs ; sans ses fichiers, son option
 s'arrête avec un message qui dit comment les construire.
 
