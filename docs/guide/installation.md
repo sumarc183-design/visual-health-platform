@@ -62,7 +62,7 @@ l'ouverture de la page. Le glaucome a dépassé 9 Go de mémoire ; les autres us
 ### Développement depuis les sources
 
 ```bash
-python -m venv .venv && source .venv/bin/activate
+python -m venv .venv && source .venv/Scripts/activate   # Windows (Git Bash) ; Linux et macOS : .venv/bin/activate
 pip install -r requirements-dev.txt   # dépendances + pytest + ruff
 pre-commit install                    # optionnel : lint et format à chaque commit
 pip install -e . --no-deps            # optionnel : commandes vh-predict et vh-baseline, import de src/ partout
