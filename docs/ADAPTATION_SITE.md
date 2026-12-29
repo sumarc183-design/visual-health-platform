@@ -18,7 +18,7 @@ mesure, la tête linéaire. Trois constats du projet le montrent :
 | Constat | Base | Ce qui change |
 |---|---|---|
 | Glaucome : seuil fixé sur AIROGS | PAPILA (autre cohorte : appareil, population et définition du glaucome différents) | sensibilité 0,86 sur ODIR, mais **0,29** sur PAPILA ; l'ordonnancement (AUROC 0,83) tient |
-| Rétinopathie : score hors du site d'apprentissage | DeepDRiD, Messidor-2 | score mal calibré (ECE 0,11 à 0,12) : il ne se lit pas comme une probabilité |
+| Rétinopathie : score hors du site d'apprentissage | DeepDRiD, Messidor-2 | score de V mal calibré (ECE 0,11 à 0,12) : il ne se lit pas comme une probabilité ; celui de K1 l'est mieux, sans atteindre 0,05 sur ces deux bases |
 | Mélanome : population de dépistage | ISIC 2020 | sensibilité 0,49 au seuil choisi sur ISIC 2019, contre 0,92 sur DERM12345 |
 
 Conclusion : sur un nouveau site, on **vérifie** le seuil sur ses propres images avant tout
@@ -83,7 +83,7 @@ têtes, [plan et résultat](plans/glaucome_v2.md)).
 | 3. Représentations | chaque image passe une fois dans le modèle figé | environ 0,5 s par image après environ 10 s de démarrage (rétine 0,5 s, peau 0,6 s) |
 | 4. Vérification du seuil | sensibilité et spécificité au seuil servi, avec IC par patient | quelques secondes |
 | 5. Recalage du seuil (option) | Seuil candidat dès 100 images. Activation conditionnée aux effectifs, à la sensibilité et aux fausses alertes sur un lot séparé. [Mode opératoire](guide/prediction.md#probabilité-et-seuil-recalés-sur-un-site) | selon les effectifs |
-| 5 bis. Recalage des probabilités (option) | Platt (deux paramètres) appris sur une partie des patients du site, pour que le score se lise comme une probabilité ; seul, il ne change pas les décisions (`--sans-seuil`). Mesuré : ECE ramenée sous 0,05 sur DeepDRiD (0,119 → 0,028) et IDRiD (0,148 → 0,046), pas sur Messidor-2 (0,127 → 0,075), et sur Jichi (0,103 → 0,032) ; à confirmer sur le site. Outil : `scripts/recaler_site.py`, puis `predict.py --site-calibration` ; au moins 50 patients, 200 conseillés | quelques secondes |
+| 5 bis. Recalage des probabilités (option) | Platt (deux paramètres) appris sur une partie des patients du site, pour que le score se lise comme une probabilité ; seul, il ne change pas les décisions (`--sans-seuil`). Mesuré : ECE ramenée sous 0,05 sur DeepDRiD (0,119 → 0,028) et IDRiD (0,148 → 0,046), pas sur Messidor-2 (0,127 → 0,075), et sur Jichi (0,103 → 0,032), pour V. Pour K1 (29 déc.), recalage sur le site sous 0,05 sur les cinq bases testées ([calibration de K1](plans/k1_calibration.md)) ; à confirmer sur le site. Outil : `scripts/recaler_site.py`, puis `predict.py --site-calibration` ; au moins 50 patients, 200 conseillés | quelques secondes |
 | 6. Nouvelle tête (si besoin) | tête linéaire réapprise sur les représentations | 0,8 s pour 1 000 images, 10 s pour 12 000 |
 | 7. Rapport | tous les résultats et leurs limites, résultats négatifs compris | deux semaines après l'analyse |
 
@@ -91,7 +91,7 @@ Exemple : 2 000 images d'un site demandent environ 17 minutes de calcul pour les
 représentations, puis quelques secondes pour le reste. Le coût réel est dans la collecte et
 l'annotation des images, pas dans le calcul.
 
-**Remesuré le 24 décembre 2026** (PC sans GPU, 14 fils, `predict.py` sur 9 images après une
+**Remesuré le 24 décembre 2026** (PC sans GPU, PyTorch sur 14 fils, `predict.py` sur 9 images après une
 première de réchauffe) : modèle 0,45 s par image en rétine et 0,56 s en peau, plus 0,2 à 0,3 s
 pour le contrôle du type d'image. Au démarrage : 5,5 s d'imports, puis 0,4 s (rétine) ou 4,9 s
 (peau) de chargement du modèle et 1,3 s pour le routeur. Le temps reste inférieur à une seconde
@@ -114,5 +114,6 @@ données, le calcul peut être fait chez lui, sur un ordinateur portable ordinai
 ## Ce qui reste incertain
 
 - La procédure est mesurée sur quatre bases publiques (FDR26, PAPILA, HYGD, Jichi : un seul centre
-  chacune, prévalence enrichie), pas encore chez un site partenaire.
+  chacune, prévalence enrichie), et pour K1 au Paraguay (exploratoire, par image), pas encore chez un
+  site partenaire.
 - Un seuil recalé sur un site ne vaut que pour ses appareils et sa population.

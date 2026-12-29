@@ -60,7 +60,7 @@ gives a different sensitivity on another camera or population. This is the main 
 working with a clinical partner matters: thresholds must be checked, and if needed set again,
 on the partner's own images.
 
-Local CPU inference is feasible. On the project PC (14-thread CPU, no GPU, 29 Dec.), the
+Local CPU inference is feasible. On the project PC (Intel Core i9-13900H, no GPU, 29 Dec.), the
 median analysis time was 1.7 seconds per image for K1 (2.5 s with the lesion map) and 2.2 s
 for dermoscopy; loading the models adds 13 to 37 s once, and can be done before a session.
 Measure end-to-end latency on the target hardware before estimating throughput.

@@ -27,7 +27,7 @@ Pour la recette visuelle facultative, installer Playwright et Chromium séparém
 
 ### Poste mesuré : temps et mémoire
 
-Mesure du 29 décembre 2026 sur le PC du projet (Windows 11, processeur Intel 14 fils, 32 Go,
+Mesure du 29 décembre 2026 sur le PC du projet (Windows 11, Intel Core i9-13900H, 14 cœurs, 32 Go,
 sans GPU), machine libre, `demo.Analyzer` dans un processus neuf par usage, 1 image puis 30 :
 
 | Usage | Première analyse (chargement compris) | Analyses suivantes, médiane / p95 | Mémoire de pointe |
