@@ -28,9 +28,9 @@ import json
 import os
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from concurrent.futures import ThreadPoolExecutor
 from threading import Lock
 from urllib.parse import parse_qs, urlparse
 
@@ -184,6 +184,7 @@ class Analyzer:
         from src.pipeline.serving import MAPS_HIDDEN, POLICY_NOTES, analyse, maps_hidden, recalibrate
 
         entry = REGISTRY[usage]
+
         def compute():
             predictor = self._predictor(usage)
             check, missing = self._check()
