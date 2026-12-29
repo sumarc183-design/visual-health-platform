@@ -448,8 +448,8 @@ horaires.
 **L'alerte signale-t-elle un dépistage moins fiable ?** (DeepDRiD, exploratoire.)
 Sur les 800 images de validation et d'évaluation de DeepDRiD (200 patients ; le détecteur
 n'a appris que sur l'entraînement), 204 sont signalées à 0,989, dont 82 % jugées de qualité
-insuffisante par les experts (45 % parmi les non signalées). Le dépistage servi
-(`--dr-screening`) n'y est **pas moins bon** : AUROC 0,917 [0,876 ; 0,953] sur les images
+insuffisante par les experts (45 % parmi les non signalées). Le dépistage alors servi
+(V, `--dr-screening`) n'y est **pas moins bon** : AUROC 0,917 [0,876 ; 0,953] sur les images
 signalées contre 0,898 [0,864 ; 0,929] sur les autres (écart −0,019 [−0,063 ; +0,023]),
 sensibilité 0,94 dans les deux cas, spécificité 0,59 contre 0,47. Pas mesuré sur DDR (Green
 l'a vu au pré-entraînement). Conséquence : l'avertissement dit que **l'image** est

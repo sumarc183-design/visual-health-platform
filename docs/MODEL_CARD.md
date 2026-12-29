@@ -207,7 +207,7 @@ avec Green. Résultats détaillés :
   face à un modèle généraliste figé (DINOv2-B, 0,810). La spécificité reste loin de celle publiée
   par les systèmes autorisés (0,43 à 0,62 contre 0,85 à 0,91) ([modèle classique](plans/valeur_ajoutee.md),
   [systèmes autorisés](plans/comparaison_existant.md)).
-- **RETFound-Green entièrement adapté (G, 23-24 décembre)** : mieux que le dépistage servi (étape 1 : +0,035 d'AUROC en moyenne sur cinq bases déjà lues), mais sur MMRDR, base jamais lue, les deux critères ne sont pas atteints : spécificité +0,095 au lieu de +0,10, et AUROC sous le modèle classique (0,906 contre 0,954). Le dépistage servi ne change pas ([plan et résultats](plans/adaptation_green.md)).
+- **RETFound-Green entièrement adapté (G, 23-24 décembre)** : mieux que V (étape 1 : +0,035 d'AUROC en moyenne sur cinq bases déjà lues), mais sur MMRDR, base jamais lue, les deux critères ne sont pas atteints : spécificité +0,095 au lieu de +0,10, et AUROC sous le modèle classique (0,906 contre 0,954). G n'est pas servi ([plan et résultats](plans/adaptation_green.md)).
 - **K1 au seuil fixé sur EyePACS.** Par rapport à V, les fausses alertes diminuent sur
   [MMRDR, Jichi et SUSTech-SYSU](plans/k1_depistage.md). Au [Paraguay](plans/k1_paraguay.md)
   elles augmentent de 17,4 à 21,7 pour 100 images, avec une sensibilité de 0,977 contre 0,908.

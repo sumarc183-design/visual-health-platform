@@ -33,12 +33,12 @@ dermoscopie et glaucome (3e indication retenue le 11 décembre, en démonstratio
   sensibilité à 0,904 par patient, avec plus de fausses alertes ; le recalage des probabilités, lui, fonctionne
   (ECE 0,103 → 0,032, [plan et résultat](plans/jichi.md)).
 - **Face à un modèle classique, sur Jichi (20 décembre) : pas de supériorité, le contraire.**
-  Un ConvNeXt-Tiny réentraîné sur EyePACS classe mieux que le dépistage servi (AUROC 0,906 contre
+  Un ConvNeXt-Tiny réentraîné sur EyePACS classe mieux que V (AUROC 0,906 contre
   0,803, écart −0,103 [−0,127 ; −0,081]), et mieux encore une fois adapté avec 50 à tous les
   patients du centre (0,905 à 0,922). À sensibilité 0,90, il donne 22 fausses alertes pour 100
   examens, contre 38. Aucun écart démontré face à DINOv2-B figé (0,810)
   ([plan et résultat](plans/valeur_ajoutee.md)).
-- **RETFound-Green entièrement adapté (G, 23-24 décembre)** : mieux que le dépistage servi (étape 1 : +0,035 d'AUROC en moyenne sur cinq bases déjà lues), mais sur MMRDR, base jamais lue, les deux critères ne sont pas atteints : spécificité +0,095 au lieu de +0,10, et AUROC sous le modèle classique (0,906 contre 0,954). Le dépistage servi ne change pas ([plan et résultats](plans/adaptation_green.md)).
+- **RETFound-Green entièrement adapté (G, 23-24 décembre)** : mieux que V (étape 1 : +0,035 d'AUROC en moyenne sur cinq bases déjà lues), mais sur MMRDR, base jamais lue, les deux critères ne sont pas atteints : spécificité +0,095 au lieu de +0,10, et AUROC sous le modèle classique (0,906 contre 0,954). G n'est pas servi ([plan et résultats](plans/adaptation_green.md)).
 - **Peau, face à un modèle classique (24 décembre, DERM12345, passage unique)** : PanDerm figé (tête servie) 0,947 d'AUROC du mélanome, ConvNeXt-Tiny réentraîné sur ISIC 2019 (KP1) 0,929, DINOv2-B figé 0,947 ; aucun écart démontré (P − KP1 +0,017 [−0,007 ; +0,043]). À sensibilité 0,90, PanDerm donne 13,8 fausses alertes pour 100 lésions non mélaniques contre 22,3 pour KP1 (sans verdict) ([plan et résultat](plans/valeur_ajoutee_peau.md)). **Sur 17 671 dermoscopies ISIC jamais lues (1 876 mélanomes, 24 décembre, passage unique), l'hypothèse née de DERM12345 n'est pas confirmée** : à sensibilité 0,90, 23,8 fausses alertes pour 100 non-mélanomes pour PanDerm contre 24,9 pour KP1 (−1,0 [−4,0 ; +1,9]) ; AUROC du mélanome 0,915 contre 0,918 (−0,002 [−0,010 ; +0,006]) : **aucune valeur ajoutée démontrée face au modèle classique**, qui classe mieux l'ensemble des classes (AUROC macro 0,916 contre 0,896, sans verdict) ([plan et résultat](plans/valeur_ajoutee_peau_isic_inedit.md)).
 - **K1 au seuil fixé sur EyePACS.** Par rapport à V, les fausses alertes diminuent sur
   [MMRDR, Jichi et SUSTech-SYSU](plans/k1_depistage.md). Au [Paraguay](plans/k1_paraguay.md)

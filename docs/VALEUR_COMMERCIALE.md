@@ -33,7 +33,7 @@ V donne 13,6 fausses alertes pour 100 et K1 en donne 3,2, avec des sensibilités
 | SUSTech-SYSU (Chine), 1 219 images | externe indépendant | 0,978 / 0,993 | 0,777 / 0,827 | 11,6 / 8,9 |
 | Paraguay, 1 437 images ([plan](plans/k1_paraguay.md)) | externe indépendant | 0,908 / 0,977 | 0,648 / 0,561 | **17,4 / 21,7** |
 
-- **Le modèle de fondation adapté** (RETFound-Green, G) fait mieux que le dépistage servi, mais
+- **Le modèle de fondation adapté** (RETFound-Green, G) fait mieux que V, mais
   moins bien que K1 sur MMRDR (AUROC 0,906 contre 0,954 ; [plan et résultats](plans/adaptation_green.md)).
   Pour ce dépistage, le gain vient du réseau entièrement réentraîné, pas du modèle de fondation.
 - **Les produits autorisés** annoncent une spécificité de 0,85 à 0,94 (IDx-DR, EyeArt, Medios,
@@ -44,7 +44,7 @@ V donne 13,6 fausses alertes pour 100 et K1 en donne 3,2, avec des sensibilités
 - **Sur le critère des produits** (rétinopathie à adresser, seuil fixé d'avance sur EyePACS pour ce
   critère ; [plan et résultat](plans/k1_a_adresser.md), repère exploratoire) : K1 atteint le niveau
   publié sur **SUSTech-SYSU** (sensibilité 0,982, spécificité 0,921), pas sur MMRDR, Jichi ni le
-  Paraguay (sensibilité 0,95 à 0,96, spécificité 0,70 à 0,77). Le dépistage servi n'y est sur aucune base.
+  Paraguay (sensibilité 0,95 à 0,96, spécificité 0,70 à 0,77). V n'y est sur aucune base.
 
 ## Et la peau
 
@@ -70,7 +70,7 @@ soutenu, pour la peau comme pour la rétine.
   Le nombre d’images requis dépend du site et de la précision visée.
 - **Un coût de calcul faible** : tout tourne sur un ordinateur sans carte graphique. Mesuré le
   24 décembre sur le PC du projet (processeur seul, lots de 16, 64 images de SUSTech-SYSU) : K1
-  0,084 s par image, le dépistage servi 0,118 s, plus 0,07 s de préparation de l'image dans les deux
+  0,084 s par image, V 0,118 s, plus 0,07 s de préparation de l'image dans les deux
   cas. Ces durées par lot excluent le chargement,
   le contrôle de modalité et le rendu de la démo. Le 28 décembre, la démo K1 sur CPU occupé
   a demandé 26,1 s pour la première image puis 2,0 s en médiane sur les 30 suivantes, sans carte.

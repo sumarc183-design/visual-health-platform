@@ -77,7 +77,7 @@ cette mention (accord du tuteur le 9 décembre).
   22 fausses alertes pour 100 examens à sensibilité 0,90, contre 38 ; adapté avec 50 à tous les
   patients du centre, il monte à 0,905 à 0,922. Aucun écart démontré face à DINOv2-B figé
   ([plan et résultat](plans/valeur_ajoutee.md)).
-- **RETFound-Green entièrement adapté (G, 23-24 décembre)** : mieux que le dépistage servi (étape 1 : +0,035 d'AUROC en moyenne sur cinq bases déjà lues), mais sur MMRDR, base jamais lue, les deux critères ne sont pas atteints : spécificité +0,095 au lieu de +0,10, et AUROC sous le modèle classique (0,906 contre 0,954). Le dépistage servi ne change pas ([plan et résultats](plans/adaptation_green.md)).
+- **RETFound-Green entièrement adapté (G, 23-24 décembre)** : mieux que V (étape 1 : +0,035 d'AUROC en moyenne sur cinq bases déjà lues), mais sur MMRDR, base jamais lue, les deux critères ne sont pas atteints : spécificité +0,095 au lieu de +0,10, et AUROC sous le modèle classique (0,906 contre 0,954). G n'est pas servi ([plan et résultats](plans/adaptation_green.md)).
 - **K1 au seuil fixé sur EyePACS.** Par rapport à V, les fausses alertes diminuent sur
   [MMRDR, Jichi et SUSTech-SYSU](plans/k1_depistage.md). Au [Paraguay](plans/k1_paraguay.md)
   elles augmentent de 17,4 à 21,7 pour 100 images, avec une sensibilité de 0,977 contre 0,908.
@@ -189,7 +189,7 @@ fausses alertes ; il avertit, ne bloque pas.
   Recaler le seuil ne corrige pas cela, et apprendre sur plus de bases n'a pas suffi.
 - **La calibration** : un score n'est pas une probabilité sur un nouveau site.
 - **L'avantage d'un grand modèle, figé ou adapté** : sur Jichi, MMRDR et SUSTech-SYSU, un modèle
-  classique réentraîné fait mieux que le dépistage servi ; RETFound-Green adapté reste en dessous.
+  classique réentraîné fait mieux que V ; RETFound-Green adapté reste en dessous.
   En peau, PanDerm et un modèle classique réentraîné font jeu égal sur DERM12345 (0,947 contre 0,929,
   écart non démontré) ([plan et résultat](plans/valeur_ajoutee_peau.md)), puis sur 17 671 dermoscopies
   jamais lues, où l'avantage de PanDerm sur les fausses alertes ne se retrouve pas (23,8 contre 24,9
