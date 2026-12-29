@@ -2,9 +2,11 @@
 
 Visual Health Platform : © 2026 Marc Su, tous droits réservés ([LICENSE](LICENSE)).
 Les fichiers `src/models/retfound_backbone.py` et `src/models/pos_embed.py` sont
-adaptés de RETFound. Les poids des modèles et les jeux de données ne sont pas
-distribués avec ce dépôt. Le 23 décembre 2026, leurs auteurs ont accordé l'usage commercial
-de tous les modèles et de tous les jeux cités ici ; attributions et citations restent dues.
+adaptés de RETFound. Le dépôt inclut des têtes entraînées. Les poids de base et les jeux d’images sont à obtenir
+séparément. Le porteur du projet confirme les accords commerciaux des auteurs du
+23 décembre 2026. Les obligations de citation demeurent. Vérifier la portée des accords
+pour les fichiers dérivés et pour chaque redistribution dans le
+[registre des droits](docs/DROITS_DONNEES.md).
 
 ## RETFound (`src/models/retfound_backbone.py`, `src/models/pos_embed.py`)
 
@@ -32,6 +34,13 @@ que les checkpoints officiels se chargent sans renommage.
   Dépôt : https://github.com/facebookresearch/dinov2, poids chargés via timm
   (`vit_base_patch14_dinov2.lvd142m` et `vit_large_patch14_dinov2.lvd142m`).
 - **Licence : Apache 2.0.** Poids non versionnés ici.
+
+## ConvNeXt (`src/models/convnext_backbone.py`, réseau classique K1)
+
+- Liu et al., « A ConvNet for the 2020s », CVPR 2022. Dépôt : https://github.com/facebookresearch/ConvNeXt
+  (licence MIT) ; architecture et poids ImageNet de départ via timm (`convnext_tiny.fb_in22k_ft_in1k`).
+- K1 réapprend tous ces poids sur RFMiD + EyePACS (`scripts/modele_classique.py`). Poids de K1 non
+  versionnés ici ; seule sa dernière couche (`heads/dr_screening_k1_head.pt`) l'est.
 
 ## PanDerm (`src/models/timm_backbones.py`)
 

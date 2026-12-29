@@ -1,17 +1,20 @@
 # Droits sur les données et les modèles
 
-Relevé du 8 novembre 2026, complété le 11 décembre 2026, demandé pour un projet d'entreprise. Ce n'est pas un avis
+Relevé du 8 novembre 2026, complété le 29 décembre 2026, demandé pour un projet d'entreprise. Ce n'est pas un avis
 juridique : ce document recopie ce que disent les textes lus et liste ce qui reste à
 trancher. Une licence peut changer : vérifier à nouveau avant toute diffusion.
 
 ## En bref
 
-- **Usage commercial accordé le 23 décembre 2026** pour tous les modèles et tous les jeux
-  de données du projet, licences non commerciales, règlements de compétition (APTOS,
-  EyePACS) et accords d'accès (Stanford AIMI pour DDI, PhysioNet pour BRSET, Messidor-2)
-  compris. Réponses écrites à ranger dans `prive/`. Les autres conditions restent : citer
-  les sources, ne pas publier ni redistribuer les données. Les lignes ci-dessous gardent la
-  licence d'origine.
+- **Accords commerciaux du 23 décembre 2026.** Le porteur du projet confirme l’accord
+  des auteurs pour l’exploitation commerciale. Conserver en privé, pour chaque source,
+  la réponse ou le contrat, le titulaire et le bénéficiaire, les versions couvertes,
+  les droits sur les dérivés, l’hébergement et l’installation chez un tiers. Conserver
+  les mentions d’attribution. Les licences d’origine restent documentées ci-dessous.
+- **Diffusion à vérifier séparément.** L’exploitation du service et la redistribution des
+  poids, images, étiquettes ou résultats individuels sont des opérations distinctes.
+  Garder hors distribution les éléments dont le périmètre reste à confirmer, en particulier
+  les dérivés ODIR et la tête glaucome apprise avec AIROGS.
 - **Usage commercial a priori possible, en citant la source** : RFMiD, IDRiD (CC BY 4.0),
   ISIC SLICE-3D Permissive (CC BY).
 - **Licence d'origine non commerciale** : RETFound (CC BY-NC 4.0), RETFound-Green (licence propre, qui
@@ -41,7 +44,7 @@ trancher. Une licence peut changer : vérifier à nouveau avant toute diffusion.
 | DeepDRiD (photos classiques) | Contrôle qualité (notes d'experts), test du routeur (via RetinaMNIST), confirmation externe de la rétinopathie (20 nov., rien n'y est appris) | CC BY-SA 4.0 (fichier `LICENSE` du dépôt) | Possible avec attribution ; une œuvre adaptée doit être partagée sous la même licence (portée pour un modèle entraîné à faire vérifier) | [dépôt](https://github.com/deepdrdoc/DeepDRiD), doi:10.1016/j.patter.2022.100512 | — |
 | ODIR-5K | Entraînement et test | Aucune trouvée | Inconnu ; données fournies par Shanggong Medical Technology | [site du challenge](https://odir2019.grand-challenge.org/) | Lire la page de téléchargement, ou écrire à ODIR@sgex.cn |
 | APTOS 2019 | Validation externe | Règlement de compétition, section 7 | Accordé le 23 déc. 2026 ; pas de redistribution | [règlement](https://www.kaggle.com/competitions/aptos2019-blindness-detection/rules) | Voir ci-dessous |
-| EyePACS (Kaggle 2015) | Validation externe ; apprentissage de la tête de dépistage servie (`--dr-screening`, 4 002 images, 998 en validation) ; apprentissage et validation du modèle de comparaison K1 sur Kaggle (17 déc.) ; représentations DINOv2-B calculées sur Kaggle, puis tête de K3 apprise sur le PC au moment du rapport. Scores et identifiants par image gardés hors dépôt | Règlement de compétition, section « Data » | Accordé le 23 déc. 2026 ; pas de redistribution | [règlement](https://www.kaggle.com/competitions/diabetic-retinopathy-detection/rules) | Voir ci-dessous |
+| EyePACS (Kaggle 2015) | Validation externe ; apprentissage de la tête de dépistage servie (`--dr-screening`, 4 002 images, 998 en validation) ; apprentissage et validation de K1 sur Kaggle (17 déc.), dépistage en recette sur la branche J90 ; représentations DINOv2-B calculées sur Kaggle, puis tête de K3 apprise sur le PC au moment du rapport. Scores et identifiants par image gardés hors dépôt | Règlement de compétition, section « Data » | Accordé le 23 déc. 2026 ; pas de redistribution | [règlement](https://www.kaggle.com/competitions/diabetic-retinopathy-detection/rules) | Voir ci-dessous |
 | AIROGS Lite, jeu de développement (Rotterdam EyePACS, de Vente et Sánchez, Université d'Amsterdam) | Plan glaucome du 27 nov. : apprentissage et validation seulement | CC BY-NC-ND 4.0 (page Zenodo, lue le 27 nov.) | Accordé par les auteurs le 23 déc. 2026 ; pas de diffusion d'une œuvre adaptée | [Zenodo](https://zenodo.org/records/7056954), doi:10.5281/zenodo.7056954 | Fichiers locaux identiques à ceux de Zenodo (md5 vérifiés le 27 nov.). Statut d'une tête apprise au regard de la clause ND à trancher ; d'ici là, la tête reste hors du dépôt |
 | PAPILA (Hospital Reina Sofía, Murcie) | Plan glaucome du 27 nov. : confirmation secondaire, rien n'y est appris | CC BY 4.0 (champ « License » de la page figshare, lu par Marc le 27 nov. ; le README de l'archive n'en indique aucune) | Possible avec attribution ; les auteurs demandent de citer l'article, pas le dépôt | [figshare](https://doi.org/10.6084/m9.figshare.14798004.v1), doi:10.1038/s41597-022-01388-1 | Archive v1.1 téléchargée le 27 nov. (md5 7d73fc5157d44b221a62ed5a4baf3779), 488 images |
 | HYGD (Hillel Yaffe Medical Center, Hadera) | Plan glaucome du 8 déc. : second site de confirmation, rien n'y est appris | ODC-By 1.0 (page PhysioNet et `LICENSE.txt`, lus le 8 déc.) | Possible avec attribution | [PhysioNet](https://doi.org/10.13026/m92s-0z95), version 1.1.0 | Accès libre, téléchargée le 8 déc. ; 747 images, empreintes SHA-256 vérifiées |
@@ -207,8 +210,11 @@ SUSTech-SYSU, Paraguay), voir [`RESULTATS.md`](RESULTATS.md).
 3. APTOS et EyePACS : retirer les étiquettes publiées dans `results/` (et de l'historique
    git ?), et décider si ces bases peuvent rester dans le projet. Licence d'ODIR.
    **Décision de Marc du 1er décembre 2026 : l'historique n'est pas réécrit.** D'anciens
-   commits (dont `7371bd6`) contiennent encore des archives APTOS/EyePACS. Conséquence : le
-   dépôt reste privé et n'est pas ouvert aux partenaires ; les documents qui leur sont
-   destinés (fiche partenaire, adaptation au site, pilote) sont partagés à part, en export.
+   commits (dont `7371bd6`) contiennent encore des archives APTOS/EyePACS. Le dépôt était public lors de la
+   vérification du 28 décembre 2026. Le retrait des archives de la version courante
+   n’efface pas les anciennes copies. Faire examiner les droits de diffusion des anciennes
+   versions et des 13 archives NPZ encore suivies, dont trois ODIR. Décider avec les
+   responsables des données des mesures d’accès et du traitement des copies. Pour les
+   partenaires, préparer un export relu et limité aux documents autorisés.
 4. Pour la dermatologie : partir de SLICE-3D Permissive (compatible a priori) ou des jeux
    CC BY-NC (plus proches de la dermoscopie classique) ?

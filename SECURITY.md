@@ -11,3 +11,14 @@ donnée.
 Ce dépôt ne doit contenir aucune image de patient hors des bases publiques citées
 ([DROITS_DONNEES.md](docs/DROITS_DONNEES.md)). Ce projet de recherche n'est pas un dispositif
 médical : il ne doit pas servir à décider d'une prise en charge.
+
+## Exploitation locale
+
+- Réserver la démo à un poste contrôlé et à son adresse de boucle locale. Ne pas l’exposer
+  à Internet ou à un réseau partagé. Utiliser uniquement des fichiers de provenance connue.
+- Placer les clichés, identifiants pseudonymes, exports, cartes, recalages et sauvegardes
+  `.previous` dans un espace protégé hors dépôt. Limiter les accès et documenter la durée
+  de conservation et l’effacement. Un fichier ignoré par Git reste présent sur le disque.
+- Vérifier la version, les dépendances et les empreintes des fichiers avant une recette.
+  Consigner les incidents sans reproduire les données dans les journaux ou les tickets.
+  Pour une publication accidentelle, examiner aussi les anciennes versions et copies.

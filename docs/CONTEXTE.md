@@ -58,38 +58,28 @@ pas un concurrent de ces produits** et ne cherche pas à l'être.
 
 ## Cadre réglementaire
 
-- **Dispositif médical (Europe)** : un logiciel qui fournit des informations utilisées pour
-  des décisions de diagnostic relève au moins de la classe IIa (règle 11 du règlement
-  2017/745, MDR), et de la classe IIb ou III si une erreur peut entraîner une dégradation
-  grave ou irréversible ; un logiciel de détection du cancer peut ainsi être classé III
-  (règlement (UE) 2017/745, annexe VIII, règle 11, et guide MDCG 2019-11). Il faut alors un organisme notifié et une évaluation clinique.
-- **Révision en cours** : la Commission a proposé le 16 décembre 2025 une révision ciblée du
-  MDR (COM(2025) 1023), où un logiciel partirait de la classe I et monterait selon la gravité
-  de la situation clinique. En octobre 2026, le texte était encore discuté au Parlement
-  (rapport de la commission SANT de juillet 2026) et le Conseil n'avait pas de position
-  commune ; il n'est pas en vigueur ([état d'octobre 2026](https://www.deemedconsulting.com/insights/2026-10-05-eu-mdr-ivdr-targeted-revision-proposal-status)).
-  Un logiciel cliniquement utile resterait probablement en classe IIa.
-- **IA à haut risque** : un logiciel médical d'IA qui passe par un organisme notifié est aussi
-  un système à haut risque au sens du règlement européen sur l'IA (même source).
-- **Visual Health** reste hors de ce cadre parce que c'est un outil de recherche, sans usage
-  clinique ni mise sur le marché.
+La proposition actuelle porte sur une analyse rétrospective avec restitution agrégée.
+Avant toute offre, documenter sa finalité et examiner les usages réels avec les personnes
+compétentes. Pour une aide au dépistage ou à l’orientation, faire qualifier le logiciel,
+puis déterminer sa classe au regard de la destination et des conséquences possibles
+d’une erreur. Aucun classement de Visual Health n’a été établi.
+
+Vérifier le parcours applicable, notamment les preuves cliniques, la gestion des risques,
+le système qualité, la surveillance et le marquage CE, ainsi que les obligations liées
+aux données et à l’IA. Voir le [règlement (UE) 2017/745](https://eur-lex.europa.eu/eli/reg/2017/745/oj)
+(articles 5, 10, 20, 52 et 61, annexe VIII règle 11) et le
+[guide MDCG 2019-11 rév. 1](https://health.ec.europa.eu/system/files/2025-06/mdcg_2019_11_en.pdf).
+Faire vérifier les textes applicables à la date et dans le pays de déploiement.
 
 ## Positionnement
 
 ### Ce que le projet apporte
 
-- **Une méthode, plus qu'un produit** : modèles de fondation figés, plans fixés avant calcul,
-  validation externe systématique, contrôle des quasi-doublons et des biais de
-  pré-entraînement. C'est utile à une équipe clinique qui veut évaluer honnêtement une IA sur
-  ses propres images.
-- **Un constat mesuré et transférable** : les seuils de décision ne se transposent pas d'un
-  appareil à l'autre (voir [ADAPTATION_SITE.md](ADAPTATION_SITE.md)). C'est la question que
-  tout site doit régler avant d'utiliser une IA d'imagerie.
-- **Plusieurs modalités sur un même socle** : rétine et peau aujourd'hui, et une troisième
-  indication possible (glaucome, Fabry ou TSA, voir [TROISIEME_INDICATION.md](TROISIEME_INDICATION.md)).
-  Les maladies rares (Fabry) et le TSA sont des sujets où les produits existants sont absents.
-- **Un coût de calcul faible** : environ 0,5 s par image sur un ordinateur portable sans carte
-  graphique ; une tête s'apprend en 10 s sur 12 000 images (mesures du 30 novembre 2026).
+- [Évaluation rétrospective](PILOTE_K1.md) d’un modèle classique réentraîné et de modèles
+  de fondation figés, avec plans d’analyse, contrôle des doublons et intervalles de confiance.
+- Mesure de l’effet d’un changement de seuil sur les fausses alertes et les cas manqués.
+- Un socle commun pour le fond d’œil et la dermoscopie. Le [glaucome](TROISIEME_INDICATION.md)
+  illustre localement l’ajout d’une indication.
 
 ### Publics visés
 
@@ -101,15 +91,12 @@ pas un concurrent de ces produits** et ne cherche pas à l'être.
 
 ### Ce qui bloquerait une version commerciale
 
-- **Licences** : levées. Le 23 décembre 2026, les auteurs de RETFound, PanDerm, ISIC,
-  MILK10k et des autres modèles et jeux utilisés ont accordé l'usage commercial
-  ([DROITS_DONNEES.md](DROITS_DONNEES.md)).
-- **Réglementation** : marquage CE en classe IIa au moins, étude clinique, système qualité,
-  surveillance après la mise sur le marché.
-- **Performance** : la spécificité du dépistage de la rétinopathie est loin de celle des
-  produits autorisés.
-
-Restent donc la réglementation et la performance.
+- Vérifier le périmètre des [accords commerciaux annoncés](DROITS_DONNEES.md), les droits
+  de diffusion et la conservation des données pour le mode de prestation envisagé.
+- Qualifier l’usage et documenter la conformité applicable.
+- Mesurer la performance par patient sur un site indépendant et convenir de critères
+  d’acceptation. Les comparaisons indirectes à des produits sur d’autres populations
+  ne démontrent ni équivalence ni bénéfice clinique.
 
 ## Ce qu'il reste à vérifier avant un échange extérieur
 
