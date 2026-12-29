@@ -117,7 +117,7 @@ def main():
         try:
             with sync_playwright() as pw:
                 browser = pw.chromium.launch(executable_path=os.environ.get("VH_BROWSER"), headless=True)
-                for width in (360, 1280):
+                for width in (320, 360, 640, 1280):
                     for theme in ("light", "dark"):
                         check_page(browser, server, width, theme)
                 browser.close()
