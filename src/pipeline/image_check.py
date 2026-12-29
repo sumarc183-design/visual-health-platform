@@ -18,6 +18,9 @@ def read_error(source) -> str | None:
             image.load()
     except FileNotFoundError:
         return "fichier introuvable"
-    except (OSError, SyntaxError, ValueError, Image.DecompressionBombError):
+    except Image.DecompressionBombError:
+        limit = Image.MAX_IMAGE_PIXELS * 2 // 1_000_000
+        return f"image trop grande (plus de {limit} millions de pixels) : la réduire avant l'analyse"
+    except (OSError, SyntaxError, ValueError):
         return "fichier illisible comme image"
     return None
