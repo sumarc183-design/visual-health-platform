@@ -1,14 +1,17 @@
 # Visual Health : note de synthèse J90 (30 janvier 2027)
 
-**Brouillon du 7 décembre 2026, complété le 8 (glaucome) et le 11 (section 5, choix de la 3e
-indication).** Toutes les parties sont écrites à partir de résultats déjà obtenus.
-Projet de recherche : pas un dispositif médical, aucune validation clinique.
+**Préparation du 29 décembre 2026.** Les chiffres historiques du dépistage servi
+concernent V (Green figé). La version candidate 1.7.0rc1 teste K1 localement.
+[Décisions attendues à J60](REPONSE_DEMANDES_23_DEC.md). Recherche sans usage clinique.
 
 **En bref**
 
 - **La modularité est démontrée sur le plan technique** : trois maladies passent par le même
   socle, et la troisième (glaucome) a été ajoutée sans toucher au code d'inférence.
-- **Dépistage de la rétinopathie** : sensibilité visée atteinte au seuil servi sur trois bases externes sur
+- **K1 par patient** signale 443 patients sur 500 sur DeepDRiD, dont 111 à tort.
+  Sur Messidor-2, il manque 29 cas sur 423. Une confirmation sur une cohorte inédite reste
+  à obtenir. [Résultats et limites](MODEL_CARD.md).
+- **Référence V** : sensibilité visée atteinte au seuil servi sur trois bases externes sur
   cinq (Messidor-2, IDRiD après retrait de 43 images communes avec l'entraînement, DeepDRiD), pas au Maroc ni au Japon ; au Maroc, un seuil recalé sur place l'atteint (une centaine de patients y suffit). Prix à payer :
   beaucoup de fausses alertes (spécificité de 0,37 à 0,49 quand la sensibilité est atteinte).
 - **Peau** : bons résultats en dermoscopie sur DERM12345, plus faibles sur une population de
@@ -23,11 +26,11 @@ avec des preuves sur des données externes et des limites écrites. Les jalons p
 J30, socle (1er décembre) ; J60, localisation des zones suspectes et score de confiance
 (31 décembre).
 
-## 2. Ce qui est livré (version 1.6.0 du 21 décembre 2026)
+## 2. Fonctions de la version candidate 1.7.0rc1
 
 | Usage de `predict.py` | Modèle figé | Statut | Ce que l'option sert |
 |---|---|---|---|
-| `--dr-screening` | RETFound-Green | servi | dépistage de la rétinopathie diabétique, seuil « sensibilité » |
+| `--dr-screening` | K1 | en recette | toute rétinopathie, grade ≥ 2 exploratoire par image, option patient sur deux yeux |
 | `--skin --dermoscopie` | PanDerm | servi | lésions de la peau en dermoscopie (8 classes), seuil figé |
 | `--glaucoma` | RETFound | démonstration locale | glaucome, tête apprise sur AIROGS, non distribuée |
 | `--explain` | selon la tête | servi | carte d'occlusion ; avec Green, seconde carte des lésions probables (v2 depuis le 10 déc.) |
@@ -51,7 +54,7 @@ résultats viennent de plans fixés avant calcul et de passages uniques ; ceux d
 (PAPILA recalé, HYGD, tête v2 sur Chákṣu) ont été validés par Marc, sans passer par le tuteur avant le calcul ; ils sont gardés avec
 cette mention (accord du tuteur le 9 décembre).
 
-### Rétinopathie diabétique (dépistage)
+### Rétinopathie diabétique (tableau de référence V)
 
 | Base (pays) | Statut | Sensibilité au seuil servi | Spécificité |
 |---|---|---|---|
@@ -75,7 +78,13 @@ cette mention (accord du tuteur le 9 décembre).
   patients du centre, il monte à 0,905 à 0,922. Aucun écart démontré face à DINOv2-B figé
   ([plan et résultat](plans/valeur_ajoutee.md)).
 - **RETFound-Green entièrement adapté (G, 23-24 décembre)** : mieux que le dépistage servi (étape 1 : +0,035 d'AUROC en moyenne sur cinq bases déjà lues), mais sur MMRDR, base jamais lue, les deux critères ne sont pas atteints : spécificité +0,095 au lieu de +0,10, et AUROC sous le modèle classique (0,906 contre 0,954). Le dépistage servi ne change pas ([plan et résultats](plans/adaptation_green.md)).
-- **Moins de fausses alertes avec le modèle classique, seuil fixé d'avance (24 décembre).** Mesuré comme un vrai dépistage (seuil fixé sur la validation EyePACS, comme le dépistage servi), K1 détecte au moins autant et donne moins de fausses alertes sur trois bases : MMRDR (28,9 → 21,8 pour 100 images), Jichi (28,6 → 23,3 pour 100 examens) et SUSTech-SYSU, jamais lue (11,6 → 8,9, sensibilité 0,993 contre 0,978). Le servir à la place du dépistage actuel demande un accord ([plan et résultats](plans/k1_depistage.md)). **Sur une quatrième base, du Paraguay, jamais lue, c'est l'inverse** : K1 détecte nettement mieux (0,977 contre 0,908) mais donne plus de fausses alertes (21,7 contre 17,4) ; son seuil, comme celui du dépistage servi, est à vérifier sur chaque site ([Paraguay](plans/k1_paraguay.md)). **Recalé sur place avec une centaine d'images annotées** (même méthode pour les deux), K1 y donne 3,2 fausses alertes pour 100 contre 13,6, à sensibilité égale (0,898 et 0,884) ([seuil local](plans/k1_paraguay_seuil_local.md), adaptation locale).
+- **K1 au seuil fixé sur EyePACS.** Par rapport à V, les fausses alertes diminuent sur
+  [MMRDR, Jichi et SUSTech-SYSU](plans/k1_depistage.md). Au [Paraguay](plans/k1_paraguay.md)
+  elles augmentent de 17,4 à 21,7 pour 100 images, avec une sensibilité de 0,977 contre 0,908.
+  Sur les 719 images réservées après réglage sur 718 autres, le seuil local de K1 réduit
+  les fausses alertes de 160 à 23 et augmente les omissions de 6 à 37 par rapport au seuil
+  fixe de K1. [Analyse exploratoire appariée](../results/k1_paraguay_apparie.json) par image,
+  sur une base déjà lue. La sensibilité passe de 0,983 à 0,898.
 - **Correction du 16 décembre** : 43 des 516 images d'IDRiD figurent aussi dans l'entraînement
   RFMiD. Avec elles, la sensibilité était de 0,957 ; la conclusion ne change pas. Aucun doublon
   de ce type sur Messidor-2, DeepDRiD et FDR26
@@ -88,10 +97,10 @@ cette mention (accord du tuteur le 9 décembre).
   ([adaptation](plans/adaptation_fdr26.md)).
 - **Coût des alertes**, décision par patient (deux yeux) : pour 100 examens, 68 alertes et
   9 cas ratés sur Messidor-2, 76 et 5,6 sur DeepDRiD, à la prévalence de ces bases.
-- **Calibration** : le score recalé par site passe sous 0,05 d'ECE sur DeepDRiD, IDRiD et
-  Jichi (0,103 → 0,032), pas sur Messidor-2 (0,075). Outil livré le 22 décembre :
-  `scripts/recaler_site.py` (au moins 50 patients annotés, 200 conseillés), puis
-  `predict.py --site-calibration` ou la démo ; décisions inchangées.
+- **Calibration de V.** L’ECE après recalage reste supérieure à la cible de 0,05 sur
+  Messidor-2 (0,075). Elle passe sous 0,05 sur DeepDRiD, IDRiD et Jichi.
+  Le [recalage v3](guide/prediction.md#probabilité-et-seuil-recalés-sur-un-site) exige pour
+  activer un seuil un second lot de patients et des critères définis avant l’analyse.
 
 ### Peau (dermoscopie)
 
@@ -226,9 +235,8 @@ registre.
   réduit les fausses alertes sur trois bases dont une jamais lue, mais pas sur une quatrième (Paraguay,
   plus d'alertes, meilleure détection) : **le servir est la suite proposée, avec un seuil vérifié sur
   chaque site, après accord** ([K1](plans/k1_depistage.md), [Paraguay](plans/k1_paraguay.md)).
-- **Pilote rétrospectif sur un site partenaire** : vérifier puis recaler le seuil du dépistage
-  sur ses images (une centaine de patients annotés), recaler les probabilités sur les mêmes
-  patients si le site le souhaite, et mesurer alertes et cas ratés pour 100 examens.
+- [Pilote rétrospectif K1](PILOTE_K1.md) à convenir avec un site partenaire. Distinguer
+  les patients de réglage, de validation et de test. Rapporter aussi les refus.
 - **Une indication différenciante** si une collaboration aboutit, par le même chemin que le
   glaucome (plan validé, passage unique, entrée du registre).
 - **Glaucome** : pas de nouvel essai sans une autre base de test, jamais lue, et un nouveau plan.

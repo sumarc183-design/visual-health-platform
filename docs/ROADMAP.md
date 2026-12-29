@@ -1,6 +1,6 @@
 # Roadmap Visual Health
 
-État au 23 décembre 2026. Une ligne par objectif : le résultat, sa limite et le lien vers le détail.
+État au 29 décembre 2026. Une ligne par objectif : le résultat, sa limite et le lien vers le détail.
 
 | Jalon | Échéance | État |
 | --- | --- | --- |
@@ -70,9 +70,12 @@ une probabilité sur un nouveau site.
   ajoutée démontrée** (fausses alertes 23,8 contre 24,9 pour 100, AUROC du mélanome 0,915 contre 0,918).
   [Plan et résultat](plans/valeur_ajoutee.md), [systèmes autorisés](plans/comparaison_existant.md),
   [peau](plans/valeur_ajoutee_peau_isic_inedit.md)
-- [x] **Calibration par site** (priorité du 17 déc.) : outil livré le 22 déc. (`scripts/recaler_site.py`,
-  `predict.py --site-calibration`, démo), décisions inchangées ; ECE sous 0,05 sur DeepDRiD, IDRiD et
-  Jichi, pas sur Messidor-2. [Adapter à un site](ADAPTATION_SITE.md)
+- [x] **Outil de recalage par site** en recette. Seuil candidat inactif par défaut,
+  validation sur d’autres patients et sauvegarde de la version précédente.
+  [Guide de recalage](guide/prediction.md#probabilité-et-seuil-recalés-sur-un-site).
+- [ ] **Confirmer K1 par patient** sur une nouvelle cohorte autorisée, avec appareils et refus
+  documentés. Les [résultats actuels](plans/k1_par_patient.md) portent sur des bases connues.
+- [ ] **Décider du pilote** et de la bascule à J60. [Options](REPONSE_DEMANDES_23_DEC.md).
 - [ ] **Réduire les fausses alertes** (priorité du 17 déc.) : piste B arrêtée le 22 déc. ; RETFound-Green
   adapté (G) sous les critères sur MMRDR le 24 ; le modèle classique K1, à seuil fixé d'avance, réduit
   les fausses alertes sur trois bases dont une jamais lue, pas sur le Paraguay (plus d'alertes, meilleure
