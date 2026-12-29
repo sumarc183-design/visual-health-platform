@@ -185,8 +185,13 @@ def load_thresholds(
     Renvoie (seuils, compatibilité vérifiée)."""
     if policy not in THRESHOLD_POLICIES:
         raise ValueError(f"politique de seuil {policy!r} inconnue, choisir parmi {THRESHOLD_POLICIES}")
-    report = json.loads(Path(path).read_text(encoding="utf-8"))
-    classes = report["classes"]
+    try:
+        report = json.loads(Path(path).read_text(encoding="utf-8"))
+    except json.JSONDecodeError as error:
+        raise ValueError(f"Les seuils ({path}) ne sont pas un JSON lisible : {error}") from error
+    classes = report.get("classes") if isinstance(report, dict) else None
+    if not isinstance(classes, dict):
+        raise ValueError(f"Les seuils ({path}) n'ont pas de section « classes » : fichier incomplet.")
     if list(classes) != list(class_names):
         raise ValueError(
             f"Les seuils ({path}) ne portent pas sur les mêmes classes que la tête : "
@@ -212,10 +217,15 @@ def load_thresholds(
         verified = True
     thresholds = {}
     for name, entry in classes.items():
+        if not isinstance(entry, dict) or not isinstance(entry.get("insufficient_evidence"), bool):
+            raise ValueError(f"Seuils ({path}) incomplets pour {name} : « insufficient_evidence » manquant.")
         decided = entry.get(f"threshold_{policy}")
+        if decided is not None and not (isinstance(decided, dict) and "threshold" in decided):
+            raise ValueError(f"Seuils ({path}) incomplets pour {name} : « threshold » manquant.")
         value = None if entry["insufficient_evidence"] or decided is None else decided["threshold"]
-        if value is not None and not (math.isfinite(value) and 0.0 <= value <= 1.0):
-            raise ValueError(f"Seuil invalide pour {name} : {value} (attendu entre 0 et 1)")
+        numeric = isinstance(value, (int, float)) and not isinstance(value, bool)
+        if value is not None and not (numeric and math.isfinite(value) and 0.0 <= value <= 1.0):
+            raise ValueError(f"Seuil invalide pour {name} : {value!r} (attendu un nombre entre 0 et 1)")
         thresholds[name] = value
     return thresholds, verified
 

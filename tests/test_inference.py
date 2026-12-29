@@ -542,3 +542,35 @@ def test_cli_gives_no_recaled_probability_when_the_router_disagrees(setup, monke
     assert result["status"] == STATUSES["modality"]
     assert "site_probability" not in result["findings"]["DR"]
     assert "non donnée : type d'image à vérifier" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("threshold", [True, "0.1", None, float("nan")], ids=["booléen", "texte", "absent-null", "nan"])
+def test_thresholds_of_wrong_type_are_refused(setup, tmp_path, threshold):
+    """Un seuil booléen (True vaudrait 1), textuel ou non fini est refusé avec un message clair
+    (liste J90, point 28)."""
+    report = json.loads(setup["thresholds"].read_text(encoding="utf-8"))
+    head = torch.load(setup["head_path"], weights_only=True)
+    entry = {"insufficient_evidence": False, "threshold_f1": {"threshold": threshold}}
+    bad = tmp_path / "bad.json"
+    bad.write_text(json.dumps({**report, "classes": {**report["classes"], "DR": entry}}), encoding="utf-8")
+    if threshold is None:
+        assert load_thresholds(bad, CLASSES, "f1", head)[0]["DR"] is None
+        return
+    with pytest.raises(ValueError, match="invalide"):
+        load_thresholds(bad, CLASSES, "f1", head)
+
+
+def test_incomplete_or_unreadable_threshold_files_are_refused(setup, tmp_path):
+    """Fichier tronqué, sans « classes », ou classe sans « insufficient_evidence » : message clair."""
+    report = json.loads(setup["thresholds"].read_text(encoding="utf-8"))
+    head = torch.load(setup["head_path"], weights_only=True)
+    cases = {
+        "lisible": setup["thresholds"].read_text(encoding="utf-8")[:40],
+        "classes": json.dumps({k: v for k, v in report.items() if k != "classes"}),
+        "insufficient_evidence": json.dumps({**report, "classes": {**report["classes"], "DR": {}}}),
+    }
+    for message, text in cases.items():
+        bad = tmp_path / f"{message}.json"
+        bad.write_text(text, encoding="utf-8")
+        with pytest.raises(ValueError, match=message):
+            load_thresholds(bad, CLASSES, "f1", head)
