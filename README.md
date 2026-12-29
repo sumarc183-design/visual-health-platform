@@ -86,7 +86,7 @@ python demo.py                                                  # démo locale :
 
 <a href="docs/images/demo.png"><img src="docs/images/demo.png" width="300" alt="Démo locale, choix du modèle et résultat de recherche avec ses avertissements"></a>
 
-*Démo locale (capture de la version 1.6.0) sur une image de test IDRiD, rétinopathie de grade 4.
+*Démo locale (version 1.7.0rc1) sur une image de test IDRiD, rétinopathie de grade 4 : K1 la signale « à examiner ».
 Image : IDRiD, Porwal et al., [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), réduite.*
 
 **Sur un nouveau site**, conserver les fichiers hors du dépôt. Le seuil local nécessite des
