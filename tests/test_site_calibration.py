@@ -57,7 +57,13 @@ def test_calibration_is_bound_to_its_head(tmp_path):
 
 def export(p: np.ndarray, extra: list[dict] | None = None) -> dict:
     items = [
-        {"image": f"im{i}.jpg", "image_sha256": f"{i:016x}", "findings": {"DR": {"probability": float(v)}}}
+        {
+            "image": f"im{i}.jpg",
+            "image_sha256": f"{i:016x}",
+            "quality": {"usable": True},
+            "modality": {"agrees": True},
+            "findings": {"DR": {"probability": float(v)}},
+        }
         for i, v in enumerate(p)
     ]
     return {
@@ -186,6 +192,8 @@ def verified(data):
         threshold=data["threshold"],
         head_sha256=data["head_sha256"],
         patients=60,
+        images=70,
+        unit="image",
         patients_with_dr=30,
         min_per_class=20,
         sensitivity=0.92,
@@ -193,7 +201,13 @@ def verified(data):
         false_alert_rate=0.15,
         max_false_alert_rate=0.20,
     )
-    return {**data, "patients_with_dr": 40, "validation": proof}
+    return {
+        **data,
+        "patients_with_dr": 40,
+        "validation": proof,
+        "images": 110,
+        "candidate_threshold": data["threshold"],
+    }
 
 
 def test_threshold_is_read_from_v3_files_only_and_checked(tmp_path):
@@ -266,6 +280,24 @@ def test_activation_needs_disjoint_patients_and_both_classes(tmp_path, monkeypat
     active = tmp_path / "recalage.json"
     assert SiteCalibration(active, HEAD).threshold == saved["candidate_threshold"]
     assert saved["validation"]["sensitivity"] == 1 and (tmp_path / "recalage.json.previous").exists()
+    ci = saved["validation"]["bootstrap_ci95"]
+    assert ci["valid_draws"] == 1000 and ci["sensitivity"] == [1, 1]
+    for key, value in (("min_sensitivity", 0), ("max_false_alert_rate", 1), ("unit", "patient"), ("images", 2)):
+        broken = tmp_path / "broken.json"
+        broken.write_text(json.dumps({**saved, "validation": {**saved["validation"], key: value}}), encoding="utf-8")
+        with pytest.raises(ValueError):
+            SiteCalibration(broken, HEAD)
+    for batch in (other, scores):
+        item = batch["predictions"][0]
+        item["modality"] = None
+        vp.write_text(json.dumps(other), encoding="utf-8")
+        with pytest.raises(SystemExit, match="modalité"):
+            run_script(tmp_path, monkeypatch, scores, table, *opts)
+        item["modality"] = {"agrees": True}
+    vp.write_text(json.dumps(other), encoding="utf-8")
+    table.iloc[1:].assign(patient=table.patient + 100).to_csv(vl, index=False)
+    with pytest.raises(SystemExit, match="appariement incomplet"):
+        run_script(tmp_path, monkeypatch, scores, table, *opts)
     table.assign(patient=table.patient + 100, dr=1 - y).to_csv(vl, index=False)
     with pytest.raises(SystemExit, match="objectifs"):
         run_script(tmp_path, monkeypatch, scores, table, *opts)

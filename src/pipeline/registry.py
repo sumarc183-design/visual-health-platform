@@ -53,8 +53,8 @@ DR_SCREENING_K1_WARNING = (
     "Dépistage de recherche, réseau classique (ConvNeXt-Tiny réentraîné), seuil fixé sur EyePACS pour ne pas "
     "manquer de cas : sur quatre bases externes, sensibilité par image ou par examen 0,91 à 0,99 et "
     "spécificité 0,56 à 0,83. Le seuil ne se transpose pas à tous les sites (au Paraguay, plus de fausses "
-    "alertes que le modèle précédent) : le vérifier et le recaler sur au moins 100 images annotées du site "
-    "(scripts/recaler_site.py)."
+    "alertes que le modèle précédent). Le vérifier sur place. Un seuil local peut augmenter les omissions. "
+    "Avant activation, le valider sur d’autres patients du site (scripts/recaler_site.py)."
 )
 
 DR_SCREENING_WARNING = (

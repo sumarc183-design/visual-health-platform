@@ -1,6 +1,6 @@
 """Recalage du dépistage sur un site, appris sur ses patients annotés : probabilité (Platt) et seuil.
 
-Mesuré par `scripts/recalibration_site.py` (plan `docs/plans/recalibration_site.md`) et sur Jichi
+Mesuré pour Green par `scripts/recalibration_site.py` (plan `docs/plans/recalibration_site.md`) et sur Jichi
 (`docs/plans/jichi.md`) : ECE ≤ 0,05 après recalage sur DeepDRiD, IDRiD et Jichi, pas sur
 Messidor-2 (0,075). Sur Jichi, la médiane des tirages passe sous 0,05 dès 50 patients ; il en faut 200 pour
 que 91 % des tirages y soient. D'où le minimum et la recommandation ci-dessous.
@@ -86,13 +86,20 @@ def check_validation(data):
     minimum = proof.get("min_per_class")
     if type(minimum) is not int or minimum < 2:
         raise ValueError("minimum par classe invalide")
-    if proof.get("threshold") != data["threshold"] or proof.get("head_sha256") != data["head_sha256"]:
+    if check_threshold(proof.get("threshold")) != data["threshold"] or proof.get("head_sha256") != data["head_sha256"]:
         raise ValueError("validation incohérente avec le seuil ou la tête")
+    if check_threshold(data.get("candidate_threshold")) != data["threshold"] or proof.get("unit") != "image":
+        raise ValueError("seuil candidat ou unité de validation incohérente")
+    if check_threshold(proof.get("min_sensitivity")) == 0 or check_threshold(proof.get("max_false_alert_rate")) == 1:
+        raise ValueError("objectifs de validation invalides")
     for group in (data, proof):
         n = group.get("patients")
         cases = group.get("patients_with_dr")
         if type(n) is not int or type(cases) is not int or min(cases, n - cases) < minimum:
             raise ValueError("effectifs par classe insuffisants")
+        images = group.get("images")
+        if type(images) is not int or images < n or (group is data and images < MIN_THRESHOLD_IMAGES):
+            raise ValueError("effectif d’images incohérent")
     if check_threshold(proof.get("sensitivity")) < check_threshold(proof.get("min_sensitivity")):
         raise ValueError("sensibilité de validation insuffisante")
     if check_threshold(proof.get("false_alert_rate")) > check_threshold(proof.get("max_false_alert_rate")):

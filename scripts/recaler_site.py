@@ -18,6 +18,7 @@ import tempfile
 from datetime import date
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -87,15 +88,43 @@ def matched(predictions: dict, labels: pd.DataFrame) -> pd.DataFrame:
     return table
 
 
-def read_batch(source, labels):
+def read_batch(source, labels, *, activation):
     batch = json.loads(source.read_text(encoding="utf-8"))
     if not isinstance(batch, dict) or batch.get("schema") != EXPORT_SCHEMA:
         raise SystemExit(f"export de predict.py au schéma {EXPORT_SCHEMA} attendu")
-    head = batch.get("provenance", {}).get("head_sha256")
+    head = (batch.get("provenance") or {}).get("head_sha256")
     if not isinstance(head, str) or not head.strip():
         raise SystemExit("empreinte de tête absente")
-    table = matched(batch, pd.read_csv(labels, dtype={"patient": str, "image_sha256": str, "image": str}))
-    return head, table, len(batch["predictions"])
+    items = batch.get("predictions")
+    if not isinstance(items, list) or not all(isinstance(item, dict) for item in items):
+        raise SystemExit("liste de prédictions attendue")
+    annotations = pd.read_csv(labels, dtype={"patient": str, "image_sha256": str, "image": str})
+    table = matched(batch, annotations)
+    patients = set(annotations.patient.str.strip())
+    contents = set()
+    if activation:
+        # Contrôler aussi les images exclues avant de comparer les lots.
+        key = "image_sha256" if "image_sha256" in annotations.columns else "image"
+        names = set()
+        for item in items:
+            digest = item.get("image_sha256")
+            if not isinstance(digest, str) or not digest.strip():
+                raise SystemExit("empreinte absente, vérifier les images illisibles avant activation")
+            contents.add(digest.strip().lower())
+            names.add(str(item.get(key, "")).strip())
+            if not item.get("rejected") and "error" not in item:
+                quality = item.get("quality") or {}
+                modality = item.get("modality") or {}
+                if (
+                    type(quality.get("usable")) is not bool
+                    or type(modality.get("agrees")) is not bool
+                    or modality.get("available") is False
+                    or FINDING not in item.get("findings", {})
+                ):
+                    raise SystemExit("contrôles de qualité, de modalité et score DR requis avant activation")
+        if len(contents) != len(items) or len(names) != len(items) or names != set(annotations[key].str.strip()):
+            raise SystemExit("appariement incomplet ou doublon, vérifier les deux lots avant activation")
+    return head, table, len(items), patients, contents
 
 
 def counts(table):
@@ -103,11 +132,33 @@ def counts(table):
     return {"patients": len(by_patient), "patients_with_dr": int(by_patient.sum()), "images": len(table)}
 
 
-def validate(args, head, train, threshold):
-    other, test, total = read_batch(args.validation_predictions, args.validation_labels)
+def intervals(test, decided, draws=1000):
+    """Rééchantillonner les patients entiers en conservant la mesure par image."""
+    sick = test.dr.eq(1)
+    groups = (
+        pd.DataFrame(dict(patient=test.patient, positives=sick, tp=sick & decided, fp=~sick & decided, images=1))
+        .groupby("patient")
+        .sum()
+        .to_numpy(dtype=np.int64)
+    )
+    rng = np.random.default_rng(42)
+    values = []
+    for _ in range(draws):
+        pos, tp, fp, n = groups[rng.integers(len(groups), size=len(groups))].sum(axis=0)
+        if 0 < pos < n:
+            values.append((tp / pos, 1 - fp / (n - pos), fp / n, 100 * (pos - tp) / n))
+    keys = ("sensitivity", "specificity", "false_alert_rate", "missed_per_100")
+    bounds = np.quantile(values, [0.025, 0.975], axis=0).T.tolist() if values else [None] * len(keys)
+    return {"unit": "patient", "draws": draws, "valid_draws": len(values), **dict(zip(keys, bounds, strict=True))}
+
+
+def validate(args, head, train, threshold, patients, contents):
+    other, test, total, other_patients, other_contents = read_batch(
+        args.validation_predictions, args.validation_labels, activation=True
+    )
     if other != head:
         raise SystemExit("validation avec une autre tête")
-    if set(train.patient) & set(test.patient) or set(train.content) & set(test.content):
+    if patients & other_patients or contents & other_contents:
         raise SystemExit("patient ou contenu commun entre réglage et validation")
     for group in (train, test):
         n = counts(group)
@@ -122,6 +173,7 @@ def validate(args, head, train, threshold):
     return {
         **counts(test),
         "excluded_or_unmatched": total - len(test),
+        "bootstrap_ci95": intervals(test, decided),
         "head_sha256": head,
         "threshold": threshold,
         "unit": "image",
@@ -198,7 +250,7 @@ def main() -> None:
     outputs = {args.out.resolve(), args.out.with_name(args.out.name + ".previous").resolve()}
     if any(p.resolve() in outputs for p in (args.labels, args.predictions, *options[:2]) if p is not None):
         parser.error("sortie et entrées doivent être distinctes")
-    head, table, _ = read_batch(args.predictions, args.labels)
+    head, table, total, all_patients, contents = read_batch(args.predictions, args.labels, activation=activate)
     patients = table["patient"].nunique()
     if patients < MIN_PATIENTS:
         raise SystemExit(f"{patients} patients appariés : au moins {MIN_PATIENTS} pour recaler")
@@ -215,7 +267,7 @@ def main() -> None:
             raise SystemExit(f"seuil du site refusé : {error}") from None
     if activate and threshold is None:
         raise SystemExit("pas assez d’images de réglage pour activer un seuil")
-    validation = validate(args, head, table, threshold) if activate else None
+    validation = validate(args, head, table, threshold, all_patients, contents) if activate else None
     calibration = {
         "schema": SCHEMA,
         "finding": FINDING,
@@ -227,6 +279,7 @@ def main() -> None:
         "validation": validation,
         "threshold_rule": None if threshold is None else f"sensibilité {THRESHOLD_TARGET:.2f} sur les images du site",
         "images": len(table),
+        "excluded_or_unmatched": total - len(table),
         "patients": int(patients),
         "patients_with_dr": int(table.groupby("patient")["dr"].max().sum()),
         "predictions_sha256": file_fingerprint(args.predictions),
