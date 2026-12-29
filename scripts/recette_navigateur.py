@@ -57,11 +57,11 @@ def check_page(b, server, width, theme):
 
     assert page.is_hidden("#skinbox") and page.is_visible("#eyebox")
     page.check("#zones")
-    page.check('[name=usage][value=skin]')
+    page.check("[name=usage][value=skin]")
     assert page.is_hidden("#eyebox") and page.is_hidden("#zonesbox")
     assert page.is_visible("#skinbox") and page.locator("#dermoscopie").evaluate("e => e.required")
     page.check("#dermoscopie")
-    page.check('[name=usage][value=dr_screening]')
+    page.check("[name=usage][value=dr_screening]")
     assert not page.is_checked("#dermoscopie") and not page.is_checked("#zones")
     pause.set()
     send(1, "G")
@@ -87,7 +87,7 @@ def check_page(b, server, width, theme):
     page.wait_for_selector("#ptundo")
     pause.clear()
     send(5, "D")
-    page.check('[name=usage][value=skin]')
+    page.check("[name=usage][value=skin]")
     pause.set()
     page.wait_for_selector("#go:enabled")
     assert page.is_hidden("#pt") and not page.inner_text("#out") and not errors
