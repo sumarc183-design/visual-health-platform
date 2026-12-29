@@ -242,7 +242,7 @@ select:focus-visible {
 <div id="eyebox"{{EYE_HIDDEN}}><label for="eye">Dépistage : œil de l'image, pour la décision par patient (option)</label><select id="eye"><option value="">non précisé</option><option value="G">œil gauche</option><option value="D">œil droit</option></select></div>
 </fieldset>
 <fieldset><legend><span class="n">3</span>Cartes (facultatif)</legend>
-<label id="zonesbox"><input type="checkbox" id="zones" name="carte" value="zones"> Rétine · Carte de lésions par RETFound-Green, indépendante du calcul de K1</label>
+<label id="zonesbox"><input type="checkbox" id="zones" name="carte" value="zones"> Rétine · Zones suspectes (carte calculée à part par RETFound-Green, sans effet sur le score)</label>
 <label><input type="checkbox" id="occlusion" name="carte" value="occlusion"> Montrer ce qui compte pour le score (environ 1 minute)</label>
 </fieldset>
 <button id="go">Analyser</button> <button type="button" class="ghost" id="cancel" hidden>Ignorer cette analyse</button></form></div>
@@ -290,7 +290,7 @@ f.onsubmit = async (e) => {
       .join("");
   go.disabled = true;
   out.innerHTML =
-    '<div class="card"><progress aria-label="Analyse en cours"></progress> Analyse en cours… (premier passage : chargement des poids)</div>';
+    '<div class="card"><progress aria-label="Analyse en cours"></progress> Analyse en cours… (la première peut prendre jusqu’à 40 s : chargement des modèles)</div>';
   try {
     const r = await fetch(query, { method: "POST", body: file });
     const d = await r.json();
@@ -307,7 +307,7 @@ f.onsubmit = async (e) => {
       if (!dr || d.rejected || !d.quality?.usable || !d.modality?.agrees || !dr.decision) {
         ptout.innerHTML = "";
         version++;
-        out.innerHTML += '<p class="warn">Image non ajoutée. Vérifier le type, la qualité et les seuils.</p>';
+        out.innerHTML += '<p class="warn">Image non ajoutée au dossier du patient : refusée, de qualité insuffisante, d’un autre type ou sans décision.</p>';
         return;
       }
       if (eyes.length >= 20) {
