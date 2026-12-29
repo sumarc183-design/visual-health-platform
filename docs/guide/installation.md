@@ -25,6 +25,22 @@ recalages précédents pour revenir à la version antérieure. Ne pas mélanger 
 Pour la recette visuelle facultative, installer Playwright et Chromium séparément puis lancer
 `python scripts/recette_navigateur.py` (ou définir `VH_BROWSER` vers un navigateur Chromium local).
 
+### Poste mesuré : temps et mémoire
+
+Mesure du 29 décembre 2026 sur le PC du projet (Windows 11, processeur Intel 14 fils, 32 Go,
+sans GPU), machine libre, `demo.Analyzer` dans un processus neuf par usage, 1 image puis 30 :
+
+| Usage | Première analyse (chargement compris) | Analyses suivantes, médiane / p95 | Mémoire de pointe |
+|---|---:|---:|---:|
+| Rétinopathie (K1), sans carte | 17,0 s | 1,7 s / 2,3 s | 1,3 Go |
+| Rétinopathie (K1), carte des zones | 12,7 s | 2,5 s / 3,2 s | 1,3 Go |
+| Peau (PanDerm-Large) | 27,1 s | 2,2 s / 3,1 s | 3,0 Go |
+| Glaucome (RETFound, tête locale) | 37,1 s | 1,9 s / 3,0 s | 9,9 Go |
+
+La première analyse paie le chargement des poids ; `demo.py --precharger` le fait avant
+l'ouverture de la page. Le glaucome a dépassé 9 Go de mémoire ; les autres usages sont restés sous
+3 Go. Ces chiffres valent pour ce poste : les mesurer de nouveau sur le poste du site.
+
 ### Mise à jour et retour à la version précédente
 
 1. **Avant la mise à jour**, garder l'environnement Python en place (ou sa liste figée), les poids,

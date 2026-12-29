@@ -284,6 +284,9 @@ python demo.py                 # depuis la racine du dépôt, puis ouvrir http:/
 vh-demo --root <dépôt>         # après pip install -e . (ou une wheel), depuis n'importe où
 ```
 
+Avant une présentation, ajouter `--precharger` : les modèles et le routeur sont chargés avant
+l'ouverture de la page (durées affichées), et la première analyse ne paie plus le chargement des poids.
+
 Une page pour déposer une image et choisir l'usage : dépistage de la rétinopathie
 diabétique, peau en dermoscopie et, si ses fichiers locaux sont sur le poste, glaucome (les entrées du registre `src/pipeline/registry.py` qui
 ont une option dans `predict.py`). Même calcul que `predict.py --dr-screening`, `--skin` ou `--glaucoma` :

@@ -95,6 +95,22 @@ class Analyzer:
             )
         return self._predictors[usage]
 
+    def preload(self, usages) -> dict[str, float]:
+        """Charge à l'avance les modèles des usages et le routeur (option --precharger), pour que la
+        première analyse d'une présentation ne paie pas le chargement des poids. Renvoie les durées."""
+        import time
+
+        durations = {}
+        with self._lock:
+            for usage in usages:
+                start = time.perf_counter()
+                self._predictor(usage)
+                durations[usage] = time.perf_counter() - start
+            start = time.perf_counter()
+            self._check()
+            durations["router"] = time.perf_counter() - start
+        return durations
+
     def _check(self):
         if not self.modality_check:
             return None, "Type d'image non vérifié (routeur désactivé)."
@@ -386,6 +402,11 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     parser.add_argument("--no-modality-check", dest="modality_check", action="store_false")
     parser.add_argument(
+        "--precharger",
+        action="store_true",
+        help="Charger les modèles et le routeur avant d'ouvrir la page (premier résultat sans attente)",
+    )
+    parser.add_argument(
         "--site-calibration",
         type=Path,
         default=None,
@@ -428,6 +449,10 @@ def main(argv: list[str] | None = None) -> None:
         except ValueError as error:
             parser.error(f"--site-calibration : {error}")
     analyzer = Analyzer(args.device, args.modality_check, root=args.root, site=site)
+    if args.precharger:
+        print("Chargement des modèles…", file=sys.stderr)
+        for name, seconds in analyzer.preload(usages).items():
+            print(f"  {name} : {seconds:.1f} s", file=sys.stderr)
     router_ready = args.modality_check and all((args.root / p).is_file() for p in (ROUTER_HEAD, ROUTER_CHECKPOINT))
     ready = "dr_screening" in usages and router_ready and analyzer.patient_available()
     if "dr_screening" in usages and not ready:

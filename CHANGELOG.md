@@ -7,7 +7,10 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ### Version candidate 1.7.0rc1 · 28 et 29 décembre 2026
 
-- K1 en évaluation sur la branche J90. La version publiée conserve V jusqu’à arbitrage.
+- K1 retenu le 29 décembre pour le dépistage de la rétinopathie ; V reste disponible par `--head`.
+- `demo.py --precharger` : modèles et routeur chargés avant l’ouverture de la page ; première
+  analyse de rétine en 1,8 s au lieu de 17 s sur le PC du projet. Temps et mémoire mesurés par
+  usage dans le [guide d’installation](docs/guide/installation.md#poste-mesuré--temps-et-mémoire).
 - Dépistage patient limité à deux yeux exploitables. Suspension des décisions douteuses.
   Le repère par image de grade ≥ 2 précise les seuils nominal et effectif.
 - Recalage v3 avec seuil inactif avant validation sur d’autres patients. Les fichiers v2

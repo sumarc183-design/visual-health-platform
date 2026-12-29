@@ -447,3 +447,14 @@ def test_same_content_twice_is_refused(patient_server):
     url, calls = patient_server
     images = [dict(eye=side, score=0.1, image_sha256="same") for side in "GD"]
     assert post_json(url, {"images": images})[0] == 400 and calls == []
+
+
+def test_preload_loads_each_usage_and_the_router_once(monkeypatch):
+    """--precharger (liste J90, point 113) : chaque modèle et le routeur sont chargés avant la page,
+    puis réutilisés par les analyses."""
+    loaded = []
+    analyzer = demo.Analyzer("cpu", modality_check=False)
+    monkeypatch.setattr(analyzer, "_predictor", lambda usage: loaded.append(usage) or object())
+    durations = analyzer.preload(["dr_screening", "skin"])
+    assert loaded == ["dr_screening", "skin"] and set(durations) == {"dr_screening", "skin", "router"}
+    assert all(d >= 0 for d in durations.values())
