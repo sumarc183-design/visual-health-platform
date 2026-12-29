@@ -3,7 +3,9 @@
 Le socle sépare trois couches : un **modèle figé** (RETFound, RETFound-Green, DINOv2,
 PanDerm) qui transforme l'image en vecteur, une **tête linéaire** apprise sur ces vecteurs,
 et des **seuils** de décision liés à cette tête. Ajouter une maladie ou une modalité revient
-à ajouter une tête et ses seuils, sans réentraîner le modèle figé.
+à ajouter une tête et ses seuils, sans réentraîner le modèle figé. K1, servi pour la rétinopathie
+depuis le 29 décembre, est un réseau classique réappris en entier ; il suit le même chemin :
+corps figé hors dépôt, dernière couche servie comme une tête, seuils liés à cette tête.
 
 ## Registre des têtes servies
 
@@ -68,7 +70,7 @@ Le routeur ne fait qu'avertir : la modalité reste déclarée par la tête chois
 Point J90, selon le plan validé par le tuteur ([`plans/socle_modulaire.md`](plans/socle_modulaire.md)).
 Les deux têtes servies, fond d'œil et dermoscopie, remplissent les six critères :
 
-| Critère | Rétinopathie (`--dr-screening`) | Peau (`--skin`) |
+| Critère | Rétinopathie (`--dr-screening`, V à cette date) | Peau (`--skin`) |
 |---|---|---|
 | Même socle (registre, contrat, seuils liés, format de sortie) | oui (`tests/test_registry.py`) | oui |
 | Validation externe, critère fixé avant calcul | Messidor-2 et DeepDRiD | DERM12345 (mélanome 0,947) |

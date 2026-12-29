@@ -25,7 +25,7 @@ Conclusion : sur un nouveau site, on **vérifie** le seuil sur ses propres image
 usage, et on le **recale** si la sensibilité visée n'est pas tenue.
 
 **Mesuré sur FDR26 (Maroc, 7 décembre 2026,** [plan et résultat](plans/adaptation_fdr26.md)**).**
-Au seuil servi, le dépistage ne repérait que 62 % des rétinopathies. Seuil recalé sur la moitié
+Au seuil servi de V, le dépistage ne repérait que 62 % des rétinopathies. Seuil recalé sur la moitié
 des patients (même règle : sensibilité visée 0,90), testé sur l'autre moitié : sensibilité
 **0,874 [0,853 ; 0,895]** (critère ≥ 0,80 atteint), spécificité 0,37, sensibilité « à
 adresser » 0,93. Avec **100 patients annotés**, 99 % des tirages tiennent une sensibilité d'au
@@ -35,7 +35,7 @@ ni le modèle ni la tête.
 **Mesuré sur Jichi (Japon, 17 décembre 2026,** [plan et résultat](plans/jichi.md)**).** Le recalage des
 probabilités fonctionne (ECE 0,103 → 0,032) ; compter **200 patients annotés** pour un résultat stable.
 Le seuil local rend la sensibilité visée (0,904 par patient), mais il ne réduit pas les fausses
-alertes : 38,5 pour 100 examens contre 28,6 au seuil servi.
+alertes : 38,5 pour 100 examens contre 28,6 au seuil servi de V.
 
 **Mesuré aussi pour le glaucome (8 décembre 2026)**, seuil choisi sur une moitié des patients
 et appliqué à l'autre, dans les deux sens :
