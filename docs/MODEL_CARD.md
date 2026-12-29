@@ -4,18 +4,43 @@ Format inspiré des *Model Cards* (Mitchell et al., 2019).
 
 ## Description
 
-Deux modèles de base au choix, indiqués par la tête passée à `predict.py`. Ils
-restent figés et seule une tête linéaire est servie. **RETFound-Green est le modèle par
-défaut** depuis le 12 novembre 2026 (décision du tuteur, après la confirmation sur DDR) ;
-RETFound est gardé tant qu'il reste meilleur sur une tâche (DMLA, tête ODIR).
+Version candidate 1.7.0rc1 du 29 décembre 2026. K1 est le dépistage de recherche de la
+branche de préparation. La référence V reste disponible. Les deux modèles de fondation
+rétiniens ci-dessous sont figés pour l’inférence.
 
 | | RETFound (`RETFound_mae_natureCFP`) | RETFound-Green |
 |---|---|---|
 | Architecture | ViT-Large/16, 303 millions de paramètres | ViT-Small/14 à registres, 22 millions |
 | Entrée, embedding | 224 px, 1 024 dimensions | 392 px, 384 dimensions |
 | Préentraînement | Auto-supervisé (MAE), inclut Kaggle EyePACS | Auto-supervisé, inclut AIROGS (une partie), DDR et ODIR |
-| Têtes disponibles | RFMiD, ODIR ; glaucome (`--glaucoma`, locale, non distribuée) | Dépistage de la rétinopathie (`--dr-screening`, servie) ; RFMiD |
+| Têtes disponibles | RFMiD, ODIR ; glaucome (`--glaucoma`, locale, non distribuée) | Dépistage précédent de la rétinopathie (par `--head`) ; RFMiD ; carte des zones suspectes |
 | Lecture rapide | Référence du projet ; meilleur sur la DMLA de RFMiD | Meilleur classement externe de la rétinopathie |
+
+**Dépistage de la rétinopathie (`--dr-screening`) avec K1, sous réserve de la
+[décision J60](REPONSE_DEMANDES_23_DEC.md) pour la diffusion.**
+
+ConvNeXt-Tiny préentraîné sur ImageNet, tous ses poids réappris sur RFMiD + EyePACS (392 px,
+`crop-mask`, [recette](plans/valeur_ajoutee.md)) ; servi comme les autres : corps figé hors dépôt
+(`third_party/k1/`), dernière couche en tête suivie par Git, seuil lié à la tête. Au seuil fixé sur
+EyePACS (0,0452) :
+
+| Base | Unité | Sensibilité | Spécificité | Fausses alertes pour 100 |
+|---|---|---:|---:|---:|
+| MMRDR (Chine) | 11 118 images | 0,962 | 0,632 | 21,8 |
+| Jichi (Japon), moitié « test » | 1 370 patients | 0,906 | 0,634 | 23,3 |
+| SUSTech-SYSU (Chine), jamais lue | 1 219 images | 0,993 | 0,827 | 8,9 |
+| Paraguay, jamais lue | 1 437 images | 0,977 | 0,561 | 21,7 |
+
+**Toute rétinopathie par patient.** La [règle B](plans/k1_par_patient.md) est disponible dans
+la version candidate. Les mesures sur DeepDRiD (sensibilité 0,985, spécificité 0,319,
+443 patients signalés sur 500 dont 111 faux positifs) et Messidor-2 (0,931 et 0,412)
+portent sur des bases déjà lues. L’interface exige deux yeux exploitables et suspend les
+dossiers signalés. Ces restrictions supplémentaires doivent être évaluées sur site.
+Le seuil patient reste indépendant du recalage par image.
+
+**Grade ≥ 2 par image.** Le seuil effectif est le plus élevé du seuil image appliqué et du
+seuil exploratoire de 0,12929. Le grade ≥ 2 par patient reste à évaluer. La carte Green
+est un calcul distinct de celui de K1. V reste disponible par `--head`.
 
 La peau passe par un troisième modèle figé, PanDerm-Large (`--skin`, voir
 [Tête peau](#tête-peau-dermoscopie)).
@@ -184,12 +209,17 @@ avec Green. Résultats détaillés :
   par les systèmes autorisés (0,43 à 0,62 contre 0,85 à 0,91) ([modèle classique](plans/valeur_ajoutee.md),
   [systèmes autorisés](plans/comparaison_existant.md)).
 - **RETFound-Green entièrement adapté (G, 23-24 décembre)** : mieux que le dépistage servi (étape 1 : +0,035 d'AUROC en moyenne sur cinq bases déjà lues), mais sur MMRDR, base jamais lue, les deux critères ne sont pas atteints : spécificité +0,095 au lieu de +0,10, et AUROC sous le modèle classique (0,906 contre 0,954). Le dépistage servi ne change pas ([plan et résultats](plans/adaptation_green.md)).
-- **Moins de fausses alertes avec le modèle classique, seuil fixé d'avance (24 décembre).** Mesuré comme un vrai dépistage (seuil fixé sur la validation EyePACS, comme le dépistage servi), K1 détecte au moins autant et donne moins de fausses alertes sur trois bases : MMRDR (28,9 → 21,8 pour 100 images), Jichi (28,6 → 23,3 pour 100 examens) et SUSTech-SYSU, jamais lue (11,6 → 8,9, sensibilité 0,993 contre 0,978). Le servir à la place du dépistage actuel demande un accord ([plan et résultats](plans/k1_depistage.md)). **Sur une quatrième base, du Paraguay, jamais lue, c'est l'inverse** : K1 détecte nettement mieux (0,977 contre 0,908) mais donne plus de fausses alertes (21,7 contre 17,4) ; son seuil, comme celui du dépistage servi, est à vérifier sur chaque site ([Paraguay](plans/k1_paraguay.md)). **Recalé sur place avec une centaine d'images annotées** (même méthode pour les deux), K1 y donne 3,2 fausses alertes pour 100 contre 13,6, à sensibilité égale (0,898 et 0,884) ([seuil local](plans/k1_paraguay_seuil_local.md), adaptation locale).
-- **Probabilité hors site : recalage possible, décisions inchangées.** Le score n'est pas une
-  probabilité sur un nouveau site. `scripts/recaler_site.py` apprend un recalage sur au moins
-  50 patients annotés du site (200 conseillés), puis `predict.py --site-calibration` et la démo
-  affichent la probabilité recalée, sans changer la décision. Mesuré : ECE sous 0,05 sur DeepDRiD,
-  IDRiD et Jichi (0,103 → 0,032), pas sur Messidor-2 (0,075).
+- **K1 au seuil fixé sur EyePACS.** Par rapport à V, les fausses alertes diminuent sur
+  [MMRDR, Jichi et SUSTech-SYSU](plans/k1_depistage.md). Au [Paraguay](plans/k1_paraguay.md)
+  elles augmentent de 17,4 à 21,7 pour 100 images, avec une sensibilité de 0,977 contre 0,908.
+  Sur les 719 images réservées après réglage sur 718 autres, le seuil local de K1 réduit
+  les fausses alertes de 160 à 23 et augmente les omissions de 6 à 37 par rapport au seuil
+  fixe de K1. [Analyse exploratoire appariée](../results/k1_paraguay_apparie.json) par image,
+  sur une base déjà lue. La sensibilité passe de 0,983 à 0,898.
+- **Recalage hors site.** Le [guide](guide/prediction.md#probabilité-et-seuil-recalés-sur-un-site)
+  décrit l’estimation puis l’activation après validation séparée. Le score n’exprime pas un
+  risque individuel. Les mesures historiques d’erreur de calibration (ECE sous 0,05 sur
+  DeepDRiD, IDRiD et Jichi, 0,075 sur Messidor-2) concernent V. K1 reste à valider sur site.
 - **Localisation (IDRiD, 81 images) : les cartes d'occlusion ne prouvent pas que
   RETFound regarde les lésions** (0,598, +0,016 [−0,004 ; +0,039] par rapport à la
   seule position), et elles recouvrent davantage le disque optique. Green les suit

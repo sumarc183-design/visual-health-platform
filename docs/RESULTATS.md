@@ -1,6 +1,11 @@
 # Résultats détaillés
 
-Tous les résultats du projet, avec leurs intervalles de confiance, leurs plans et leurs limites. Le résumé d'une page est dans le [README](../README.md).
+**Lecture au 29 décembre 2026.** Les mesures historiques du dépistage « servi » et de sa
+calibration concernent V (RETFound-Green), sauf mention explicite de K1. La version candidate
+1.7.0rc1 utilise K1 sur la branche de préparation. La [carte du modèle](MODEL_CARD.md)
+distingue les résultats par patient, par examen et par image.
+
+Le résumé d'une page est dans le [README](../README.md).
 
 ## Synthèse détaillée
 
@@ -34,7 +39,13 @@ dermoscopie et glaucome (3e indication retenue le 11 décembre, en démonstratio
   ([plan et résultat](plans/valeur_ajoutee.md)).
 - **RETFound-Green entièrement adapté (G, 23-24 décembre)** : mieux que le dépistage servi (étape 1 : +0,035 d'AUROC en moyenne sur cinq bases déjà lues), mais sur MMRDR, base jamais lue, les deux critères ne sont pas atteints : spécificité +0,095 au lieu de +0,10, et AUROC sous le modèle classique (0,906 contre 0,954). Le dépistage servi ne change pas ([plan et résultats](plans/adaptation_green.md)).
 - **Peau, face à un modèle classique (24 décembre, DERM12345, passage unique)** : PanDerm figé (tête servie) 0,947 d'AUROC du mélanome, ConvNeXt-Tiny réentraîné sur ISIC 2019 (KP1) 0,929, DINOv2-B figé 0,947 ; aucun écart démontré (P − KP1 +0,017 [−0,007 ; +0,043]). À sensibilité 0,90, PanDerm donne 13,8 fausses alertes pour 100 lésions non mélaniques contre 22,3 pour KP1 (sans verdict) ([plan et résultat](plans/valeur_ajoutee_peau.md)). **Sur 17 671 dermoscopies ISIC jamais lues (1 876 mélanomes, 24 décembre, passage unique), l'hypothèse née de DERM12345 n'est pas confirmée** : à sensibilité 0,90, 23,8 fausses alertes pour 100 non-mélanomes pour PanDerm contre 24,9 pour KP1 (−1,0 [−4,0 ; +1,9]) ; AUROC du mélanome 0,915 contre 0,918 (−0,002 [−0,010 ; +0,006]) : **aucune valeur ajoutée démontrée face au modèle classique**, qui classe mieux l'ensemble des classes (AUROC macro 0,916 contre 0,896, sans verdict) ([plan et résultat](plans/valeur_ajoutee_peau_isic_inedit.md)).
-- **Moins de fausses alertes avec le modèle classique, seuil fixé d'avance (24 décembre).** Mesuré comme un vrai dépistage (seuil fixé sur la validation EyePACS, comme le dépistage servi), K1 détecte au moins autant et donne moins de fausses alertes sur trois bases : MMRDR (28,9 → 21,8 pour 100 images), Jichi (28,6 → 23,3 pour 100 examens) et SUSTech-SYSU, jamais lue (11,6 → 8,9, sensibilité 0,993 contre 0,978). Le servir à la place du dépistage actuel demande un accord ([plan et résultats](plans/k1_depistage.md)). **Sur une quatrième base, du Paraguay, jamais lue, c'est l'inverse** : K1 détecte nettement mieux (0,977 contre 0,908) mais donne plus de fausses alertes (21,7 contre 17,4) ; son seuil, comme celui du dépistage servi, est à vérifier sur chaque site ([Paraguay](plans/k1_paraguay.md)). **Recalé sur place avec une centaine d'images annotées** (même méthode pour les deux), K1 y donne 3,2 fausses alertes pour 100 contre 13,6, à sensibilité égale (0,898 et 0,884) ([seuil local](plans/k1_paraguay_seuil_local.md), adaptation locale).
+- **K1 au seuil fixé sur EyePACS.** Par rapport à V, les fausses alertes diminuent sur
+  [MMRDR, Jichi et SUSTech-SYSU](plans/k1_depistage.md). Au [Paraguay](plans/k1_paraguay.md)
+  elles augmentent de 17,4 à 21,7 pour 100 images, avec une sensibilité de 0,977 contre 0,908.
+  Sur les 719 images réservées après réglage sur 718 autres, le seuil local de K1 réduit
+  les fausses alertes de 160 à 23 et augmente les omissions de 6 à 37 par rapport au seuil
+  fixe de K1. [Analyse exploratoire appariée](../results/k1_paraguay_apparie.json) par image,
+  sur une base déjà lue. La sensibilité passe de 0,983 à 0,898.
 - **Green ou RETFound** : Green est meilleur sur trois bases sur quatre, les trois indépendantes
   (Messidor-2 **+0,080 [+0,048 ; +0,111]**, DeepDRiD **+0,035 [+0,017 ; +0,056]**, FDR26
   **+0,073 [+0,046 ; +0,101]** d'AUROC)
@@ -115,8 +126,8 @@ DeepDRiD et Messidor-2) et ne doit pas être lu comme une probabilité
 flowchart LR
     A[Photo de fond d'œil] --> B[Contrôle qualité<br/>flou, résolution]
     B --> C[Recadrage et masque<br/>selon la tête]
-    C --> D[RETFound ou RETFound-Green<br/>modèle figé]
-    D --> E[Tête multi-label]
+    C --> D[K1, RETFound ou RETFound-Green]
+    D --> E[Tête de classification]
     E --> F[Scores du modèle et seuils<br/>par maladie]
     F --> G[Résultat de recherche]
     E -.-> H[Analyses séparées<br/>occlusion et localisation IDRiD]
@@ -124,7 +135,7 @@ flowchart LR
 
 `predict.py` choisit le backbone et le prétraitement enregistrés dans la tête.
 Le contrôle qualité peut signaler ou refuser une image. `--explain` enregistre la carte
-d'occlusion des maladies positives et, avec Green, une seconde planche des lésions probables ; la mesure de localisation sur IDRiD reste un script
+d'occlusion des maladies positives et, avec le module Green, une seconde planche des lésions probables ; la mesure de localisation sur IDRiD reste un script
 séparé. La peau suit le même parcours avec PanDerm (`--skin`). Le fine-tuning est
 un parcours expérimental séparé. Grad-CAM reste disponible pour comparaison.
 
@@ -169,7 +180,11 @@ meilleure précision.
 | SUSTech-SYSU, 1 219 images | **externe indépendant** | 0,978 / 0,993 | 11,6 / 8,9 | −2,6 [−4,8 ; −0,7] |
 | Paraguay, 1 437 images | **externe indépendant** | 0,908 / 0,977 | 17,4 / 21,7 | **+4,3** [+2,2 ; +6,4] |
 
-Les critères sont atteints sur les trois premières bases, pas sur le Paraguay ([plan](plans/k1_paraguay.md)) ; servir K1 demande un accord ([plan et résultats](plans/k1_depistage.md)). **Sur une quatrième base, du Paraguay, jamais lue, c'est l'inverse** : K1 détecte nettement mieux (0,977 contre 0,908) mais donne plus de fausses alertes (21,7 contre 17,4) ; son seuil, comme celui du dépistage servi, est à vérifier sur chaque site ([Paraguay](plans/k1_paraguay.md)). **Recalé sur place avec une centaine d'images annotées** (même méthode pour les deux), K1 y donne 3,2 fausses alertes pour 100 contre 13,6, à sensibilité égale (0,898 et 0,884) ([seuil local](plans/k1_paraguay_seuil_local.md), adaptation locale). RETFound-Green entièrement adapté (G) fait mieux que V mais moins bien que K1 sur MMRDR (AUROC 0,906 contre 0,954 ; [plan et résultats](plans/adaptation_green.md)).
+Les critères sont atteints sur les trois premières bases. Le [Paraguay](plans/k1_paraguay.md)
+est le contre-exemple. [Après recalage des deux modèles](plans/k1_paraguay_seuil_local.md),
+sur 719 images, V donne 13,6 fausses alertes pour 100 et K1 en donne 3,2 (sensibilités de
+0,884 et 0,898). Les autres résultats de la base entière ne permettent pas d’isoler l’effet
+du seuil. RETFound-Green entièrement adapté (G) fait mieux que V mais moins bien que K1 sur MMRDR (AUROC 0,906 contre 0,954 ; [plan et résultats](plans/adaptation_green.md)).
 
 **Réduire les fausses alertes : une tête plus riche ne suffit pas (22 décembre, exploratoire).** Une
 tête non linéaire apprise sur les mêmes images que la tête servie, réglée sur la seule validation

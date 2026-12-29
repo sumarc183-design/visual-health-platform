@@ -1,17 +1,25 @@
 # Valeur commerciale du dépistage de la rétinopathie : où on en est
 
-Note du 24 décembre 2026, pour décider de la suite. Elle reprend des résultats publiés tels quels ;
-elle ne contient aucune mesure nouvelle.
+**29 décembre 2026 · Proposition de recherche.** La prestation envisageable est une
+[évaluation rétrospective sur site](PILOTE_K1.md). Elle chiffre à la fois les alertes et les
+omissions. Le projet n’a démontré ni une diminution générale de la charge de lecture ni une
+aptitude à orienter des patients.
 
-## En une phrase
+## Le compromis observé
 
-Le projet ne vend pas encore un dépistage meilleur que l'existant. Ce qui progresse : **le modèle
-classique K1, à seuil fixé d'avance, réduit les fausses alertes de 18 à 25 %** face au dépistage
-servi sur trois bases dont une jamais lue ; **sur une quatrième, du Paraguay, il en donne plus** (et
-détecte mieux) : son seuil est à vérifier sur chaque site. **Une fois recalé sur place avec une
-centaine d'images annotées, K1 y divise les fausses alertes par quatre** (3,2 contre 13,6 pour 100,
-spécificité 0,935 à sensibilité 0,898 ; [seuil local](plans/k1_paraguay_seuil_local.md)). La spécificité reste en dessous de celle annoncée par
-les produits autorisés, mesurée sur un autre critère.
+À seuil fixé, K1 améliore les deux mesures sur trois bases sur quatre face au modèle de
+référence V (Green figé, appelé « servi » dans les tableaux). Au Paraguay, il détecte davantage
+de cas et génère davantage de fausses alertes.
+
+En gardant **K1 et les 719 mêmes images** après réglage sur 718 autres, on mesure l’effet
+du changement de seuil. Le site gagnerait 137 fausses alertes évitées au prix de 31 cas
+supplémentaires manqués sur cet échantillon. La sensibilité baisse de 8,54 points
+(IC à 95 % de −11,60 à −5,88). [Résultat apparié](../results/k1_paraguay_apparie.json).
+La base avait déjà été examinée. L’absence d’identifiant patient limite le calcul à l’image.
+
+La comparaison de **deux modèles recalés** répond à une autre question. Sur ces 719 images,
+V donne 13,6 fausses alertes pour 100 et K1 en donne 3,2, avec des sensibilités respectives de
+0,884 et 0,898. [Plan de recalage](plans/k1_paraguay_seuil_local.md).
 
 ## Ce qui a été mesuré
 
@@ -49,19 +57,17 @@ La tête peau servie (PanDerm figé) a été comparée au même type de modèle 
 | 17 671 dermoscopies ISIC jamais lues ([plan](plans/valeur_ajoutee_peau_isic_inedit.md)) | 1 876 | 0,915 / 0,918 | 23,8 / 24,9 (écart −1,0 [−4,0 ; +1,9]) |
 
 **Aucune valeur ajoutée démontrée** : l'avantage vu sur DERM12345 ne se retrouve pas sur une base
-plus grande, jamais lue, avec un critère fixé d'avance. Le modèle de fondation est au niveau du
-modèle classique pour le mélanome, pas au-dessus ; le classique classe mieux l'ensemble des classes
+plus grande, jamais lue, avec un critère fixé d'avance. L’équivalence reste également à démontrer. Le modèle classique classe mieux l’ensemble des classes
 (sans verdict). Un argument de vente « plus précis grâce au modèle de fondation » n'est donc pas
 soutenu, pour la peau comme pour la rétine.
 
 ## Ce qu'on peut proposer aujourd'hui
 
 - **Une évaluation honnête sur les images d'un site** : plans fixés avant calcul, passage unique,
-  intervalles de confiance, contrôle des doublons. C'est rare dans les offres du marché.
-- **L'adaptation au site** : seuil et calibration vérifiés ou recalés sur place
-  ([adapter à un site](ADAPTATION_SITE.md)). Au Paraguay, 50 à 100 images annotées suffisent pour que
-  K1 passe de 21,7 à environ 3 fausses alertes pour 100, sans perdre en sensibilité : **le produit
-  le plus crédible aujourd'hui est K1 plus un recalage du seuil par site**.
+  intervalles de confiance, contrôle des doublons.
+- **Une étude du seuil local** avec validation sur des patients distincts. Avec 100 images
+  de réglage, seuls 84,5 % des tirages au Paraguay atteignent une sensibilité de 0,85.
+  Le nombre d’images requis dépend du site et de la précision visée.
 - **Un coût de calcul faible** : tout tourne sur un ordinateur sans carte graphique. Mesuré le
   24 décembre sur le PC du projet (processeur seul, lots de 16, 64 images de SUSTech-SYSU) : K1
   0,084 s par image, le dépistage servi 0,118 s, plus 0,07 s de préparation de l'image dans les deux
@@ -72,15 +78,13 @@ soutenu, pour la peau comme pour la rétine.
 
 | Manque | Ce qu'il faudrait | Effort |
 |---|---|---|
-| Comparaison sur le critère des produits | Fait le 24 décembre (repère) : au niveau sur une base sur trois ; à confirmer sur une base jamais lue, par patient | Données à trouver |
+| Comparaison sur le critère des produits | Fait le 24 décembre (repère) : valeurs dans la plage publiée sur une base sur quatre ; à confirmer sur une base jamais lue, par patient | Données à trouver |
 | Décision par patient sur base indépendante | Une base jamais lue avec identifiant patient | Données à trouver |
 | Spécificité au niveau des produits | Plus de données d'apprentissage, ou réglage par site | Plusieurs semaines |
-| Cadre réglementaire | Marquage CE en classe IIa au moins, étude clinique, système qualité | Plusieurs années, hors du projet |
+| Cadre réglementaire | Qualifier la destination, déterminer les exigences applicables et réunir les preuves cliniques | Hors de la recette J90 |
 
 ## Décisions à prendre
 
-1. **Servir K1 pour le dépistage de la rétinopathie**, à la place du dépistage actuel, avec un seuil
-   vérifié sur chaque site (il ne se transpose pas partout, comme celui d'aujourd'hui) ; le modèle de
-   fondation reste le socle de la carte de lésions, de la qualité et des autres indications.
-2. **Servir aussi un seuil « à adresser »** pour K1, à côté du seuil « toute rétinopathie » : c'est
-   avec lui que K1 approche les produits autorisés (accord nécessaire).
+Valider avec le tuteur le choix du modèle, l’indication et la première offre de recherche.
+Le [point J60](REPONSE_DEMANDES_23_DEC.md) distingue les options de la version candidate
+des décisions de diffusion. Le grade ≥ 2 reste un repère exploratoire par image.
