@@ -9,8 +9,7 @@ Le résumé d'une page est dans le [README](../README.md).
 
 ## Synthèse détaillée
 
-État au 21 décembre 2026 (version 1.6.0).
-
+Mise à jour le 29 décembre 2026 (version candidate 1.7.0rc1).
 
 Trois maladies passent par le même socle : rétinopathie diabétique, lésions de la peau en
 dermoscopie et glaucome (3e indication retenue le 11 décembre, en démonstration de modularité).
@@ -113,9 +112,13 @@ score de RETFound et de RETFound-Green.*
 sur une base se transfèrent mal à une autre ; les résultats dépendent des
 maladies, des données et du protocole. La carte des lésions de
 `predict.py --explain` est approximative (cases, pas contours) et n'est pas un diagnostic. Tête peau : validée sur des images de dermoscopie seulement, pas sur des photos cliniques ou de smartphone. Sur des photos de smartphone (PAD-UFES-20, 2 298 photos), la tête peau repère mal les cancers : AUROC 0,594 [0,567 ; 0,622], contre 0,924 pour une tête apprise sur ces photos ([résultat du 30 novembre](plans/photos_cliniques.md#résultat-passage-unique-du-30-novembre-2026)). Mélanome moins bien classé chez les patients de 40 ans ou moins : AUROC 0,764 contre 0,900 pour les autres patients sur MILK10k (52 mélanomes ; écart −0,136 [−0,221 ; −0,062]), 0,872 contre 0,916 sur ISIC 2019 (227 mélanomes ; −0,043 [−0,070 ; −0,017]). Sur peau plus foncée (classes 0 à 2 de `skin_tone_class`, une estimation fournie avec MILK10k, pas un phototype mesuré) : 0,793 contre 0,897 (137 mélanomes ; −0,103 [−0,149 ; −0,058]). Peau très foncée (DDI, photos cliniques, phototypes V-VI) : évaluée sur 207 images dont 48 malignes, sans écart démontré avec les phototypes I-II (AUROC malin contre bénin 0,570 [0,471 ; 0,665] contre 0,543 [0,458 ; 0,636] ; écart +0,028 [−0,110 ; +0,162], IC large). Sur ces photos cliniques, la tête classe à peine mieux que le hasard dans tous les groupes (0,583 [0,532 ; 0,634]) : la dermoscopie sur peau très foncée reste non évaluée ([résultat du 30 novembre](plans/photos_cliniques.md#résultat-passage-unique-du-30-novembre-2026)) ; [sous-groupes](plans/sous_groupes_phototypes.md#résultat-passage-unique-du-26-novembre-2026). Une tête apprise sur des photos de smartphone (PAD-UFES-20) ne se transpose pas non plus aux photos cliniques de DDI (AUROC 0,641 [0,593 ; 0,691], critère non atteint ; [résultat du 1er décembre](plans/tete_photo.md#résultat-passage-unique-du-1er-décembre-2026)).
-Rétinopathie : hors du site d'apprentissage, le score est mal calibré (ECE 0,11 à 0,12 sur
+Rétinopathie : hors du site d'apprentissage, le score de V est mal calibré (ECE 0,11 à 0,12 sur
 DeepDRiD et Messidor-2) et ne doit pas être lu comme une probabilité
 ([score de confiance](plans/score_de_confiance.md#résultat-passage-unique-du-26-novembre-2026)).
+Celui de K1 (29 décembre, passage unique) l'est sur MMRDR, SUSTech-SYSU et le Paraguay (ECE 0,022
+à 0,039), pas sur DeepDRiD, Messidor-2 ni Jichi (0,067 à 0,077, scores trop tranchés) ; aucun
+recalage unique ne convient partout. Le score de K1 reste donc affiché comme un score ; un recalage
+par site est possible ([plan et résultat](plans/k1_calibration.md)).
 
 [Résultats détaillés](#résultats) · [Explicabilité](#explicabilité) ·
 [Localisation IDRiD](#localisation-des-lésions) ·
@@ -146,7 +149,7 @@ un parcours expérimental séparé. Grad-CAM reste disponible pour comparaison.
 *Développement* : a servi à choisir modèles ou seuils. *Test interne* : partie réservée de
 la même cohorte. *Externe exposé* : autre cohorte, mais vue en pré-entraînement par le
 modèle figé ou lors de réglages antérieurs (DDR pour Green). *Externe indépendant* : autre
-cohorte, provenance vérifiée (Messidor-2, DeepDRiD, FDR26 et Jichi au seuil servi, TJDR). **IDRiD
+cohorte, provenance vérifiée (Messidor-2, DeepDRiD, FDR26 et Jichi au seuil de V, TJDR). **IDRiD
 gradation : base externe**, 473 images après retrait de 43 images communes avec l'entraînement,
 résultats inchangés, même ville que RFMiD ([détail](#idrid-doublons)).
 Un seuil recalé sur une partie d'un site puis testé sur ses autres patients est une *adaptation
@@ -157,10 +160,12 @@ n'est pas un risque individuel.
 
 ### Face à l'existant (dépistage de la rétinopathie)
 
-Ce que le projet a mesuré face aux solutions existantes, sans en forcer la lecture. **Conclusion :
-aucune supériorité démontrée ; le point faible est le nombre de fausses alertes.**
+Ce que le projet a mesuré face aux solutions existantes, sans en forcer la lecture, avec V, le
+dépistage servi jusqu'au 29 décembre. **Conclusion : aucune supériorité démontrée de V ; le point
+faible est le nombre de fausses alertes.** Le modèle classique de la première ligne est K1,
+servi depuis le 29 décembre (tableau suivant).
 
-| Comparaison | Données | Notre dépistage | Existant | Lecture |
+| Comparaison | Données | V (Green figé) | Existant | Lecture |
 |---|---|---|---|---|
 | Modèle classique réentraîné (ConvNeXt-Tiny, EyePACS), passage unique du 20 déc. | Jichi, 1 370 patients, même moitié « test » | AUROC 0,803 [0,777 ; 0,829] ; 37,9 fausses alertes pour 100 examens à sensibilité 0,90 | AUROC 0,906 [0,888 ; 0,924] ; 22,2 fausses alertes | **Inférieur** : écart −0,103 [−0,127 ; −0,081] |
 | Même modèle adapté au centre (50 à tous les patients de la moitié « réglage ») | Jichi, idem | idem | AUROC 0,905 à 0,922 ; 16,1 à 21,7 fausses alertes | **Inférieur** dès 50 patients |
@@ -422,8 +427,7 @@ exposé* pour Green, ne compte pas comme confirmation indépendante). Le schéma
 d'EyePACS se reproduit : Green transfère bien mieux la tête RFMiD, mais, entraînés
 dans la base, les deux modèles se valent ; les seuils RFMiD ne se transposent pas.
 Conséquence prévue au plan : Green devient le meilleur candidat « modèle par défaut »
-pour la rétinopathie diabétique, usage commercial accordé par l'auteur le 23 décembre 2026 (voir
-[droits](DROITS_DONNEES.md)). Réserves : une seule cohorte, gradation par
+pour la rétinopathie diabétique. Réserves : une seule cohorte, gradation par
 lecteurs formés.
 
 **À résolution égale sur DDR, l'avance de Green tient** (12 novembre, exploratoire, plan
@@ -453,8 +457,6 @@ choisi sur les 20 % restants d'EyePACS pour 90 % de sensibilité, mesure unique 
 rapport à la tête RFMiD. Le prix : environ une fausse alerte sur deux images sans rétinopathie,
 acceptable en dépistage large (choix du tuteur), à réduire ensuite. Le seuil choisi sur
 EyePACS se transpose à DDR (0,90 visé, 0,87 obtenu), contrairement à celui de RFMiD.
-Réserve : la licence d'EyePACS limite son usage à la compétition (gardé en complément par
-décision du tuteur).
 
 **RETFound ne gagne pas à monter en résolution** (384 px, encodages de position
 interpolés ; [résultats](../results/green_analysis_retfound384.json),
@@ -959,7 +961,7 @@ leurs étiquettes ; choix sur la validation, mesure sur le test
 |---|---|
 | 1. Contrôle qualité (flou, résolution) | 🟡 Seuil de flou calibré ([résultats](../results/quality_calibration.json)) : détecte le flou franc, pas les autres défauts de qualité ; signale sans filtrer par défaut. Fond d'œil, depuis le 25 nov. : avertissement appris (`--quality-warning`, DeepDRiD), validé sur DDR : 67 % des images non gradables signalées, 17 % de fausses alertes ; n'avertit que. Peau : contrôle de flou propre, calibré sur ISIC 2019 (100 % du flou σ 4 repéré, 3,2 % de fausses alertes, [détails](DERMATOLOGIE.md)) |
 | 2. Identification de la modalité | 🟡 Routeur entraîné et évalué (9 nov.) : 998/1 000 images bien routées sur d'autres sources ; actif par défaut dans `predict.py` en avertissement, jamais bloquant (décision du tuteur, 12 nov. ; [détails](MODALITE.md)) ; ne distingue pas photo de peau et dermoscopie (2 déc. : 87 à 99,6 % des photos envoyées à la dermoscopie, [résultat](plans/routeur_photos_peau.md)), d'où la déclaration `--dermoscopie` exigée par `--skin` |
-| 3. Prétraitement fond d'œil | ✅ `crop-mask` (recadrage + masque commun), normalisation ImageNet, 224×224 |
+| 3. Prétraitement fond d'œil | ✅ `crop-mask` (recadrage + masque commun), normalisation ImageNet ; 224 px pour RETFound, 392 px pour Green et K1 |
 | 4. Classification multi-label | ✅ RFMiD et ODIR, AUROC mesurée |
 | 5. Localisation des zones suspectes | 🟡 v1 validée, v2 servie avec réserves. Seconde carte de `predict.py --explain` (où sont probablement les lésions, 7 déc.) validée sur trois bases contre l'occlusion : TJDR, *externe indépendant*, AUROC au pixel 0,835 contre 0,741 ; IDRiD test, aveugle pour Green, 0,859 contre 0,657 ; DDR, *externe exposé*, 0,855 contre 0,673 ([plan et résultats](plans/cartes_explain.md)). Réserves : microanévrismes non tranchés sur TJDR ; la carte montre où sont les lésions, pas ce qui fait monter le score. Sur images sans rétinopathie (Messidor-2, 9 déc., [résultat](plans/carte_lesions_images_saines.md)) : la planche met toujours 5 % de l'image en cyan, et une image saine sur deux a au moins une case à probabilité ≥ 0,5 ; le score de la carte ne sépare pas assez images saines et rétinopathies modérées ou plus (AUROC 0,813 [0,784 ; 0,839], critère ≥ 0,80 non atteint). Elle localise sur une image déjà jugée malade, elle ne détecte pas. Depuis le 10 déc., la planche servie est une **v2** apprise aussi sur des rétines saines, avec un plancher d'affichage : détection sur DeepDRiD 0,894 [0,874 ; 0,912] ; localisation sur TJDR 0,821 contre 0,835, limite de non-régression manquée de 0,003, servie avec l'accord du tuteur ; avec cet affichage, 26 % des images saines de DeepDRiD ont encore une case colorée, contre 90 % des rétinopathies modérées ou plus ([plan et résultat](plans/carte_lesions_v2.md)). Confirmée sur FDR26 (Maroc, 11 déc.) : détection 0,870 [0,854 ; 0,887], écart v2 − v1 +0,019 [+0,009 ; +0,028] ; mais elle ne distingue pas les stades légers et ne colore rien sur 31 % des rétinopathies modérées ou plus : une planche sans couleur ne veut pas dire œil sain ([résultat](plans/carte_lesions_v1_v2_fdr26.md)). Première carte (occlusion) gardée ([détails](plans/occlusion_externe.md)) |
 | 6. Explicabilité | 🟡 Grad-CAM peu fiable sur ce ViT (chaleur sur le fond). L'occlusion montre ce qui fait bouger le score ; la seconde carte de `--explain` (7 déc., étape 5) localise mieux les lésions, mais ne dit pas pourquoi le score monte. Aucune des deux n'explique la décision. Voir [Explicabilité](#explicabilité) |
@@ -978,7 +980,10 @@ leurs étiquettes ; choix sur la validation, mesure sur le test
 | Messidor-2 | Confirmation externe principale (1 744 images, 874 examens), base vue par aucun des deux modèles |
 | DeepDRiD | Qualité d'image (notes d'experts) ; troisième confirmation externe (2 000 images, 500 patients), base vue par aucun des deux modèles |
 | FDR26 | Quatrième confirmation externe (Maroc, 2 999 images, 1 918 patients), *externe indépendant* : Green − RETFound +0,073 [+0,046 ; +0,101] ; dépistage, sensibilité 0,621, seuil non transposé ([plan et résultat](plans/fdr26.md)) |
-| Jichi | Cinquième base externe du dépistage (Japon, 5 384 photos, 2 740 patients diabétiques), *externe indépendant* : sensibilité 0,758 au seuil servi, critère non atteint ([plan et résultat](plans/jichi.md)) |
+| Jichi | Cinquième base externe du dépistage (Japon, 5 384 photos, 2 740 patients diabétiques), *externe indépendant* : sensibilité 0,758 au seuil de V, critère non atteint ([plan et résultat](plans/jichi.md)) ; K1 : moins de fausses alertes que V ([résultat](plans/k1_depistage.md)) |
+| MMRDR | Base jamais lue au départ (Chine, 11 118 photos couleur, 23 déc.) : G contre V et K1 ([plan et résultats](plans/adaptation_green.md)), puis K1 au seuil fixe ([résultat](plans/k1_depistage.md)) et calibration de K1 |
+| SUSTech-SYSU | Base jamais lue au départ (Chine, 1 219 images, 24 déc.), *externe indépendant* : K1 contre V au seuil fixe ([résultat](plans/k1_depistage.md)) et calibration de K1 |
+| Paraguay | Base jamais lue au départ (Asunción, 1 437 photos, 24 déc.), *externe indépendant* : contre-exemple de K1 au seuil fixe ([résultat](plans/k1_paraguay.md)), puis seuil local sur 718 images ([résultat](plans/k1_paraguay_seuil_local.md)) |
 | DDR | Rétinopathie diabétique (12 522 images) et réglage `--dr-screening` : *externe exposé* pour Green (dans son pré-entraînement), ne compte pas comme confirmation indépendante ; localisation (757 images avec masques) |
 | TJDR | Localisation : seconde planche de `--explain` (113 images de test, Tongji, Shanghai), *externe indépendant* |
 | ISIC 2019 | Dermatologie, seconde indication : tête peau servie depuis le 20 nov. (PanDerm P, `predict.py --skin` ; DINOv2-B avant), seuils et contrôle qualité ; PanDerm − DINOv2-L, AUROC macro +0,037 [+0,030 ; +0,043] sur le test ([résultats](DERMATOLOGIE.md#résultats)) |
@@ -987,6 +992,6 @@ leurs étiquettes ; choix sur la validation, mesure sur le test
 | DERM12345 | Validation externe de la tête servie P : AUROC mélanome 0,947 [0,930 ; 0,962], critère J90 atteint |
 | PAD-UFES-20 | Photos de smartphone : la tête peau ne s'y transpose pas, ni DINOv2-B (AUROC macro −0,21) ni PanDerm (AUROC cancer 0,594 contre 0,924 en place, critère non atteint) |
 | DDI | Photos cliniques par phototype : AUROC malin contre bénin 0,570 en V-VI contre 0,543 en I-II, sans écart démontré (+0,028 [−0,110 ; +0,162]) ; images non versionnées |
-| AI-Hub | Dépistage TSA depuis la rétine : piste fermée pour l'instant (30 nov., les auteurs de Yonsei indiquent que les données ne peuvent pas sortir de Corée) |
+| AI-Hub | Dépistage TSA depuis la rétine : piste fermée (30 nov., les auteurs de Yonsei indiquent que les données ne peuvent pas sortir de Corée ; close à J90) |
 
 Arbitrage des cas d'usage : [docs/USE_CASES.md](USE_CASES.md).
