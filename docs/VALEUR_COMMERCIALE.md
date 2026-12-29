@@ -8,7 +8,7 @@ aptitude à orienter des patients.
 ## Le compromis observé
 
 À seuil fixé, K1 améliore les deux mesures sur trois bases sur quatre face au modèle de
-référence V (Green figé, appelé « servi » dans les tableaux). Au Paraguay, il détecte davantage
+référence V (Green figé, servi jusqu'au 29 décembre). Au Paraguay, il détecte davantage
 de cas et génère davantage de fausses alertes.
 
 En gardant **K1 et les 719 mêmes images** après réglage sur 718 autres, on mesure l’effet
@@ -26,7 +26,7 @@ V donne 13,6 fausses alertes pour 100 et K1 en donne 3,2, avec des sensibilités
 À sensibilité visée de 0,90, seuil fixé sur la validation EyePACS, « toute rétinopathie »
 ([plan et résultats](plans/k1_depistage.md)) :
 
-| Base | Statut | Sensibilité, servi / K1 | Spécificité, servi / K1 | Fausses alertes pour 100, servi / K1 |
+| Base | Statut | Sensibilité, V / K1 | Spécificité, V / K1 | Fausses alertes pour 100, V / K1 |
 |---|---|---|---|---|
 | MMRDR (Chine), 11 118 images | externe exposé | 0,910 / 0,962 | 0,512 / 0,632 | 28,9 / 21,8 |
 | Jichi (Japon), 1 370 patients | externe exposé | 0,827 / 0,906 | 0,550 / 0,634 | 28,6 / 23,3 |
@@ -72,8 +72,9 @@ soutenu, pour la peau comme pour la rétine.
   24 décembre sur le PC du projet (processeur seul, lots de 16, 64 images de SUSTech-SYSU) : K1
   0,084 s par image, V 0,118 s, plus 0,07 s de préparation de l'image dans les deux
   cas. Ces durées par lot excluent le chargement,
-  le contrôle de modalité et le rendu de la démo. Le 28 décembre, la démo K1 sur CPU occupé
-  a demandé 26,1 s pour la première image puis 2,0 s en médiane sur les 30 suivantes, sans carte.
+  le contrôle de modalité et le rendu de la démo. Le 29 décembre, à machine libre, la démo K1
+  a demandé 1,7 s en médiane par image (2,5 s avec la carte) ; la première analyse, qui charge les
+  modèles, passe de 17 s à 1,8 s avec `--precharger` ([mesures](guide/installation.md#poste-mesuré--temps-et-mémoire)).
 - **Plusieurs indications sur une même chaîne** (rétine, peau, glaucome en démonstration).
 
 ## Ce qui manque pour un produit de dépistage
