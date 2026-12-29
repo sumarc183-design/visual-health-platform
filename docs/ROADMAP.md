@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | J30 — Socle | 1er décembre 2026 | Atteint |
 | J60 — Localisation | 31 décembre 2026 | Validé le 11 décembre, avec une réserve sur la calibration |
-| J90 — Modularité démontrée | 30 janvier 2027 | En cours : glaucome retenu le 29 décembre, aucune donnée partenaire obtenue |
+| J90 — Modularité démontrée | 30 janvier 2027 | En cours : glaucome retenu le 11 décembre et confirmé le 29, aucune donnée partenaire obtenue |
 
 ## J30 — Socle (1er décembre 2026)
 
@@ -70,7 +70,10 @@ une probabilité sur un nouveau site.
   ajoutée démontrée** (fausses alertes 23,8 contre 24,9 pour 100, AUROC du mélanome 0,915 contre 0,918).
   [Plan et résultat](plans/valeur_ajoutee.md), [systèmes autorisés](plans/comparaison_existant.md),
   [peau](plans/valeur_ajoutee_peau_isic_inedit.md)
-- [x] **Outil de recalage par site** en recette. Seuil candidat inactif par défaut,
+- [x] **Calibration de K1** (29 déc., passage unique) : score brut sous 0,05 d'ECE sur trois bases sur
+  six ; un recalage sur le site ramène les cinq bases testées sous 0,05. Le score reste affiché comme un
+  score. [Plan et résultat](plans/k1_calibration.md)
+- [x] **Outil de recalage par site** disponible. Seuil candidat inactif par défaut,
   validation sur d’autres patients et sauvegarde de la version précédente.
   [Guide de recalage](guide/prediction.md#probabilité-et-seuil-recalés-sur-un-site).
 - [ ] **Confirmer K1 par patient** sur une nouvelle cohorte autorisée, avec appareils et refus
@@ -87,8 +90,9 @@ une probabilité sur un nouveau site.
   [G sur MMRDR](plans/adaptation_green.md), [K1 sur SUSTech-SYSU](plans/k1_depistage.md)
 - [x] **Troisième indication** : glaucome retenu le 11 décembre comme démonstration de modularité, confirmé
   le 29 décembre, en local. [Note J90](NOTE_SYNTHESE_J90.md), [choix](TROISIEME_INDICATION.md), [plan](plans/glaucome.md)
-- [ ] **Données TSA/rétine** : AI-Hub est réservé aux demandeurs coréens et l'équipe de Yonsei a refusé le
-  30 novembre. Reste CUHK, relancé le 30 novembre, sans réponse.
+- [x] **Données TSA/rétine** : AI-Hub est réservé aux demandeurs coréens et l'équipe de Yonsei a refusé le
+  30 novembre ; CUHK, relancé le 30 novembre, n'a pas répondu. Piste close à J90 faute de données
+  (décision du 29 décembre), reprise seulement si une réponse arrive.
 
 L'historique détaillé de chaque étape est dans les documents liés et dans les
 [versions précédentes de cette page](https://github.com/sumarc183-design/visual-health-platform/commits/main/docs/ROADMAP.md).
