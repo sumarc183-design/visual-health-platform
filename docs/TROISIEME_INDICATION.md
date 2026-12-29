@@ -129,8 +129,6 @@ d'au moins un an et demi dépasse la durée du master.
 
 ## Ce qui reste à faire
 
-- Marc : attendre les réponses de CUHK, Sun Yat-sen (relancées le 30 nov.), du King's College London, de
-  DASH et de l'équipe Fabry (accord de collaboration, témoins sains). La demande KIDS et PROMPT
-  (Sun Yat-sen) porte sur les maladies rénales et la pré-éclampsie, pas sur le TSA.
-- Avant tout calcul sur une candidate : un plan validé par le tuteur, comme pour les autres
-  analyses.
+Décidé le 29 décembre : les pistes sans données (Fabry, CUHK, Sun Yat-sen, King's College London,
+DASH) sont closes à J90. Une réponse qui arriverait ensuite rouvrirait la piste, avec un plan validé
+avant tout calcul, comme pour les autres analyses.
