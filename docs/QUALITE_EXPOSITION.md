@@ -230,7 +230,7 @@ embeddings et mêmes tests que le détecteur simulé ; positifs = images d'entra
 ODIR à mot-clé technique, hors patients de la relecture humaine ; négatifs = les 600
 images propres déjà tirées ; régression logistique à classes équilibrées, seuil 0,5.
 
-**Constat après coup** : les 18 images d'entraînement à défaut général (flou, sombre...)
+**Constat après coup** : les 18 images d'entraînement à défaut général (flou, sombre…)
 appartiennent toutes à la série relue par Marc, réservée au test. Les 165 positifs
 restants sont donc tous de la poussière : le modèle a appris la poussière, pas les
 défauts généraux.

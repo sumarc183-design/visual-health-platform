@@ -8,7 +8,7 @@
 
 | Cas d'usage | Données | Faisabilité | Intérêt médical | Différenciation | Retenu |
 |---|---|---|---|---|---|
-| Fond d'œil — multi-pathologies | RFMiD, ODIR (publiques) | Élevée | Élevé (dépistage rétinopathie, glaucome...) | Moyenne seule, forte si couplée au TSA | **Phase 1** |
+| Fond d'œil — multi-pathologies | RFMiD, ODIR (publiques) | Élevée | Élevé (dépistage rétinopathie, glaucome…) | Moyenne seule, forte si couplée au TSA | **Phase 1** |
 | Lésions cutanées | ISIC (publique) | Élevée | Élevé (mélanome) | Moyenne (marché plus concurrentiel) | Phase 2 |
 | TSA depuis la rétine | AI-Hub (accès à négocier) | Faible immédiatement | Élevé, très différenciant | Forte | Phase 2/3, dépend de l'accès AI-Hub |
 

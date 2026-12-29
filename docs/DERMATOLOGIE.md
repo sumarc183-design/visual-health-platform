@@ -68,7 +68,7 @@ docstring) ; notebook : `notebooks/kaggle_dermatology_isic2019.ipynb`.
    synthétique de 334 × 200 (arrondis différents). Les trois modèles reçoivent la même
    transformation du projet ; l'effet sur les scores n'est pas quantifié.
 3. **Préentraînement de PanDerm** (article, Methods) : 2 149 706 images de 11 sources
-   (cohortes MYM et HOP, MMT, NSSI, Edu1 et Edu2, sous-ensemble ISIC 2024, TCGA-SKCM...).
+   (cohortes MYM et HOP, MMT, NSSI, Edu1 et Edu2, sous-ensemble ISIC 2024, TCGA-SKCM…).
    **ISIC 2019, HAM10000 et BCN20000 n'y figurent pas** ; ce sont des jeux d'évaluation
    de l'article. Réserves : plusieurs sources ne sont pas publiques, un recouvrement
    d'images ne peut donc pas être exclu ; et PanDerm a été évalué par ses auteurs sur
