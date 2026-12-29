@@ -5,8 +5,23 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Version candidate 1.7.0rc1 · 28 et 29 décembre 2026
+
+- K1 en évaluation sur la branche J90. La version publiée conserve V jusqu’à arbitrage.
+- Dépistage patient limité à deux yeux exploitables. Suspension des décisions douteuses.
+  Le repère par image de grade ≥ 2 précise les seuils nominal et effectif.
+- Recalage v3 avec seuil inactif avant validation sur d’autres patients. Les fichiers v2
+  expérimentaux doivent être recréés. Les fichiers v1 gardent leur usage de probabilité seule.
+- Contrôle de l’appariement sur les deux lots et intervalles de validation par rééchantillonnage
+  des patients. La recherche automatique des tests se limite au dossier `tests/`.
+- Démo partiellement installable, détection de doublons et suppression ciblée des clichés.
+  Contrôle des fichiers par `vh-check`, recette en navigateur, protection des exports locaux.
+- Comparaison des seuils K1 sur les mêmes 719 images du Paraguay. Le seuil local réduit
+  les fausses alertes et augmente les omissions. Détail dans la note commerciale.
+
 ### Ajouté
-- Réponse aux demandes du 23 décembre (28 déc.) : section « Prêt pour les décisions » (K1 et seuil par site, seuil « à adresser », décision par patient avec K1 et son résultat, validation par patient toujours sans base jamais lue) ; rien de nouveau n'est servi (`docs/REPONSE_DEMANDES_23_DEC.md`).
+- Typographie (28 déc.) : points de suspension « … » au lieu de « ... » dans `docs/DERMATOLOGIE.md`, `docs/QUALITE_EXPOSITION.md` et `docs/USE_CASES.md`.
+- Réponse aux demandes du 23 décembre (28 déc.) : section « Prêt pour les décisions » (K1 et seuil par site, seuil « à adresser », décision par patient avec K1 et son résultat, validation par patient toujours sans base jamais lue) ; état avant la version candidate (`docs/REPONSE_DEMANDES_23_DEC.md`).
 - Décision par patient avec K1 (28 déc., passage unique après le plan) : critères atteints sur DeepDRiD, gain de spécificité B − A +0,184 [+0,131 ; +0,248], sensibilité de B 0,985 [0,971 ; 0,997] ; Messidor-2 dans le même sens ; moins spécifique que la règle B avec V sur DeepDRiD (0,319 contre 0,577), plus sensible (`results/dr_screening_patient_k1.json`, `docs/plans/k1_par_patient.md`).
 - Plan de la décision par patient avec K1 (28 déc., avant tout calcul) : règle B (moyenne par œil, maximum des deux yeux), seuil fixé sur la validation EyePACS de K1, mêmes critères que pour le dépistage précédent sur DeepDRiD, Messidor-2 en confirmation ; passage unique (`docs/plans/k1_par_patient.md`, `scripts/k1_par_patient.py`).
 - K1 prêt à servir (28 déc., dépistage servi inchangé) : `src/models/convnext_backbone.py` (corps ConvNeXt-Tiny figé, architecture et taille d'image vérifiées), `scripts/save_k1_head.py` (dernière couche dans `heads/dr_screening_k1_head.pt`, seuil 0,0452 à sensibilité 0,90 sur la validation EyePACS, lié par l'empreinte de la tête), `Predictor` accepte `convnext` et peut charger RETFound-Green à part pour la carte des lésions. Corps puis tête redonnent K1 entier (écart 0) ; poids de K1 hors dépôt.

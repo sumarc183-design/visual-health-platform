@@ -6,21 +6,18 @@
 [![Licence : tous droits réservés](https://img.shields.io/badge/licence-tous%20droits%20r%C3%A9serv%C3%A9s-lightgrey)](LICENSE)
 [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sumarc183-design/visual-health-platform/blob/main/notebooks/colab_baseline_retfound.ipynb)
 
-Outil de recherche qui analyse des **photos de fond d'œil** et des **images de dermoscopie** avec
-des modèles de fondation publics, gardés figés
-([RETFound](https://github.com/rmaphoh/RETFound_MAE),
-[RETFound-Green](https://github.com/justinengelmann/RETFound_Green),
-[PanDerm](https://github.com/SiyuanYan1/PanDerm)). Chaque résultat suit un plan fixé avant le
-calcul, et il est publié même quand le critère n'est pas atteint.
-**Pas un dispositif médical, sans validation clinique.**
+**Version candidate 1.7.0rc1 · Recherche uniquement.** K1 (ConvNeXt-Tiny réentraîné)
+analyse les fonds d’œil. RETFound-Green fournit la carte de lésions. PanDerm traite
+les dermoscopies. Le glaucome reste une démonstration locale. Cette version ne guide
+aucune prise en charge médicale. La bascule de la version publiée reste à décider à J60.
 
 **Accès rapide** : [résultats](docs/RESULTATS.md) · [essayer](#essayer) ·
 [fiche partenaires (EN)](docs/PARTNERS.md) · [valeur commerciale](docs/VALEUR_COMMERCIALE.md)
 
 > *In English:* a research tool for retinal fundus photographs and dermoscopy images, built on
-> frozen public foundation models with small linear heads. Analysis plans are fixed before
+> a retrained retinal classifier and frozen foundation models. Analysis plans are fixed before
 > computation and results are published even when they fail. Against conventional networks
-> retrained on public images, the foundation models do no better: on Japanese data a conventional
+> retrained on public images, a foundation model advantage remains unproven. On Japanese data a conventional
 > network ranked patients better (AUROC 0.906 vs 0.803), and on 17,671 unseen ISIC dermoscopy
 > images the difference in false alarms was inconclusive (23.8 vs 24.9 per 100 non-melanomas).
 > The conventional retinal network gives fewer false alarms on three of four sites with a
@@ -28,12 +25,13 @@ calcul, et il est publié même quand le critère n'est pas atteint.
 
 ## En bref
 
-État au 24 décembre 2026 (version 1.6.0 et ajouts suivants, voir le [CHANGELOG](CHANGELOG.md)).
+État au 29 décembre 2026. [Historique](CHANGELOG.md) et [protocole partenaire](docs/PILOTE_K1.md).
 
 | Usage | Ce qui est mesuré | Lecture |
 |---|---|---|
-| **Dépistage de la rétinopathie diabétique** (`--dr-screening`) | Repère 83 à 95 % des rétinopathies sur trois bases externes (Messidor-2, DeepDRiD, IDRiD) ; spécificité par image 0,41 à 0,49 | Une image saine sur deux donne une fausse alerte |
-| Même dépistage, nouveaux sites | Sensibilité 0,621 au Maroc (FDR26), 0,758 au Japon (Jichi), critère non atteint ; seuil recalé au Maroc : 0,874 sur l'autre moitié des patients | Le seuil se vérifie et se recale sur chaque site |
+| **Toute rétinopathie, K1** (`--dr-screening`) | Au seuil de 0,04518, moins d’alertes que Green sur MMRDR, Jichi et SUSTech-SYSU, davantage au Paraguay | La performance dépend du site et de l’appareil |
+| **Règle par patient K1** | DeepDRiD, 332 cas repérés sur 337 et 111 fausses alertes sur 163 patients indemnes | Deux yeux requis. Cohorte inédite encore nécessaire |
+| **Ancien dépistage V** | Sensibilité 0,621 au Maroc et 0,758 au Japon au seuil initial | Résultats historiques de RETFound-Green |
 | **Peau, aide en dermoscopie** (`--skin`) | AUROC du mélanome 0,947 sur DERM12345 (Turquie) ; 0,811 sur ISIC 2020, sous le critère | Dermoscopie seulement : sur photos de smartphone, 0,594 |
 | **Glaucome** (`--glaucoma`, démonstration locale) | AUROC 0,849 sur ODIR (critère atteint) ; 0,764 sur HYGD et 0,650 sur Chákṣu | Ne se transpose pas d'un site à l'autre |
 | Multi-pathologies (RFMiD, ODIR) | AUROC macro 0,846 et 0,848 | Test interne (même cohorte) |
@@ -48,14 +46,12 @@ sur des données publiques, pas mieux. Chaque ligne suit un plan fixé avant le 
 | Rétine, Jichi (Japon) | Le réseau classique classe mieux les patients : AUROC 0,906 contre 0,803 ; 22 fausses alertes pour 100 examens contre 38, à sensibilité 0,90 (seuil choisi sur la moitié « test » pour comparer, pas le seuil servi) | [valeur ajoutée](docs/plans/valeur_ajoutee.md) |
 | Tête plus riche sur le même modèle figé (22 déc.) | +0,002 d'AUROC : piste arrêtée | [tête riche](docs/plans/tete_riche.md) |
 | RETFound-Green entièrement adapté (23-24 déc.) | +0,035 d'AUROC sur cinq bases déjà lues ; sur MMRDR, jamais lue, critères non atteints (spécificité +0,095 au lieu de +0,10 ; AUROC 0,906 contre 0,954 au modèle classique) | [adaptation](docs/plans/adaptation_green.md) |
-| Réseau classique, seuil fixé d'avance (24 déc.) | Fausses alertes, modèle servi puis réseau classique : MMRDR 28,9 et 21,8 pour 100 images, Jichi 28,6 et 23,3 pour 100 examens, SUSTech-SYSU 11,6 et 8,9 pour 100 images. Au Paraguay (1 437 images), l'inverse : 17,4 et 21,7 pour 100 images, avec moins de cas ratés (4,7 et 1,2 pour 100). Seuils recalés sur place, mesurés sur une autre population (les 719 images de la moitié « test ») : 13,6 et 3,2 | [K1](docs/plans/k1_depistage.md), [Paraguay](docs/plans/k1_paraguay.md), [seuil local](docs/plans/k1_paraguay_seuil_local.md) |
+| Réseau classique, seuil fixé d'avance (24 déc.) | Fausses alertes, V puis K1 : MMRDR 28,9 et 21,8 pour 100 images, Jichi 28,6 et 23,3 pour 100 examens, SUSTech-SYSU 11,6 et 8,9 pour 100 images. Au Paraguay (1 437 images), l'inverse : 17,4 et 21,7 pour 100 images, avec moins de cas ratés (4,7 et 1,2 pour 100). Seuils recalés sur place, mesurés sur une autre population (les 719 images de la moitié « test ») : 13,6 et 3,2 | [K1](docs/plans/k1_depistage.md), [Paraguay](docs/plans/k1_paraguay.md), [seuil local](docs/plans/k1_paraguay_seuil_local.md) |
 | Peau, 17 671 dermoscopies ISIC jamais lues (24 déc.) | PanDerm 23,8 fausses alertes pour 100 non-mélanomes, réseau classique 24,9 : écart −1,0 [−4,0 ; +1,9], non démontré ; AUROC du mélanome 0,915 contre 0,918 | [démonstration](docs/plans/valeur_ajoutee_peau_isic_inedit.md) |
 
-Les systèmes autorisés (IDx-DR, EyeArt, Medios) publient une spécificité de 0,85 à 0,91, contre
-0,43 à 0,62 ici (une étude indépendante trouve 0,689 pour IDx-DR, voir le
-[contexte](docs/CONTEXTE.md)). Le socle apporte la modularité (plusieurs maladies sur une même
-chaîne) et la transparence des résultats, pas une meilleure précision. Servir le réseau classique
-à la place du dépistage actuel demande un accord.
+**Coût du recalage.** Sur les [mêmes 719 images du Paraguay](results/k1_paraguay_apparie.json),
+K1 passe de 160 à 23 fausses alertes et de 6 à 37 cas manqués. Analyse exploratoire par image
+sur une base déjà lue. Un seuil proposé reste inactif sans vérification sur un autre lot.
 
 [![Occlusion de RETFound et de RETFound-Green comparée aux masques d'experts, sur quatre images tirées au hasard](results/localization_examples.png)](docs/RESULTATS.md#localisation-des-lésions)
 
@@ -74,28 +70,23 @@ masquage fait chuter le score de RETFound et de RETFound-Green.*
 lesquels manquent et s'arrête.
 
 **Avec les poids des modèles** (non inclus, licences de leurs auteurs, à placer sous
-`third_party/` ; les têtes et les seuils sont dans Git) :
+`third_party/` ; les têtes et les seuils sont dans Git ; K1 : [installation](docs/guide/installation.md)) :
 
 ```bash
-python predict.py mon_fond_d_oeil.jpg --dr-screening            # dépistage de la rétinopathie
-python predict.py og.jpg od.jpg --dr-screening --patient-eyes G D  # décision par patient (deux yeux)
+python predict.py mon_fond_d_oeil.jpg --dr-screening            # dépistage de la rétinopathie (K1)
+python predict.py og.jpg od.jpg --dr-screening --patient-eyes G D  # toute rétinopathie par patient, deux yeux requis
 python predict.py ma_dermoscopie.jpg --skin --dermoscopie        # peau, dermoscopie seulement
 python demo.py                                                  # démo locale : http://127.0.0.1:8765
 ```
 
 ![La démo locale : choix de l'usage, de l'image et des options, puis la décision du modèle avec ses avertissements](docs/images/demo.png)
 
-*La démo locale sur une image de test IDRiD (rétinopathie de grade 4), résultat calculé sur ce PC.
+*Capture de la version antérieure sur une image de test IDRiD (rétinopathie de grade 4), résultat calculé sur ce PC.
 Image : IDRiD, Porwal et al., [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), réduite.*
 
-**Sur un nouveau site**, recaler les probabilités sur ses patients annotés (au moins 50) ; les
-décisions ne changent pas :
-
-```bash
-python scripts/recaler_site.py --predictions site/pred.json --labels site/etiquettes.csv \
-    --site "Centre X" --out site/recalage.json
-python predict.py mon_fond_d_oeil.jpg --dr-screening --site-calibration site/recalage.json
-```
+**Sur un nouveau site**, conserver les fichiers hors du dépôt. Le seuil local nécessite des
+patients de validation distincts et des objectifs préétablis. Voir le [guide](docs/guide/prediction.md#probabilité-et-seuil-recalés-sur-un-site).
+Le contrôle hors ligne `python -m src.pipeline.artifacts` vérifie les fichiers de la version candidate.
 
 **Reproduction dans Colab** (accès Hugging Face et plusieurs Go de poids) : le
 [notebook Colab](https://colab.research.google.com/github/sumarc183-design/visual-health-platform/blob/main/notebooks/colab_baseline_retfound.ipynb),
@@ -122,7 +113,7 @@ Détail des limites : [carte du modèle](docs/MODEL_CARD.md) et [résultats](doc
 flowchart LR
     A[Image] --> B[Contrôle qualité]
     B --> C[Contrôle du type d'image]
-    C --> D[Modèle de fondation figé<br/>RETFound-Green ou PanDerm]
+    C --> D[K1, RETFound-Green ou PanDerm]
     D --> E[Tête linéaire]
     E --> F[Seuils par maladie]
     F --> G[Résultat de recherche<br/>avec avertissements]
@@ -132,7 +123,7 @@ flowchart LR
 
 ```
 run_baseline.py         entraînement d'une tête : contrôle qualité -> RETFound -> tête -> AUROC
-predict.py              prédiction sur une image nouvelle (RETFound, RETFound-Green ; peau : PanDerm)
+predict.py              prédiction sur une image nouvelle (K1, RETFound, RETFound-Green et PanDerm)
 src/pipeline/           contrôle qualité, identification de modalité, inférence
 src/data/               RFMiD, ODIR, APTOS, EyePACS, IDRiD, prétraitement crop-mask
 src/models/             RETFound, RETFound-Green, fine-tuning, tête, cache d'embeddings
@@ -166,6 +157,7 @@ Index complet, par thème : [docs/README.md](docs/README.md).
 | [DROITS_DONNEES.md](docs/DROITS_DONNEES.md) | Licences des modèles et des données, points à trancher pour un usage en entreprise |
 | [PARTNERS.md](docs/PARTNERS.md) | Fiche en anglais pour les partenaires de recherche : méthode, résultats, limites, ce qu'une collaboration demande |
 | [VALEUR_COMMERCIALE.md](docs/VALEUR_COMMERCIALE.md) | Valeur commerciale du dépistage : résultats face à l'existant, ce qu'on peut proposer, ce qui manque |
+| [PILOTE_K1.md](docs/PILOTE_K1.md) | Évaluation rétrospective de K1, critères à fixer et budget de travail |
 | [PILOTE_PARTENAIRE.md](docs/PILOTE_PARTENAIRE.md) | Proposition de pilote, cibles partenaires, budget indicatif et critères de décision |
 | [ADAPTATION_SITE.md](docs/ADAPTATION_SITE.md) | Adapter l'outil à un nouveau site : seuils à vérifier, données à fournir, temps de calcul mesurés |
 | [CONTEXTE.md](docs/CONTEXTE.md) | Besoin, produits existants, cadre réglementaire et positionnement (sources datées) |
