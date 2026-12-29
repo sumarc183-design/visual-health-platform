@@ -3,8 +3,8 @@
 Retour au [README du projet](../README.md). La documentation est en français ; la
 [fiche partenaires](PARTNERS.md) est en anglais.
 
-[Pilote rétrospectif K1](PILOTE_K1.md) · [Décisions J60](REPONSE_DEMANDES_23_DEC.md) ·
-[Synthèse J90](NOTE_SYNTHESE_J90.md)
+[Fiche produit](FICHE_PRODUIT.md) · [Pilote rétrospectif K1](PILOTE_K1.md) ·
+[Note de synthèse](NOTE_SYNTHESE_J90.md) · [Décisions du 29 décembre](REPONSE_DEMANDES_23_DEC.md)
 
 ## Pour commencer
 
@@ -18,7 +18,7 @@ Retour au [README du projet](../README.md). La documentation est en français ; 
 | Document | Contenu |
 |---|---|
 | [RESULTATS.md](RESULTATS.md) | Tous les résultats, intervalles de confiance, plans et limites |
-| [NOTE_SYNTHESE_J90.md](NOTE_SYNTHESE_J90.md) | Note de synthèse du jalon J90 |
+| [NOTE_SYNTHESE_J90.md](NOTE_SYNTHESE_J90.md) | Note de synthèse : ce qui est prouvé, ce qui ne l'est pas, ce qui reste impossible à mesurer |
 | [MODEL_CARD.md](MODEL_CARD.md) | Usage prévu, données, métriques, limites |
 | [plans/](plans/) | Plans d'analyse fixés avant calcul, avec leurs résultats |
 | [CONFIANCE.md](CONFIANCE.md) | Cas manqués et fausses alertes pour 1 000 images, par maladie et par sensibilité visée |
@@ -28,7 +28,7 @@ Retour au [README du projet](../README.md). La documentation est en français ; 
 | Document | Contenu |
 |---|---|
 | [PARTNERS.md](PARTNERS.md) | *In English* : méthode, résultats, limites, ce qu'une collaboration demande |
-| [REPONSE_DEMANDES_23_DEC.md](REPONSE_DEMANDES_23_DEC.md) | Réponse aux demandes du 23 décembre : adaptation, faux positifs, valeur ajoutée, validation indépendante |
+| [REPONSE_DEMANDES_23_DEC.md](REPONSE_DEMANDES_23_DEC.md) | Adaptation de RETFound-Green, fausses alertes, valeur ajoutée, validation indépendante, et décisions du 29 décembre |
 | [VALEUR_COMMERCIALE.md](VALEUR_COMMERCIALE.md) | Valeur commerciale du dépistage : face à l'existant, offre possible, manques |
 | [PILOTE_PARTENAIRE.md](PILOTE_PARTENAIRE.md) | Proposition de pilote, budget indicatif, critères de décision |
 | [FICHE_PRODUIT.md](FICHE_PRODUIT.md) | Fiche produit d'une page : évaluation et adaptation locale de K1 |
@@ -54,4 +54,4 @@ Retour au [README du projet](../README.md). La documentation est en français ; 
 | [CONTEXTE.md](CONTEXTE.md) | Besoin, produits existants, cadre réglementaire (sources datées) |
 | [USE_CASES.md](USE_CASES.md) | Arbitrage entre fond d'œil, dermatologie et TSA |
 | [TROISIEME_INDICATION.md](TROISIEME_INDICATION.md) | Arbitrage de la 3e indication (glaucome) |
-| [ROADMAP.md](ROADMAP.md) | Jalons J30, J60 et J90 |
+| [ROADMAP.md](ROADMAP.md) | Feuille de route et étapes du projet |

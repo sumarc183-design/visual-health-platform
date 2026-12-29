@@ -138,9 +138,9 @@ réseau obtenu est ensuite coupé en corps figé et dernière couche par `script
 ([guide de prédiction](prediction.md)). Un nouvel entraînement ne redonne pas forcément les mêmes
 poids : la version servie est reconnue à son empreinte `3ba3997dfb046538`.
 
-## Notebooks et dépôt privé
+## Notebooks : clonage et traçabilité
 
-Les notebooks clonent le dépôt GitHub. Si le dépôt est privé, créer un jeton GitHub à
+Les notebooks clonent le dépôt GitHub. Sans accès public au dépôt, créer un jeton GitHub à
 granularité fine, limité à ce dépôt et en lecture seule (« Contents : Read-only »), et
 l'ajouter aux Secrets Colab ou Kaggle sous le nom `GITHUB_TOKEN`. Le jeton n'est jamais
 affiché, même si le clonage échoue. Pour rejouer un run à l'identique, remplacer

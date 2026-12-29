@@ -6,11 +6,18 @@
 [![Licence : tous droits réservés](https://img.shields.io/badge/licence-tous%20droits%20r%C3%A9serv%C3%A9s-lightgrey)](LICENSE)
 [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sumarc183-design/visual-health-platform/blob/main/notebooks/colab_baseline_retfound.ipynb)
 
-**Version candidate 1.7.0rc1 · Recherche uniquement.** K1 (ConvNeXt-Tiny réentraîné)
-analyse les fonds d’œil. RETFound-Green fournit la carte de lésions. PanDerm traite
-les dermoscopies. Le glaucome reste une démonstration locale. Cette version ne guide
-aucune prise en charge médicale. K1 est retenu le 29 décembre pour la version de recherche, V
-reste le comparateur ([décisions](docs/REPONSE_DEMANDES_23_DEC.md#huit-décisions-du-29-décembre)).
+**Version candidate 1.7.0rc1 · outil de recherche, pas un dispositif médical.**
+
+Visual Health analyse des photos de fond d’œil et des dermoscopies sur un même socle :
+
+- **rétinopathie diabétique** : K1, un réseau classique (ConvNeXt-Tiny) entièrement réentraîné,
+  avec une carte des lésions probables calculée par RETFound-Green ;
+- **peau** : PanDerm, en dermoscopie seulement ;
+- **glaucome** : troisième indication, branchée sans réentraînement pour montrer la modularité.
+
+Chaque analyse suit un plan fixé avant le calcul, et les résultats sont publiés même en échec.
+K1 a remplacé le modèle de fondation figé (RETFound-Green, noté V dans les résultats) après
+comparaison sur des bases jamais lues ; V reste le comparateur.
 
 **Accès rapide** : [résultats](docs/RESULTATS.md) · [essayer](#essayer) · [guide](docs/GUIDE.md) ·
 [fiche partenaires (EN)](docs/PARTNERS.md) · [valeur commerciale](docs/VALEUR_COMMERCIALE.md)
@@ -26,14 +33,15 @@ reste le comparateur ([décisions](docs/REPONSE_DEMANDES_23_DEC.md#huit-décisio
 
 ## En bref
 
-État au 29 décembre 2026. [Historique](CHANGELOG.md) et [protocole partenaire](docs/PILOTE_K1.md).
+Résultats au 29 décembre 2026 · [historique des versions](CHANGELOG.md) ·
+[protocole d’évaluation pour un site partenaire](docs/PILOTE_K1.md).
 
 | Usage | Ce qui est mesuré | Lecture |
 |---|---|---|
-| **Toute rétinopathie, K1** (`--dr-screening`) | Au seuil de 0,04518, moins de fausses alertes que Green sur MMRDR, Jichi et SUSTech-SYSU, davantage au Paraguay | La performance dépend du site et de l’appareil |
+| **Toute rétinopathie, K1** (`--dr-screening`) | Au seuil de 0,04518, moins de fausses alertes que V sur MMRDR, Jichi et SUSTech-SYSU, davantage au Paraguay | La performance dépend du site et de l’appareil |
 | **Règle par patient K1** | DeepDRiD, 332 cas repérés sur 337 et 111 fausses alertes sur 163 patients indemnes | Deux yeux requis. Cohorte inédite encore nécessaire |
 | **Score de K1** (calibration, 29 déc.) | Score brut calibré (erreur ≤ 0,05) sur 3 bases sur 6 ; un recalage par site l'améliore nettement sur 3 bases sur 5 | Affiché comme un score, pas comme une probabilité ([plan et résultat](docs/plans/k1_calibration.md)) |
-| **Ancien dépistage V** | Sensibilité 0,621 au Maroc et 0,758 au Japon au seuil initial | Résultats historiques de RETFound-Green |
+| **V, RETFound-Green figé** (comparateur) | Sensibilité 0,621 au Maroc et 0,758 au Japon au seuil initial | Dépistage servi jusqu’à la version 1.6.0 |
 | **Peau, aide en dermoscopie** (`--skin`) | AUROC du mélanome 0,947 sur DERM12345 (Turquie) ; 0,811 sur ISIC 2020, sous le critère | Dermoscopie seulement : sur photos de smartphone, 0,594 |
 | **Glaucome** (`--glaucoma`, démonstration locale) | AUROC 0,849 sur ODIR (critère atteint) ; 0,764 sur HYGD et 0,650 sur Chákṣu | Ne se transpose pas d'un site à l'autre |
 | Multi-pathologies (RFMiD, ODIR) | AUROC macro 0,846 et 0,848 | Test interne (même cohorte) |
@@ -78,7 +86,7 @@ python demo.py                                                  # démo locale :
 
 <a href="docs/images/demo.png"><img src="docs/images/demo.png" width="300" alt="Démo locale, choix du modèle et résultat de recherche avec ses avertissements"></a>
 
-*Capture de la version antérieure sur une image de test IDRiD (rétinopathie de grade 4), résultat calculé sur ce PC.
+*Démo locale (capture de la version 1.6.0) sur une image de test IDRiD, rétinopathie de grade 4.
 Image : IDRiD, Porwal et al., [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), réduite.*
 
 **Sur un nouveau site**, conserver les fichiers hors du dépôt. Le seuil local nécessite des
@@ -156,7 +164,7 @@ Index complet, par thème : [docs/README.md](docs/README.md).
 | [DEFINITIONS_ETIQUETTES.md](docs/DEFINITIONS_ETIQUETTES.md) | Ce que chaque base appelle rétinopathie, non gradable ou mélanome |
 | [plans/](docs/plans/) | Plans d'analyse proposés, fixés avant calcul |
 | [MODEL_CARD.md](docs/MODEL_CARD.md) | Usage prévu, données, métriques, limites |
-| [ROADMAP.md](docs/ROADMAP.md) | Jalons J30 / J60 / J90 |
+| [ROADMAP.md](docs/ROADMAP.md) | Feuille de route et étapes du projet |
 | [USE_CASES.md](docs/USE_CASES.md) | Arbitrage entre fond d'œil, dermatologie et TSA |
 | [CONFIANCE.md](docs/CONFIANCE.md) | Score de confiance : cas manqués et fausses alertes pour 1 000 images (yeux), par maladie et par sensibilité visée |
 | [MODALITE.md](docs/MODALITE.md) | Routeur de modalité : fond d'œil, dermoscopie ou inconnu ; 998/1 000 images bien routées sur d'autres sources, un critère non atteint |
