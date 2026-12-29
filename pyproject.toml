@@ -52,4 +52,5 @@ explicit-preview-rules = true
 "tests/*" = ["E402"]
 
 [tool.pytest.ini_options]
+testpaths = ["tests"]
 markers = ["slow: bout-en-bout sur données synthétiques (plus lent que les tests unitaires)"]
