@@ -11,7 +11,7 @@ analyse les fonds d’œil. RETFound-Green fournit la carte de lésions. PanDerm
 les dermoscopies. Le glaucome reste une démonstration locale. Cette version ne guide
 aucune prise en charge médicale. La bascule de la version publiée reste à décider à J60.
 
-**Accès rapide** : [résultats](docs/RESULTATS.md) · [essayer](#essayer) ·
+**Accès rapide** : [résultats](docs/RESULTATS.md) · [essayer](#essayer) · [guide](docs/GUIDE.md) ·
 [fiche partenaires (EN)](docs/PARTNERS.md) · [valeur commerciale](docs/VALEUR_COMMERCIALE.md)
 
 > *In English:* a research tool for retinal fundus photographs and dermoscopy images, built on
@@ -29,7 +29,7 @@ aucune prise en charge médicale. La bascule de la version publiée reste à dé
 
 | Usage | Ce qui est mesuré | Lecture |
 |---|---|---|
-| **Toute rétinopathie, K1** (`--dr-screening`) | Au seuil de 0,04518, moins d’alertes que Green sur MMRDR, Jichi et SUSTech-SYSU, davantage au Paraguay | La performance dépend du site et de l’appareil |
+| **Toute rétinopathie, K1** (`--dr-screening`) | Au seuil de 0,04518, moins de fausses alertes que Green sur MMRDR, Jichi et SUSTech-SYSU, davantage au Paraguay | La performance dépend du site et de l’appareil |
 | **Règle par patient K1** | DeepDRiD, 332 cas repérés sur 337 et 111 fausses alertes sur 163 patients indemnes | Deux yeux requis. Cohorte inédite encore nécessaire |
 | **Ancien dépistage V** | Sensibilité 0,621 au Maroc et 0,758 au Japon au seuil initial | Résultats historiques de RETFound-Green |
 | **Peau, aide en dermoscopie** (`--skin`) | AUROC du mélanome 0,947 sur DERM12345 (Turquie) ; 0,811 sur ISIC 2020, sous le critère | Dermoscopie seulement : sur photos de smartphone, 0,594 |
@@ -38,8 +38,11 @@ aucune prise en charge médicale. La bascule de la version publiée reste à dé
 
 ### Face à l'existant : aucune supériorité démontrée
 
-Le modèle de fondation fait au mieux aussi bien qu'un réseau classique (ConvNeXt-Tiny) réentraîné
-sur des données publiques, pas mieux. Chaque ligne suit un plan fixé avant le calcul.
+Sur les données étudiées, la comparaison avec un réseau classique réentraîné ne démontre
+ni supériorité ni équivalence des modèles de fondation. Chaque ligne suit un plan fixé avant le calcul.
+
+<details>
+<summary>Voir les comparaisons par population, avec les plans d’analyse</summary>
 
 | Question | Résultat | Plan |
 |---|---|---|
@@ -49,19 +52,11 @@ sur des données publiques, pas mieux. Chaque ligne suit un plan fixé avant le 
 | Réseau classique, seuil fixé d'avance (24 déc.) | Fausses alertes, V puis K1 : MMRDR 28,9 et 21,8 pour 100 images, Jichi 28,6 et 23,3 pour 100 examens, SUSTech-SYSU 11,6 et 8,9 pour 100 images. Au Paraguay (1 437 images), l'inverse : 17,4 et 21,7 pour 100 images, avec moins de cas ratés (4,7 et 1,2 pour 100). Seuils recalés sur place, mesurés sur une autre population (les 719 images de la moitié « test ») : 13,6 et 3,2 | [K1](docs/plans/k1_depistage.md), [Paraguay](docs/plans/k1_paraguay.md), [seuil local](docs/plans/k1_paraguay_seuil_local.md) |
 | Peau, 17 671 dermoscopies ISIC jamais lues (24 déc.) | PanDerm 23,8 fausses alertes pour 100 non-mélanomes, réseau classique 24,9 : écart −1,0 [−4,0 ; +1,9], non démontré ; AUROC du mélanome 0,915 contre 0,918 | [démonstration](docs/plans/valeur_ajoutee_peau_isic_inedit.md) |
 
+</details>
+
 **Coût du recalage.** Sur les [mêmes 719 images du Paraguay](results/k1_paraguay_apparie.json),
 K1 passe de 160 à 23 fausses alertes et de 6 à 37 cas manqués. Analyse exploratoire par image
 sur une base déjà lue. Un seuil proposé reste inactif sans vérification sur un autre lot.
-
-[![Occlusion de RETFound et de RETFound-Green comparée aux masques d'experts, sur quatre images tirées au hasard](results/localization_examples.png)](docs/RESULTATS.md#localisation-des-lésions)
-
-*Quatre images IDRiD tirées au hasard : l'image, les masques d'experts, puis les zones dont le
-masquage fait chuter le score de RETFound et de RETFound-Green.*
-
-**Tous les résultats, avec leurs intervalles de confiance et leurs plans :
-[docs/RESULTATS.md](docs/RESULTATS.md).** <a id="idrid-doublons"></a>IDRiD est compté sur
-473 images, après retrait de 43 images communes avec l'entraînement
-([détail](docs/RESULTATS.md#idrid-doublons)).
 
 ## Essayer
 
@@ -79,7 +74,7 @@ python predict.py ma_dermoscopie.jpg --skin --dermoscopie        # peau, dermosc
 python demo.py                                                  # démo locale : http://127.0.0.1:8765
 ```
 
-![La démo locale : choix de l'usage, de l'image et des options, puis la décision du modèle avec ses avertissements](docs/images/demo.png)
+<a href="docs/images/demo.png"><img src="docs/images/demo.png" width="300" alt="Démo locale, choix du modèle et résultat de recherche avec ses avertissements"></a>
 
 *Capture de la version antérieure sur une image de test IDRiD (rétinopathie de grade 4), résultat calculé sur ce PC.
 Image : IDRiD, Porwal et al., [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), réduite.*
@@ -94,13 +89,23 @@ sur GPU T4, avec `HF_TOKEN` dans les Secrets Colab.
 
 Options, formats de sortie et entraînement des têtes : [guide d'utilisation](docs/GUIDE.md).
 
+[![Occlusion de RETFound et de RETFound-Green comparée aux masques d'experts, sur quatre images tirées au hasard](results/localization_examples.png)](docs/RESULTATS.md#localisation-des-lésions)
+
+*Quatre images IDRiD tirées au hasard : l'image, les masques d'experts, puis les zones dont le
+masquage fait chuter le score de RETFound et de RETFound-Green.*
+
+**Tous les résultats, avec leurs intervalles de confiance et leurs plans :
+[docs/RESULTATS.md](docs/RESULTATS.md).** <a id="idrid-doublons"></a>IDRiD est compté sur
+473 images, après retrait de 43 images communes avec l'entraînement
+([détail](docs/RESULTATS.md#idrid-doublons)).
+
 ## Limites
 
 - Projet de recherche, sans validation clinique : les décisions ne sont pas un diagnostic.
 - Les seuils choisis sur une base se transfèrent mal à une autre, et le score n'est pas une
   probabilité sur un nouveau site sans recalage.
 - Trop de fausses alertes pour un usage de dépistage en l'état.
-- Peau : validé en dermoscopie seulement ; mélanome moins bien classé chez les moins de 40 ans et
+- Peau : usage limité à la dermoscopie ; mélanome moins bien classé chez les moins de 40 ans et
   sur peau plus foncée ([sous-groupes](docs/plans/sous_groupes_phototypes.md)).
 - La carte des lésions de `--explain` est approximative (cases, pas contours) : une carte sans
   couleur ne veut pas dire œil sain.
@@ -113,7 +118,7 @@ Détail des limites : [carte du modèle](docs/MODEL_CARD.md) et [résultats](doc
 flowchart LR
     A[Image] --> B[Contrôle qualité]
     B --> C[Contrôle du type d'image]
-    C --> D[K1, RETFound-Green ou PanDerm]
+    C --> D[K1, RETFound, RETFound-Green ou PanDerm]
     D --> E[Tête linéaire]
     E --> F[Seuils par maladie]
     F --> G[Résultat de recherche<br/>avec avertissements]
@@ -169,5 +174,6 @@ Index complet, par thème : [docs/README.md](docs/README.md).
 Code © 2026 Marc Su, tous droits réservés ([LICENSE](LICENSE)) ; les deux fichiers adaptés de
 RETFound (`src/models/retfound_backbone.py`, `src/models/pos_embed.py`) restent attribués à
 RETFound. Modèles et données de tiers, citations dues : [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md),
-[DROITS_DONNEES.md](docs/DROITS_DONNEES.md). Les poids des modèles ne sont pas distribués ici.
+[DROITS_DONNEES.md](docs/DROITS_DONNEES.md). Les poids de base sont à obtenir séparément.
+Les accords commerciaux annoncés restent distincts des autorisations de redistribution.
 Pour citer ce travail : [CITATION.cff](CITATION.cff).

@@ -12,8 +12,8 @@ référence V (Green figé, appelé « servi » dans les tableaux). Au Paraguay,
 de cas et génère davantage de fausses alertes.
 
 En gardant **K1 et les 719 mêmes images** après réglage sur 718 autres, on mesure l’effet
-du changement de seuil. Le site gagnerait 137 fausses alertes évitées au prix de 31 cas
-supplémentaires manqués sur cet échantillon. La sensibilité baisse de 8,54 points
+du changement de seuil. Le seuil local évite 137 fausses alertes et laisse passer 31 cas
+supplémentaires sur cet échantillon. La sensibilité baisse de 8,54 points
 (IC à 95 % de −11,60 à −5,88). [Résultat apparié](../results/k1_paraguay_apparie.json).
 La base avait déjà été examinée. L’absence d’identifiant patient limite le calcul à l’image.
 
@@ -71,7 +71,9 @@ soutenu, pour la peau comme pour la rétine.
 - **Un coût de calcul faible** : tout tourne sur un ordinateur sans carte graphique. Mesuré le
   24 décembre sur le PC du projet (processeur seul, lots de 16, 64 images de SUSTech-SYSU) : K1
   0,084 s par image, le dépistage servi 0,118 s, plus 0,07 s de préparation de l'image dans les deux
-  cas. Passer à K1 ne coûte donc pas plus cher en calcul.
+  cas. Ces durées par lot excluent le chargement,
+  le contrôle de modalité et le rendu de la démo. Le 28 décembre, la démo K1 sur CPU occupé
+  a demandé 26,1 s pour la première image puis 2,0 s en médiane sur les 30 suivantes, sans carte.
 - **Plusieurs indications sur une même chaîne** (rétine, peau, glaucome en démonstration).
 
 ## Ce qui manque pour un produit de dépistage
