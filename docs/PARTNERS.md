@@ -11,9 +11,9 @@ and an aggregate report by device. No individual result would guide patient care
 
 ## The approach
 
-- The local 1.7.0rc1 candidate uses K1, a retrained ConvNeXt-Tiny, for diabetic retinopathy.
-  Our published reference V uses frozen RETFound-Green. A separate Green model generates
-  lesion maps. PanDerm is used for dermoscopy. Glaucoma is a local technical demonstration.
+- Version 1.7.0rc1 uses K1, a retrained ConvNeXt-Tiny, for diabetic retinopathy; it was
+  selected on 29 December 2026. The previous model V (frozen RETFound-Green) remains available
+  as a reference. A separate Green model generates lesion maps. PanDerm is used for dermoscopy. Glaucoma is a local technical demonstration.
 - At fixed thresholds, K1 reduced false alerts compared with V on three of four datasets.
   In Paraguay K1 detected more cases and triggered more false alerts. On the same 719 images
   held out after fitting on another 718, changing K1’s threshold reduced false alerts from
@@ -37,8 +37,6 @@ and an aggregate report by device. No individual result would guide patient care
   images when no identifier exists), so correlated eyes count once. (3) *Independence*: each
   external dataset is checked against the foundation model's pre-training data; when the
   model's authors evaluated on it themselves, this is declared.
-- **Leakage checks.** Near-duplicate images are detected and grouped before any split, and
-  external datasets are checked against the models' pre-training data.
 
 ## What we have measured
 
@@ -62,9 +60,10 @@ gives a different sensitivity on another camera or population. This is the main 
 working with a clinical partner matters: thresholds must be checked, and if needed set again,
 on the partner's own images.
 
-Local CPU inference is feasible. On a shared laptop, the warmed-up median for K1
-was 2.0 seconds per image over 30 inputs with three CPU threads. Measure end-to-end
-latency on the target hardware before estimating throughput.
+Local CPU inference is feasible. On the project PC (14-thread CPU, no GPU, 29 Dec.), the
+median analysis time was 1.7 seconds per image for K1 (2.5 s with the lesion map) and 2.2 s
+for dermoscopy; loading the models adds 13 to 37 s once, and can be done before a session.
+Measure end-to-end latency on the target hardware before estimating throughput.
 
 ## Skin images: dermoscopy only
 
@@ -103,14 +102,12 @@ one photo source does not carry over to another.
 
 - Visual Health is **not a medical device** and has **no clinical validation**. Its outputs
   are not diagnoses.
-- The project owner reports commercial use agreements dated 23 December 2026. Each site
-  installation and any redistribution require a separate check of the permitted scope.
 - Results on public datasets do not guarantee results on another hospital's images; that is
   precisely what a collaboration would measure.
 - **No demonstrated foundation model advantage.** On Jichi (1,370 patients, 20 Dec.), a ConvNeXt-Tiny
   retrained on EyePACS ranked patients better than reference V (AUROC 0.906 vs 0.803,
   difference −0.103 [−0.127; −0.081]) and gave fewer false alerts at the same sensitivity (22 vs 38
-  per 100 exams). Our specificity is also well below the published figures of authorised products
+  per 100 exams). This is why K1, a conventional network, is now used. Our specificity is also well below the published figures of authorised products
   (measured in other populations).
 
 ## What a collaboration would involve
