@@ -14,13 +14,13 @@ figé). K1 est retenu pour la version de recherche ; V reste le comparateur.
 
 ## 1. Adaptation directe de RETFound-Green
 
-J'ai réentraîné tous les poids de RETFound-Green (G), avec les mêmes images que le dépistage servi
+J'ai réentraîné tous les poids de RETFound-Green (G), avec les mêmes images que le dépistage précédent
 (V) et la même recette que le modèle classique (K1).
 
 - Sur cinq bases déjà lues, G gagne +0,035 d'AUROC sur V : l'étape suivante était autorisée.
 - Sur MMRDR (Chine, 11 118 images, jamais lue) : AUROC 0,906 pour G, 0,866 pour V, **0,954 pour
   K1**. G réduit les fausses alertes d'environ un quart, sous le seuil fixé d'avance (+0,095 de
-  spécificité au lieu de +0,10). Les deux critères ne sont pas atteints : V reste servi.
+  spécificité au lieu de +0,10). Les deux critères ne sont pas atteints : G n'est pas retenu.
 
 [Plan et résultats](plans/adaptation_green.md)
 
