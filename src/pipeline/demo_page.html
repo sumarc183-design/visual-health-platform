@@ -91,6 +91,9 @@ legend .n {
   font-size: 0.85rem;
   margin-right: 6px;
 }
+[hidden] {
+  display: none !important;
+}
 label {
   display: block;
   margin: 5px 0;
@@ -232,15 +235,15 @@ select:focus-visible {
 <p class="muted">Fond d'œil et dermoscopie : réseau classique pour le dépistage, modèles de fondation figés pour la peau et les cartes.</p>
 <p class="notice">Outil de recherche, non validé cliniquement : les décisions ne sont pas un diagnostic. L'image reste sur cet ordinateur et est effacée après l'analyse.</p>
 <div class="card"><form id="f">
-<fieldset><legend><span class="n">1</span>Usage</legend>{{OPTIONS}}</fieldset>
+<fieldset><legend><span class="n">1</span>Usage</legend>{{OPTIONS}}<p class="muted" id="switchhint" hidden>Changer d’usage efface le dossier en cours.</p></fieldset>
 <fieldset><legend><span class="n">2</span>Image</legend>
 <label for="file">Image à analyser</label><input type="file" id="file" accept="image/*" required>
-<label><input type="checkbox" id="dermoscopie"> Peau : l'image a été prise avec un dermatoscope (obligatoire pour la peau)</label>
+<label id="skinbox"><input type="checkbox" id="dermoscopie"> Peau : l'image a été prise avec un dermatoscope (obligatoire pour la peau)</label>
 <div id="eyebox"{{EYE_HIDDEN}}><label for="eye">Dépistage : œil de l'image, pour la décision par patient (option)</label><select id="eye"><option value="">non précisé</option><option value="G">œil gauche</option><option value="D">œil droit</option></select></div>
 </fieldset>
 <fieldset><legend><span class="n">3</span>Cartes (facultatif)</legend>
-<label><input type="checkbox" name="carte" value="zones"> Rétine · Carte de lésions par RETFound-Green, indépendante du calcul de K1</label>
-<label><input type="checkbox" name="carte" value="occlusion"> Montrer ce qui compte pour le score (environ 1 minute)</label>
+<label id="zonesbox"><input type="checkbox" id="zones" name="carte" value="zones"> Rétine · Carte de lésions par RETFound-Green, indépendante du calcul de K1</label>
+<label><input type="checkbox" id="occlusion" name="carte" value="occlusion"> Montrer ce qui compte pour le score (environ 1 minute)</label>
 </fieldset>
 <button id="go">Analyser</button> <button type="button" class="ghost" id="cancel" hidden>Ignorer cette analyse</button></form></div>
 <div id="pt" class="card" hidden><p id="ptlist"></p><div id="photos"></div><button id="ptgo" type="button">Décision pour le patient</button> <button id="ptundo" type="button" class="ghost">Retirer la dernière image</button> <button id="ptnew" type="button" class="ghost">Nouveau patient</button><div id="ptout" role="status" aria-live="polite"></div></div>
@@ -280,7 +283,7 @@ f.onsubmit = async (e) => {
   const query =
     "/analyse?usage=" +
     encodeURIComponent(usage) +
-    (document.getElementById("dermoscopie").checked ? "&dermoscopie=1" : "") +
+    (usage === "skin" && document.getElementById("dermoscopie").checked ? "&dermoscopie=1" : "") +
     form
       .getAll("carte")
       .map((c) => "&carte=" + encodeURIComponent(c))
@@ -337,6 +340,7 @@ function showPatient() {
   const n = { G: 0, D: 0 };
   for (const e of eyes) n[e.eye]++;
   pt.hidden = !eyes.length;
+  document.getElementById("switchhint").hidden = !eyes.length;
   const photos = document.getElementById("photos");
   photos.innerHTML = eyes
     .map(
@@ -362,7 +366,7 @@ function showPatient() {
   document.getElementById("ptlist").textContent =
     "Patient en cours : " + n.G + " image(s) de l'œil gauche, " + n.D + " de l'œil droit.";
 }
-document.getElementById("ptnew").onclick = () => {
+function resetPatient() {
   dossier++;
   eyes = [];
   out.innerHTML = "";
@@ -370,7 +374,32 @@ document.getElementById("ptnew").onclick = () => {
   fileIn.value = "";
   eyeSel.value = "";
   showPatient();
+}
+document.getElementById("ptnew").onclick = resetPatient;
+const eyeBox = document.getElementById("eyebox");
+const patientReady = !eyeBox.hidden;
+function showUsage() {
+  const usage = new FormData(f).get("usage");
+  const retina = usage === "dr_screening";
+  const skin = usage === "skin";
+  eyeBox.hidden = !retina || !patientReady;
+  eyeSel.disabled = eyeBox.hidden;
+  document.getElementById("skinbox").hidden = !skin;
+  document.getElementById("dermoscopie").disabled = !skin;
+  document.getElementById("dermoscopie").required = skin;
+  document.getElementById("zonesbox").hidden = !retina;
+  document.getElementById("zones").disabled = !retina;
+}
+f.onchange = (event) => {
+  if (event.target.name !== "usage") return;
+  resetPatient();
+  document.getElementById("cancel").hidden = true;
+  document.getElementById("dermoscopie").checked = false;
+  document.getElementById("zones").checked = false;
+  document.getElementById("occlusion").checked = false;
+  showUsage();
 };
+showUsage();
 document.getElementById("ptundo").onclick = () => {
   eyes.pop();
   out.innerHTML = "";

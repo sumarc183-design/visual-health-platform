@@ -299,7 +299,10 @@ recalée sur le site pour le dépistage, et décide au seuil du site s'il en a u
 contre la tête du dépistage. Pour le dépistage, la page propose aussi la décision par patient
 (22 déc.) : on indique l'œil de chaque image analysée, puis « Décision pour le patient »
 applique la règle B de `predict.py --patient-eyes` (moyenne de chaque œil, maximum des deux,
-seuil par patient), avec les mêmes avertissements ; « Nouveau patient » vide la liste.
+seuil par patient), avec les mêmes avertissements ; « Nouveau patient » vide la liste. Changer d’usage
+efface également le dossier et les contrôles sélectionnés. Une réponse encore en attente sera
+ignorée. Le choix de l’œil est réservé au dépistage avec règle patient disponible. Pour la
+peau, la déclaration de dermoscopie est obligatoire.
 
 Le paquet contient le code et la page (`src/pipeline/demo_page.html`), pas les têtes, les
 seuils ni les poids : la démo les lit sous `--root` (par défaut le dossier courant, comme
