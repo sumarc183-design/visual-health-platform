@@ -47,7 +47,7 @@ python predict.py image1.jpg --head heads/rfmid_green_head.pt \
     --thresholds results/decision_rfmid_green.json
 ```
 
-Dépistage RD de la version candidate avec le réseau classique K1 (ConvNeXt-Tiny réentraîné sur RFMiD + EyePACS). Son
+Dépistage RD servi par `--dr-screening` depuis le 29 décembre : le réseau classique K1 (ConvNeXt-Tiny réentraîné sur RFMiD + EyePACS). Son
 corps est `third_party/k1/k1_convnext_tiny.pt` (hors dépôt, empreinte `3ba3997dfb046538`), sa
 dernière couche `heads/dr_screening_k1_head.pt`, son seuil `results/decision_dr_screening_k1.json`
 (sensibilité 0,90 sur la validation EyePACS, 0,0452). `save_k1_head.py` vérifie que corps puis tête

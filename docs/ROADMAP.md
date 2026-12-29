@@ -77,10 +77,10 @@ une probabilité sur un nouveau site.
   documentés. Les [résultats actuels](plans/k1_par_patient.md) portent sur des bases connues.
 - [x] **Pilote et modèle décidés** le 29 décembre : K1 pour la version de recherche, pilote
   rétrospectif K1 en premier, glaucome en démonstration locale. [Décisions](REPONSE_DEMANDES_23_DEC.md#huit-décisions-du-29-décembre).
-- [ ] **Réduire les fausses alertes** (priorité du 17 déc.) : piste B arrêtée le 22 déc. ; RETFound-Green
+- [x] **Réduire les fausses alertes** (priorité du 17 déc.) : piste B arrêtée le 22 déc. ; RETFound-Green
   adapté (G) sous les critères sur MMRDR le 24 ; le modèle classique K1, à seuil fixé d'avance, réduit
   les fausses alertes sur trois bases dont une jamais lue, pas sur le Paraguay (plus d'alertes, meilleure
-  détection) : **le servir avec un seuil vérifié par site, après accord** ([Paraguay](plans/k1_paraguay.md)).
+  détection) : **K1 servi depuis le 29 déc., seuil à vérifier sur chaque site** ([Paraguay](plans/k1_paraguay.md)).
   [Piste B](plans/tete_riche.md), [G](plans/adaptation_green.md), [K1](plans/k1_depistage.md)
 - [x] **Données indépendantes** (priorité du 17 déc.) : BRSET abandonnée (accès payant) ; MMRDR
   (23 déc.), SUSTech-SYSU et Paraguay (24 déc.), bases publiques jamais lues, évaluées en passage unique.
