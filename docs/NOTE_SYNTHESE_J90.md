@@ -30,7 +30,7 @@ J30, socle (1er décembre) ; J60, localisation des zones suspectes et score de c
 
 | Usage de `predict.py` | Modèle figé | Statut | Ce que l'option sert |
 |---|---|---|---|
-| `--dr-screening` | K1 | en recette | toute rétinopathie, grade ≥ 2 exploratoire par image, option patient sur deux yeux |
+| `--dr-screening` | K1 | servi (version de recherche) | toute rétinopathie, grade ≥ 2 exploratoire par image, option patient sur deux yeux |
 | `--skin --dermoscopie` | PanDerm | servi | lésions de la peau en dermoscopie (8 classes), seuil figé |
 | `--glaucoma` | RETFound | démonstration locale | glaucome, tête apprise sur AIROGS, non distribuée |
 | `--explain` | selon la tête | servi | carte d'occlusion ; avec Green, seconde carte des lésions probables (v2 depuis le 10 déc.) |
@@ -101,6 +101,11 @@ cette mention (accord du tuteur le 9 décembre).
   Messidor-2 (0,075). Elle passe sous 0,05 sur DeepDRiD, IDRiD et Jichi.
   Le [recalage v3](guide/prediction.md#probabilité-et-seuil-recalés-sur-un-site) exige pour
   activer un seuil un second lot de patients et des critères définis avant l’analyse.
+- **Calibration de K1 (29 décembre, passage unique).** Score brut sous 0,05 d'ECE sur trois bases
+  sur six (MMRDR, SUSTech-SYSU, Paraguay), au-dessus sur DeepDRiD, Messidor-2 et Jichi ; un recalage
+  global appris sur EyePACS ne remplit pas le critère (meilleur sur trois bases, moins bon sur trois). Un recalage sur le site ramène les cinq bases testées sous
+  0,05, avec une amélioration nette sur trois. Le score reste affiché comme un score, pas comme une
+  probabilité ([plan et résultat](plans/k1_calibration.md)).
 
 ### Peau (dermoscopie)
 
@@ -233,8 +238,8 @@ registre.
   fausses alertes viennent des représentations figées, pas de la tête. RETFound-Green adapté (23-24
   décembre) ne passe pas les critères sur MMRDR ; le modèle classique K1, à seuil fixé d'avance,
   réduit les fausses alertes sur trois bases dont une jamais lue, mais pas sur une quatrième (Paraguay,
-  plus d'alertes, meilleure détection) : **le servir est la suite proposée, avec un seuil vérifié sur
-  chaque site, après accord** ([K1](plans/k1_depistage.md), [Paraguay](plans/k1_paraguay.md)).
+  plus d'alertes, meilleure détection) : **K1 est retenu le 29 décembre, avec un seuil vérifié sur
+  chaque site** ([K1](plans/k1_depistage.md), [Paraguay](plans/k1_paraguay.md)).
 - [Pilote rétrospectif K1](PILOTE_K1.md) à convenir avec un site partenaire. Distinguer
   les patients de réglage, de validation et de test. Rapporter aussi les refus.
 - **Une indication différenciante** si une collaboration aboutit, par le même chemin que le
