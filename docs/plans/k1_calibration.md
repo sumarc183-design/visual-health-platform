@@ -78,3 +78,44 @@ Les résultats sont publiés tels quels, favorables ou non. Aucun seuil servi ne
 
 `python scripts/k1_calibration.py` sur le PC, CPU, quelques secondes ; passage unique
 (`single_run`) ; écrit `results/k1_calibration.json`.
+
+## Résultat (29 décembre 2026, passage unique)
+
+Calcul lancé une seule fois après le commit du plan (`6579653`) ; résultat dans
+`results/k1_calibration.json`. Recalage global appris sur la validation EyePACS de K1 (998 images,
+263 positives) : a = 0,707, b = −0,185.
+
+| Base (unité) | Images, positives | ECE brute [IC 95 %] | Pente | ECE, recalage global | ECE, recalage local (« test ») |
+|---|---|---|---|---|---|
+| MMRDR (image) | 11 118, 4 539 | **0,028** [0,023 ; 0,033] | 0,85 | 0,031 | **0,011**, écart −0,016 [−0,020 ; −0,004] |
+| SUSTech-SYSU (image) | 1 151, 520 | **0,039** [0,032 ; 0,051] | 1,52 | 0,065 | **0,014**, écart −0,031 [−0,036 ; −0,014] |
+| Paraguay (image) | 1 437, 726 | **0,022** [0,016 ; 0,038] | 0,89 | 0,033 | 0,026, écart −0,003 [−0,010 ; +0,008] |
+| DeepDRiD (patient) | 2 000, 1 086 | 0,067 [0,054 ; 0,088] | 0,56 | **0,038** | 0,048, écart −0,026 [−0,043 ; +0,002] |
+| Messidor-2 (patient) | 1 744, 727 | 0,077 [0,062 ; 0,097] | 0,62 | **0,049** | **0,048**, écart −0,045 [−0,048 ; −0,012] |
+| Jichi, « test » (patient) | 2 697, 847 | 0,071 [0,060 ; 0,087] | 0,66 | 0,061 | sans objet (scores sur cette moitié seulement) |
+
+En gras : ECE ≤ 0,05. Pente : régression logistique du stade ≥ 1 sur le logit du score ; sous 1,
+les scores sont trop tranchés.
+
+**Critères**
+
+1. **Non atteint.** Le score brut est calibré sur trois bases (MMRDR, SUSTech-SYSU, Paraguay),
+   pas sur DeepDRiD, Messidor-2 ni Jichi, où il est trop tranché (pente 0,56 à 0,66).
+2. **Non atteint.** Le recalage global améliore DeepDRiD, Messidor-2 et Jichi, mais dégrade
+   SUSTech-SYSU (0,039 → 0,065) et le Paraguay (0,022 → 0,033), et laisse Jichi à 0,061.
+3. **Atteint sur MMRDR, SUSTech-SYSU et Messidor-2.** Non atteint au Paraguay, déjà calibré
+   sans recalage, ni sur DeepDRiD, où la borne haute de l'écart (+0,002) touche zéro.
+
+**Lecture**
+
+- En moyenne, le score de K1 suit la fréquence observée (par exemple 0,54 contre 0,54 sur
+  DeepDRiD). Son seuil très bas (0,0452) vient de la sensibilité visée de 0,90, pas d'un score
+  écrasé vers 0.
+- Aucun recalage unique ne convient partout : les bases tirent en sens opposés.
+- Un recalage appris sur une partie d'un site rend le score lisible sur le reste de ce site dans
+  trois cas sur cinq ; ailleurs, le score brut l'était déjà ou le gain n'est pas établi.
+
+**Conséquence (prévue par le plan)** : le score de K1 reste affiché comme un score, jamais comme une
+probabilité ; aucun recalage global n'est servi ; le recalage par site (`scripts/recaler_site.py`)
+est documenté comme le moyen de rendre le score lisible sur un site, après validation sur d'autres
+patients de ce site. Aucun seuil servi ne change. Bases déjà lues : pas une validation indépendante.

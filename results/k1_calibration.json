@@ -1,0 +1,1751 @@
+{
+  "plan": "docs/plans/k1_calibration.md",
+  "status": "bases déjà lues pour K1 : pas une validation indépendante",
+  "run": {
+    "git_commit": "6579653",
+    "python": "3.12.10",
+    "versions": {
+      "numpy": "2.5.5",
+      "scikit-learn": "1.9.1",
+      "torch": "2.15.0+cpu",
+      "timm": "1.0.31"
+    }
+  },
+  "k1_fingerprint": "3ba3997dfb046538",
+  "global_platt_on_eyepacs_validation": {
+    "a": 0.7074236903133161,
+    "b": -0.18470163041287516,
+    "n": 998,
+    "n_positive": 263
+  },
+  "ece_bins": 15,
+  "ece_max": 0.05,
+  "bootstrap": {
+    "n_boot": 1000,
+    "seed": 42,
+    "paired": true
+  },
+  "bases": {
+    "mmrdr": {
+      "unit": "image",
+      "q1_raw": {
+        "n": 11118,
+        "n_positive": 4539,
+        "ece": 0.028380523157858422,
+        "ece_ci95": [
+          0.02320878255892284,
+          0.033343137889382056
+        ],
+        "brier": 0.07674694409831596,
+        "mean_probability": 0.3853436324109865,
+        "observed_rate": 0.40825688073394495,
+        "slope": 0.8515699075291145,
+        "intercept": 0.22623549943128413,
+        "reliability": [
+          {
+            "mean_probability": 0.0033601570589376255,
+            "observed_rate": 0.016172506738544475,
+            "n": 742
+          },
+          {
+            "mean_probability": 0.0071035377653642,
+            "observed_rate": 0.02425876010781671,
+            "n": 742
+          },
+          {
+            "mean_probability": 0.011659212626336077,
+            "observed_rate": 0.03099730458221024,
+            "n": 742
+          },
+          {
+            "mean_probability": 0.017592709382063382,
+            "observed_rate": 0.04183535762483131,
+            "n": 741
+          },
+          {
+            "mean_probability": 0.02635127884384833,
+            "observed_rate": 0.04183535762483131,
+            "n": 741
+          },
+          {
+            "mean_probability": 0.03941564559534333,
+            "observed_rate": 0.08097165991902834,
+            "n": 741
+          },
+          {
+            "mean_probability": 0.062493110791994974,
+            "observed_rate": 0.09041835357624832,
+            "n": 741
+          },
+          {
+            "mean_probability": 0.11392873030925087,
+            "observed_rate": 0.17139001349527666,
+            "n": 741
+          },
+          {
+            "mean_probability": 0.23469934279699878,
+            "observed_rate": 0.29284750337381915,
+            "n": 741
+          },
+          {
+            "mean_probability": 0.5189812369996558,
+            "observed_rate": 0.6288798920377868,
+            "n": 741
+          },
+          {
+            "mean_probability": 0.816316577908803,
+            "observed_rate": 0.7975708502024291,
+            "n": 741
+          },
+          {
+            "mean_probability": 0.9481223796704198,
+            "observed_rate": 0.9298245614035088,
+            "n": 741
+          },
+          {
+            "mean_probability": 0.9860029660577555,
+            "observed_rate": 0.9851551956815114,
+            "n": 741
+          },
+          {
+            "mean_probability": 0.9963766739436006,
+            "observed_rate": 0.9932523616734144,
+            "n": 741
+          },
+          {
+            "mean_probability": 0.9992811666165607,
+            "observed_rate": 1.0,
+            "n": 741
+          }
+        ],
+        "met": true
+      },
+      "q2_global": {
+        "after": {
+          "n": 11118,
+          "n_positive": 4539,
+          "ece": 0.030525884536796326,
+          "ece_ci95": [
+            0.02702778086358978,
+            0.03691565409749902
+          ],
+          "brier": 0.07782738713668097,
+          "mean_probability": 0.3837656089476612,
+          "observed_rate": 0.40825688073394495,
+          "slope": 1.2041098802891097,
+          "intercept": 0.44890463253093915,
+          "reliability": [
+            {
+              "mean_probability": 0.014433789507181369,
+              "observed_rate": 0.016172506738544475,
+              "n": 742
+            },
+            {
+              "mean_probability": 0.02453821868214397,
+              "observed_rate": 0.02425876010781671,
+              "n": 742
+            },
+            {
+              "mean_probability": 0.034635182526029235,
+              "observed_rate": 0.03099730458221024,
+              "n": 742
+            },
+            {
+              "mean_probability": 0.046006171764584707,
+              "observed_rate": 0.04183535762483131,
+              "n": 741
+            },
+            {
+              "mean_probability": 0.06066776012741267,
+              "observed_rate": 0.04183535762483131,
+              "n": 741
+            },
+            {
+              "mean_probability": 0.07976254436841383,
+              "observed_rate": 0.08097165991902834,
+              "n": 741
+            },
+            {
+              "mean_probability": 0.10876432530589034,
+              "observed_rate": 0.09041835357624832,
+              "n": 741
+            },
+            {
+              "mean_probability": 0.16239839991939597,
+              "observed_rate": 0.17139001349527666,
+              "n": 741
+            },
+            {
+              "mean_probability": 0.2636376145137072,
+              "observed_rate": 0.29284750337381915,
+              "n": 741
+            },
+            {
+              "mean_probability": 0.46862085534184983,
+              "observed_rate": 0.6288798920377868,
+              "n": 741
+            },
+            {
+              "mean_probability": 0.7093026105297298,
+              "observed_rate": 0.7975708502024291,
+              "n": 741
+            },
+            {
+              "mean_probability": 0.8689093278010849,
+              "observed_rate": 0.9298245614035088,
+              "n": 741
+            },
+            {
+              "mean_probability": 0.9449323815030832,
+              "observed_rate": 0.9851551956815114,
+              "n": 741
+            },
+            {
+              "mean_probability": 0.9782810356494629,
+              "observed_rate": 0.9932523616734144,
+              "n": 741
+            },
+            {
+              "mean_probability": 0.9930482886535278,
+              "observed_rate": 1.0,
+              "n": 741
+            }
+          ]
+        },
+        "after_minus_before": {
+          "diff": 0.0021453613789379038,
+          "ci95": [
+            -0.002121804138208086,
+            0.009814967064357208
+          ]
+        },
+        "met": false
+      },
+      "q3_local": {
+        "platt": {
+          "a": 0.8488774801286523,
+          "b": 0.2394296938039818
+        },
+        "n_tune": 5559,
+        "after": {
+          "n": 5559,
+          "n_positive": 2270,
+          "ece": 0.011422876799860893,
+          "ece_ci95": [
+            0.009255096986229507,
+            0.02082970903209844
+          ],
+          "brier": 0.07471858203130023,
+          "mean_probability": 0.4107639323623093,
+          "observed_rate": 0.40834682496851954,
+          "slope": 1.0066139854293976,
+          "intercept": -0.02799618134965296,
+          "reliability": [
+            {
+              "mean_probability": 0.009809417032877712,
+              "observed_rate": 0.0215633423180593,
+              "n": 371
+            },
+            {
+              "mean_probability": 0.01825046219177305,
+              "observed_rate": 0.016172506738544475,
+              "n": 371
+            },
+            {
+              "mean_probability": 0.028219137784892726,
+              "observed_rate": 0.02425876010781671,
+              "n": 371
+            },
+            {
+              "mean_probability": 0.03978359198561328,
+              "observed_rate": 0.04043126684636118,
+              "n": 371
+            },
+            {
+              "mean_probability": 0.055416841501692585,
+              "observed_rate": 0.0431266846361186,
+              "n": 371
+            },
+            {
+              "mean_probability": 0.07805529716478128,
+              "observed_rate": 0.08355795148247978,
+              "n": 371
+            },
+            {
+              "mean_probability": 0.11415654120287405,
+              "observed_rate": 0.09703504043126684,
+              "n": 371
+            },
+            {
+              "mean_probability": 0.18223160186679915,
+              "observed_rate": 0.16711590296495957,
+              "n": 371
+            },
+            {
+              "mean_probability": 0.3210747141472819,
+              "observed_rate": 0.3018867924528302,
+              "n": 371
+            },
+            {
+              "mean_probability": 0.5879592775495753,
+              "observed_rate": 0.6270270270270271,
+              "n": 370
+            },
+            {
+              "mean_probability": 0.8245068721258224,
+              "observed_rate": 0.7945945945945946,
+              "n": 370
+            },
+            {
+              "mean_probability": 0.9388937678822101,
+              "observed_rate": 0.9405405405405406,
+              "n": 370
+            },
+            {
+              "mean_probability": 0.9791998729212944,
+              "observed_rate": 0.9864864864864865,
+              "n": 370
+            },
+            {
+              "mean_probability": 0.9933029826046927,
+              "observed_rate": 0.9891891891891892,
+              "n": 370
+            },
+            {
+              "mean_probability": 0.9983009798680856,
+              "observed_rate": 1.0,
+              "n": 370
+            }
+          ]
+        },
+        "after_minus_before": {
+          "diff": -0.015821099450556805,
+          "ci95": [
+            -0.020499365487381512,
+            -0.004247911939923882
+          ]
+        },
+        "met": true
+      }
+    },
+    "sustech": {
+      "unit": "image",
+      "q1_raw": {
+        "n": 1151,
+        "n_positive": 520,
+        "ece": 0.03921574664755897,
+        "ece_ci95": [
+          0.031503388437246115,
+          0.05096654999078087
+        ],
+        "brier": 0.030237824931455957,
+        "mean_probability": 0.4211929462762403,
+        "observed_rate": 0.45178105994787143,
+        "slope": 1.5147132699723866,
+        "intercept": 1.6014060200986215,
+        "reliability": [
+          {
+            "mean_probability": 0.0029405213525071257,
+            "observed_rate": 0.012987012987012988,
+            "n": 77
+          },
+          {
+            "mean_probability": 0.00560535222001664,
+            "observed_rate": 0.0,
+            "n": 77
+          },
+          {
+            "mean_probability": 0.008014655877630433,
+            "observed_rate": 0.0,
+            "n": 77
+          },
+          {
+            "mean_probability": 0.011818696127889992,
+            "observed_rate": 0.012987012987012988,
+            "n": 77
+          },
+          {
+            "mean_probability": 0.016415807902329153,
+            "observed_rate": 0.012987012987012988,
+            "n": 77
+          },
+          {
+            "mean_probability": 0.023001331134469477,
+            "observed_rate": 0.0,
+            "n": 77
+          },
+          {
+            "mean_probability": 0.03742003179602809,
+            "observed_rate": 0.012987012987012988,
+            "n": 77
+          },
+          {
+            "mean_probability": 0.08146473871810096,
+            "observed_rate": 0.15584415584415584,
+            "n": 77
+          },
+          {
+            "mean_probability": 0.3838526513669398,
+            "observed_rate": 0.5974025974025974,
+            "n": 77
+          },
+          {
+            "mean_probability": 0.8508844120161874,
+            "observed_rate": 1.0,
+            "n": 77
+          },
+          {
+            "mean_probability": 0.9558418462802838,
+            "observed_rate": 1.0,
+            "n": 77
+          },
+          {
+            "mean_probability": 0.9829807579517365,
+            "observed_rate": 1.0,
+            "n": 76
+          },
+          {
+            "mean_probability": 0.9921070023586875,
+            "observed_rate": 1.0,
+            "n": 76
+          },
+          {
+            "mean_probability": 0.9964663958863208,
+            "observed_rate": 1.0,
+            "n": 76
+          },
+          {
+            "mean_probability": 0.998762392684033,
+            "observed_rate": 1.0,
+            "n": 76
+          }
+        ],
+        "met": true
+      },
+      "q2_global": {
+        "after": {
+          "n": 1151,
+          "n_positive": 520,
+          "ece": 0.06548465716889976,
+          "ece_ci95": [
+            0.05713301224791775,
+            0.07822454217224001
+          ],
+          "brier": 0.0353824871340672,
+          "mean_probability": 0.4156950960147582,
+          "observed_rate": 0.45178105994787143,
+          "slope": 2.1418264346001403,
+          "intercept": 1.9976423405377493,
+          "reliability": [
+            {
+              "mean_probability": 0.013025097126372839,
+              "observed_rate": 0.012987012987012988,
+              "n": 77
+            },
+            {
+              "mean_probability": 0.02085088700130373,
+              "observed_rate": 0.0,
+              "n": 77
+            },
+            {
+              "mean_probability": 0.026730971505576087,
+              "observed_rate": 0.0,
+              "n": 77
+            },
+            {
+              "mean_probability": 0.03500223359642818,
+              "observed_rate": 0.012987012987012988,
+              "n": 77
+            },
+            {
+              "mean_probability": 0.04389078390125713,
+              "observed_rate": 0.012987012987012988,
+              "n": 77
+            },
+            {
+              "mean_probability": 0.05528301675322976,
+              "observed_rate": 0.0,
+              "n": 77
+            },
+            {
+              "mean_probability": 0.07689165891057433,
+              "observed_rate": 0.012987012987012988,
+              "n": 77
+            },
+            {
+              "mean_probability": 0.128928935854149,
+              "observed_rate": 0.15584415584415584,
+              "n": 77
+            },
+            {
+              "mean_probability": 0.370746972745556,
+              "observed_rate": 0.5974025974025974,
+              "n": 77
+            },
+            {
+              "mean_probability": 0.744497283106063,
+              "observed_rate": 1.0,
+              "n": 77
+            },
+            {
+              "mean_probability": 0.8811464918409844,
+              "observed_rate": 1.0,
+              "n": 77
+            },
+            {
+              "mean_probability": 0.9365906231504544,
+              "observed_rate": 1.0,
+              "n": 76
+            },
+            {
+              "mean_probability": 0.9623229607875103,
+              "observed_rate": 1.0,
+              "n": 76
+            },
+            {
+              "mean_probability": 0.9783888731374795,
+              "observed_rate": 1.0,
+              "n": 76
+            },
+            {
+              "mean_probability": 0.9897566471704976,
+              "observed_rate": 1.0,
+              "n": 76
+            }
+          ]
+        },
+        "after_minus_before": {
+          "diff": 0.02626891052134079,
+          "ci95": [
+            0.021552602285535582,
+            0.03233354272513042
+          ]
+        },
+        "met": false
+      },
+      "q3_local": {
+        "platt": {
+          "a": 1.4372775930969062,
+          "b": 1.3976406180479266
+        },
+        "n_tune": 575,
+        "after": {
+          "n": 576,
+          "n_positive": 260,
+          "ece": 0.013884764153753943,
+          "ece_ci95": [
+            0.009131868799883154,
+            0.029774962115258843
+          ],
+          "brier": 0.024282004725159234,
+          "mean_probability": 0.44759979527563615,
+          "observed_rate": 0.4513888888888889,
+          "slope": 1.1215601398031592,
+          "intercept": 0.28363640890022895,
+          "reliability": [
+            {
+              "mean_probability": 0.001119383754552945,
+              "observed_rate": 0.0,
+              "n": 39
+            },
+            {
+              "mean_probability": 0.0024588650515188206,
+              "observed_rate": 0.0,
+              "n": 39
+            },
+            {
+              "mean_probability": 0.004164616282664811,
+              "observed_rate": 0.0,
+              "n": 39
+            },
+            {
+              "mean_probability": 0.007255777066201878,
+              "observed_rate": 0.02564102564102564,
+              "n": 39
+            },
+            {
+              "mean_probability": 0.011664699404014059,
+              "observed_rate": 0.0,
+              "n": 39
+            },
+            {
+              "mean_probability": 0.020127823208458386,
+              "observed_rate": 0.0,
+              "n": 39
+            },
+            {
+              "mean_probability": 0.035938763034662785,
+              "observed_rate": 0.0,
+              "n": 38
+            },
+            {
+              "mean_probability": 0.11074006118205612,
+              "observed_rate": 0.18421052631578946,
+              "n": 38
+            },
+            {
+              "mean_probability": 0.6152079928136084,
+              "observed_rate": 0.631578947368421,
+              "n": 38
+            },
+            {
+              "mean_probability": 0.9796550592849298,
+              "observed_rate": 1.0,
+              "n": 38
+            },
+            {
+              "mean_probability": 0.9963913576121057,
+              "observed_rate": 1.0,
+              "n": 38
+            },
+            {
+              "mean_probability": 0.9991029119169188,
+              "observed_rate": 1.0,
+              "n": 38
+            },
+            {
+              "mean_probability": 0.9997183320947123,
+              "observed_rate": 1.0,
+              "n": 38
+            },
+            {
+              "mean_probability": 0.9999126667526054,
+              "observed_rate": 1.0,
+              "n": 38
+            },
+            {
+              "mean_probability": 0.9999809251199107,
+              "observed_rate": 1.0,
+              "n": 38
+            }
+          ]
+        },
+        "after_minus_before": {
+          "diff": -0.0314104194144098,
+          "ci95": [
+            -0.03629139679429578,
+            -0.014316374535879854
+          ]
+        },
+        "met": true
+      }
+    },
+    "paraguay": {
+      "unit": "image",
+      "q1_raw": {
+        "n": 1437,
+        "n_positive": 726,
+        "ece": 0.02155686054614009,
+        "ece_ci95": [
+          0.01571546539658962,
+          0.03848399634243313
+        ],
+        "brier": 0.06812222615765848,
+        "mean_probability": 0.4890552507877083,
+        "observed_rate": 0.5052192066805845,
+        "slope": 0.8879786276635825,
+        "intercept": 0.190228589889141,
+        "reliability": [
+          {
+            "mean_probability": 0.004517252709774766,
+            "observed_rate": 0.010416666666666666,
+            "n": 96
+          },
+          {
+            "mean_probability": 0.010045354560134001,
+            "observed_rate": 0.010416666666666666,
+            "n": 96
+          },
+          {
+            "mean_probability": 0.01718164686462842,
+            "observed_rate": 0.052083333333333336,
+            "n": 96
+          },
+          {
+            "mean_probability": 0.028672885401950527,
+            "observed_rate": 0.08333333333333333,
+            "n": 96
+          },
+          {
+            "mean_probability": 0.048919834584618606,
+            "observed_rate": 0.09375,
+            "n": 96
+          },
+          {
+            "mean_probability": 0.08814427924032013,
+            "observed_rate": 0.09375,
+            "n": 96
+          },
+          {
+            "mean_probability": 0.17565924200850228,
+            "observed_rate": 0.19791666666666666,
+            "n": 96
+          },
+          {
+            "mean_probability": 0.37516958514849347,
+            "observed_rate": 0.4166666666666667,
+            "n": 96
+          },
+          {
+            "mean_probability": 0.7144568425913652,
+            "observed_rate": 0.7708333333333334,
+            "n": 96
+          },
+          {
+            "mean_probability": 0.9231820373485485,
+            "observed_rate": 0.8958333333333334,
+            "n": 96
+          },
+          {
+            "mean_probability": 0.9783847437550625,
+            "observed_rate": 0.9895833333333334,
+            "n": 96
+          },
+          {
+            "mean_probability": 0.9921804834157228,
+            "observed_rate": 0.9791666666666666,
+            "n": 96
+          },
+          {
+            "mean_probability": 0.9969811853609587,
+            "observed_rate": 1.0,
+            "n": 95
+          },
+          {
+            "mean_probability": 0.9987493947932594,
+            "observed_rate": 1.0,
+            "n": 95
+          },
+          {
+            "mean_probability": 0.9995013500514783,
+            "observed_rate": 1.0,
+            "n": 95
+          }
+        ],
+        "met": true
+      },
+      "q2_global": {
+        "after": {
+          "n": 1437,
+          "n_positive": 726,
+          "ece": 0.03326045079194589,
+          "ece_ci95": [
+            0.027903520552769116,
+            0.05066268526777768
+          ],
+          "brier": 0.06965660982571693,
+          "mean_probability": 0.4839947013331401,
+          "observed_rate": 0.5052192066805845,
+          "slope": 1.2551827941518734,
+          "intercept": 0.4220624053144532,
+          "reliability": [
+            {
+              "mean_probability": 0.017728172488441354,
+              "observed_rate": 0.010416666666666666,
+              "n": 96
+            },
+            {
+              "mean_probability": 0.031195345957931483,
+              "observed_rate": 0.010416666666666666,
+              "n": 96
+            },
+            {
+              "mean_probability": 0.04522515840055397,
+              "observed_rate": 0.052083333333333336,
+              "n": 96
+            },
+            {
+              "mean_probability": 0.06418665285402907,
+              "observed_rate": 0.08333333333333333,
+              "n": 96
+            },
+            {
+              "mean_probability": 0.09224609378479072,
+              "observed_rate": 0.09375,
+              "n": 96
+            },
+            {
+              "mean_probability": 0.13670582042308335,
+              "observed_rate": 0.09375,
+              "n": 96
+            },
+            {
+              "mean_probability": 0.21695219031673452,
+              "observed_rate": 0.19791666666666666,
+              "n": 96
+            },
+            {
+              "mean_probability": 0.3661919077732403,
+              "observed_rate": 0.4166666666666667,
+              "n": 96
+            },
+            {
+              "mean_probability": 0.6190564227735367,
+              "observed_rate": 0.7708333333333334,
+              "n": 96
+            },
+            {
+              "mean_probability": 0.8326843268970926,
+              "observed_rate": 0.8958333333333334,
+              "n": 96
+            },
+            {
+              "mean_probability": 0.9260491105435545,
+              "observed_rate": 0.9895833333333334,
+              "n": 96
+            },
+            {
+              "mean_probability": 0.9626828377879892,
+              "observed_rate": 0.9791666666666666,
+              "n": 96
+            },
+            {
+              "mean_probability": 0.9806937513218453,
+              "observed_rate": 1.0,
+              "n": 95
+            },
+            {
+              "mean_probability": 0.9895354623370332,
+              "observed_rate": 1.0,
+              "n": 95
+            },
+            {
+              "mean_probability": 0.9945455018740532,
+              "observed_rate": 1.0,
+              "n": 95
+            }
+          ]
+        },
+        "after_minus_before": {
+          "diff": 0.0117035902458058,
+          "ci95": [
+            0.0008761179481250396,
+            0.023056874596675266
+          ]
+        },
+        "met": false
+      },
+      "q3_local": {
+        "platt": {
+          "a": 0.8682140087044494,
+          "b": 0.1301490547340912
+        },
+        "n_tune": 718,
+        "after": {
+          "n": 719,
+          "n_positive": 363,
+          "ece": 0.02648780238234926,
+          "ece_ci95": [
+            0.02145770965963114,
+            0.05055236407667134
+          ],
+          "brier": 0.06467393385517306,
+          "mean_probability": 0.4985654822749877,
+          "observed_rate": 0.5048678720445062,
+          "slope": 1.0487792141690744,
+          "intercept": 0.1213538449511381,
+          "reliability": [
+            {
+              "mean_probability": 0.00988018136212312,
+              "observed_rate": 0.020833333333333332,
+              "n": 48
+            },
+            {
+              "mean_probability": 0.019967960205233257,
+              "observed_rate": 0.0,
+              "n": 48
+            },
+            {
+              "mean_probability": 0.03115070034994741,
+              "observed_rate": 0.08333333333333333,
+              "n": 48
+            },
+            {
+              "mean_probability": 0.05041207633564907,
+              "observed_rate": 0.020833333333333332,
+              "n": 48
+            },
+            {
+              "mean_probability": 0.0841408195879184,
+              "observed_rate": 0.08333333333333333,
+              "n": 48
+            },
+            {
+              "mean_probability": 0.12591366176710916,
+              "observed_rate": 0.0625,
+              "n": 48
+            },
+            {
+              "mean_probability": 0.21822352487446797,
+              "observed_rate": 0.20833333333333334,
+              "n": 48
+            },
+            {
+              "mean_probability": 0.38645247471825495,
+              "observed_rate": 0.4375,
+              "n": 48
+            },
+            {
+              "mean_probability": 0.7039403941631898,
+              "observed_rate": 0.7916666666666666,
+              "n": 48
+            },
+            {
+              "mean_probability": 0.9154026613660312,
+              "observed_rate": 0.9375,
+              "n": 48
+            },
+            {
+              "mean_probability": 0.9680409629002876,
+              "observed_rate": 0.9791666666666666,
+              "n": 48
+            },
+            {
+              "mean_probability": 0.9858556204444692,
+              "observed_rate": 0.9583333333333334,
+              "n": 48
+            },
+            {
+              "mean_probability": 0.9936509143579398,
+              "observed_rate": 1.0,
+              "n": 48
+            },
+            {
+              "mean_probability": 0.9971222846167328,
+              "observed_rate": 1.0,
+              "n": 48
+            },
+            {
+              "mean_probability": 0.9987484761137705,
+              "observed_rate": 1.0,
+              "n": 47
+            }
+          ]
+        },
+        "after_minus_before": {
+          "diff": -0.0027439874265951653,
+          "ci95": [
+            -0.010454378413477112,
+            0.00811690260813201
+          ]
+        },
+        "met": false
+      }
+    },
+    "deepdrid": {
+      "unit": "patient",
+      "q1_raw": {
+        "n": 2000,
+        "n_positive": 1086,
+        "ece": 0.06721831076790113,
+        "ece_ci95": [
+          0.053760043676788355,
+          0.08750265883988467
+        ],
+        "brier": 0.125877610284759,
+        "mean_probability": 0.5409434947426198,
+        "observed_rate": 0.543,
+        "slope": 0.5575333823249515,
+        "intercept": -0.10107208273766745,
+        "reliability": [
+          {
+            "mean_probability": 0.01012069589993569,
+            "observed_rate": 0.12686567164179105,
+            "n": 134
+          },
+          {
+            "mean_probability": 0.024201588037965904,
+            "observed_rate": 0.12686567164179105,
+            "n": 134
+          },
+          {
+            "mean_probability": 0.03999838374777517,
+            "observed_rate": 0.1044776119402985,
+            "n": 134
+          },
+          {
+            "mean_probability": 0.06430918639942781,
+            "observed_rate": 0.13432835820895522,
+            "n": 134
+          },
+          {
+            "mean_probability": 0.10297732538918951,
+            "observed_rate": 0.14925373134328357,
+            "n": 134
+          },
+          {
+            "mean_probability": 0.18101426846998975,
+            "observed_rate": 0.24060150375939848,
+            "n": 133
+          },
+          {
+            "mean_probability": 0.34542237659146013,
+            "observed_rate": 0.38345864661654133,
+            "n": 133
+          },
+          {
+            "mean_probability": 0.6040131438495522,
+            "observed_rate": 0.6240601503759399,
+            "n": 133
+          },
+          {
+            "mean_probability": 0.8437317018222091,
+            "observed_rate": 0.7218045112781954,
+            "n": 133
+          },
+          {
+            "mean_probability": 0.9451188431646591,
+            "observed_rate": 0.8045112781954887,
+            "n": 133
+          },
+          {
+            "mean_probability": 0.9817207056776922,
+            "observed_rate": 0.8947368421052632,
+            "n": 133
+          },
+          {
+            "mean_probability": 0.99399967749316,
+            "observed_rate": 0.9097744360902256,
+            "n": 133
+          },
+          {
+            "mean_probability": 0.9976076322390621,
+            "observed_rate": 0.9548872180451128,
+            "n": 133
+          },
+          {
+            "mean_probability": 0.9988651141188198,
+            "observed_rate": 0.9924812030075187,
+            "n": 133
+          },
+          {
+            "mean_probability": 0.9995714045108709,
+            "observed_rate": 0.9924812030075187,
+            "n": 133
+          }
+        ],
+        "met": false
+      },
+      "q2_global": {
+        "after": {
+          "n": 2000,
+          "n_positive": 1086,
+          "ece": 0.038147905245668905,
+          "ece_ci95": [
+            0.02974347754095242,
+            0.06206528516860333
+          ],
+          "brier": 0.12189025828529378,
+          "mean_probability": 0.532154692403471,
+          "observed_rate": 0.543,
+          "slope": 0.7878331046211936,
+          "intercept": 0.04486076631726151,
+          "reliability": [
+            {
+              "mean_probability": 0.030918610197409307,
+              "observed_rate": 0.12686567164179105,
+              "n": 134
+            },
+            {
+              "mean_probability": 0.05712696270441673,
+              "observed_rate": 0.12686567164179105,
+              "n": 134
+            },
+            {
+              "mean_probability": 0.0805468851334497,
+              "observed_rate": 0.1044776119402985,
+              "n": 134
+            },
+            {
+              "mean_probability": 0.1108808678435151,
+              "observed_rate": 0.13432835820895522,
+              "n": 134
+            },
+            {
+              "mean_probability": 0.1521239644455319,
+              "observed_rate": 0.14925373134328357,
+              "n": 134
+            },
+            {
+              "mean_probability": 0.22135615595432412,
+              "observed_rate": 0.24060150375939848,
+              "n": 133
+            },
+            {
+              "mean_probability": 0.3454426344578159,
+              "observed_rate": 0.38345864661654133,
+              "n": 133
+            },
+            {
+              "mean_probability": 0.5298706926664764,
+              "observed_rate": 0.6240601503759399,
+              "n": 133
+            },
+            {
+              "mean_probability": 0.7362029165094531,
+              "observed_rate": 0.7218045112781954,
+              "n": 133
+            },
+            {
+              "mean_probability": 0.8629818355058613,
+              "observed_rate": 0.8045112781954887,
+              "n": 133
+            },
+            {
+              "mean_probability": 0.9338620880292094,
+              "observed_rate": 0.8947368421052632,
+              "n": 133
+            },
+            {
+              "mean_probability": 0.9689224648023153,
+              "observed_rate": 0.9097744360902256,
+              "n": 133
+            },
+            {
+              "mean_probability": 0.9835144305817674,
+              "observed_rate": 0.9548872180451128,
+              "n": 133
+            },
+            {
+              "mean_probability": 0.9902279717337451,
+              "observed_rate": 0.9924812030075187,
+              "n": 133
+            },
+            {
+              "mean_probability": 0.9951026285822099,
+              "observed_rate": 0.9924812030075187,
+              "n": 133
+            }
+          ]
+        },
+        "after_minus_before": {
+          "diff": -0.02907040552223223,
+          "ci95": [
+            -0.036942614638305775,
+            -0.014174661053671676
+          ]
+        },
+        "met": true
+      },
+      "q3_local": {
+        "platt": {
+          "a": 0.5895160301725842,
+          "b": 0.05533970312853646
+        },
+        "n_tune": 1000,
+        "after": {
+          "n": 1000,
+          "n_positive": 540,
+          "ece": 0.047796918095697916,
+          "ece_ci95": [
+            0.0389979392592353,
+            0.07791498675584883
+          ],
+          "brier": 0.1246045680269324,
+          "mean_probability": 0.5758982069701117,
+          "observed_rate": 0.54,
+          "slope": 0.9078384072036331,
+          "intercept": -0.29574729478425427,
+          "reliability": [
+            {
+              "mean_probability": 0.06829051682126343,
+              "observed_rate": 0.14925373134328357,
+              "n": 67
+            },
+            {
+              "mean_probability": 0.11231021350830118,
+              "observed_rate": 0.05970149253731343,
+              "n": 67
+            },
+            {
+              "mean_probability": 0.1492345580621767,
+              "observed_rate": 0.05970149253731343,
+              "n": 67
+            },
+            {
+              "mean_probability": 0.19370264918266594,
+              "observed_rate": 0.1044776119402985,
+              "n": 67
+            },
+            {
+              "mean_probability": 0.24401740918638043,
+              "observed_rate": 0.22388059701492538,
+              "n": 67
+            },
+            {
+              "mean_probability": 0.32982411300067815,
+              "observed_rate": 0.3283582089552239,
+              "n": 67
+            },
+            {
+              "mean_probability": 0.44556648536144533,
+              "observed_rate": 0.373134328358209,
+              "n": 67
+            },
+            {
+              "mean_probability": 0.6145038220861918,
+              "observed_rate": 0.5671641791044776,
+              "n": 67
+            },
+            {
+              "mean_probability": 0.7836779883755822,
+              "observed_rate": 0.7910447761194029,
+              "n": 67
+            },
+            {
+              "mean_probability": 0.8781662952904938,
+              "observed_rate": 0.746268656716418,
+              "n": 67
+            },
+            {
+              "mean_probability": 0.9331677052680664,
+              "observed_rate": 0.8636363636363636,
+              "n": 66
+            },
+            {
+              "mean_probability": 0.963293228947148,
+              "observed_rate": 0.9393939393939394,
+              "n": 66
+            },
+            {
+              "mean_probability": 0.9767627235524928,
+              "observed_rate": 0.9545454545454546,
+              "n": 66
+            },
+            {
+              "mean_probability": 0.9843750695305793,
+              "observed_rate": 0.9848484848484849,
+              "n": 66
+            },
+            {
+              "mean_probability": 0.9909695387846639,
+              "observed_rate": 0.9848484848484849,
+              "n": 66
+            }
+          ]
+        },
+        "after_minus_before": {
+          "diff": -0.0261200384472932,
+          "ci95": [
+            -0.04290770118107389,
+            0.001572587331006932
+          ]
+        },
+        "met": false
+      }
+    },
+    "messidor2": {
+      "unit": "patient",
+      "q1_raw": {
+        "n": 1744,
+        "n_positive": 727,
+        "ece": 0.07687301787638817,
+        "ece_ci95": [
+          0.06234643721137861,
+          0.09724667794653094
+        ],
+        "brier": 0.13576022781829675,
+        "mean_probability": 0.36912488652874637,
+        "observed_rate": 0.4168577981651376,
+        "slope": 0.6200440864410708,
+        "intercept": 0.13773214798931674,
+        "reliability": [
+          {
+            "mean_probability": 0.005213589927890044,
+            "observed_rate": 0.017094017094017096,
+            "n": 117
+          },
+          {
+            "mean_probability": 0.01159927884164529,
+            "observed_rate": 0.11965811965811966,
+            "n": 117
+          },
+          {
+            "mean_probability": 0.018568344875915438,
+            "observed_rate": 0.09401709401709402,
+            "n": 117
+          },
+          {
+            "mean_probability": 0.02699485894006032,
+            "observed_rate": 0.13675213675213677,
+            "n": 117
+          },
+          {
+            "mean_probability": 0.03939049584983752,
+            "observed_rate": 0.13793103448275862,
+            "n": 116
+          },
+          {
+            "mean_probability": 0.06037092372646619,
+            "observed_rate": 0.22413793103448276,
+            "n": 116
+          },
+          {
+            "mean_probability": 0.09552256441835699,
+            "observed_rate": 0.2413793103448276,
+            "n": 116
+          },
+          {
+            "mean_probability": 0.15399204374387346,
+            "observed_rate": 0.3017241379310345,
+            "n": 116
+          },
+          {
+            "mean_probability": 0.25069883941062565,
+            "observed_rate": 0.31896551724137934,
+            "n": 116
+          },
+          {
+            "mean_probability": 0.40762244781543466,
+            "observed_rate": 0.3879310344827586,
+            "n": 116
+          },
+          {
+            "mean_probability": 0.6435575911711002,
+            "observed_rate": 0.5431034482758621,
+            "n": 116
+          },
+          {
+            "mean_probability": 0.8646572936197807,
+            "observed_rate": 0.7758620689655172,
+            "n": 116
+          },
+          {
+            "mean_probability": 0.9756296729219371,
+            "observed_rate": 0.9655172413793104,
+            "n": 116
+          },
+          {
+            "mean_probability": 0.9960841125455396,
+            "observed_rate": 1.0,
+            "n": 116
+          },
+          {
+            "mean_probability": 0.9991619597221243,
+            "observed_rate": 1.0,
+            "n": 116
+          }
+        ],
+        "met": false
+      },
+      "q2_global": {
+        "after": {
+          "n": 1744,
+          "n_positive": 727,
+          "ece": 0.04899983079024689,
+          "ece_ci95": [
+            0.041295858891901266,
+            0.07211095997295337
+          ],
+          "brier": 0.13068131405819003,
+          "mean_probability": 0.37066893642922005,
+          "observed_rate": 0.4168577981651376,
+          "slope": 0.87655611567462,
+          "intercept": 0.2995748355733652,
+          "reliability": [
+            {
+              "mean_probability": 0.019528542632282254,
+              "observed_rate": 0.017094017094017096,
+              "n": 117
+            },
+            {
+              "mean_probability": 0.034466007597165456,
+              "observed_rate": 0.11965811965811966,
+              "n": 117
+            },
+            {
+              "mean_probability": 0.047742281179699905,
+              "observed_rate": 0.09401709401709402,
+              "n": 117
+            },
+            {
+              "mean_probability": 0.06169687440902816,
+              "observed_rate": 0.13675213675213677,
+              "n": 117
+            },
+            {
+              "mean_probability": 0.0797465308749346,
+              "observed_rate": 0.13793103448275862,
+              "n": 116
+            },
+            {
+              "mean_probability": 0.10636839787803283,
+              "observed_rate": 0.22413793103448276,
+              "n": 116
+            },
+            {
+              "mean_probability": 0.1446080651835678,
+              "observed_rate": 0.2413793103448276,
+              "n": 116
+            },
+            {
+              "mean_probability": 0.19897273042440222,
+              "observed_rate": 0.3017241379310345,
+              "n": 116
+            },
+            {
+              "mean_probability": 0.2766149026481754,
+              "observed_rate": 0.31896551724137934,
+              "n": 116
+            },
+            {
+              "mean_probability": 0.389454117253304,
+              "observed_rate": 0.3879310344827586,
+              "n": 116
+            },
+            {
+              "mean_probability": 0.5602555855690939,
+              "observed_rate": 0.5431034482758621,
+              "n": 116
+            },
+            {
+              "mean_probability": 0.7603292859426058,
+              "observed_rate": 0.7758620689655172,
+              "n": 116
+            },
+            {
+              "mean_probability": 0.9222171172216372,
+              "observed_rate": 0.9655172413793104,
+              "n": 116
+            },
+            {
+              "mean_probability": 0.9772032583685489,
+              "observed_rate": 1.0,
+              "n": 116
+            },
+            {
+              "mean_probability": 0.9922031254618455,
+              "observed_rate": 1.0,
+              "n": 116
+            }
+          ]
+        },
+        "after_minus_before": {
+          "diff": -0.027873187086141282,
+          "ci95": [
+            -0.032326083138260624,
+            -0.011068937917229125
+          ]
+        },
+        "met": true
+      },
+      "q3_local": {
+        "platt": {
+          "a": 0.6548227433955474,
+          "b": 0.17027465071541614
+        },
+        "n_tune": 871,
+        "after": {
+          "n": 873,
+          "n_positive": 366,
+          "ece": 0.04801270328633501,
+          "ece_ci95": [
+            0.03974435010757879,
+            0.08377839504851584
+          ],
+          "brier": 0.13517838327083806,
+          "mean_probability": 0.4177198427566286,
+          "observed_rate": 0.41924398625429554,
+          "slope": 0.8993638476820958,
+          "intercept": -0.04247917144777271,
+          "reliability": [
+            {
+              "mean_probability": 0.036373173780725285,
+              "observed_rate": 0.05084745762711865,
+              "n": 59
+            },
+            {
+              "mean_probability": 0.06017369967460307,
+              "observed_rate": 0.06779661016949153,
+              "n": 59
+            },
+            {
+              "mean_probability": 0.07972513265504531,
+              "observed_rate": 0.0847457627118644,
+              "n": 59
+            },
+            {
+              "mean_probability": 0.10104510223536509,
+              "observed_rate": 0.15517241379310345,
+              "n": 58
+            },
+            {
+              "mean_probability": 0.1250931813339621,
+              "observed_rate": 0.1206896551724138,
+              "n": 58
+            },
+            {
+              "mean_probability": 0.16310253238942687,
+              "observed_rate": 0.2413793103448276,
+              "n": 58
+            },
+            {
+              "mean_probability": 0.21339312366472216,
+              "observed_rate": 0.3275862068965517,
+              "n": 58
+            },
+            {
+              "mean_probability": 0.28660304433391315,
+              "observed_rate": 0.3275862068965517,
+              "n": 58
+            },
+            {
+              "mean_probability": 0.3785843178143884,
+              "observed_rate": 0.3620689655172414,
+              "n": 58
+            },
+            {
+              "mean_probability": 0.49556179302446324,
+              "observed_rate": 0.27586206896551724,
+              "n": 58
+            },
+            {
+              "mean_probability": 0.636704184468279,
+              "observed_rate": 0.6206896551724138,
+              "n": 58
+            },
+            {
+              "mean_probability": 0.8001299086650038,
+              "observed_rate": 0.7068965517241379,
+              "n": 58
+            },
+            {
+              "mean_probability": 0.9365992006861655,
+              "observed_rate": 0.9655172413793104,
+              "n": 58
+            },
+            {
+              "mean_probability": 0.9795623061218823,
+              "observed_rate": 1.0,
+              "n": 58
+            },
+            {
+              "mean_probability": 0.9917139667456129,
+              "observed_rate": 1.0,
+              "n": 58
+            }
+          ]
+        },
+        "after_minus_before": {
+          "diff": -0.04525924151315106,
+          "ci95": [
+            -0.047843242635223646,
+            -0.012316877540237204
+          ]
+        },
+        "met": true
+      }
+    },
+    "jichi_test": {
+      "unit": "patient",
+      "q1_raw": {
+        "n": 2697,
+        "n_positive": 847,
+        "ece": 0.07091096259116944,
+        "ece_ci95": [
+          0.06008554574065197,
+          0.08706240943598165
+        ],
+        "brier": 0.10957578364858156,
+        "mean_probability": 0.24372503082922317,
+        "observed_rate": 0.3140526510938079,
+        "slope": 0.6611566744243783,
+        "intercept": 0.42751697883243145,
+        "reliability": [
+          {
+            "mean_probability": 0.002981393786871599,
+            "observed_rate": 0.05,
+            "n": 180
+          },
+          {
+            "mean_probability": 0.0057475766011824215,
+            "observed_rate": 0.03888888888888889,
+            "n": 180
+          },
+          {
+            "mean_probability": 0.007989203293497364,
+            "observed_rate": 0.05,
+            "n": 180
+          },
+          {
+            "mean_probability": 0.010739575900758306,
+            "observed_rate": 0.12222222222222222,
+            "n": 180
+          },
+          {
+            "mean_probability": 0.013771817533092366,
+            "observed_rate": 0.1111111111111111,
+            "n": 180
+          },
+          {
+            "mean_probability": 0.017886585612884826,
+            "observed_rate": 0.08333333333333333,
+            "n": 180
+          },
+          {
+            "mean_probability": 0.023830817008597984,
+            "observed_rate": 0.10555555555555556,
+            "n": 180
+          },
+          {
+            "mean_probability": 0.03248294046562579,
+            "observed_rate": 0.1388888888888889,
+            "n": 180
+          },
+          {
+            "mean_probability": 0.04597211929245128,
+            "observed_rate": 0.18888888888888888,
+            "n": 180
+          },
+          {
+            "mean_probability": 0.07245370265510347,
+            "observed_rate": 0.18333333333333332,
+            "n": 180
+          },
+          {
+            "mean_probability": 0.15730372423099148,
+            "observed_rate": 0.3,
+            "n": 180
+          },
+          {
+            "mean_probability": 0.45552175864577293,
+            "observed_rate": 0.5222222222222223,
+            "n": 180
+          },
+          {
+            "mean_probability": 0.8382510772630489,
+            "observed_rate": 0.8379888268156425,
+            "n": 179
+          },
+          {
+            "mean_probability": 0.9840064375094195,
+            "observed_rate": 0.994413407821229,
+            "n": 179
+          },
+          {
+            "mean_probability": 0.9985457781972832,
+            "observed_rate": 0.994413407821229,
+            "n": 179
+          }
+        ],
+        "met": false
+      },
+      "q2_global": {
+        "after": {
+          "n": 2697,
+          "n_positive": 847,
+          "ece": 0.06097178435201719,
+          "ece_ci95": [
+            0.04763720451477259,
+            0.07484381522739086
+          ],
+          "brier": 0.10685849434717193,
+          "mean_probability": 0.25308086674179076,
+          "observed_rate": 0.3140526510938079,
+          "slope": 0.9345753646618311,
+          "intercept": 0.6001707872060625,
+          "reliability": [
+            {
+              "mean_probability": 0.01326342171214623,
+              "observed_rate": 0.05,
+              "n": 180
+            },
+            {
+              "mean_probability": 0.021214920940790614,
+              "observed_rate": 0.03888888888888889,
+              "n": 180
+            },
+            {
+              "mean_probability": 0.026689860039979883,
+              "observed_rate": 0.05,
+              "n": 180
+            },
+            {
+              "mean_probability": 0.032763965234248,
+              "observed_rate": 0.12222222222222222,
+              "n": 180
+            },
+            {
+              "mean_probability": 0.03890789204456086,
+              "observed_rate": 0.1111111111111111,
+              "n": 180
+            },
+            {
+              "mean_probability": 0.0465690956236332,
+              "observed_rate": 0.08333333333333333,
+              "n": 180
+            },
+            {
+              "mean_probability": 0.056667490840430754,
+              "observed_rate": 0.10555555555555556,
+              "n": 180
+            },
+            {
+              "mean_probability": 0.06998925398442592,
+              "observed_rate": 0.1388888888888889,
+              "n": 180
+            },
+            {
+              "mean_probability": 0.08854890925100424,
+              "observed_rate": 0.18888888888888888,
+              "n": 180
+            },
+            {
+              "mean_probability": 0.12005052209540161,
+              "observed_rate": 0.18333333333333332,
+              "n": 180
+            },
+            {
+              "mean_probability": 0.20068847417485358,
+              "observed_rate": 0.3,
+              "n": 180
+            },
+            {
+              "mean_probability": 0.423511074770939,
+              "observed_rate": 0.5222222222222223,
+              "n": 180
+            },
+            {
+              "mean_probability": 0.736501396622254,
+              "observed_rate": 0.8379888268156425,
+              "n": 179
+            },
+            {
+              "mean_probability": 0.9426685381086121,
+              "observed_rate": 0.994413407821229,
+              "n": 179
+            },
+            {
+              "mean_probability": 0.9887821271371514,
+              "observed_rate": 0.994413407821229,
+              "n": 179
+            }
+          ]
+        },
+        "after_minus_before": {
+          "diff": -0.009939178239152253,
+          "ci95": [
+            -0.01894388189237981,
+            -0.007871640141774307
+          ]
+        },
+        "met": false
+      },
+      "q3_local": {
+        "skipped": "scores de K1 disponibles sur la moitié « test » seulement"
+      }
+    }
+  },
+  "criteria": {
+    "q1_raw_all_bases": false,
+    "q2_global_all_bases": false,
+    "q3_local_by_base": {
+      "mmrdr": true,
+      "sustech": true,
+      "paraguay": false,
+      "deepdrid": false,
+      "messidor2": true,
+      "jichi_test": null
+    }
+  }
+}

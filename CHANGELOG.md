@@ -20,6 +20,7 @@ selon [SemVer](https://semver.org/lang/fr/).
   les fausses alertes et augmente les omissions. Détail dans la note commerciale.
 
 ### Ajouté
+- Calibration propre à K1 (29 déc., passage unique après le plan) : score brut calibré sur MMRDR, SUSTech-SYSU et le Paraguay (ECE 0,022 à 0,039), pas sur DeepDRiD, Messidor-2 ni Jichi (0,067 à 0,077, scores trop tranchés) ; aucun recalage global ne convient partout ; recalage par site efficace sur MMRDR, SUSTech-SYSU et Messidor-2 ; le score reste affiché comme un score (`results/k1_calibration.json`, `docs/plans/k1_calibration.md`).
 - Plan de la calibration propre à K1 (29 déc., avant tout calcul) : score brut, recalage global appris sur la validation EyePACS de K1 et recalage par site sur six bases déjà lues, ECE ≤ 0,05 comme pour Jichi ; passage unique (`docs/plans/k1_calibration.md`, `scripts/k1_calibration.py`, `tests/test_k1_calibration.py`).
 - Typographie (28 déc.) : points de suspension « … » au lieu de « ... » dans `docs/DERMATOLOGIE.md`, `docs/QUALITE_EXPOSITION.md` et `docs/USE_CASES.md`.
 - Réponse aux demandes du 23 décembre (28 déc.) : section « Prêt pour les décisions » (K1 et seuil par site, seuil « à adresser », décision par patient avec K1 et son résultat, validation par patient toujours sans base jamais lue) ; état avant la version candidate (`docs/REPONSE_DEMANDES_23_DEC.md`).
