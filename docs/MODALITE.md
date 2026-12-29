@@ -52,7 +52,8 @@ erreur : une dermoscopie classée « inconnu ».
 Le routeur n'est pas branché automatiquement dans `predict.py`. Avec un critère non
 atteint, le choix proposé est de l'utiliser comme garde-fou (refuser les images
 « inconnu » et signaler une modalité inattendue), le choix de la modalité restant
-déclaré par l'utilisateur. À décider avec le tuteur.
+déclaré par l'utilisateur. Décidé le 12 novembre : avertissement actif par défaut, sans blocage
+([mode avertissement](#mode-avertissement-dans-predictpy-12-novembre-2026)).
 
 ## Limites
 
