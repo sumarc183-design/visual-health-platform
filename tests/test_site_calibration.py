@@ -205,7 +205,7 @@ def verified(data):
         **data,
         "patients_with_dr": 40,
         "validation": proof,
-        "images": 110,
+        "images": max(MIN_THRESHOLD_IMAGES, data["patients"]),
         "candidate_threshold": data["threshold"],
     }
 
