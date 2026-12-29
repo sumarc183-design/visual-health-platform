@@ -15,7 +15,8 @@ Le résumé d'une page est dans le [README](../README.md).
 Trois maladies passent par le même socle : rétinopathie diabétique, lésions de la peau en
 dermoscopie et glaucome (3e indication retenue le 11 décembre, en démonstration de modularité).
 
-- **Dépistage de la rétinopathie diabétique** (`--dr-screening`, Green). Sur trois bases
+- **Dépistage de la rétinopathie diabétique, référence V** (Green figé, servi par `--dr-screening`
+  jusqu'au passage à K1 le 29 décembre). Sur trois bases
   externes, il repère 83 % (Messidor-2), 95 % (IDRiD, sans les 43 images communes avec
   l'entraînement) et 95 % (DeepDRiD) des rétinopathies. En contrepartie, environ **une image sans rétinopathie sur deux
   déclenche une fausse alerte** (spécificité par image 0,41 à 0,49). L'option
