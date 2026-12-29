@@ -49,10 +49,11 @@ Plan validé avant calcul, passage unique ([résultat](plans/score_de_confiance.
 - **Mélanome (tête peau servie)** : renvoyer à un humain les cas proches du seuil (6,4 % des
   lésions de MILK10k) améliore la sensibilité (+0,027) et la spécificité (+0,020) sur les
   autres cas. Critère atteint.
-- **Rétinopathie (`--dr-screening`)** : la même bande n'améliore pas la spécificité sur
+- **Rétinopathie (V, alors servi par `--dr-screening`)** : la même bande n'améliore pas la spécificité sur
   DeepDRiD ni sur Messidor-2. Critère non atteint.
 - **Calibration hors site** : ECE 0,02 pour le mélanome sur MILK10k, mais 0,11 à 0,12 pour la
-  rétinopathie sur DeepDRiD et Messidor-2.
+  rétinopathie (V) sur DeepDRiD et Messidor-2. Pour K1, servi depuis le 29 décembre : score brut
+  sous 0,05 sur trois bases sur six ([calibration de K1](plans/k1_calibration.md)).
 
 ## Ce qu'on en retient
 
