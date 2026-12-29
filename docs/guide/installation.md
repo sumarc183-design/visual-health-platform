@@ -105,7 +105,7 @@ variantes DINOv2 (ViT-L/14) ne le sont pas.
 ## Reprendre sur un autre ordinateur
 
 `git clone` ne suffit pas : données, poids, caches et plusieurs fichiers de résultats
-restent hors de Git (taille ou diffusion non prévue). État au 29 décembre 2026 : 28 bases dans `data/raw/`.
+restent hors de Git (taille ou diffusion non prévue). État au 29 décembre 2026 : 28 bases dans `data/raw/`, 67 Go au total.
 
 Les têtes `heads/*.pt` sont dans Git depuis le 11 novembre : `predict.py` marche dès le
 clone, avec les poids de base. **Le plus simple** : copier le dossier du projet entier (disque externe ou sauvegarde
