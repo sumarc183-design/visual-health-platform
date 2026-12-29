@@ -2,7 +2,7 @@
 
 **Lecture au 29 décembre 2026.** Les mesures historiques du dépistage « servi » et de sa
 calibration concernent V (RETFound-Green), sauf mention explicite de K1. La version candidate
-1.7.0rc1 utilise K1 sur la branche de préparation. La [carte du modèle](MODEL_CARD.md)
+1.7.0rc1 sert K1 par défaut pour `--dr-screening`. La [carte du modèle](MODEL_CARD.md)
 distingue les résultats par patient, par examen et par image.
 
 Le résumé d'une page est dans le [README](../README.md).

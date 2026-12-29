@@ -4,22 +4,22 @@ Format inspiré des *Model Cards* (Mitchell et al., 2019).
 
 ## Description
 
-Version candidate 1.7.0rc1 du 29 décembre 2026. K1 est le dépistage de recherche de la
-branche de préparation. La référence V reste disponible. Les deux modèles de fondation
+Version candidate 1.7.0rc1 du 29 décembre 2026. K1 est le dépistage de la rétinopathie
+servi par défaut (`--dr-screening`). La référence V reste disponible. Les deux modèles de fondation
 rétiniens ci-dessous sont figés pour l’inférence.
 
 | | RETFound (`RETFound_mae_natureCFP`) | RETFound-Green |
 |---|---|---|
 | Architecture | ViT-Large/16, 303 millions de paramètres | ViT-Small/14 à registres, 22 millions |
 | Entrée, embedding | 224 px, 1 024 dimensions | 392 px, 384 dimensions |
-| Préentraînement | Auto-supervisé (MAE), inclut Kaggle EyePACS | Auto-supervisé, inclut AIROGS (une partie), DDR et ODIR |
+| Pré-entraînement | Auto-supervisé (MAE), inclut Kaggle EyePACS | Auto-supervisé, inclut AIROGS (une partie), DDR et ODIR |
 | Têtes disponibles | RFMiD, ODIR ; glaucome (`--glaucoma`, locale, non distribuée) | Dépistage précédent de la rétinopathie (par `--head`) ; RFMiD ; carte des zones suspectes |
 | Lecture rapide | Référence du projet ; meilleur sur la DMLA de RFMiD | Meilleur classement externe de la rétinopathie |
 
 **Dépistage de la rétinopathie (`--dr-screening`) avec K1, retenu le 29 décembre pour la
 version de recherche ([décisions](REPONSE_DEMANDES_23_DEC.md#huit-décisions-du-29-décembre)).**
 
-ConvNeXt-Tiny préentraîné sur ImageNet, tous ses poids réappris sur RFMiD + EyePACS (392 px,
+ConvNeXt-Tiny pré-entraîné sur ImageNet, tous ses poids réappris sur RFMiD + EyePACS (392 px,
 `crop-mask`, [recette](plans/valeur_ajoutee.md)) ; servi comme les autres : corps figé hors dépôt
 (`third_party/k1/`), dernière couche en tête suivie par Git, seuil lié à la tête. Au seuil fixé sur
 EyePACS (0,0452) :
@@ -64,9 +64,8 @@ La peau passe par un troisième modèle figé, PanDerm-Large (`--skin`, voir
 - **Hors périmètre** : tout usage clinique, diagnostic ou aide à la décision
   médicale. Ce n'est pas un dispositif médical, il n'a été ni validé
   cliniquement ni évalué par un comité.
-- **Licences** : RETFound est en CC BY-NC 4.0 ; RETFound-Green a sa propre licence ;
-  usage commercial accordé par les auteurs le 23 décembre 2026 (voir
-  [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)).
+- **Composants tiers** : modèles et données de leurs auteurs, attributions dans
+  [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
 
 ## Données d'évaluation
 
@@ -90,7 +89,7 @@ donnée : les tests et bases externes ont depuis servi à plusieurs analyses, et
 sont plus une confirmation indépendante d'une hypothèse formulée ensuite. Test
 (`crop-mask`) : AUROC macro 0,846 sur RFMiD, 0,848 sur ODIR, et 0,871 sur RFMiD
 avec Green. Résultats détaillés :
-[README](RESULTATS.md#résultats).
+[RESULTATS](RESULTATS.md#résultats).
 
 ## Limites connues
 
@@ -133,7 +132,7 @@ avec Green. Résultats détaillés :
   peu de puissance sur ODIR. Entre bases, la performance baisse nettement
   pour la rétinopathie diabétique (0,947 → 0,820 sur RFMiD, 0,783 → 0,637
   sur ODIR) et pour la DMLA évaluée sur ODIR (0,871 → 0,785) : pas de
-  validation externe, voir [README](RESULTATS.md#robustesse). Effacer
+  validation externe, voir [RESULTATS](RESULTATS.md#robustesse). Effacer
   l'appareil des embeddings (LEACE) ou les normaliser par base n'y remédie
   pas ; une tête entraînée sur les deux bases fait aussi bien que la tête
   de chaque base, sur les deux (macro −0,002 et +0,008 en test), sauf la
@@ -280,8 +279,8 @@ avec Green. Résultats détaillés :
 linéaire à 8 classes apprise sur ISIC 2019, seuil « sensibilité » de la validation ISIC
 2019. Usage : aide en dermoscopie, pas dépistage. Mélanome : AUROC 0,947 [0,930 ; 0,962]
 sur DERM12345 (externe, critère J90 atteint), sensibilité 0,922 et spécificité 0,803 à ce
-seuil ; sur le reste d'ISIC 2020 (dépistage), sensibilité 0,486. Poids CC BY-NC-ND 4.0 ;
-usage commercial accordé le 23 décembre 2026. Détails : [DERMATOLOGIE.md](DERMATOLOGIE.md#tête-peau-servie--panderm-p-20-novembre-2026).
+seuil ; sur le reste d'ISIC 2020 (dépistage), sensibilité 0,486.
+Détails : [DERMATOLOGIE.md](DERMATOLOGIE.md#tête-peau-servie--panderm-p-20-novembre-2026).
 
 Sous-groupes (26 novembre 2026, plan validé, [résultats](plans/sous_groupes_phototypes.md#résultat-passage-unique-du-26-novembre-2026)) :
 Validée sur des images de dermoscopie seulement, pas sur des photos cliniques ou de smartphone. Depuis le 2 décembre 2026, `predict.py --skin` exige la déclaration `--dermoscopie` (image prise avec un dermatoscope) et refuse sinon : le routeur ne distingue pas une photo ordinaire d'une dermoscopie. Sur des photos de smartphone (PAD-UFES-20, 2 298 photos), la tête peau repère mal les cancers : AUROC 0,594 [0,567 ; 0,622], contre 0,924 pour une tête apprise sur ces photos ([résultat du 30 novembre](plans/photos_cliniques.md#résultat-passage-unique-du-30-novembre-2026)). Mélanome moins bien classé chez les patients de 40 ans ou moins : AUROC 0,764 contre 0,900 pour les autres patients sur MILK10k (52 mélanomes ; écart −0,136 [−0,221 ; −0,062]), 0,872 contre 0,916 sur ISIC 2019 (227 mélanomes ; −0,043 [−0,070 ; −0,017]). Sur peau plus foncée (classes 0 à 2 de `skin_tone_class`, une estimation fournie avec MILK10k, pas un phototype mesuré) : 0,793 contre 0,897 (137 mélanomes ; −0,103 [−0,149 ; −0,058]). Peau très foncée (DDI, photos cliniques, phototypes V-VI) : évaluée sur 207 images dont 48 malignes, sans écart démontré avec les phototypes I-II (AUROC malin contre bénin 0,570 [0,471 ; 0,665] contre 0,543 [0,458 ; 0,636] ; écart +0,028 [−0,110 ; +0,162], IC large). Sur ces photos cliniques, la tête classe à peine mieux que le hasard dans tous les groupes (0,583 [0,532 ; 0,634]) : la dermoscopie sur peau très foncée reste non évaluée ([résultat du 30 novembre](plans/photos_cliniques.md#résultat-passage-unique-du-30-novembre-2026)). Une tête apprise sur des photos de smartphone (PAD-UFES-20) ne se transpose pas non plus aux photos cliniques de DDI (AUROC 0,641 [0,593 ; 0,691], critère non atteint ; [résultat du 1er décembre](plans/tete_photo.md#résultat-passage-unique-du-1er-décembre-2026)). Zone « à revoir » (`--skin --review-band`, désactivée par défaut) : un score de
@@ -290,7 +289,7 @@ sensibilité 0,829 contre 0,802, spécificité 0,863 contre 0,843.
 
 Tête servie jusqu'au 20 novembre, gardée en référence :
 `heads/isic2019_dinov2b_head.pt` : DINOv2-B figé (même modèle que le routeur) et tête
-linéaire à 8 classes, apprise sur ISIC 2019 (données CC BY-NC ; usage commercial accordé le 23 décembre 2026).
+linéaire à 8 classes, apprise sur ISIC 2019.
 Détails et chiffres : [DERMATOLOGIE.md](DERMATOLOGIE.md).
 
 | | Résultat |
@@ -334,8 +333,8 @@ avec un jeu de test indépendant jamais lu et un plan figé avant calcul.
 
 ## Considérations éthiques
 
-Jeux de données publics dé-identifiés. Avant tout produit : licence
-RETFound, validation clinique, et évaluation des performances par
+Jeux de données publics dé-identifiés. Avant tout usage clinique :
+validation clinique et évaluation des performances par
 sous-groupe (âge, sexe, origine, appareil). Faite le 26 novembre 2026 pour l'âge, le sexe et
 le teint de peau, là où les bases le permettent (peau : ISIC 2019, MILK10k ; rétine : ODIR) ;
 la rétinopathie n'a pas pu être découpée (aucune base n'a l'âge ni le sexe), et l'origine
