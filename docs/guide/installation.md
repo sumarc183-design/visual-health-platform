@@ -105,11 +105,11 @@ variantes DINOv2 (ViT-L/14) ne le sont pas.
 ## Reprendre sur un autre ordinateur
 
 `git clone` ne suffit pas : données, poids, caches et plusieurs fichiers de résultats
-restent hors de Git (taille ou licence). État au 11 novembre 2026, environ 33 Go.
+restent hors de Git (taille ou diffusion non prévue). État au 29 décembre 2026 : 28 bases dans `data/raw/`.
 
 Les têtes `heads/*.pt` sont dans Git depuis le 11 novembre : `predict.py` marche dès le
-clone, avec les poids de base. **Le plus simple** : copier le dossier du projet entier (disque externe, ou Assistant
-de migration entre deux Mac), puis vérifier avec `pytest`. À défaut,
+clone, avec les poids de base. **Le plus simple** : copier le dossier du projet entier (disque externe ou sauvegarde
+OneDrive), puis vérifier avec `vh-check` et `pytest`. À défaut,
 copier au moins ce qui coûte cher à refaire :
 
 | Élément local | Taille | Si on ne le copie pas |
@@ -139,6 +139,14 @@ Sources pour retélécharger :
 | MILK10k (peau, transfert) | [ISIC Challenge Datasets](https://challenge.isic-archive.com/data/), MILK10k : `metadata.csv`, `supplements/training_gt.csv` et images ; dans `data/raw/milk10k/` |
 | DERM12345 (peau, validation externe) | Archive ISIC, collection 399 (CC BY) : `metadata.csv` et `images/<isic_id>.jpg`, téléchargés par l'API `api.isic-archive.com/api/v2` ; dans `data/raw/derm12345/` |
 | PAD-UFES-20 (peau, smartphone) | [Mendeley Data](https://data.mendeley.com/datasets/zr7vgbcyr2/1), « Download All » : `zr7vgbcyr2-1.zip`, SHA-256 `e8c7e17bac1698c97e44d4096ec20ac1b91c135285c1446b7b2e7ebbc9be933c` ; dans `data/raw/pad_ufes20/`, extraire `metadata.csv` et les trois `imgs_part_*.zip` |
+| FDR26 (Maroc) | [Zenodo 23101200](https://doi.org/10.5281/zenodo.23101200) ; dans `data/raw/fdr26/` |
+| Jichi (Japon) | [figshare 4879853](https://doi.org/10.6084/m9.figshare.4879853.v1), MD5 de l'archive vérifié ; dans `data/raw/jichi/` |
+| MMRDR (Chine) | [figshare 29423747](https://doi.org/10.6084/m9.figshare.29423747.v2), MD5 de figshare ; dans `data/raw/mmrdr/` |
+| SUSTech-SYSU (Chine) | [figshare 12570770](https://doi.org/10.6084/m9.figshare.12570770.v1), MD5 de figshare ; dans `data/raw/sustech_sysu/` |
+| Paraguay | [Zenodo 4891308](https://zenodo.org/records/4891308), MD5 de Zenodo ; dans `data/raw/paraguay_dr/` |
+| TJDR (localisation) | [dépôt des auteurs](https://github.com/NekoPii/TJDR) ; dans `data/raw/tjdr/` |
+| Glaucome : AIROGS Lite, PAPILA, HYGD, Chákṣu | [Zenodo 7056954](https://zenodo.org/records/7056954), [figshare PAPILA](https://doi.org/10.6084/m9.figshare.14798004.v1), [PhysioNet HYGD](https://doi.org/10.13026/m92s-0z95), [figshare Chákṣu](https://doi.org/10.6084/m9.figshare.20123135) ; dans `data/raw/airogs_lite/`, `papila/`, `hygd/`, `chaksu/` |
+| DDI (peau, photos cliniques) | Stanford AIMI, après accord d'usage ; dans `data/raw/ddi/` |
 | RETFound | `scripts/download_retfound_checkpoint.py` (jeton Hugging Face) |
 | RETFound-Green | release v0.1 du [dépôt de l'auteur](https://github.com/justinengelmann/RETFound_Green) (SHA-256 vérifié par les notebooks) |
 | DINOv2, PanDerm | [DINOv2](https://github.com/facebookresearch/dinov2), [PanDerm](https://github.com/SiyuanYan1/PanDerm) ; noms de fichiers attendus dans `third_party/` |
@@ -211,7 +219,7 @@ prédictions vérifiées pour le fond d'œil (RETFound, Green) et la peau (DINOv
 ## Tests
 
 ```bash
-pytest tests/ -v                 # unitaires + bout-en-bout (quelques minutes sur CPU)
+OMP_NUM_THREADS=1 pytest tests/ # complet : environ 25 min sur ce PC (sans OMP_NUM_THREADS=1, plusieurs heures)
 pytest tests/ -m "not slow"      # unitaires seulement
 ruff check . && ruff format --check .
 ```
