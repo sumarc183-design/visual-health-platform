@@ -27,7 +27,7 @@ Implémentation : `src/pipeline/exposure.py` et
 `scripts/quality_exposure_diagnostics.py`.
 
 ```bash
-"../.venv-audit/bin/python" scripts/quality_exposure_diagnostics.py \
+python scripts/quality_exposure_diagnostics.py \
     --odir-root data/raw/odir --out results/quality_exposure_diagnostics.json
 ```
 
@@ -41,8 +41,6 @@ qualité n'est utilisée par ce diagnostic.
 À faire : constituer des annotations explicites de défauts réels, définir une
 calibration sur le train puis une évaluation distincte par patient, mesurer les
 fausses alertes et la détection avant d'envisager une nouvelle règle de rejet.
-La licence d'ODIR reste à clarifier, comme décrit dans
-[DROITS_DONNEES.md](DROITS_DONNEES.md).
 
 ## Premier calcul (9 novembre 2026)
 
@@ -104,7 +102,7 @@ du test et ceux absents du CSV nettoyé sont exclus ; leurs images ne sont pas o
 Préparation locale :
 
 ```bash
-"../.venv-audit/bin/python" scripts/quality_real_defects.py \
+python scripts/quality_real_defects.py \
     --odir-root data/raw/odir --prepare-only
 ```
 
@@ -513,9 +511,9 @@ redonne les scores archivés des 400 images de validation DeepDRiD (écart ≤ 1
 décision changée au seuil ; `scripts/check_quality_warning.py`,
 `results/quality_warning_check.json`).
 
-Si le tuteur accepte, une option `--quality-warning` calculerait le score DINOv2-B en plus de
-la prédiction, sans jamais bloquer ni modifier le résultat. Message proposé (révisé le
-25 novembre après la relecture ci-dessous) :
+`--quality-warning` calcule le score DINOv2-B en plus de la prédiction, sans jamais bloquer ni
+modifier le résultat ; il s'applique aussi avec K1. Message servi (révisé le 25 novembre après la
+relecture ci-dessous) :
 
 > Visibilité réduite sur cette photo, à vérifier (détecteur appris sur DeepDRiD). La gêne
 > peut venir de la prise de vue ou de l'œil lui-même (lésion, opacité), surtout en cas de
