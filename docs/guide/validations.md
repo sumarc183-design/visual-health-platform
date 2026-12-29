@@ -1,6 +1,6 @@
 # Validations externes et confirmations
 
-APTOS 2019, fine-tuning de RETFound, RETFound-Green, DDR et localisation sur IDRiD. Retour au [guide](../GUIDE.md).
+APTOS 2019, fine-tuning de RETFound, RETFound-Green, DDR, localisation sur IDRiD, puis dépistage de décembre (FDR26, Jichi, K1, bases jamais lues). Retour au [guide](../GUIDE.md).
 
 ## Validation externe (APTOS 2019)
 
@@ -112,3 +112,24 @@ Health — RETFound-Green à 224 px »), puis `green_analysis.py --green-size 22
 results/green_analysis_224.json`. RETFound à 384 px :
 `notebooks/kaggle_retfound_384.ipynb` (titre Kaggle : « Visual Health — RETFound à 384
 px »), puis `green_analysis.py --retfound-size 384 --out results/green_analysis_retfound384.json`.
+
+## Dépistage de décembre : FDR26, Jichi, K1 et bases jamais lues
+
+Chaque script porte son plan en docstring (`docs/plans/`) et s'exécute une seule fois sur CPU,
+sauf mention ; les résultats agrégés vont dans `results/`, les scores par image restent en local.
+
+| Analyse | Script | Plan | Résultat |
+|---|---|---|---|
+| FDR26 (Maroc) : validation externe de V, puis seuil recalé sur une moitié des patients | `confirmation_fdr26.py`, `adaptation_fdr26.py` | [fdr26](../plans/fdr26.md), [adaptation](../plans/adaptation_fdr26.md) | `results/confirmation_fdr26.json` |
+| Jichi (Japon) : généralisation, seuil et calibration locaux | `jichi.py` | [jichi](../plans/jichi.md) | `results/jichi.json` |
+| Entraînement de K1 (GPU, Kaggle) | `notebooks/kaggle_modele_classique.ipynb`, `modele_classique.py`, puis `save_k1_head.py` | [valeur ajoutée](../plans/valeur_ajoutee.md) | `third_party/k1/` (hors dépôt), `heads/dr_screening_k1_head.pt` |
+| G, RETFound-Green entièrement adapté (GPU, Kaggle) | `notebooks/kaggle_green_adapte.ipynb`, `green_adapte.py` | [adaptation Green](../plans/adaptation_green.md) | dans le plan |
+| K1 comme dépistage sur MMRDR et Jichi | `k1_depistage.py` | [K1 dépistage](../plans/k1_depistage.md) | `results/k1_depistage.json` |
+| SUSTech-SYSU, jamais lue | `k1_sustech.py` | ajout du 24 déc. au plan K1 | `results/k1_sustech.json` |
+| Paraguay, jamais lue ; seuils recalés ; comparaison appariée | `k1_paraguay.py`, `k1_paraguay_seuil_local.py`, `k1_paraguay_apparie.py` | [Paraguay](../plans/k1_paraguay.md), [seuil local](../plans/k1_paraguay_seuil_local.md) | `results/k1_paraguay*.json` |
+| Décision par patient (règle B) | `k1_par_patient.py` | [par patient](../plans/k1_par_patient.md) | `results/dr_screening_patient_k1.json` |
+| Repère « à adresser » (grade ≥ 2) | `k1_a_adresser.py`, `save_k1_referable.py` | [à adresser](../plans/k1_a_adresser.md) | `results/k1_a_adresser.json` |
+| Calibration de K1 | `k1_calibration.py` | [calibration](../plans/k1_calibration.md) | `results/k1_calibration.json` |
+
+Avant chacune, lancer le contrôle des images de la page d'installation
+([contrôle obligatoire](installation.md#contrôle-des-images-avant-une-analyse-de-confirmation-obligatoire)).
