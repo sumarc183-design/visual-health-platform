@@ -31,6 +31,9 @@ Retour au [README du projet](../README.md). La documentation est en français ; 
 | [REPONSE_DEMANDES_23_DEC.md](REPONSE_DEMANDES_23_DEC.md) | Réponse aux demandes du 23 décembre : adaptation, faux positifs, valeur ajoutée, validation indépendante |
 | [VALEUR_COMMERCIALE.md](VALEUR_COMMERCIALE.md) | Valeur commerciale du dépistage : face à l'existant, offre possible, manques |
 | [PILOTE_PARTENAIRE.md](PILOTE_PARTENAIRE.md) | Proposition de pilote, budget indicatif, critères de décision |
+| [FICHE_PRODUIT.md](FICHE_PRODUIT.md) | Fiche produit d'une page : évaluation et adaptation locale de K1 |
+| [EXEMPLE_RAPPORT_SITE.md](EXEMPLE_RAPPORT_SITE.md) | Exemple de rapport agrégé remis à un centre (base publique du Paraguay) |
+| [PRESENTATION_COURTE.md](PRESENTATION_COURTE.md) | Présentation de 10 minutes pour un responsable de centre |
 | [ADAPTATION_SITE.md](ADAPTATION_SITE.md) | Adapter l'outil à un nouveau site : seuils, recalage, données à fournir, temps de calcul |
 
 ## Fonctionnement
