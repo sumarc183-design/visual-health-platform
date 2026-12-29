@@ -32,8 +32,8 @@ sur une base déjà examinée, sans identifiant patient. Aucune extrapolation au
 
 1. **Avant accès**, définir par écrit la finalité, le responsable de traitement, les personnes
    habilitées, le stockage, la durée de conservation et l’effacement. Obtenir les accords
-   institutionnels et la revue du délégué à la protection des données. Vérifier les droits
-   sur les modèles, les clichés et les résultats. Identifier le référent clinique.
+   institutionnels et la revue du délégué à la protection des données. Convenir des droits
+   sur les clichés et les résultats. Identifier le référent clinique.
 2. **Avant lecture**, fixer les critères d’inclusion, les appareils, la référence annotée,
    l’arbitrage des désaccords, les comparateurs et la précision recherchée. Dimensionner
    les effectifs positifs et négatifs avec le site. Fixer la sensibilité minimale, les maxima

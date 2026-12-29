@@ -44,7 +44,7 @@ Ce budget valorise le temps. Le décaissement dépend des apports en nature et d
 
 **Test économique :** sur 1 000 examens, 30 reprises évitées à 25 € représenteraient 750 €. À 100 alertes revues pendant 3 minutes à 60 €/h, la charge supplémentaire serait de 300 €, soit une valeur brute de 450 € avant support, intégration et licence. Dans cet exemple, il faut éviter au moins 12 reprises pour couvrir la seule relecture. Demander au site ses propres coûts et volumes. Si le bénéfice revient à un acteur différent de celui qui paie, le préciser avant de discuter d’un prix.
 
-**Trajectoire commerciale distincte.** Tester qui paierait et pour quel résultat avant de choisir abonnement par site ou tarification à l’examen. Vérifier les droits sur modèles, poids, données et code, ainsi que la qualification réglementaire fondée sur la destination envisagée. Le prototype actuel est présenté comme un projet de recherche. [Guide européen sur les logiciels de dispositifs médicaux](https://health.ec.europa.eu/system/files/2025-06/mdcg_2019_11_en.pdf)
+**Trajectoire commerciale distincte.** Tester qui paierait et pour quel résultat avant de choisir abonnement par site ou tarification à l’examen. Vérifier la qualification réglementaire fondée sur la destination envisagée. Le prototype actuel est présenté comme un projet de recherche. [Guide européen sur les logiciels de dispositifs médicaux](https://health.ec.europa.eu/system/files/2025-06/mdcg_2019_11_en.pdf)
 
 ## Marketing et prochaines étapes
 
