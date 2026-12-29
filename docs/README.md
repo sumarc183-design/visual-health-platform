@@ -3,6 +3,9 @@
 Retour au [README du projet](../README.md). La documentation est en français ; la
 [fiche partenaires](PARTNERS.md) est en anglais.
 
+[Pilote rétrospectif K1](PILOTE_K1.md) · [Décisions J60](REPONSE_DEMANDES_23_DEC.md) ·
+[Synthèse J90](NOTE_SYNTHESE_J90.md)
+
 ## Pour commencer
 
 | Document | Contenu |
