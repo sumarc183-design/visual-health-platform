@@ -22,13 +22,10 @@ import numpy as np
 import torch
 import torch.nn as nn
 
+from src.explainability.cancellation import AnalysisCancelled
 from src.models.retfound_backbone import IMAGENET_MEAN
 
 FILL = IMAGENET_MEAN.view(3, 1, 1)
-
-
-class AnalysisCancelled(RuntimeError):
-    """Calcul arrêté à la demande de l'utilisateur (bouton « Ignorer cette analyse » de la démo)."""
 
 
 def fundus_mask(image_t: torch.Tensor, dark: float = 0.06, bright: float = 0.94) -> torch.Tensor:

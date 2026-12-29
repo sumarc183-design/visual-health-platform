@@ -343,7 +343,7 @@ def patient_request(body: bytes) -> tuple[list[str], list[float | None], list[bo
 def stop_if_asked(should_stop) -> None:
     """Lève `AnalysisCancelled` si l'utilisateur a arrêté l'analyse."""
     if should_stop is not None and should_stop():
-        from src.explainability.occlusion import AnalysisCancelled
+        from src.explainability.cancellation import AnalysisCancelled
 
         raise AnalysisCancelled("analyse arrêtée")
 
@@ -351,7 +351,7 @@ def stop_if_asked(should_stop) -> None:
 def make_handler(analyze, usages: dict | None = None, patient=None, patient_ready: bool = True, cancel=None):
     """Gestionnaire HTTP de la page. Avec `cancel` (`Analyzer.cancel`), la page peut arrêter une
     analyse : elle envoie `job=<identifiant>` avec l'image, puis POST /annuler?job=<identifiant>."""
-    from src.explainability.occlusion import AnalysisCancelled
+    from src.explainability.cancellation import AnalysisCancelled
 
     usages = USAGES if usages is None else usages
 

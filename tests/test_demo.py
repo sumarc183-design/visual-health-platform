@@ -487,7 +487,7 @@ def test_cancelled_analysis_waiting_in_queue_is_not_computed(monkeypatch, tmp_pa
     occupe le poste n'est pas calculée, et l'analyse en cours n'est pas touchée."""
     from types import SimpleNamespace
 
-    from src.explainability.occlusion import AnalysisCancelled
+    from src.explainability.cancellation import AnalysisCancelled
     from src.pipeline.inference import Prediction
 
     image = tmp_path / "image.png"
@@ -561,7 +561,7 @@ def test_server_without_cancel_ignores_the_identifier(server):
 
 def test_cancelled_analysis_answers_409():
     def analyze(usage, path, maps, job=None):
-        from src.explainability.occlusion import AnalysisCancelled
+        from src.explainability.cancellation import AnalysisCancelled
 
         raise AnalysisCancelled("analyse arrêtée")
 
