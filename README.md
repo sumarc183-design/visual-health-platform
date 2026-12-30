@@ -4,7 +4,6 @@
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 [![Ruff](https://img.shields.io/badge/code%20style-ruff-261230)](https://docs.astral.sh/ruff/)
 [![Licence : tous droits réservés](https://img.shields.io/badge/licence-tous%20droits%20r%C3%A9serv%C3%A9s-lightgrey)](LICENSE)
-[![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sumarc183-design/visual-health-platform/blob/main/notebooks/colab_baseline_retfound.ipynb)
 
 **Version candidate 1.7.0rc1 · outil de recherche, pas un dispositif médical.**
 
@@ -43,7 +42,7 @@ Résultats au 29 décembre 2026 · [historique des versions](CHANGELOG.md) ·
 | **Score de K1** (calibration, 29 déc.) | Score brut calibré (erreur ≤ 0,05) sur 3 bases sur 6 ; un recalage par site l'améliore nettement sur 3 bases sur 5 | Affiché comme un score, pas comme une probabilité ([plan et résultat](docs/plans/k1_calibration.md)) |
 | **V, RETFound-Green figé** (comparateur) | Sensibilité 0,621 au Maroc et 0,758 au Japon au seuil initial | Dépistage servi jusqu’à la version 1.6.0 |
 | **Peau, aide en dermoscopie** (`--skin`) | AUROC du mélanome 0,947 sur DERM12345 (Turquie) ; 0,811 sur ISIC 2020, sous le critère | Dermoscopie seulement : sur photos de smartphone, 0,594 |
-| **Glaucome** (`--glaucoma`, démonstration locale) | AUROC 0,849 sur ODIR (critère atteint) ; 0,764 sur HYGD et 0,650 sur Chákṣu | Ne se transpose pas d'un site à l'autre |
+| **Glaucome** (`--glaucoma`, tête locale non distribuée) | AUROC 0,849 sur ODIR (critère atteint) ; 0,764 sur HYGD et 0,650 sur Chákṣu | Ne se transpose pas d'un site à l'autre |
 | Multi-pathologies (RFMiD, ODIR) | AUROC macro 0,846 et 0,848 | Test interne (même cohorte) |
 
 ### Face à l'existant : aucune supériorité démontrée
@@ -71,11 +70,13 @@ sur une base déjà lue. Un seuil proposé reste inactif sans vérification sur 
 ## Essayer
 
 **Sans poids ni compte** : la suite de tests (images synthétiques) tourne sur un simple PC
-([installation](docs/guide/installation.md)). La démo demande les poids : sans eux, `demo.py` dit
-lesquels manquent et s'arrête.
+([installation](docs/guide/installation.md)). La démo demande les poids : elle propose les usages dont les
+poids sont installés ; sans aucun, `demo.py` dit lesquels manquent et s'arrête.
 
-**Avec les poids des modèles** (non inclus, à obtenir auprès de leurs auteurs et à placer sous
-`third_party/` ; les têtes et les seuils sont dans Git ; K1 : [installation](docs/guide/installation.md)) :
+**Avec les poids des modèles** (non inclus, à placer sous `third_party/` ; les têtes et les seuils
+sont dans Git). RETFound, RETFound-Green et PanDerm s'obtiennent auprès de leurs auteurs. Les poids
+de K1 ne sont pas publiés : ils sont communiqués sur demande, pour une évaluation, en ouvrant une
+[issue](https://github.com/sumarc183-design/visual-health-platform/issues) ([installation](docs/guide/installation.md)) :
 
 ```bash
 python predict.py mon_fond_d_oeil.jpg --dr-screening            # dépistage de la rétinopathie (K1)
@@ -93,7 +94,7 @@ Image : IDRiD, Porwal et al., [CC BY 4.0](https://creativecommons.org/licenses/b
 patients de validation distincts et des objectifs préétablis. Voir le [guide](docs/guide/prediction.md#probabilité-et-seuil-recalés-sur-un-site).
 Le contrôle hors ligne `python -m src.pipeline.artifacts` vérifie les fichiers de la version candidate.
 
-**Reproduction dans Colab** (accès Hugging Face et plusieurs Go de poids) : le
+**Ligne de base RETFound dans Colab** (multi-pathologies, pas K1 ; accès Hugging Face et plusieurs Go de poids) : le
 [notebook Colab](https://colab.research.google.com/github/sumarc183-design/visual-health-platform/blob/main/notebooks/colab_baseline_retfound.ipynb),
 sur GPU T4, avec `HF_TOKEN` dans les Secrets Colab.
 
@@ -129,7 +130,7 @@ flowchart LR
     A[Image] --> B[Contrôle qualité]
     B --> C[Contrôle du type d'image]
     C --> D[K1, RETFound, RETFound-Green ou PanDerm]
-    D --> E[Tête linéaire]
+    D --> E[Tête linéaire,<br/>ou réseau K1 complet]
     E --> F[Seuils par maladie]
     F --> G[Résultat de recherche<br/>avec avertissements]
 ```

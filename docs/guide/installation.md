@@ -116,9 +116,8 @@ copier au moins ce qui coûte cher à refaire :
 |---|---|---|
 | `embeddings/`, `embeddings_derm/` (caches) | 0,3 Go | Recalcul : plusieurs heures CPU, ou Kaggle pour APTOS/EyePACS |
 | Résultats ignorés : `results/*.npz` listés dans `.gitignore`, `results/finetune*/`, `results/localization/localization_*.npz` | 0,4 Go | Relancer les scripts ou notebooks correspondants |
-| `docs/AUDIT.md`, `AGENTS.md` (jamais commités) | < 1 Mo | Perdus : à copier |
 | `third_party/` (DINOv2-B, PanDerm, RETFound-Green) | 1,7 Go | Retélécharger (ci-dessous) |
-| `third_party/k1/k1_convnext_tiny.pt` (réseau classique K1, dépistage servi) | 0,1 Go | **À sauvegarder** : produit par `scripts/modele_classique.py` (GPU), pas téléchargeable ; un réentraînement ne redonne pas forcément les mêmes poids (empreinte `3ba3997dfb046538` exigée). Copie aussi dans `embeddings/k1_k3/` |
+| `third_party/k1/k1_convnext_tiny.pt` (réseau classique K1, dépistage servi) | 0,1 Go | **À sauvegarder** : produit par `scripts/modele_classique.py` (GPU), pas publié (communiqué sur demande, par une [issue](https://github.com/sumarc183-design/visual-health-platform/issues)) ; un réentraînement ne redonne pas forcément les mêmes poids (empreinte `3ba3997dfb046538` exigée). Copie aussi dans `embeddings/k1_k3/` |
 | `data/raw/` | 35 Go | Retélécharger (ci-dessous) |
 
 Sources pour retélécharger :
@@ -150,7 +149,7 @@ Sources pour retélécharger :
 | RETFound | `scripts/download_retfound_checkpoint.py` (jeton Hugging Face) |
 | RETFound-Green | release v0.1 du [dépôt de l'auteur](https://github.com/justinengelmann/RETFound_Green) (SHA-256 vérifié par les notebooks) |
 | DINOv2, PanDerm | [DINOv2](https://github.com/facebookresearch/dinov2), [PanDerm](https://github.com/SiyuanYan1/PanDerm) ; noms de fichiers attendus dans `third_party/` |
-| K1 (ConvNeXt-Tiny réentraîné) | Aucune source publique : copie sauvegardée, ou `scripts/modele_classique.py` puis `scripts/save_k1_head.py` (nouvelle tête et nouveaux seuils si l'empreinte change) |
+| K1 (ConvNeXt-Tiny réentraîné) | Non publié : sur demande par une [issue](https://github.com/sumarc183-design/visual-health-platform/issues), copie sauvegardée, ou `scripts/modele_classique.py` puis `scripts/save_k1_head.py` (nouvelle tête et nouveaux seuils si l'empreinte change) |
 
 Les poids DINOv2-B locaux ont l'empreinte `ba7954cb2db99604` : un fichier retéléchargé
 peut en avoir une autre (voir `DERMATOLOGIE.md`). Constaté le 16 novembre : la version
