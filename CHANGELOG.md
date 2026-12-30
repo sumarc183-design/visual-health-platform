@@ -675,7 +675,7 @@ selon [SemVer](https://semver.org/lang/fr/).
   2020 ; aucun des quatre seuils évalués ne donne de compromis retenu sur les deux bases.
 - `scripts/panderm_derm12345.py` : tête peau PanDerm apprise sur ISIC 2019 + 80 % des
   patients d'ISIC 2020 (Q), plan fixé le 19 nov. avant tout calcul (option B, décision de
-  Marc). Base externe DERM12345 (Turquie, CC BY, 12 345 dermoscopies, 400 mélanomes),
+  l'auteur). Base externe DERM12345 (Turquie, CC BY, 12 345 dermoscopies, 400 mélanomes),
   absente de l'article PanDerm. Critère principal (J90) : AUROC du mélanome de Q, borne
   basse >= 0,80. Seuils du mélanome choisis sur les 20 % de patients d'ISIC 2020 tenus à
   l'écart (option C). Résultats (`results/panderm_derm12345.json`) : mélanome 0,953

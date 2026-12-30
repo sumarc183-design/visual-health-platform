@@ -80,7 +80,7 @@ jobs:
           done
 
   test-windows:
-    # Nouvel ordinateur de Marc : Windows 11, sans GPU NVIDIA. Tests rapides seulement.
+    # Windows 11, sans GPU NVIDIA. Tests rapides seulement.
     if: github.event_name == 'workflow_dispatch'
     runs-on: windows-latest
     needs: lint
