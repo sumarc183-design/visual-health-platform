@@ -22,3 +22,12 @@ médical : il ne doit pas servir à décider d'une prise en charge.
 - Vérifier la version, les dépendances et les empreintes des fichiers avant une recette.
   Consigner les incidents sans reproduire les données dans les journaux ou les tickets.
   Pour une publication accidentelle, examiner aussi les anciennes versions et copies.
+- La page de démo envoie une politique de sécurité du contenu (aucune ressource extérieure,
+  seuls ses propres scripts), refuse d'être intégrée dans une autre page et n'accepte que les
+  requêtes adressées à `127.0.0.1` ou `localhost`.
+
+## Dépendances
+
+- Pillow 13.0.0, dernière version publiée au 29 décembre 2026, a une faille connue sans
+  correctif (GHSA-rr9w-vmjp-9cg9, CVE-2026-137940). Elle touche `ImageMath`, que ce projet
+  n'appelle pas. Passer à la version corrigée dès sa sortie.

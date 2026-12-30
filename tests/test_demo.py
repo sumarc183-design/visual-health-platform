@@ -55,6 +55,20 @@ def test_page_lists_registered_usages(server):
         assert f'value="{name}"' in html
 
 
+def test_page_sends_security_headers(server):
+    """La page refuse d'être intégrée ailleurs, et seuls ses propres scripts s'exécutent."""
+    url, _ = server
+    with urllib.request.urlopen(url + "/") as response:
+        headers, html = response.headers, response.read().decode("utf-8")
+    assert headers["X-Content-Type-Options"] == "nosniff"
+    assert headers["X-Frame-Options"] == "DENY"
+    policy = headers["Content-Security-Policy"]
+    assert "default-src 'none'" in policy and "frame-ancestors 'none'" in policy
+    scripts = demo.SCRIPT.findall(html)
+    assert scripts and policy.count("'sha256-") == len(scripts)
+    assert "'unsafe-inline'" not in policy.split("script-src", 1)[1].split(";", 1)[0]
+
+
 def test_image_is_analysed_then_deleted(server):
     url, seen = server
     status, body = post(url + "/analyse?usage=skin&dermoscopie=1", png_bytes())

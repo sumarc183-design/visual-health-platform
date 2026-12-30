@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import hashlib
 import io
 import json
 import os
@@ -348,6 +349,23 @@ def stop_if_asked(should_stop) -> None:
         raise AnalysisCancelled("analyse arrêtée")
 
 
+SCRIPT = re.compile(r"<script>(.*?)</script>", re.S)
+
+
+def content_security_policy(html: str) -> str:
+    """Politique de la page : rien d'extérieur, seuls ses propres scripts (empreintes SHA-256).
+
+    Les styles en ligne restent permis ; les images viennent de la page (blob: pour l'aperçu,
+    data: pour les cartes) ; les requêtes ne vont qu'au serveur local."""
+    hashes = " ".join(
+        "'sha256-" + base64.b64encode(hashlib.sha256(s.encode()).digest()).decode() + "'" for s in SCRIPT.findall(html)
+    )
+    return (
+        f"default-src 'none'; script-src {hashes}; style-src 'unsafe-inline'; img-src 'self' blob: data:; "
+        "connect-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'"
+    )
+
+
 def make_handler(analyze, usages: dict | None = None, patient=None, patient_ready: bool = True, cancel=None):
     """Gestionnaire HTTP de la page. Avec `cancel` (`Analyzer.cancel`), la page peut arrêter une
     analyse : elle envoie `job=<identifiant>` avec l'image, puis POST /annuler?job=<identifiant>."""
@@ -356,11 +374,16 @@ def make_handler(analyze, usages: dict | None = None, patient=None, patient_read
     usages = USAGES if usages is None else usages
 
     class Handler(BaseHTTPRequestHandler):
-        def _send(self, status: int, body: bytes, kind: str) -> None:
+        def _send(self, status: int, body: bytes, kind: str, policy: str | None = None) -> None:
             self.send_response(status)
             self.send_header("Content-Type", kind)
             self.send_header("Content-Length", str(len(body)))
             self.send_header("Cache-Control", "no-store")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("X-Frame-Options", "DENY")
+            self.send_header("Referrer-Policy", "no-referrer")
+            if policy is not None:
+                self.send_header("Content-Security-Policy", policy)
             self.end_headers()
             self.wfile.write(body)
 
@@ -392,7 +415,8 @@ def make_handler(analyze, usages: dict | None = None, patient=None, patient_read
         def do_GET(self):  # noqa: N802 (nom imposé par http.server)
             if urlparse(self.path).path != "/":
                 return self._send(404, b"", "text/plain")
-            self._send(200, page(usages, patient_ready).encode(), "text/html; charset=utf-8")
+            html = page(usages, patient_ready)
+            self._send(200, html.encode(), "text/html; charset=utf-8", content_security_policy(html))
 
         def do_POST(self):  # noqa: N802
             url = urlparse(self.path)
