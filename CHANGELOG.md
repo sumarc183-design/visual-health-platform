@@ -30,6 +30,12 @@ selon [SemVer](https://semver.org/lang/fr/).
   les fausses alertes et augmente les omissions. Détail dans la note commerciale.
 
 ### Ajouté
+- Démo (30 déc.) : politique de sécurité du contenu (aucune ressource extérieure, seuls les scripts
+  de la page, par empreinte), `X-Frame-Options`, `nosniff` et `Referrer-Policy` ; vérifié dans Chrome.
+  `SECURITY.md` décrit ces protections et la faille connue de Pillow 13.0.0 (`ImageMath`, non utilisé).
+- Guide (30 déc.) : démo sur un téléphone Android par USB (`adb reverse`) ; poids de K1 sur demande.
+- Glossaire (30 déc.) : les jalons J30, J60 et J90.
+- CI (30 déc.) : Python 3.12 testé aussi sous Linux.
 - README : ligne « Score de K1 » (calibration du 29 déc.) dans « En bref » ; fiche produit : la calibration est « nettement améliorée » par un réglage sur le site sur 3 bases sur 5, pas « lisible » sur 3 sur 5 seulement (elle l'est sur les cinq après réglage).
 - Images très grandes : au-delà de la limite de Pillow, l'image est refusée comme « trop grande », avec la limite, au lieu de « illisible » ; vérifié sur une image de 20 000 × 20 000 pixels. Une image de 9 500 × 9 500 pixels est analysée.
 - Note J90 : section « Validations impossibles avant J90 » — patient sur cohorte jamais lue, stade ≥ 2 par patient, appareil, âge et sexe pour la rétine, calibration de K1 sur un site nouveau, relecture clinique, autre poste et téléphone ; chacune avec sa raison et ce qui la rendrait possible.
@@ -114,6 +120,10 @@ selon [SemVer](https://semver.org/lang/fr/).
   décision inchangée ; fichier vérifié au démarrage contre la tête du dépistage.
 
 ### Modifié
+- Page publique (30 déc.) : métadonnées à la version 1.7.0rc1 (`CITATION.cff`, description du paquet) ;
+  README sans badge Colab vers l'ancienne ligne de base, schéma avec K1, glaucome noté non distribué ;
+  aide de `predict.py`, docstrings et documents sans notes de suivi interne ; usage prévu de la carte
+  du modèle aligné sur le pilote rétrospectif.
 - Note de valeur commerciale : temps de calcul mesuré sur le PC (24 déc., processeur seul) : K1 0,084 s par image, dépistage servi 0,118 s, préparation 0,07 s ; résultats de la peau ajoutés à la réponse aux demandes du 23 décembre.
 - Résultats du 23-24 déc. reportés (README, `docs/RESULTATS.md`, carte du modèle, note J90, feuille de route) : RETFound-Green adapté sous les critères sur MMRDR ; K1, à seuil fixé d'avance, réduit les fausses alertes sur MMRDR, Jichi et SUSTech-SYSU ; le servir est la suite proposée, après accord ; données indépendantes cochées (MMRDR, SUSTech-SYSU).
 - Licence du code (23 déc.) : CC BY-NC 4.0 remplacée par tous droits réservés au nom de Marc Su, en vue d'une commercialisation (`LICENSE`, `README.md`, `CITATION.cff`, `pyproject.toml`, `THIRD_PARTY_NOTICES.md`) ; les deux fichiers adaptés de RETFound et les modèles et données de tiers gardent leurs propres conditions.
