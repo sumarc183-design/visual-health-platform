@@ -85,7 +85,9 @@ cette mention (accord le 9 décembre).
   Sur les 719 images réservées après réglage sur 718 autres, le seuil local de K1 réduit
   les fausses alertes de 160 à 23 et augmente les omissions de 6 à 37 par rapport au seuil
   fixe de K1. [Analyse exploratoire appariée](../results/k1_paraguay_apparie.json) par image,
-  sur une base déjà lue. La sensibilité passe de 0,983 à 0,898.
+  sur une base déjà lue. La sensibilité passe de 0,983 à 0,898. On a donc décidé le 30 décembre
+  que le seuil recommandé est le seuil fixé d'avance : il manque le moins de cas, au prix de
+  fausses alertes. Le seuil local reste possible, sans être recommandé.
 - **Correction du 16 décembre** : 43 des 516 images d'IDRiD figurent aussi dans l'entraînement
   RFMiD. Avec elles, la sensibilité était de 0,957 ; la conclusion ne change pas. Aucun doublon
   de ce type sur Messidor-2, DeepDRiD et FDR26

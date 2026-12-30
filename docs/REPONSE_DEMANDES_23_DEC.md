@@ -93,7 +93,7 @@ Les huit propositions préparées pour le jalon J60 ont été validées le 29 d�
 | Question | Décision |
 |---|---|
 | Modèle de référence | Conserver V comme comparateur et retenir K1 pour la recette de recherche |
-| Seuil local | Fixer les limites d’alertes, d’omissions et de refus avec le site avant toute analyse |
+| Seuil local | Fixer les limites d’alertes, d’omissions et de refus avec le site avant toute analyse. Précisé le 30 décembre : le seuil recommandé est le seuil fixé d’avance, qui manque le moins de cas au prix de fausses alertes |
 | Grade ≥ 2 | Conserver le repère exploratoire par image sans consigne d’orientation |
 | Patient | Exiger les deux yeux et les contrôles de qualité, réserver toute revendication à une nouvelle cohorte |
 | Troisième indication | Retenir le glaucome pour démontrer la modularité, en local uniquement |
