@@ -1,11 +1,11 @@
 cff-version: 1.2.0
 message: "Si vous utilisez ce travail, merci de le citer ainsi que RETFound."
-title: "Visual Health Platform : socle modulaire d'analyse d'images médicales (fond d'œil, dermoscopie)"
+title: "Visual Health Platform : dépistage de la rétinopathie diabétique (K1) et analyse d'images médicales (fond d'œil, dermoscopie)"
 authors:
   - family-names: Su
     given-names: Marc
-version: 1.6.0
-date-released: 2026-12-21
+version: 1.7.0rc1
+date-released: 2026-12-29
 repository-code: "https://github.com/sumarc183-design/visual-health-platform"
 keywords:
   - medical imaging
@@ -13,6 +13,8 @@ keywords:
   - foundation model
   - RETFound
   - RETFound-Green
+  - ConvNeXt
+  - diabetic retinopathy screening
   - explainability
   - dermoscopy
   - PanDerm

@@ -1,7 +1,7 @@
 [project]
 name = "visual-health-platform"
 version = "1.7.0rc1"
-description = "Socle modulaire d'analyse d'images médicales (recherche, non clinique) : fond d'œil (RETFound-Green, RETFound ; multi-pathologies et dépistage de la rétinopathie diabétique), dermoscopie (PanDerm), routeur de modalité, contrôle qualité, localisation par occlusion."
+description = "Analyse d'images médicales (recherche, non clinique) : dépistage de la rétinopathie diabétique par K1 (ConvNeXt-Tiny réentraîné ; RETFound-Green comme comparateur), multi-pathologies du fond d'œil, dermoscopie (PanDerm), routeur de modalité, contrôle qualité, localisation par occlusion."
 readme = "README.md"
 requires-python = ">=3.10"
 authors = [{ name = "Marc Su" }]
