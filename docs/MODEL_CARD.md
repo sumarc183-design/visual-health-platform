@@ -59,8 +59,11 @@ La peau passe par un troisième modèle figé, PanDerm-Large (`--skin`, voir
 
 ## Usage prévu
 
-- Recherche et évaluation interne du socle (contrôle qualité, embeddings,
-  têtes par indication, explicabilité).
+- Recherche et évaluation du socle (contrôle qualité, embeddings, têtes par
+  indication, explicabilité).
+- Évaluation rétrospective sur les images déjà lues d'un centre partenaire : résultats
+  agrégés seulement, sans score individuel transmis ni patient orienté
+  ([pilote K1](PILOTE_K1.md)).
 - **Hors périmètre** : tout usage clinique, diagnostic ou aide à la décision
   médicale. Ce n'est pas un dispositif médical, il n'a été ni validé
   cliniquement ni évalué par un comité.
