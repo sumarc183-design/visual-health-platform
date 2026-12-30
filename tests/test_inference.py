@@ -546,8 +546,7 @@ def test_cli_gives_no_recaled_probability_when_the_router_disagrees(setup, monke
 
 @pytest.mark.parametrize("threshold", [True, "0.1", None, float("nan")], ids=["booléen", "texte", "absent-null", "nan"])
 def test_thresholds_of_wrong_type_are_refused(setup, tmp_path, threshold):
-    """Un seuil booléen (True vaudrait 1), textuel ou non fini est refusé avec un message clair
-    (liste J90, point 28)."""
+    """Un seuil booléen (True vaudrait 1), textuel ou non fini est refusé avec un message clair."""
     report = json.loads(setup["thresholds"].read_text(encoding="utf-8"))
     head = torch.load(setup["head_path"], weights_only=True)
     entry = {"insufficient_evidence": False, "threshold_f1": {"threshold": threshold}}

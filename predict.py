@@ -20,7 +20,7 @@ la rétinopathie diabétique, moins bon sur la DMLA ; voir README). Le
 checkpoint doit être celui de la tête, sinon la prédiction est refusée.
 
 Peau (aide en dermoscopie, pas un outil de dépistage) : `--skin` charge la tête servie
-depuis le 20 novembre (décision du tuteur), PanDerm-Large appris sur ISIC 2019
+depuis le 20 novembre, PanDerm-Large appris sur ISIC 2019
 (`heads/isic2019_panderm_head.pt`, 8 classes), avec le seuil « sensibilité » choisi sur
 la validation ISIC 2019 (`results/decision_isic2019_panderm.json`). Validation externe
 sur DERM12345 (Turquie, base vue ni par PanDerm ni par ISIC) : AUROC du mélanome 0,947
@@ -31,7 +31,7 @@ tête DINOv2-B (`heads/isic2019_dinov2b_head.pt`, `results/decision_isic2019_din
 reste utilisable avec `--head`.
 Contrôle qualité propre à la peau (flou au centre de l'image, seuil calibré sur ISIC
 2019 ; `--reject-unusable` refuse les images floues). Dermoscopie uniquement (périmètre
-décidé avec le tuteur le 2 décembre) : sur photos de smartphone, la tête repère mal les
+décidé le 2 décembre) : sur photos de smartphone, la tête repère mal les
 cancers (PAD-UFES-20 : AUROC 0,594, docs/plans/photos_cliniques.md), et le routeur ne
 distingue pas une photo de peau d'une dermoscopie (SLICE-3D : 91 % envoyées en dermoscopie).
 Toute tête peau, par `--skin` ou `--head`, exige donc `--dermoscopie` (« image prise avec un
@@ -40,7 +40,7 @@ dermatoscope ») ; sans elle, la prédiction est refusée (plan docs/plans/decla
 Image non lue (absente, illisible, gris à plus de 8 bits) : signalée avec sa raison, sans score ;
 les autres images du lot sont analysées, le JSON est écrit et le code de sortie vaut 1.
 
-Contrôle du type d'image (actif par défaut depuis le 12 novembre, décision du tuteur) :
+Contrôle du type d'image (actif par défaut depuis le 12 novembre) :
 le routeur de modalité vérifie que l'image ressemble au type de la tête (fond d'œil ou
 peau). En cas de désaccord ou de poids absents, seuls les scores techniques restent.
 `--no-modality-check` est un mode de recherche sans décision patient ni repère de stade ≥ 2.
@@ -62,14 +62,14 @@ au Paraguay 0,977 mais spécificité 0,561 : le seuil se vérifie sur chaque sit
 (`--explain`) est faite par RETFound-Green, chargé à part sur la même image.
 
 Décision par patient (`--patient-eyes G D ...`, avec `--dr-screening`, désactivée par
-défaut, accordée par le tuteur le 26 nov.) : toutes les images sont celles d'un même
+défaut, ajoutée le 26 nov.) : toutes les images sont celles d'un même
 patient, une lettre par image (G : œil gauche, D : œil droit). Moyenne des scores de chaque
 œil, maximum des deux yeux, seuil choisi par patient sur EyePACS (règle B,
 `src/pipeline/patient_decision.py`). Deux yeux vérifiés sont requis. La décision
 par image reste affichée.
 
-Zone « à revoir » (`--review-band`, avec `--skin`, désactivée par défaut, plan validé par le
-tuteur le 26 nov.) : un score de mélanome proche du seuil est signalé (« Relecture
+Zone « à revoir » (`--review-band`, avec `--skin`, désactivée par défaut, plan validé le
+26 nov.) : un score de mélanome proche du seuil est signalé (« Relecture
 nécessaire »). Sur MILK10k, 6,4 % des lésions (336 sur 5 240) sont signalées ; hors de cette zone,
 sensibilité 0,829 contre 0,802 et spécificité 0,863 contre 0,843. N'avertit que ; la décision
 affichée ne change pas (`src/pipeline/review_band.py`). Non retenue pour la rétinopathie.

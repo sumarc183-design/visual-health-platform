@@ -123,7 +123,7 @@ REGISTRY: dict[str, ServedHead] = {
             summary="Lésions de la peau en dermoscopie, 8 classes (PanDerm, ISIC 2019)",
             warning=SKIN_WARNING,
             decided=(
-                "décision du tuteur du 20 nov. 2026 (scripts/save_panderm_skin_head.py) : PanDerm-Large "
+                "décision du 20 nov. 2026 (scripts/save_panderm_skin_head.py) : PanDerm-Large "
                 "appris sur ISIC 2019 seul (« P »), seuil « sensibilité » de la validation ISIC 2019"
             ),
         ),

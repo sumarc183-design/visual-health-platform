@@ -1,6 +1,6 @@
 """Zone « à revoir » autour du seuil du mélanome (`predict.py --skin --dermoscopie --review-band`).
 
-Plan `docs/plans/score_de_confiance.md`, validé par le tuteur le 26 novembre 2026 ; passage
+Plan `docs/plans/score_de_confiance.md`, validé le 26 novembre 2026 ; passage
 unique (`results/confidence_band.json`). Un score de mélanome dont la distance au seuil,
 |logit(score) − logit(seuil)|, est inférieure à la largeur choisie sur la validation ISIC 2019
 (10 % des images) est signalé « à revoir ». Sur MILK10k (externe), 6,4 % des lésions sont

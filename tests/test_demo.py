@@ -450,7 +450,7 @@ def test_same_content_twice_is_refused(patient_server):
 
 
 def test_preload_loads_each_usage_and_the_router_once(monkeypatch):
-    """--precharger (liste J90, point 113) : chaque modèle et le routeur sont chargés avant la page,
+    """--precharger : chaque modèle et le routeur sont chargés avant la page,
     puis réutilisés par les analyses."""
     loaded = []
     analyzer = demo.Analyzer("cpu", modality_check=False)

@@ -1,6 +1,6 @@
 """Décision par patient à partir des deux yeux (`predict.py --dr-screening --patient-eyes`).
 
-Règle B du plan `docs/plans/depistage_par_patient.md`, validée par le tuteur le 26 novembre
+Règle B du plan `docs/plans/depistage_par_patient.md`, validée le 26 novembre
 2026 comme option désactivée par défaut : moyenne des scores de rétinopathie des images de
 chaque œil, maximum des deux yeux, puis seuil choisi au niveau patient sur la validation
 EyePACS (`results/dr_screening_patient.json`, `threshold_B_patient`).

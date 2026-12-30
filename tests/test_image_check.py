@@ -40,7 +40,7 @@ def test_grey_images_deeper_than_8_bits_are_refused(tmp_path, dtype, ext):
 
 def test_oversized_image_is_refused_as_too_large(tmp_path, monkeypatch):
     """Image au-delà de la limite de Pillow (bombe de décompression) : « trop grande », pas « illisible »
-    (liste J90, point 30). Limite abaissée pour garder le test léger."""
+    Limite abaissée pour garder le test léger."""
     from PIL import Image
 
     monkeypatch.setattr(Image, "MAX_IMAGE_PIXELS", 1000)
