@@ -74,7 +74,8 @@ une probabilité sur un nouveau site.
   six ; un recalage sur le site ramène les cinq bases testées sous 0,05. Le score reste affiché comme un
   score. [Plan et résultat](plans/k1_calibration.md)
 - [x] **Outil de recalage par site** disponible. Seuil candidat inactif par défaut,
-  validation sur d’autres patients et sauvegarde de la version précédente.
+  validation sur d’autres patients et sauvegarde de la version précédente. Seuil recommandé
+  (30 déc.) : le seuil fixé d'avance de K1, qui manque le moins de cas.
   [Guide de recalage](guide/prediction.md#probabilité-et-seuil-recalés-sur-un-site).
 - [ ] **Confirmer K1 par patient** sur une nouvelle cohorte autorisée, avec appareils et refus
   documentés. Les [résultats actuels](plans/k1_par_patient.md) portent sur des bases connues.

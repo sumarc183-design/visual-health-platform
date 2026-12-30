@@ -18,7 +18,9 @@ and an aggregate report by device. No individual result would guide patient care
   In Paraguay K1 detected more cases and triggered more false alerts. On the same 719 images
   held out after fitting on another 718, changing K1’s threshold reduced false alerts from
   160 to 23 and increased misses from 6 to 37. This [exploratory analysis](../results/k1_paraguay_apparie.json)
-  used a previously examined dataset without patient identifiers.
+  used a previously examined dataset without patient identifiers. **Recommended threshold: K1’s
+  fixed threshold (0.0452)**, set to miss as few cases as possible at the cost of false alerts
+  (decision of 30 December 2026). A centre-specific threshold remains possible but is not recommended.
 - On DeepDRiD K1 flagged 443 of 500 patients, including 111 false positives. Sensitivity
   was 98.5% and specificity 31.9%. On Messidor-2 these figures were 93.1% and 41.2%.
   [Both datasets](plans/k1_par_patient.md) had been used before. Independent confirmation
