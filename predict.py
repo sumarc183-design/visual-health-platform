@@ -334,7 +334,10 @@ def build_parser() -> argparse.ArgumentParser:
         "--site-calibration",
         type=Path,
         default=None,
-        help="Recalage du site (scripts/recaler_site.py) : probabilité recalée et, s'il en a un, seuil du site",
+        help=(
+            "Recalage du site (scripts/recaler_site.py) : probabilité recalée et, s'il en a un, seuil du site. "
+            "Seuil recommandé : celui fixé d'avance, qui manque le moins de cas"
+        ),
     )
     parser.add_argument(
         "--explain",

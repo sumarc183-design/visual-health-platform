@@ -517,7 +517,10 @@ def main(argv: list[str] | None = None) -> None:
         "--site-calibration",
         type=Path,
         default=None,
-        help="Recalage du dépistage sur le site (scripts/recaler_site.py) : probabilité recalée et seuil du site",
+        help=(
+            "Recalage du dépistage sur le site (scripts/recaler_site.py) : probabilité recalée et seuil du site. "
+            "Seuil recommandé : celui fixé d'avance, qui manque le moins de cas"
+        ),
     )
     args = parser.parse_args(argv)
     usages = available_usages(args.root)
