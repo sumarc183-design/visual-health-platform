@@ -1,8 +1,9 @@
-# Visual Health : note de synthèse J90 (30 janvier 2027)
+# Visual Health : note de synthèse, jalon J90 (30 janvier 2027)
 
 **Préparation du 29 décembre 2026.** Les chiffres historiques du dépistage servi
 concernent V (Green figé). K1 est retenu le 29 décembre pour la version de recherche.
 [Décisions du 29 décembre](REPONSE_DEMANDES_23_DEC.md#huit-décisions-du-29-décembre). Recherche sans usage clinique.
+J30, J60 et J90 sont les trois jalons du projet ([feuille de route](ROADMAP.md)).
 
 **En bref**
 
@@ -51,8 +52,8 @@ non calibrée sur le site, et non comme un risque individuel.
 Statut de preuve : *test interne* (même cohorte), *externe exposé* (autre cohorte vue en
 pré-entraînement), *externe indépendant* (autre cohorte, provenance vérifiée). Tous les
 résultats viennent de plans fixés avant calcul et de passages uniques ; ceux du 8 décembre
-(PAPILA recalé, HYGD, tête v2 sur Chákṣu) ont été validés par Marc, sans passer par le tuteur avant le calcul ; ils sont gardés avec
-cette mention (accord du tuteur le 9 décembre).
+(PAPILA recalé, HYGD, tête v2 sur Chákṣu) ont été fixés par l'auteur, sans validation externe avant le calcul ; ils sont gardés avec
+cette mention (accord le 9 décembre).
 
 ### Rétinopathie diabétique (tableau de référence V)
 

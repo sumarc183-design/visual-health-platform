@@ -4,12 +4,12 @@
 démonstration de modularité locale, sans résultat clinique.** Le texte ci-dessous est l'historique.
 
 **Brouillon du 26 novembre 2026**, état des demandes d'accès mis à jour le 30 novembre ;
-décisions du tuteur des 2 et 3 décembre ajoutées ; état du 7 décembre (nouvelles demandes,
-glaucome dans l'outil). Synthèse J90 : [NOTE_SYNTHESE_J90.md](NOTE_SYNTHESE_J90.md). Le
-tuteur a validé les trois critères d'arbitrage le 26 novembre. La décision revient au tuteur
+décisions des 2 et 3 décembre ajoutées ; état du 7 décembre (nouvelles demandes,
+glaucome dans l'outil). Synthèse J90 : [NOTE_SYNTHESE_J90.md](NOTE_SYNTHESE_J90.md). Les
+trois critères d'arbitrage ont été validés le 26 novembre. La décision finale est prise
 à J90 (30 janvier 2027).
 
-## Critères (validés par le tuteur le 26 novembre)
+## Critères (validés le 26 novembre)
 
 1. **Accès aux données** : données disponibles ou accordées, avec une licence compatible avec
    l'usage prévu, dans des délais compatibles avec J90.
@@ -44,18 +44,18 @@ tuteur a validé les trois critères d'arbitrage le 26 novembre. La décision re
 - **TSA** : Yonsei a refusé le 30 novembre (données sans consentement au transfert hors de
   Corée), ce qui ferme aussi la voie AI-Hub. Il ne reste que CUHK (ARIA), sans réponse.
 
-## Décision du tuteur (26 novembre 2026)
+## Décision (26 novembre 2026)
 
 - **Collaborations (Fabry, TSA) : on attend.** Aucune date butoir n'est fixée pour l'instant.
   L'envoi Fabry reste prévu début décembre (fait le 30 novembre).
 - **Glaucome** : la piste qui ne dépend de personne est préparée. Son plan,
-  [`plans/glaucome.md`](plans/glaucome.md), a été validé tel quel par le tuteur le 27 novembre,
+  [`plans/glaucome.md`](plans/glaucome.md), a été validé tel quel le 27 novembre,
   avant tout calcul. Il montrerait
   l'ajout d'une tête sur le socle rétine. Sa différenciation est faible, et la note J90 le
   dira clairement.
 - Le choix final de la 3e indication reste à faire à J90.
 
-## Décisions du tuteur (2 et 3 décembre 2026)
+## Décisions (2 et 3 décembre 2026)
 
 - **Date butoir (2 déc.)** : les collaborations en attente (Fabry, CUHK, Sun Yat-sen) ont
   jusqu'au **15 décembre** pour donner une 3e indication. Sans données accordées à cette
@@ -65,11 +65,11 @@ tuteur a validé les trois critères d'arbitrage le 26 novembre. La décision re
   transposable à PAPILA (sensibilité 0,29), critère secondaire non atteint, tête non publiable
   tant que la clause ND d'AIROGS n'est pas tranchée, différenciation faible. Les pistes en
   attente y figurent comme suites possibles.
-- Le choix final reste celui du tuteur à J90.
+- Le choix final se fait à J90.
 
 ## État au 7 décembre 2026
 
-- 17 demandes et 3 relances envoyées, à partir de la cartographie des données du tuteur
+- 17 demandes et 3 relances envoyées, à partir d'une cartographie des données
   (rétine et diabète, anémie, prééclampsie, Marfan, démence). Réponses du jour : AlzEye
   refuse pour l'instant, VASCERN (Marfan) a transmis aux responsables du registre ; Yonsei
   avait refusé le 30 novembre.
@@ -109,7 +109,7 @@ tuteur a validé les trois critères d'arbitrage le 26 novembre. La décision re
   du master, de rédiger une nouvelle autorisation éthique et un accord de partage de données.
   D'après elle, un partage international, même anonymisé, prend **au moins un an et demi**.
   La piste ne peut donc pas fournir de données avant J90 ; elle figurera parmi les suites
-  possibles. Réponse à l'équipe à décider par Marc.
+  possibles. Réponse à l'équipe à décider par l'auteur.
 - **Prééclampsie, Arizona State University** : projet sur la santé bucco-dentaire, sans
   rétine ; piste fermée (réponse du 9 décembre).
 - **EyePACS** : pas d'autres données que celles de Kaggle ; piste fermée (réponse du

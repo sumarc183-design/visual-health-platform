@@ -234,7 +234,7 @@ avec Green. Résultats détaillés :
   10 déc. : la **v2**, apprise aussi sur 134 rétines saines, colore les cases au-dessus d'un
   plancher (0,4725) si la tête est positive. Détection sur DeepDRiD 0,894 [0,874 ; 0,912] ;
   localisation sur TJDR −0,014 [−0,023 ; −0,005] contre la v1, limite de −0,02 manquée de
-  0,003, servie avec l'accord du tuteur. Sur DeepDRiD, avec l'affichage servi, 26 % des images
+  0,003, servie après accord. Sur DeepDRiD, avec l'affichage servi, 26 % des images
   saines ont au moins une case colorée, contre 90 % des rétinopathies modérées ou plus
   ([plan et résultat](plans/carte_lesions_v2.md)). **Confirmée sur FDR26 (Maroc, 11 déc.)** :
   détection 0,870 [0,854 ; 0,887], écart v2 − v1 +0,019 [+0,009 ; +0,028]. Mais elle ne distingue
@@ -274,7 +274,7 @@ avec Green. Résultats détaillés :
 
 ## Tête peau (dermoscopie)
 
-**Servie depuis le 20 novembre 2026 (décision du tuteur) : PanDerm P**
+**Servie depuis le 20 novembre 2026 : PanDerm P**
 (`heads/isic2019_panderm_head.pt`, `predict.py --skin`), PanDerm-Large figé et tête
 linéaire à 8 classes apprise sur ISIC 2019, seuil « sensibilité » de la validation ISIC
 2019. Usage : aide en dermoscopie, pas dépistage. Mélanome : AUROC 0,947 [0,930 ; 0,962]

@@ -46,7 +46,7 @@ trancher. Une licence peut changer : vérifier à nouveau avant toute diffusion.
 | APTOS 2019 | Validation externe | Règlement de compétition, section 7 | Accordé le 23 déc. 2026 ; pas de redistribution | [règlement](https://www.kaggle.com/competitions/aptos2019-blindness-detection/rules) | Voir ci-dessous |
 | EyePACS (Kaggle 2015) | Validation externe ; apprentissage de la tête de dépistage V (4 002 images, 998 en validation) ; apprentissage et validation de K1 sur Kaggle (17 déc.), K1 servi par `--dr-screening` depuis le 29 déc. ; représentations DINOv2-B calculées sur Kaggle, puis tête de K3 apprise sur le PC au moment du rapport. Scores et identifiants par image gardés hors dépôt | Règlement de compétition, section « Data » | Accordé le 23 déc. 2026 ; pas de redistribution | [règlement](https://www.kaggle.com/competitions/diabetic-retinopathy-detection/rules) | Voir ci-dessous |
 | AIROGS Lite, jeu de développement (Rotterdam EyePACS, de Vente et Sánchez, Université d'Amsterdam) | Plan glaucome du 27 nov. : apprentissage et validation seulement | CC BY-NC-ND 4.0 (page Zenodo, lue le 27 nov.) | Accordé par les auteurs le 23 déc. 2026 ; pas de diffusion d'une œuvre adaptée | [Zenodo](https://zenodo.org/records/7056954), doi:10.5281/zenodo.7056954 | Fichiers locaux identiques à ceux de Zenodo (md5 vérifiés le 27 nov.). Statut d'une tête apprise au regard de la clause ND à trancher ; d'ici là, la tête reste hors du dépôt |
-| PAPILA (Hospital Reina Sofía, Murcie) | Plan glaucome du 27 nov. : confirmation secondaire, rien n'y est appris | CC BY 4.0 (champ « License » de la page figshare, lu par Marc le 27 nov. ; le README de l'archive n'en indique aucune) | Possible avec attribution ; les auteurs demandent de citer l'article, pas le dépôt | [figshare](https://doi.org/10.6084/m9.figshare.14798004.v1), doi:10.1038/s41597-022-01388-1 | Archive v1.1 téléchargée le 27 nov. (md5 7d73fc5157d44b221a62ed5a4baf3779), 488 images |
+| PAPILA (Hospital Reina Sofía, Murcie) | Plan glaucome du 27 nov. : confirmation secondaire, rien n'y est appris | CC BY 4.0 (champ « License » de la page figshare, lu par l'auteur le 27 nov. ; le README de l'archive n'en indique aucune) | Possible avec attribution ; les auteurs demandent de citer l'article, pas le dépôt | [figshare](https://doi.org/10.6084/m9.figshare.14798004.v1), doi:10.1038/s41597-022-01388-1 | Archive v1.1 téléchargée le 27 nov. (md5 7d73fc5157d44b221a62ed5a4baf3779), 488 images |
 | HYGD (Hillel Yaffe Medical Center, Hadera) | Plan glaucome du 8 déc. : second site de confirmation, rien n'y est appris | ODC-By 1.0 (page PhysioNet et `LICENSE.txt`, lus le 8 déc.) | Possible avec attribution | [PhysioNet](https://doi.org/10.13026/m92s-0z95), version 1.1.0 | Accès libre, téléchargée le 8 déc. ; 747 images, empreintes SHA-256 vérifiées |
 | Chákṣu IMAGE (Manipal et IISc, Inde) | Plan glaucome v2 du 8 déc. : test final, rien n'y est appris | CC BY 4.0 (métadonnées DataCite du DOI, lues le 8 déc. ; le champ licence de l'API figshare est vide) | Possible avec attribution | [figshare](https://doi.org/10.6084/m9.figshare.20123135), doi:10.1038/s41597-023-01943-4 | Accès libre ; seules les 1 345 photos d'origine et les décisions des experts ont été téléchargées le 8 déc. (1,5 Go sur 11), CRC des archives vérifiés |
 | Jichi (Jichi Medical University, Japon) | Plans Jichi et valeur ajoutée du 17 déc. : base externe du dépistage | CC BY 4.0 (métadonnées DataCite du DOI, lues le 17 déc. ; la page figshare ne montre pas de licence) | Possible avec attribution | [figshare](https://doi.org/10.6084/m9.figshare.4879853.v1), doi:10.1371/journal.pone.0179790 | Accès libre ; 9 939 photos téléchargées le 17 déc., empreinte MD5 de l'archive vérifiée. Avant un usage commercial, faire confirmer la licence par les auteurs |
@@ -131,7 +131,7 @@ dermoscopie : la tâche et la qualité d'image diffèrent des autres jeux ISIC.
 ## Têtes publiées dans le dépôt (11 novembre 2026)
 
 Les têtes `heads/*.pt` (couches linéaires et routeur, 0,5 Mo) sont suivies par Git
-depuis le 11 novembre, à la demande de Marc, pour qu'un clone soit utilisable. Elles
+depuis le 11 novembre, à la demande de l'auteur, pour qu'un clone soit utilisable. Elles
 sont entraînées sur RFMiD et ODIR (licence d'ODIR non vérifiée) au-dessus de RETFound,
 RETFound-Green et DINOv2 ; usage commercial accordé le 23 décembre 2026, comme pour les
 modèles de base.
@@ -155,7 +155,7 @@ accordé le 23 décembre 2026 :
 - aucun poids de PanDerm affiné (fine-tuning) n'est produit ni publié par le projet.
 
 **Confirmation écrite demandée aux auteurs** (brouillon préparé le 1er décembre, envoyé par
-Marc) ; usage couvert par l'accord du 23 décembre 2026. Si les auteurs s'opposent à la publication de la tête, elle est retirée du dépôt et
+l'auteur) ; usage couvert par l'accord du 23 décembre 2026. Si les auteurs s'opposent à la publication de la tête, elle est retirée du dépôt et
 gardée en local, comme la tête glaucome.
 
 ## Fichiers dérivés de DDR (20 novembre 2026)
@@ -190,12 +190,12 @@ Messidor-2 viennent des articles, pas de fichiers téléchargés.
 > par aucun des modèles : IDRiD (13 nov.) et Messidor-2 (16 nov., principale), voir le
 > [RESULTATS](RESULTATS.md#résultats).
 
-**Décision du tuteur (12 novembre 2026)** : DDR reste la cohorte de confirmation ;
+**Décision (12 novembre 2026)** : DDR reste la cohorte de confirmation ;
 EyePACS est gardé en complément tant qu'il apporte quelque chose, et ne sera retiré que
 s'il devient inutile. Les réserves de son règlement (usage limité à la compétition, voir
 plus haut) restent à garder en tête pour toute diffusion.
 
-**Proposition, à valider avec le tuteur** : DDR comme cohorte de confirmation principale
+**Proposition, à valider** : DDR comme cohorte de confirmation principale
 (grande, téléchargement libre, aucune image vue par le projet), BRSET en seconde
 confirmation si l'accréditation PhysioNet est obtenue. Les deux licences sont non
 commerciales à l'origine ; usage commercial accordé le 23 décembre 2026.
@@ -213,7 +213,7 @@ SUSTech-SYSU, Paraguay), voir [`RESULTATS.md`](RESULTATS.md).
    23 décembre 2026 : usage commercial accordé par les auteurs.
 3. APTOS et EyePACS : retirer les étiquettes publiées dans `results/` (et de l'historique
    git ?), et décider si ces bases peuvent rester dans le projet. Licence d'ODIR.
-   **Décision de Marc du 1er décembre 2026 : l'historique n'est pas réécrit.** D'anciens
+   **Décision du 1er décembre 2026 : l'historique n'est pas réécrit.** D'anciens
    commits (dont `7371bd6`) contiennent encore des archives APTOS/EyePACS. Le dépôt était public lors de la
    vérification du 28 décembre 2026. Le retrait des archives de la version courante
    n’efface pas les anciennes copies. Faire examiner les droits de diffusion des anciennes

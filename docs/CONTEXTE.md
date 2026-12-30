@@ -88,7 +88,7 @@ Faire vérifier les textes applicables à la date et dans le pays de déploiemen
 |---|---|---|
 | Équipes cliniques et de recherche (partenaires) | évaluer une IA sur leurs images, publier | [PARTNERS.md](PARTNERS.md) (anglais) |
 | Sites qui veulent adapter l'outil | données à fournir, coût, résultat obtenu | [ADAPTATION_SITE.md](ADAPTATION_SITE.md) |
-| Tuteur, jury, lecteurs non spécialistes | comprendre les résultats et leurs limites | [GLOSSAIRE.md](GLOSSAIRE.md), README |
+| Encadrants, jury, lecteurs non spécialistes | comprendre les résultats et leurs limites | [GLOSSAIRE.md](GLOSSAIRE.md), README |
 
 ### Ce qui bloquerait une version commerciale
 

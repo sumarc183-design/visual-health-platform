@@ -12,7 +12,7 @@ licences sont recopiées des pages officielles (voir aussi
 **Proposition** : même protocole que pour le fond d'œil (modèle figé, tête linéaire,
 différences appariées), en comparant un modèle spécialisé en dermatologie, **PanDerm**, à
 un modèle généraliste sous licence permissive, **DINOv2**, sur **ISIC 2019** puis **ISIC
-2024 SLICE-3D Permissive**. Validé par Marc le 9 novembre (avec DINOv2 ViT-L en plus, voir le plan) ; à présenter au tuteur.
+2024 SLICE-3D Permissive**. Validé le 9 novembre (avec DINOv2 ViT-L en plus, voir le plan).
 
 ## Modèles candidats
 
@@ -34,8 +34,7 @@ Aucune de ces pages ne publie de résultat sur ISIC 2019 ou SLICE-3D : il faudra
   23 décembre 2026).
 - **DINOv2** est le seul candidat clairement utilisable en entreprise. La comparaison
   montre ce que coûte un modèle généraliste par rapport au spécialiste.
-- **Derm Foundation** est une alternative à ajouter si ses conditions conviennent au
-  tuteur ; son entrée de 448 px et ses 6 144 dimensions alourdissent le run.
+- **Derm Foundation** est une alternative à ajouter si ses conditions conviennent ; son entrée de 448 px et ses 6 144 dimensions alourdissent le run.
 - **ISIC 2019** (25 331 images, 8 diagnostics, CC BY-NC) permet de comparer aux travaux
   publiés ; **SLICE-3D Permissive** (CC BY, identifiants patients fournis) est le seul
   grand jeu compatible avec un usage commercial, mais ce sont des recadrages de photos du
@@ -43,7 +42,7 @@ Aucune de ces pages ne publie de résultat sur ISIC 2019 ou SLICE-3D : il faudra
 
 ## Plan retenu (9 novembre, avant tout run)
 
-Validé par Marc le 9 novembre. Script : `scripts/dermatology_analysis.py` (plan dans sa
+Validé le 9 novembre. Script : `scripts/dermatology_analysis.py` (plan dans sa
 docstring) ; notebook : `notebooks/kaggle_dermatology_isic2019.ipynb`.
 
 - **Trois modèles figés** : PanDerm-Large (ViT-L/16, spécialisé peau), DINOv2 ViT-L/14
@@ -210,7 +209,7 @@ Nos chiffres ne se comparent donc pas directement au classement officiel.
   vérifiés sur `src`, `scripts` et `tests`. La suite complète n'a pas été relancée.
   Aucun nouvel entraînement ni nouvelle évaluation du test pour ces contrôles.
 - Le fichier local `results/dermatology_isic2019.npz` reste ignoré par Git ; son
-  éventuel partage nécessite l'accord de Marc.
+  éventuel partage nécessite l'accord de l'auteur.
 
 ## Faisabilité sur SLICE-3D Permissive (11 novembre 2026)
 
@@ -236,7 +235,7 @@ centre (validation croisée optimiste).
 
 ## Tête peau servie : PanDerm P (20 novembre 2026)
 
-**Décision du tuteur (20 nov.)** : servir P, PanDerm-Large appris sur ISIC 2019 seul,
+**Décision (20 nov.)** : servir P, PanDerm-Large appris sur ISIC 2019 seul,
 avec le seuil « sensibilité » choisi sur la validation ISIC 2019, et la présenter comme
 **aide en dermoscopie**, pas comme outil de dépistage. `predict.py --skin --dermoscopie` la
 charge : depuis le 2 décembre, la déclaration `--dermoscopie` est obligatoire (périmètre
@@ -360,7 +359,7 @@ reculent, et le macro baisse aussi au test ISIC 2019 (−0,007 [−0,010 ; −0,
 +0,002 [−0,003 ; +0,007]). Cause probable : les 27 124 images « unknown » d'ISIC 2020,
 apprises comme négatives pour toutes les classes. Le remplacement prévu au plan n'est pas
 appliqué : il échange un gain sur le mélanome et le SCC contre une perte sur le BCC (le
-cancer le plus fréquent de MILK10k), décision soumise au tuteur. À noter : sur MILK10k, la
+cancer le plus fréquent de MILK10k), décision soumise à validation. À noter : sur MILK10k, la
 tête A dépasse déjà 0,80 pour le mélanome (0,842), contrairement à ISIC 2020. Routeur :
 aucune image envoyée en fond d'œil.
 
@@ -415,7 +414,7 @@ passe pas non plus le critère de J90.
 ## Tête PanDerm + ISIC 2020 sur DERM12345 (19 novembre 2026)
 
 Plan fixé le 19 nov. avant tout calcul (`scripts/panderm_derm12345.py`, commit `00883af`),
-option B choisie par Marc. Tête Q : même régression logistique sur PanDerm-Large figé,
+option B choisie par l'auteur. Tête Q : même régression logistique sur PanDerm-Large figé,
 apprise sur ISIC 2019 + 80 % des patients d'ISIC 2020 (lésions sans diagnostic précis
 comptées négatives pour les huit classes) ; les 20 % de patients restants (6 877 images,
 113 mélanomes) servent à fixer les seuils (option C). Base externe : DERM12345 (Turquie,
@@ -456,11 +455,11 @@ Des seuils fixés à la prévalence d'un dépistage (ISIC 2020) donnent une sens
 haute qu'avec ISIC 2019, au prix de plus de fausses alertes.
 
 Tête servie : le plan prévoyait de servir Q si le critère était atteint. Vu la perte sur le
-nævus, la bascule est suspendue et soumise au tuteur ; la tête A reste servie d'ici là.
+nævus, la bascule est suspendue et soumise à validation ; la tête A reste servie d'ici là.
 
 ### Seuils de P à la prévalence d'ISIC 2020 (19 novembre 2026)
 
-Proposition retenue avec Marc : servir P (ISIC 2019 seul, qui atteint aussi la borne de
+Proposition retenue avec l'auteur : servir P (ISIC 2019 seul, qui atteint aussi la borne de
 0,80 sur DERM12345), décision prise après les résultats de Q. Plan fixé avant calcul
 (`scripts/panderm_p_thresholds.py`, commit `7f62d33`) : seuils du mélanome de P choisis sur
 les mêmes 20 % de patients d'ISIC 2020 que pour Q, mesures sans critère sur DERM12345 et
@@ -515,7 +514,7 @@ validation sur une autre base.
 
 ## Doublons entre bases de test et ISIC 2019 (1er décembre 2026)
 
-Contrôle demandé par le tuteur après les passages uniques du
+Contrôle demandé après les passages uniques du
 [plan photos cliniques](plans/photos_cliniques.md) : la tête servie est apprise sur ISIC 2019,
 une image de test presque identique à une image d'ISIC 2019 aurait donc été vue à
 l'apprentissage. Passage unique (`scripts/doublons_inter_bases.py`,

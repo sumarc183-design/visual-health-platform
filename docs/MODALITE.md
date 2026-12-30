@@ -207,7 +207,7 @@ déclaré et un routeur qui avertit, cette limite reste acceptable.
 
 ## Mode avertissement dans `predict.py` (12 novembre 2026)
 
-**Actif par défaut depuis le 12 novembre (décision du tuteur : avertir, ne pas bloquer)** ;
+**Actif par défaut depuis le 12 novembre (décision : avertir, ne pas bloquer)** ;
 `--no-modality-check` le désactive, et sans les poids du routeur la prédiction se fait
 avec un avertissement. Conçu d'abord comme option `--modality-check` :
 le routeur (protocole 2, seuil 0,9) donne son avis sur chaque image déclarée « fond

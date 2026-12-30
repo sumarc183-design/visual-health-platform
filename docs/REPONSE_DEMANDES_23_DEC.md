@@ -1,6 +1,6 @@
-# Visual Health : réponse aux demandes du 23 décembre 2026
+# Visual Health : adaptation, fausses alertes, valeur ajoutée et validation indépendante (décembre 2026)
 
-**Point du 29 décembre, décisions prises le jour même.** V désigne la référence publiée (Green
+**Questions posées le 23 décembre 2026, décisions du 29 décembre.** V désigne la référence publiée (Green
 figé). K1 est retenu pour la version de recherche ; V reste le comparateur.
 
 ## En bref
@@ -88,7 +88,7 @@ mesure. Limite : aucune ne donne d'identifiant patient, la mesure est donc faite
 
 ## Huit décisions du 29 décembre
 
-Les huit propositions préparées pour J60 ont été validées le 29 décembre.
+Les huit propositions préparées pour le jalon J60 ont été validées le 29 décembre.
 
 | Question | Décision |
 |---|---|

@@ -440,7 +440,7 @@ viennent donc du modèle, contrairement à EyePACS (+0,019 [−0,001 ; +0,038] �
 Scores RETFound recalculés identiques à ceux de la confirmation.
 
 **Dépistage : la sensibilité se relève avec une tête apprise aussi sur EyePACS**
-(12 novembre, après la décision du tuteur ; plan fixé avant calcul,
+(12 novembre, après la décision ; plan fixé avant calcul,
 [script](../scripts/dr_screening_sensitivity.py), [résultats](../results/dr_screening_sensitivity.json)).
 Tête Green « rétinopathie » apprise sur RFMiD et 80 % d'EyePACS (par patient), seuil
 choisi sur les 20 % restants d'EyePACS pour 90 % de sensibilité, mesure unique sur DDR
@@ -455,7 +455,7 @@ choisi sur les 20 % restants d'EyePACS pour 90 % de sensibilité, mesure unique 
 **Critère atteint** (borne basse ≥ 0,80, aussi avec les groupes horaires). Sensibilité
 « à adresser » (stade ≥ 2) 0,89 ; stade 1 : 0,64. AUROC +0,039 [+0,033 ; +0,045] par
 rapport à la tête RFMiD. Le prix : environ une fausse alerte sur deux images sans rétinopathie,
-acceptable en dépistage large (choix du tuteur), à réduire ensuite. Le seuil choisi sur
+acceptable en dépistage large (choix retenu), à réduire ensuite. Le seuil choisi sur
 EyePACS se transpose à DDR (0,90 visé, 0,87 obtenu), contrairement à celui de RFMiD.
 
 **RETFound ne gagne pas à monter en résolution** (384 px, encodages de position
@@ -467,7 +467,7 @@ avance sur RETFound à 384 px : +0,075 [+0,053 ; +0,095] sur EyePACS, +0,068 à 
 l'ensemble modèle et résolution, pas à la seule résolution.
 Limites : le pré-entraînement de Green inclut ODIR, d'où l'absence de cette base.
 
-**Choix du modèle** (décision du tuteur, 12 novembre) : **Green par défaut**, confirmé
+**Choix du modèle** (décision du 12 novembre) : **Green par défaut**, confirmé
 sur DDR ; RETFound est gardé tant qu'il reste meilleur quelque part (DMLA, tête ODIR),
 et sera retiré quand Green fera au moins aussi bien partout. Aux seuils de validation, les deux se valent en moyenne sur le test RFMiD
 (F1 0,54 contre 0,50 ; [seuils Green](../results/decision_rfmid_green.json)).
@@ -654,7 +654,7 @@ pré-entraînement de Green. Hémorragies : Green 0,269 ; exsudats mous et
 microanévrismes faibles (≈ 0,06). Cette validation porte sur la segmentation par
 case, pas sur les cartes d'occlusion de `--explain`.
 
-**Cartes de `--explain` sur DDR** (4 décembre, passage unique, plan validé par le tuteur
+**Cartes de `--explain` sur DDR** (4 décembre, passage unique, plan validé
 avant calcul, [plan et résultat](plans/occlusion_externe.md),
 [rapport](../results/occlusion_externe.json)) : mêmes cartes que `predict.py --explain`
 (Green, tête RFMiD servie), 757 images. Contre l'union des lésions, AUROC au pixel 0,673
@@ -664,7 +664,7 @@ de pixels les plus marqués contiennent 4,3 fois plus de lésions que le hasard.
 IDRiD reste la seule mesure aveugle. Les cartes restent une aide visuelle, pas une
 segmentation.
 
-**Seconde planche de `--explain`** (4 décembre, passage unique, plan validé par le tuteur
+**Seconde planche de `--explain`** (4 décembre, passage unique, plan validé
 avant calcul, [plan et résultat](plans/cartes_explain.md),
 [rapport](../results/cartes_explain.json)) : segmentation par case sur les tokens de Green,
 apprise sur les 54 images d'apprentissage d'IDRiD, comparée à l'occlusion sur les mêmes
@@ -960,10 +960,10 @@ leurs étiquettes ; choix sur la validation, mesure sur le test
 | Étape | État |
 |---|---|
 | 1. Contrôle qualité (flou, résolution) | 🟡 Seuil de flou calibré ([résultats](../results/quality_calibration.json)) : détecte le flou franc, pas les autres défauts de qualité ; signale sans filtrer par défaut. Fond d'œil, depuis le 25 nov. : avertissement appris (`--quality-warning`, DeepDRiD), validé sur DDR : 67 % des images non gradables signalées, 17 % de fausses alertes ; n'avertit que. Peau : contrôle de flou propre, calibré sur ISIC 2019 (100 % du flou σ 4 repéré, 3,2 % de fausses alertes, [détails](DERMATOLOGIE.md)) |
-| 2. Identification de la modalité | 🟡 Routeur entraîné et évalué (9 nov.) : 998/1 000 images bien routées sur d'autres sources ; actif par défaut dans `predict.py` en avertissement, jamais bloquant (décision du tuteur, 12 nov. ; [détails](MODALITE.md)) ; ne distingue pas photo de peau et dermoscopie (2 déc. : 87 à 99,6 % des photos envoyées à la dermoscopie, [résultat](plans/routeur_photos_peau.md)), d'où la déclaration `--dermoscopie` exigée par `--skin` |
+| 2. Identification de la modalité | 🟡 Routeur entraîné et évalué (9 nov.) : 998/1 000 images bien routées sur d'autres sources ; actif par défaut dans `predict.py` en avertissement, jamais bloquant (décision du 12 nov. ; [détails](MODALITE.md)) ; ne distingue pas photo de peau et dermoscopie (2 déc. : 87 à 99,6 % des photos envoyées à la dermoscopie, [résultat](plans/routeur_photos_peau.md)), d'où la déclaration `--dermoscopie` exigée par `--skin` |
 | 3. Prétraitement fond d'œil | ✅ `crop-mask` (recadrage + masque commun), normalisation ImageNet ; 224 px pour RETFound, 392 px pour Green et K1 |
 | 4. Classification multi-label | ✅ RFMiD et ODIR, AUROC mesurée |
-| 5. Localisation des zones suspectes | 🟡 v1 validée, v2 servie avec réserves. Seconde carte de `predict.py --explain` (où sont probablement les lésions, 7 déc.) validée sur trois bases contre l'occlusion : TJDR, *externe indépendant*, AUROC au pixel 0,835 contre 0,741 ; IDRiD test, aveugle pour Green, 0,859 contre 0,657 ; DDR, *externe exposé*, 0,855 contre 0,673 ([plan et résultats](plans/cartes_explain.md)). Réserves : microanévrismes non tranchés sur TJDR ; la carte montre où sont les lésions, pas ce qui fait monter le score. Sur images sans rétinopathie (Messidor-2, 9 déc., [résultat](plans/carte_lesions_images_saines.md)) : la planche met toujours 5 % de l'image en cyan, et une image saine sur deux a au moins une case à probabilité ≥ 0,5 ; le score de la carte ne sépare pas assez images saines et rétinopathies modérées ou plus (AUROC 0,813 [0,784 ; 0,839], critère ≥ 0,80 non atteint). Elle localise sur une image déjà jugée malade, elle ne détecte pas. Depuis le 10 déc., la planche servie est une **v2** apprise aussi sur des rétines saines, avec un plancher d'affichage : détection sur DeepDRiD 0,894 [0,874 ; 0,912] ; localisation sur TJDR 0,821 contre 0,835, limite de non-régression manquée de 0,003, servie avec l'accord du tuteur ; avec cet affichage, 26 % des images saines de DeepDRiD ont encore une case colorée, contre 90 % des rétinopathies modérées ou plus ([plan et résultat](plans/carte_lesions_v2.md)). Confirmée sur FDR26 (Maroc, 11 déc.) : détection 0,870 [0,854 ; 0,887], écart v2 − v1 +0,019 [+0,009 ; +0,028] ; mais elle ne distingue pas les stades légers et ne colore rien sur 31 % des rétinopathies modérées ou plus : une planche sans couleur ne veut pas dire œil sain ([résultat](plans/carte_lesions_v1_v2_fdr26.md)). Première carte (occlusion) gardée ([détails](plans/occlusion_externe.md)) |
+| 5. Localisation des zones suspectes | 🟡 v1 validée, v2 servie avec réserves. Seconde carte de `predict.py --explain` (où sont probablement les lésions, 7 déc.) validée sur trois bases contre l'occlusion : TJDR, *externe indépendant*, AUROC au pixel 0,835 contre 0,741 ; IDRiD test, aveugle pour Green, 0,859 contre 0,657 ; DDR, *externe exposé*, 0,855 contre 0,673 ([plan et résultats](plans/cartes_explain.md)). Réserves : microanévrismes non tranchés sur TJDR ; la carte montre où sont les lésions, pas ce qui fait monter le score. Sur images sans rétinopathie (Messidor-2, 9 déc., [résultat](plans/carte_lesions_images_saines.md)) : la planche met toujours 5 % de l'image en cyan, et une image saine sur deux a au moins une case à probabilité ≥ 0,5 ; le score de la carte ne sépare pas assez images saines et rétinopathies modérées ou plus (AUROC 0,813 [0,784 ; 0,839], critère ≥ 0,80 non atteint). Elle localise sur une image déjà jugée malade, elle ne détecte pas. Depuis le 10 déc., la planche servie est une **v2** apprise aussi sur des rétines saines, avec un plancher d'affichage : détection sur DeepDRiD 0,894 [0,874 ; 0,912] ; localisation sur TJDR 0,821 contre 0,835, limite de non-régression manquée de 0,003, servie après accord ; avec cet affichage, 26 % des images saines de DeepDRiD ont encore une case colorée, contre 90 % des rétinopathies modérées ou plus ([plan et résultat](plans/carte_lesions_v2.md)). Confirmée sur FDR26 (Maroc, 11 déc.) : détection 0,870 [0,854 ; 0,887], écart v2 − v1 +0,019 [+0,009 ; +0,028] ; mais elle ne distingue pas les stades légers et ne colore rien sur 31 % des rétinopathies modérées ou plus : une planche sans couleur ne veut pas dire œil sain ([résultat](plans/carte_lesions_v1_v2_fdr26.md)). Première carte (occlusion) gardée ([détails](plans/occlusion_externe.md)) |
 | 6. Explicabilité | 🟡 Grad-CAM peu fiable sur ce ViT (chaleur sur le fond). L'occlusion montre ce qui fait bouger le score ; la seconde carte de `--explain` (7 déc., étape 5) localise mieux les lésions, mais ne dit pas pourquoi le score monte. Aucune des deux n'explique la décision. Voir [Explicabilité](#explicabilité) |
 | 7. Score de confiance calibré | ✅ Seuils par maladie choisis sur la validation ; ECE ≈ 0,02-0,03 sur RFMiD et ODIR. 26 nov. (plan validé, [résultat](plans/score_de_confiance.md#résultat-passage-unique-du-26-novembre-2026)) : zone « à revoir » utile pour le mélanome (`--skin --review-band`), pas pour la rétinopathie ; score de rétinopathie mal calibré hors site (ECE ≈ 0,11). Le compromis par maladie reste une décision médicale |
 | 8. Prédiction sur image nouvelle | ✅ `predict.py` ; avec les vrais poids, mêmes probabilités que l'entraînement (écart ≤ 10⁻⁶ sur 20 images, [contrôle](../results/predict_check_odir.json)) |

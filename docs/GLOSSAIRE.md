@@ -61,6 +61,9 @@ médecin ni spécialiste de l'apprentissage automatique.
 
 ## La méthode
 
+- **J30, J60, J90** : les trois jalons du projet, démarré le 1er novembre 2026 : socle
+  (1er décembre), localisation (31 décembre), modularité démontrée (30 janvier 2027). Détail
+  dans la [feuille de route](ROADMAP.md).
 - **Base d'apprentissage / de validation / de test** : images servant à apprendre la tête, à
   choisir le seuil, puis à mesurer la performance. Une image ne sert qu'à un seul rôle.
 - **Validation externe** : mesure sur une base d'un autre pays, hôpital ou appareil, jamais
@@ -75,7 +78,7 @@ médecin ni spécialiste de l'apprentissage automatique.
   qu'il se lise comme une probabilité sur ce site. La décision (au-dessus ou en dessous du seuil)
   ne change pas.
 - **Plan fixé avant calcul** : la question, le critère de réussite et la méthode sont écrits
-  et validés par le tuteur avant de voir le moindre résultat. Le calcul est fait une seule
+  et validés avant de voir le moindre résultat. Le calcul est fait une seule
   fois (**passage unique**) et n'est pas réglé après coup.
 - **Bootstrap par patient** : on retire au hasard des patients, des milliers de fois, pour
   obtenir l'IC. Les deux yeux d'une même personne restent ensemble.

@@ -175,21 +175,21 @@ Série équilibrée de 36 images du train ODIR, codes anonymes et ordre aléatoi
 (`scripts/quality_real_defects.py --prepare-only`). Relectures et correspondances
 restent locales (`data/quality_review_v2/`).
 
-- **Deux lectures indépendantes** : Marc, seul et sans voir d'autre lecture, et une
-  préannotation de l'assistant. Accord avant discussion, sur 36 images : fond d'œil
+- **Deux lectures indépendantes** : l'auteur, seul et sans voir d'autre lecture, et une
+  préannotation automatique par un assistant d'IA généraliste. Accord avant discussion, sur 36 images : fond d'œil
   visible 33, trop sombre 34, trop clair 29, flou 33, artefacts 33.
 - **Définitions précisées après comparaison** : la plupart des désaccords venaient du
   sens des questions. « Trop sombre » ou « trop clair » veut dire *au point de cacher des
   détails*, pas seulement une photo sombre ou claire ; « fond d'œil visible » veut dire
   rétine visible (disque ou vaisseaux), même sans le cercle du champ. Ces désaccords ont
-  été harmonisés après discussion ; les désaccords de jugement gardent la réponse de Marc.
-- **Concordance avec les mots-clés d'ODIR** (lecture finale de Marc) : un défaut
+  été harmonisés après discussion ; les désaccords de jugement gardent la réponse de l'auteur.
+- **Concordance avec les mots-clés d'ODIR** (lecture finale de l'auteur) : un défaut
   technique est vu sur 16 des 18 images à mot-clé, et sur 3 des 18 témoins.
 
 Limites : un seul relecteur humain, non spécialiste, sur le train ; série trop petite
 pour régler ou valider un seuil. Ces annotations ne servent à régler aucun seuil ; elles
 servent seulement d'évaluation exploratoire (test B ci-dessous). Les grilles sont conservées
-séparément : lecture initiale de Marc, préannotation de l'assistant, version harmonisée.
+séparément : lecture initiale de l'auteur, préannotation automatique par un assistant d'IA généraliste, version harmonisée.
 
 ## Détecteur appris sur des défauts simulés (9 novembre 2026) : sans gain
 
@@ -202,7 +202,7 @@ régression logistique, seuil 0,5. Aucun vrai défaut à l'entraînement.
 |---|---|---|
 | A. Validation ODIR, patients à mot-clé détectés | 3 / 31 | 3 / 31 |
 | A. Fausses alertes sur les témoins | 6 / 110 | 1 / 110 |
-| B. Relecture de Marc, patients avec défaut détectés | 3 / 18 | 4 / 18 |
+| B. Relecture de l'auteur, patients avec défaut détectés | 3 / 18 | 4 / 18 |
 | B. Fausses alertes, patients sans défaut confirmé | 0 / 8 | 0 / 8 |
 | B. Signalés parmi les patients indéterminés (rapporté à part) | 0 / 9 | 0 / 9 |
 
@@ -229,7 +229,7 @@ ODIR à mot-clé technique, hors patients de la relecture humaine ; négatifs = 
 images propres déjà tirées ; régression logistique à classes équilibrées, seuil 0,5.
 
 **Constat après coup** : les 18 images d'entraînement à défaut général (flou, sombre…)
-appartiennent toutes à la série relue par Marc, réservée au test. Les 165 positifs
+appartiennent toutes à la série relue par l'auteur, réservée au test. Les 165 positifs
 restants sont donc tous de la poussière : le modèle a appris la poussière, pas les
 défauts généraux.
 
@@ -238,7 +238,7 @@ défauts généraux.
 | A. Validation ODIR, patients à poussière seule détectés | 17 / 26 | 3 / 26 |
 | A. Validation ODIR, patients à défaut général détectés | 0 / 5 | 0 / 5 |
 | A. Fausses alertes sur les témoins | 25 / 110 | 1 / 110 |
-| B. Relecture de Marc, patients avec défaut détectés | 2 / 18 | 4 / 18 |
+| B. Relecture de l'auteur, patients avec défaut détectés | 2 / 18 | 4 / 18 |
 | B. Fausses alertes, patients sans défaut confirmé | 2 / 8 | 0 / 8 |
 
 AUROC au test A : 0,68 [0,58 ; 0,77], contre 0,56 pour le détecteur simulé : un signal
@@ -286,8 +286,8 @@ notée insuffisante : beaucoup ont des défauts légers, d'où la spécificité 
 |---|---|---|
 | Validation ODIR, patients à mot-clé repérés | 21 / 31 | 3 / 31 |
 | Validation ODIR, fausses alertes sur les témoins | 49 / 110 | 1 / 110 |
-| Relecture de Marc, patients avec défaut repérés | 10 / 18 | 4 / 18 |
-| Relecture de Marc, fausses alertes (sans défaut confirmé) | 1 / 8 | 0 / 8 |
+| Relecture de l'auteur, patients avec défaut repérés | 10 / 18 | 4 / 18 |
+| Relecture de l'auteur, fausses alertes (sans défaut confirmé) | 1 / 8 | 0 / 8 |
 
 AUROC au transfert ODIR : 0,61 (mots-clés ODIR, surtout de la poussière).
 
@@ -315,7 +315,7 @@ telle ; le résultat principal reste celui du seuil 0,5.
 | DeepDRiD, validation (images) | 81 / 218 (0,37 [0,29 ; 0,46]) | 18 / 182 (0,10 [0,06 ; 0,14]) |
 | DeepDRiD, évaluation (images) | 89 / 220 (0,40 [0,33 ; 0,48]) | 18 / 180 (0,10 [0,06 ; 0,15]) |
 | ODIR, validation (patients) | 12 / 31 | 23 / 110 |
-| Relecture de Marc (patients) | 7 / 18 | 1 / 8 |
+| Relecture de l'auteur (patients) | 7 / 18 | 1 / 8 |
 
 À 10 % de fausses alertes, le détecteur repère 40 % des images insuffisantes de
 l'évaluation, contre 5 % pour le détecteur actuel (à 3 % de fausses alertes). Le compromis
@@ -342,9 +342,9 @@ chiffres viennent de l'article et d'une recherche, pas des fichiers ; ils seront
 au téléchargement.
 
 Intérêt double : la même accréditation PhysioNet ouvre aussi BRSET comme seconde cohorte
-de confirmation (voir `DROITS_DONNEES.md`). Démarches à faire par Marc : formation CITI
+de confirmation (voir `DROITS_DONNEES.md`). Démarches à faire : formation CITI
 « Data or Specimens Only Research », puis demande d'accréditation sur PhysioNet (une
-référence est demandée, par exemple le tuteur). Rien n'a été demandé ni téléchargé.
+référence est demandée, par exemple un encadrant). Rien n'a été demandé ni téléchargé.
 
 ## Détecteur DeepDRiD : DINOv2-B, Green ou RETFound ? (20 novembre 2026, exploratoire)
 
@@ -364,7 +364,7 @@ l'entraînement ; critère sur la validation : écart d'AUROC à DINOv2-B, borne
 
 **Critère non atteint** : sur la validation, ni Green ni RETFound ne fait mieux que DINOv2-B
 de façon démontrée, et au même taux de fausses alertes les trois repèrent la même part
-d'images insuffisantes. La proposition au tuteur reste donc celle du 10 novembre (DINOv2-B,
+d'images insuffisantes. La proposition reste donc celle du 10 novembre (DINOv2-B,
 seuil 0,989). Signal à noter : les écarts vont dans le même sens sur les deux découpages et
 sont nets en seconde lecture de l'évaluation, déjà lue le 10 novembre pour DINOv2-B ; ce
 n'est pas une preuve. Le départager demanderait une base annotée en qualité jamais
@@ -397,7 +397,7 @@ présentée comme validée sur une base indépendante pour les défauts graves. 
 se transfère : 17 % de fausses alertes sur DDR (10 % sur DeepDRiD, 21 % au transfert ODIR).
 Ce n'est pas une validation des défauts légers : DDR ne marque que les images ingradables.
 
-**Limite à présenter au tuteur** : les fausses alertes dépendent du stade de rétinopathie.
+**Limite à retenir** : les fausses alertes dépendent du stade de rétinopathie.
 11,8 % au stade 0, 13 % au stade 1, 20 % au stade 2, 9 % au stade 3, mais **44 % au stade 4**
 (rétinopathie proliférante, 913 images). Le détecteur confond une partie des fonds très
 pathologiques (hémorragies, proliférations) avec une mauvaise image. Un avertissement
@@ -407,7 +407,7 @@ hors critère).
 
 ### Seconde lecture : une vue plus complète que l'AUROC (20 novembre 2026, au soir)
 
-Ajoutée **après** la lecture des critères, à la demande de Marc ; elle décrit, elle ne
+Ajoutée **après** la lecture des critères, à la demande de l'auteur ; elle décrit, elle ne
 valide rien et ne change pas la conclusion ci-dessus (`scripts/quality_ddr_second_reading.py`,
 [résultats](../results/quality_ddr_second_reading.json)). IC par bootstrap sur les groupes
 horaires.
@@ -504,7 +504,7 @@ cache (cosinus ≥ 0,9999999, écart de score ≤ 10⁻⁵). Lecture non cliniqu
 
 ### Intégration à `predict.py` (accordée au Point du 25-11)
 
-**Préparée le 23 novembre, accordée par le tuteur le 25 novembre** en simple avertissement,
+**Préparée le 23 novembre, accordée le 25 novembre** en simple avertissement,
 avec le message révisé après la relecture par un ophtalmologiste :
 `predict.py --quality-warning` (désactivé par défaut, fonds d'œil seulement), `src/pipeline/quality_warning.py`. De l'image d'origine au score, la chaîne
 redonne les scores archivés des 400 images de validation DeepDRiD (écart ≤ 1,3×10⁻⁵, aucune

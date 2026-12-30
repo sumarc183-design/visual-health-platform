@@ -169,7 +169,7 @@ saines d'IDRiD. Une case n'est colorée que si sa probabilité atteint le planch
 la tête de dépistage est positive ; sinon la planche droite reste assombrie (`floor`,
 `coloured_cells` et `shown` dans le JSON). Test unique du 9 décembre : détection sur DeepDRiD
 0,894 [0,874 ; 0,912] ; localisation sur TJDR 0,821 contre 0,835 pour la v1, écart −0,014
-[−0,023 ; −0,005], limite de −0,02 manquée de 0,003 : servie avec l'accord du tuteur, la perte
+[−0,023 ; −0,005], limite de −0,02 manquée de 0,003 : servie après accord, la perte
 étant très faible. Le plancher ne se transpose pas d'un centre à l'autre : sur DeepDRiD, avec
 cet affichage, 26 % des images saines ont encore au moins une case colorée (90 % des
 rétinopathies modérées ou plus). Sur FDR26 (Maroc), aucune case n'est colorée sur 31 % des

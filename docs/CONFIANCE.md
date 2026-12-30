@@ -65,6 +65,6 @@ Plan validé avant calcul, passage unique ([résultat](plans/score_de_confiance.
   (sensibilité de 13 % sur EyePACS au seuil de RFMiD).
 - **DMLA, glaucome, hypertension** : viser 90 % multiplie les fausses alertes (283, 309 et
   802 pour 1 000 sur ODIR) ; l'hypertension n'est pas exploitable telle quelle.
-- **À décider avec le tuteur** : l'usage (dépistage large, aide au spécialiste), qui fixe
+- **À décider** : l'usage (dépistage large, aide au spécialiste), qui fixe
   la sensibilité visée par maladie. Le seuil devra ensuite être recalibré et confirmé sur le
   site ou la cohorte d'usage.

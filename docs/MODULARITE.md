@@ -68,7 +68,7 @@ Le routeur ne fait qu'avertir : la modalité reste déclarée par la tête chois
 
 ## Validation sur deux modalités (26 novembre 2026)
 
-Point J90, selon le plan validé par le tuteur ([`plans/socle_modulaire.md`](plans/socle_modulaire.md)).
+Point J90, selon le plan validé ([`plans/socle_modulaire.md`](plans/socle_modulaire.md)).
 Les deux têtes servies, fond d'œil et dermoscopie, remplissent les six critères :
 
 | Critère | Rétinopathie (`--dr-screening`, V à cette date) | Peau (`--skin`) |

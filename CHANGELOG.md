@@ -31,12 +31,12 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ### Ajouté
 - README : ligne « Score de K1 » (calibration du 29 déc.) dans « En bref » ; fiche produit : la calibration est « nettement améliorée » par un réglage sur le site sur 3 bases sur 5, pas « lisible » sur 3 sur 5 seulement (elle l'est sur les cinq après réglage).
-- Images très grandes (liste J90 point 30) : au-delà de la limite de Pillow, l'image est refusée comme « trop grande », avec la limite, au lieu de « illisible » ; vérifié sur une image de 20 000 × 20 000 pixels. Une image de 9 500 × 9 500 pixels est analysée.
-- Note J90 (liste J90 points 46 et 48) : section « Validations impossibles avant J90 » — patient sur cohorte jamais lue, stade ≥ 2 par patient, appareil, âge et sexe pour la rétine, calibration de K1 sur un site nouveau, relecture clinique, autre poste et téléphone ; chacune avec sa raison et ce qui la rendrait possible.
-- Guide d'installation (liste J90 points 87 et 88) : procédure de mise à jour dans un nouvel environnement et de retour à la version précédente (ancien environnement ou wheel 1.6.0, V par `--head` dans 1.7.0rc1, recalage `.previous`), commande de V vérifiée le 29 déc.
-- Supports commerciaux (29 déc., liste J90 points 150 à 152) : fiche produit d'une page, exemple de rapport agrégé remis à un centre (chiffres du Paraguay déjà publiés, base déjà lue) et présentation de 10 minutes ; recherche uniquement (`docs/FICHE_PRODUIT.md`, `docs/EXEMPLE_RAPPORT_SITE.md`, `docs/PRESENTATION_COURTE.md`).
-- Seuils par image (`load_thresholds`, liste J90 point 28) : JSON illisible, section « classes » absente, classe sans « insufficient_evidence » ou sans « threshold », seuil booléen, textuel ou non fini refusés avec un message clair ; un seuil booléen valait 1 jusqu'ici. Les six têtes servies chargent toujours leurs seuils vérifiés.
-- Décisions du 29 décembre (huit propositions J60 validées) : K1 retenu pour la version de recherche avec V comme comparateur, seuil local fixé avec le site, grade ≥ 2 exploratoire, décision patient sur deux yeux, glaucome en démonstration locale, pilote K1 en premier, pistes sans données closes à J90, diffusion de recherche ; README, fiche modèle, note J90, feuille de route, pilotes, troisième indication et note commerciale mis à jour ; lien OPHDIAT injoignable remplacé par l'article publié.
+- Images très grandes : au-delà de la limite de Pillow, l'image est refusée comme « trop grande », avec la limite, au lieu de « illisible » ; vérifié sur une image de 20 000 × 20 000 pixels. Une image de 9 500 × 9 500 pixels est analysée.
+- Note J90 : section « Validations impossibles avant J90 » — patient sur cohorte jamais lue, stade ≥ 2 par patient, appareil, âge et sexe pour la rétine, calibration de K1 sur un site nouveau, relecture clinique, autre poste et téléphone ; chacune avec sa raison et ce qui la rendrait possible.
+- Guide d'installation : procédure de mise à jour dans un nouvel environnement et de retour à la version précédente (ancien environnement ou wheel 1.6.0, V par `--head` dans 1.7.0rc1, recalage `.previous`), commande de V vérifiée le 29 déc.
+- Supports commerciaux (29 déc.) : fiche produit d'une page, exemple de rapport agrégé remis à un centre (chiffres du Paraguay déjà publiés, base déjà lue) et présentation de 10 minutes ; recherche uniquement (`docs/FICHE_PRODUIT.md`, `docs/EXEMPLE_RAPPORT_SITE.md`, `docs/PRESENTATION_COURTE.md`).
+- Seuils par image (`load_thresholds`) : JSON illisible, section « classes » absente, classe sans « insufficient_evidence » ou sans « threshold », seuil booléen, textuel ou non fini refusés avec un message clair ; un seuil booléen valait 1 jusqu'ici. Les six têtes servies chargent toujours leurs seuils vérifiés.
+- Décisions du 29 décembre (huit propositions validées) : K1 retenu pour la version de recherche avec V comme comparateur, seuil local fixé avec le site, grade ≥ 2 exploratoire, décision patient sur deux yeux, glaucome en démonstration locale, pilote K1 en premier, pistes sans données closes à J90, diffusion de recherche ; README, fiche modèle, note J90, feuille de route, pilotes, troisième indication et note commerciale mis à jour ; lien OPHDIAT injoignable remplacé par l'article publié.
 - Calibration propre à K1 (29 déc., passage unique après le plan) : score brut calibré sur MMRDR, SUSTech-SYSU et le Paraguay (ECE 0,022 à 0,039), pas sur DeepDRiD, Messidor-2 ni Jichi (0,067 à 0,077, scores trop tranchés) ; aucun recalage global ne convient partout ; recalage par site efficace sur MMRDR, SUSTech-SYSU et Messidor-2 ; le score reste affiché comme un score (`results/k1_calibration.json`, `docs/plans/k1_calibration.md`).
 - Plan de la calibration propre à K1 (29 déc., avant tout calcul) : score brut, recalage global appris sur la validation EyePACS de K1 et recalage par site sur six bases déjà lues, ECE ≤ 0,05 comme pour Jichi ; passage unique (`docs/plans/k1_calibration.md`, `scripts/k1_calibration.py`, `tests/test_k1_calibration.py`).
 - Typographie (28 déc.) : points de suspension « … » au lieu de « ... » dans `docs/DERMATOLOGIE.md`, `docs/QUALITE_EXPOSITION.md` et `docs/USE_CASES.md`.
@@ -53,7 +53,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 - Page GitHub (24 déc., finition de l'interface) : formulaires de ticket « problème de reproduction » et « proposition de collaboration », sans image ni donnée de patient ; `SECURITY.md` (signalement hors ticket public) et `CONTRIBUTING.md`.
 - README raccourci (24 déc., finition de l'interface) : accès rapide en tête, résumé anglais à jour (peau et réseau classique), tableau « Face à l'existant » à la place de quatre paragraphes, section licences réduite (BRSET, abandonnée, retirée de la liste) ; 205 → 180 lignes.
 - README daté du 24 décembre, paragraphes G et K1 coupés à 100 caractères, paragraphe de la peau face au modèle classique ajouté (24 déc., audit du 24, P2-3).
-- Résultat de la peau sur dermoscopies jamais lues reporté (24 déc.) dans `docs/RESULTATS.md`, `docs/DERMATOLOGIE.md`, la réponse au tuteur, la note J90, la feuille de route, et dans la note de valeur commerciale (nouvelle section « Et la peau », audit du 24, P2-2).
+- Résultat de la peau sur dermoscopies jamais lues reporté (24 déc.) dans `docs/RESULTATS.md`, `docs/DERMATOLOGIE.md`, la réponse aux demandes du 23 décembre, la note J90, la feuille de route, et dans la note de valeur commerciale (nouvelle section « Et la peau », audit du 24, P2-2).
 - Valeur ajoutée de la tête peau sur des dermoscopies jamais lues, résultat (24 déc., passage unique, publié tel quel, `results/valeur_ajoutee_peau_isic_inedit.json`) : 17 671 images, 1 876 mélanomes ; à sensibilité 0,90, 23,8 fausses alertes pour 100 non-mélanomes pour PanDerm contre 24,9 pour KP1 (−1,0 [−4,0 ; +1,9]) ; AUROC du mélanome 0,915 contre 0,918 (−0,002 [−0,010 ; +0,006]) : aucune valeur ajoutée démontrée. AUROC macro en faveur de KP1 (sans verdict).
 - Dossier de pilote : seconde source pour le réseau OPHDIAT (présentation SFE 2023), le site du réseau ne répondant pas le 24 décembre (audit du 24).
 - `predict.py --help` et une option fausse répondent en 0,1 s au lieu de 20 s (24 déc., audit du 24, P2-4) : torch, timm et les modèles sont importés après la lecture des options ; prédictions et sortie identiques sur une image IDRiD et une dermoscopie ; test ajouté.
@@ -62,7 +62,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 - Passage unique sur les dermoscopies ISIC jamais lues, rendu sûr avant le calcul (24 déc., audit du 24, P1-2) : une collection sans mélanome est « non calculable » au lieu d'arrêter le rapport, valeurs non finies écrites vides, scores enregistrés hors dépôt avant toute mesure ; ajout daté au plan, tests.
 - Valeur ajoutée de la tête peau sur des dermoscopies jamais lues, avant le calcul (24 déc., plan `docs/plans/valeur_ajoutee_peau_isic_inedit.md`) : `scripts/valeur_ajoutee_peau_isic_inedit.py` (étapes `preparer`, `representations` sans étiquettes, `rapport` en passage unique) ; fausses alertes à sensibilité 0,90 et AUROC du mélanome P − KP1, dans un ordre fixé, bootstrap par grappes ; tests sur données fictives.
 - Plan pour démontrer la valeur ajoutée de la tête peau sur des dermoscopies jamais lues (24 déc., commité avant tout téléchargement, `docs/plans/valeur_ajoutee_peau_isic_inedit.md`) : collections ISIC 294, 469 et 482, images, lésions et patients déjà vus exclus (18 412 images, 1 926 mélanomes au repérage) ; P contre KP1 ; critère 1 fausses alertes à sensibilité 0,90, critère 2 AUROC du mélanome, dans un ordre fixé ; bootstrap apparié par patient, lésion ou image.
-- Valeur ajoutée de la tête peau, résultat (24 déc., passage unique sur DERM12345, publié tel quel, `results/valeur_ajoutee_peau.json`) : AUROC du mélanome PanDerm 0,947, KP1 0,929, DINOv2-B 0,947 ; P − KP1 +0,017 [−0,007 ; +0,043], aucun écart démontré (« P ne bat pas KP1 ») ; à sensibilité 0,90, 13,8 fausses alertes pour 100 non-mélanomes pour P contre 22,3 pour KP1 (sans verdict). Réserve : empreinte du cache DINOv2 d'ISIC 2019 non vérifiable sur ce PC (KP3 sur le test ISIC 2019). Reporté dans les docs et la réponse au tuteur.
+- Valeur ajoutée de la tête peau, résultat (24 déc., passage unique sur DERM12345, publié tel quel, `results/valeur_ajoutee_peau.json`) : AUROC du mélanome PanDerm 0,947, KP1 0,929, DINOv2-B 0,947 ; P − KP1 +0,017 [−0,007 ; +0,043], aucun écart démontré (« P ne bat pas KP1 ») ; à sensibilité 0,90, 13,8 fausses alertes pour 100 non-mélanomes pour P contre 22,3 pour KP1 (sans verdict). Réserve : empreinte du cache DINOv2 d'ISIC 2019 non vérifiable sur ce PC (KP3 sur le test ISIC 2019). Reporté dans les docs et la réponse aux demandes du 23 décembre.
 - Réponse aux demandes du 23 décembre (24 déc., `docs/REPONSE_DEMANDES_23_DEC.md`) : adaptation de RETFound-Green, faux positifs, valeur ajoutée face aux modèles classiques et aux produits autorisés, validation indépendante, décisions à prendre ; aucune mesure nouvelle.
 - Seuil recalé sur place au Paraguay, résultat (24 déc., passage unique, adaptation locale, publié tel quel, `results/k1_paraguay_seuil_local.json`) : seuils de V et K1 réglés sur 718 images, mesure sur 719 ; K1 3,2 fausses alertes pour 100 contre 13,6 pour V (écart −10,4 [−12,9 ; −8,1]), sensibilité 0,898 contre 0,884 ; avec 50 à 100 images annotées, même résultat (médianes 2,6 à 3,2 contre 13,2 à 13,6). Docs et note de valeur commerciale mises à jour.
 - Seuil recalé sur place au Paraguay, avant le calcul (24 déc., plan `docs/plans/k1_paraguay_seuil_local.md`) : `scripts/k1_paraguay_seuil_local.py` (moitiés stratifiées, seuils de V et K1 sur « réglage », mesure sur « test », courbe selon le nombre d'images annotées), passage unique ; tests sur données fictives.
@@ -114,7 +114,7 @@ selon [SemVer](https://semver.org/lang/fr/).
   décision inchangée ; fichier vérifié au démarrage contre la tête du dépistage.
 
 ### Modifié
-- Note de valeur commerciale : temps de calcul mesuré sur le PC (24 déc., processeur seul) : K1 0,084 s par image, dépistage servi 0,118 s, préparation 0,07 s ; résultats de la peau ajoutés à la réponse au tuteur.
+- Note de valeur commerciale : temps de calcul mesuré sur le PC (24 déc., processeur seul) : K1 0,084 s par image, dépistage servi 0,118 s, préparation 0,07 s ; résultats de la peau ajoutés à la réponse aux demandes du 23 décembre.
 - Résultats du 23-24 déc. reportés (README, `docs/RESULTATS.md`, carte du modèle, note J90, feuille de route) : RETFound-Green adapté sous les critères sur MMRDR ; K1, à seuil fixé d'avance, réduit les fausses alertes sur MMRDR, Jichi et SUSTech-SYSU ; le servir est la suite proposée, après accord ; données indépendantes cochées (MMRDR, SUSTech-SYSU).
 - Licence du code (23 déc.) : CC BY-NC 4.0 remplacée par tous droits réservés au nom de Marc Su, en vue d'une commercialisation (`LICENSE`, `README.md`, `CITATION.cff`, `pyproject.toml`, `THIRD_PARTY_NOTICES.md`) ; les deux fichiers adaptés de RETFound et les modèles et données de tiers gardent leurs propres conditions.
 - Droits des tiers (23 déc.) : usage commercial accordé par les auteurs et les organismes de tous les modèles et jeux de données (licences non commerciales, règlements APTOS et EyePACS, accords Stanford AIMI, PhysioNet et Messidor-2 compris) ; mentions « non commercial » retirées des docs et des en-têtes de code, licences d'origine gardées pour mémoire. Citations et interdiction de redistribuer les données inchangées ; plans et entrées passées inchangés.
@@ -228,7 +228,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 - `predict.py --explain` sert la carte de lésions **v2** (`heads/lesions_green_cells_v2.pt`) :
   cases colorées au-dessus du plancher 0,4725, seulement si la tête de dépistage est positive
   (`floor`, `coloured_cells`, `shown` dans le JSON). Décision prise après lecture du test du
-  9 déc. (non-régression TJDR manquée de 0,003), avec l'accord du tuteur ; la v1 reste dans
+  9 déc. (non-régression TJDR manquée de 0,003), après accord ; la v1 reste dans
   `heads/` et garde l'affichage « 5 % en cyan » si on la recharge.
 - README : localisation des zones suspectes marquée atteinte (seconde carte de `--explain`
   validée sur TJDR, IDRiD test et DDR), avec ses réserves.
@@ -311,7 +311,7 @@ selon [SemVer](https://semver.org/lang/fr/).
   dermatologue est présentée avec ses deux dénominateurs (9 mélanomes sur 10, 5 autres lésions
   sur 10) comme une relecture exploratoire ; feuille de route à jour pour PanDerm sur
   PAD-UFES-20. Plan photos cliniques : choix de calcul consignés, absence d'identifiant patient
-  dans DDI déclarée (substitution à valider par le tuteur) ; chargeur DDI adapté au CSV livré
+  dans DDI déclarée (substitution à valider) ; chargeur DDI adapté au CSV livré
   (`malignancy(malig=1)`, sous-dossier `images/`).
 
 ### Ajouté
@@ -331,7 +331,7 @@ selon [SemVer](https://semver.org/lang/fr/).
   2 déc.) : critère non atteint, comme attendu après SLICE-3D ; le routeur envoie à la
   dermoscopie 99,3 % des photos PAD-UFES-20, 99,6 % des photos cliniques MILK10k et 86,9 %
   de DDI (contrôle ISIC : rappel 0,996). Il reconnaît la peau, pas le dermatoscope.
-- Périmètre peau décidé avec le tuteur le 2 déc. (`docs/plans/perimetre_peau.md`) :
+- Périmètre peau décidé le 2 déc. (`docs/plans/perimetre_peau.md`) :
   dermoscopie seulement ; seuil de la tête de dermoscopie figé (0,0612, choisi le 13 nov. sur
   la validation ISIC 2019), modifiable seulement par un plan avec les données d'un site.
 - Localisation externe sur DDR (plan `docs/plans/localisation_externe.md`, passage unique du
@@ -344,7 +344,7 @@ selon [SemVer](https://semver.org/lang/fr/).
   du 2 déc.) : ECE 0,148 → 0,046, critère atteint ; Platt fait aussi bien (0,046) sans changer
   de décision (l'isotonique en change 20 sur 362). Recalage des probabilités ajouté comme
   option à confirmer dans `docs/ADAPTATION_SITE.md`.
-- Tête photo multi-sources (plan `docs/plans/tete_photo_multisources.md`, accord du tuteur le
+- Tête photo multi-sources (plan `docs/plans/tete_photo_multisources.md`, accord le
   1er déc., passage unique) : une source laissée de côté sur PAD-UFES-20, MILK10k (5 240
   photos cliniques, utilisées pour la première fois) et DDI. AUROC 0,734 sur PAD-UFES-20,
   0,731 sur MILK10k, 0,608 sur DDI : critère (≥ 0,70 sur les trois) non atteint, seuil non
@@ -357,7 +357,7 @@ selon [SemVer](https://semver.org/lang/fr/).
   1er déc., passage unique) : ECE 0,119 → 0,028 sur DeepDRiD, 0,127 → 0,075 sur Messidor-2.
   Critère (≤ 0,05 sur les deux bases) non atteint ; le score n'est toujours pas une
   probabilité hors site.
-- Doublons entre bases de test et ISIC 2019 (contrôle demandé par le tuteur, 1er déc.) : aucun
+- Doublons entre bases de test et ISIC 2019 (contrôle demandé le 1er déc.) : aucun
   fichier identique ni quasi-doublon (cosinus ≥ 0,999) entre DDI (656 images) ou PAD-UFES-20
   (2 298) et les 31 522 images d'ISIC 2019. `scripts/doublons_inter_bases.py`,
   `results/doublons_inter_bases.json`, section dans `docs/DERMATOLOGIE.md`.
@@ -374,7 +374,7 @@ selon [SemVer](https://semver.org/lang/fr/).
   Limite d'usage réécrite. `results/photos_cliniques_ddi.json` (totaux par groupe seulement).
 
 ### Documentation
-- `docs/plans/photos_cliniques.md` : plan proposé le 30 nov., à valider par le tuteur avant tout
+- `docs/plans/photos_cliniques.md` : plan proposé le 30 nov., à valider avant tout
   calcul. PanDerm sur photos de smartphone (PAD-UFES-20, critère fixé) et sur peau très foncée
   (DDI, Fitzpatrick V-VI, accès à demander). SCIN et Fitzpatrick17k écartées. Rien n'est calculé.
 - Documents pour les partenaires et les non-spécialistes, sans chiffre nouveau sur les modèles :
@@ -423,7 +423,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 - Plan glaucome, prérequis vérifiés le 27 nov. avant tout calcul : provenance d'AIROGS Lite
   (md5 identiques à Zenodo), licence CC BY-NC-ND 4.0 notée dans `docs/DROITS_DONNEES.md`,
   pré-entraînement de RETFound sans ODIR ni PAPILA ; licence PAPILA encore à lire. Deux
-  précisions validées par le tuteur le 27 nov. (yeux suspects exclus de l'analyse principale,
+  précisions validées le 27 nov. (yeux suspects exclus de l'analyse principale,
   tête gardée hors du dépôt).
   `src/data/airogs_dataset.py` (une image = un groupe) et son test ; `airogs` ajouté à
   `scripts/extract_embeddings.py`.
@@ -448,15 +448,15 @@ selon [SemVer](https://semver.org/lang/fr/).
   non gradable, unité image/œil/patient, confirmation histologique) ; les points non
   documentés sont marqués « à vérifier ».
 - `docs/plans/depistage_par_patient.md` : plan du dépistage par patient (deux yeux), proposé
-  et validé par le tuteur le 25 nov., avant tout calcul.
+  et validé le 25 nov., avant tout calcul.
 - `docs/plans/references_simples.md` : plan des références simples (DINOv2-B généraliste
   contre Green sur RFMiD et ODIR ; profil du patient seul contre la tête peau sur ISIC 2019),
-  proposé et validé par le tuteur le 25 nov., avant tout calcul.
+  proposé et validé le 25 nov., avant tout calcul.
 - `scripts/dr_screening_patient.py` : dépistage par patient selon le plan validé (passage
   unique du 25 nov.). Critères atteints sur DeepDRiD : spécificité 0,577 contre 0,239 pour la
   règle actuelle agrégée par patient (écart +0,337 [+0,265 ; +0,411]), sensibilité 0,917
   [0,886 ; 0,944]. Sur Messidor-2, même sens, mais la borne basse de la sensibilité est de
-  0,779. Rien n'est branché dans `predict.py` avant la décision du tuteur.
+  0,779. Rien n'est branché dans `predict.py` avant la décision.
 - `scripts/baseline_skin_profile.py` : référence « profil du patient seul » (âge, sexe, site)
   contre la tête peau servie, test ISIC 2019 : 0,692 contre 0,918, écart +0,226
   [+0,209 ; +0,240], critère atteint. Le profil seul prédit presque aussi bien la kératose
@@ -466,15 +466,15 @@ selon [SemVer](https://semver.org/lang/fr/).
   l'apport du modèle spécialisé n'est pas démontré par ce test. Confirmation ODIR avec RETFound
   au lieu de Green (écart au plan, signalé). `extract_embeddings.py` accepte ODIR.
 - `predict.py --patient-eyes G D ...` (avec `--dr-screening`, désactivé par défaut,
-  accordé par le tuteur le 26 nov.) : décision par patient à partir des deux yeux, règle B
+  accordé le 26 nov.) : décision par patient à partir des deux yeux, règle B
   du plan (moyenne par œil, maximum des yeux, seuil 0,178 choisi par patient sur EyePACS),
   liée à la tête et aux seuils servis. La décision par image reste affichée ; la borne basse
   de sensibilité sur Messidor-2 (0,779) est rappelée. Ajoutée sous `patient_decision` dans
   `--out`. Vérifiée sur un patient DeepDRiD réel contre le score archivé.
 - `docs/TROISIEME_INDICATION.md` : brouillon de la note J90 pour arbitrer la 3e indication
-  (critères validés par le tuteur le 26 nov. : accès aux données, modèle figé adapté,
+  (critères validés le 26 nov. : accès aux données, modèle figé adapté,
   validation externe). Collaborations (Fabry, TSA) en attente ; plan glaucome proposé le 26 nov.
-  (`docs/plans/glaucome.md`), validé tel quel par le tuteur le 27 nov. (rien de calculé).
+  (`docs/plans/glaucome.md`), validé tel quel le 27 nov. (rien de calculé).
 - `scripts/socle_check.py` : contrôle de bout en bout du socle (plan
   `docs/plans/socle_modulaire.md`, validé le 26 nov., passage unique) : `predict.py` redonne
   les scores archivés sur 20 images de Messidor-2 (`--dr-screening`, écart ≤ 6×10⁻⁷) et 20 de
@@ -483,7 +483,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 - `scripts/skin_review_sample.py` et `docs/plans/relecture_dermatologue.md` : échantillon en
   aveugle de 20 lésions MILK10k (10 dans la zone « à revoir », 10 hors zone, 5 mélanomes par
   groupe) pour la relecture
-  par un dermatologue, accordée par le tuteur le 26 nov.
+  par un dermatologue, accordée le 26 nov.
 - `predict.py` : sur une console Windows classique (cp1252), un caractère non affichable
   (« ⚠ ») est remplacé au lieu d'arrêter l'affichage.
 - Notebooks `kaggle_ddr_green224`, `kaggle_quality_ddr`, `kaggle_quality_ddr_extras` : clonage
@@ -642,7 +642,7 @@ selon [SemVer](https://semver.org/lang/fr/).
   `scripts/check_explain_reproduction.py` : mêmes cartes que la mesure du 6 novembre
   (écart ≤ 2×10⁻⁵, 3 images disponibles sur ce PC, `results/predict_check_explain.json`).
   Pas une segmentation ; rien de mesuré hors rétinopathie. Environ 20 s par carte (Green, CPU).
-- Tête peau servie : PanDerm P (décision du tuteur du 20 nov.). `predict.py --skin` charge
+- Tête peau servie : PanDerm P (décision du 20 nov.). `predict.py --skin` charge
   `heads/isic2019_panderm_head.pt` (PanDerm-Large, ISIC 2019 seul) et le seuil
   « sensibilité » de la validation ISIC 2019 (`results/decision_isic2019_panderm.json`,
   seuils liés à la tête). `scripts/save_panderm_skin_head.py` réapprend la tête, vérifie
@@ -670,7 +670,7 @@ selon [SemVer](https://semver.org/lang/fr/).
   basse >= 0,80. Seuils du mélanome choisis sur les 20 % de patients d'ISIC 2020 tenus à
   l'écart (option C). Résultats (`results/panderm_derm12345.json`) : mélanome 0,953
   [0,937 ; 0,967], critère atteint ; Q − P mélanome +0,006 (non significatif), nævus −0,263 ;
-  tête servie inchangée en attendant l'avis du tuteur.
+  tête servie inchangée en attendant la décision.
 - `scripts/panderm_external.py` : tête peau PanDerm (P) en validation externe, plan fixé
   le 18 nov. avant tout calcul, après validation au Point du 18-11. Critère principal :
   AUROC du mélanome de P sur ISIC 2020, borne basse ≥ 0,80 (critère de J90). Confirmation
@@ -718,7 +718,7 @@ selon [SemVer](https://semver.org/lang/fr/).
   (`src/pipeline/served_head.py`, `0e10a80`), chiffres Messidor-2 inchangés à la
   relance. Messidor-2 : fichiers homonymes et identifiants en double refusés
   (`c6bad2f`). Aide CLI et docstrings : réserve DDR et chiffres Messidor-2 du dépistage,
-  décision « avertir » du tuteur ; feuille de route au 16 nov. ; mise à jour DDR dans
+  décision « avertir » ; feuille de route au 16 nov. ; mise à jour DDR dans
   `DROITS_DONNEES.md`.
 - DDR n'est pas une base externe pour RETFound-Green : son pré-entraînement (article,
   tableau S1) inclut AIROGS, DDR en entier et ODIR. La confirmation sur DDR du 12 nov. est
@@ -745,7 +745,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 - Tête peau ISIC 2019 + ISIC 2020, mesure sur MILK10k (13 nov., plan fixé avant
   téléchargement) : mélanome +0,017 [+0,008 ; +0,025] (critère atteint) et SCC +0,038,
   mais BCC −0,025, NV −0,039, macro −0,007. Remplacement de la tête servie suspendu à la
-  décision du tuteur. Tête actuelle sur MILK10k : mélanome 0,842.
+  décision. Tête actuelle sur MILK10k : mélanome 0,842.
   `scripts/skin_transfer_milk10k.py`.
 - Contrôle du format ISIC 2020 (13 nov., plan fixé avant calcul) : écraser les images en
   256 × 256 ne change pas l'AUROC du mélanome sur le test ISIC 2019 (+0,000
@@ -775,7 +775,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 - Dépistage RD (12 nov., plan fixé avant calcul) : tête Green apprise sur RFMiD + EyePACS,
   seuil sur validation EyePACS : sensibilité sur DDR 0,87 [0,86 ; 0,88] (contre 0,27),
   spécificité 0,52 ; critère atteint. `scripts/dr_screening_sensitivity.py`.
-- Décisions du tuteur (12 nov.) : RETFound-Green modèle par défaut (RETFound gardé tant
+- Décisions du 12 nov. : RETFound-Green modèle par défaut (RETFound gardé tant
   qu'il est meilleur quelque part) ; routeur actif par défaut dans `predict.py`, en
   avertissement (`--no-modality-check`) ; DDR cohorte de confirmation, EyePACS gardé en
   complément ; outil visé : tous les utilisateurs, sensibilité à améliorer.
@@ -790,7 +790,7 @@ selon [SemVer](https://semver.org/lang/fr/).
   avec un faux modèle léger (`tests/test_skin_prediction.py`, 3 tests).
 - `predict.py --modality-check` (12 nov., désactivé par défaut) : le routeur de modalité
   avertit si une image déclarée fond d'œil n'en a pas l'air, sans jamais bloquer
-  (proposition au tuteur). `src/pipeline/modality_check.py`, 5 tests.
+  (proposition). `src/pipeline/modality_check.py`, 5 tests.
 - DDR à résolution égale (12 nov., exploratoire, plan fixé avant calcul) : Green en
   224 px 0,758 contre RETFound 0,654, +0,104 [+0,095 ; +0,113] ; la résolution n'ajoute
   que +0,036. L'avance de Green ne tient pas qu'à la résolution sur DDR (contrairement à
