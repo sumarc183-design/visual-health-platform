@@ -23,6 +23,7 @@ sans score individuel. Votre circuit de soins ne change pas.
 
 Pour 100 examens : alertes, fausses alertes, cas manqués, examens inexploitables, avec
 intervalles de confiance. Seuil d'origine et seuil propre à votre centre, sur les mêmes images.
+Le seuil recommandé est le seuil d'origine : il manque le moins de cas, au prix de fausses alertes.
 
 ---
 

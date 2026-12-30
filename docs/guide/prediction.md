@@ -237,6 +237,10 @@ sans repère de grade ≥ 2 ni décision patient. La démo exige un routeur pour
 
 ### Probabilité et seuil recalés sur un site
 
+**Seuil recommandé : le seuil fixé d'avance de K1 (0,0452).** Il est réglé pour manquer le moins de cas possible, au prix de fausses alertes (décision du 30 décembre 2026). Un seuil
+recalé sur le site n'est pas recommandé : il réduit les fausses alertes en manquant plus de cas. Le
+recalage de la probabilité seule ne change aucune décision.
+
 Définir `SITE` comme chemin absolu vers un dossier protégé **hors du dépôt**. Les exemples utilisent
 Bash. Utiliser le même appareil, la même tête et les mêmes règles d’inclusion dans les deux lots.
 Conserver un identifiant pseudonyme stable entre lots. Le CSV contient `image_sha256` (empreinte

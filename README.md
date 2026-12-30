@@ -90,7 +90,8 @@ python demo.py                                                  # démo locale :
 *Démo locale (version 1.7.0rc1) sur une image de test IDRiD, rétinopathie de grade 4 : K1 la signale « à examiner ».
 Image : IDRiD, Porwal et al., [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), réduite.*
 
-**Sur un nouveau site**, conserver les fichiers hors du dépôt. Le seuil local nécessite des
+**Sur un nouveau site**, conserver les fichiers hors du dépôt. **Seuil recommandé : le seuil fixé d'avance de K1 (0,0452).** Il est réglé pour manquer le moins de cas possible, au prix de fausses alertes (décision du 30 décembre 2026). Un seuil propre au site reste possible, mais il
+n'est pas recommandé : il réduit les fausses alertes en manquant plus de cas. Il nécessite des
 patients de validation distincts et des objectifs préétablis. Voir le [guide](docs/guide/prediction.md#probabilité-et-seuil-recalés-sur-un-site).
 Le contrôle hors ligne `python -m src.pipeline.artifacts` vérifie les fichiers de la version candidate.
 

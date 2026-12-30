@@ -1,5 +1,9 @@
 # Adapter Visual Health à un nouveau site
 
+**Décision du 30 décembre.** Le seuil recommandé reste le seuil fixé d'avance de K1 (0,0452),
+qui manque le moins de cas au prix de fausses alertes. Un seuil recalé sur le site n'est pas
+recommandé : il réduit les fausses alertes en manquant plus de cas.
+
 **Mise à jour du 29 décembre.** Le [pilote K1](PILOTE_K1.md) sépare estimation,
 validation et test final. Les mesures historiques ci-dessous portent sur les modèles
 précédents, en particulier V pour la calibration. Les effectifs dépendent de la population.

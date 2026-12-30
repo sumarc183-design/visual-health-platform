@@ -7,6 +7,8 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ### Version candidate 1.7.0rc1 · 28 et 29 décembre 2026
 
+- Seuil recommandé (30 décembre) : le seuil fixé d'avance de K1, qui manque le moins de cas au prix
+  de fausses alertes. Le seuil propre au site reste possible, sans être recommandé.
 - K1 retenu le 29 décembre pour le dépistage de la rétinopathie ; V reste disponible par `--head`.
 - Démo : tous les calculs passent par un seul fil. Avant, chaque demande laissait derrière elle
   les fils de calcul de PyTorch ; le test de charge du 29 décembre a fini en `MemoryError` après

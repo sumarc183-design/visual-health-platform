@@ -64,6 +64,8 @@ La peau passe par un troisième modèle figé, PanDerm-Large (`--skin`, voir
 - Évaluation rétrospective sur les images déjà lues d'un centre partenaire : résultats
   agrégés seulement, sans score individuel transmis ni patient orienté
   ([pilote K1](PILOTE_K1.md)).
+- Seuil recommandé : le seuil fixé d'avance de K1 (0,0452), réglé pour manquer le moins de cas
+  possible, au prix de fausses alertes. Un seuil propre au site n'est pas recommandé.
 - **Hors périmètre** : tout usage clinique, diagnostic ou aide à la décision
   médicale. Ce n'est pas un dispositif médical, il n'a été ni validé
   cliniquement ni évalué par un comité.

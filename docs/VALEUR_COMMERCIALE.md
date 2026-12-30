@@ -65,7 +65,8 @@ soutenu, pour la peau comme pour la rétine.
 
 - **Une évaluation honnête sur les images d'un site** : plans fixés avant calcul, passage unique,
   intervalles de confiance, contrôle des doublons.
-- **Une étude du seuil local** avec validation sur des patients distincts. Avec 100 images
+- **Une étude du seuil local**, à la demande du centre, avec validation sur des patients distincts.
+  Le seuil recommandé reste le seuil fixé d'avance, qui manque le moins de cas. Avec 100 images
   de réglage, seuls 84,5 % des tirages au Paraguay atteignent une sensibilité de 0,85.
   Le nombre d’images requis dépend du site et de la précision visée.
 - **Un coût de calcul faible** : tout tourne sur un ordinateur sans carte graphique. Mesuré le

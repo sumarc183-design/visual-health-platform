@@ -41,7 +41,8 @@ recalage sur le site ne l'améliore pas. Le score reste présenté comme un scor
 Le seuil propre au centre réduit fortement la charge de relecture, mais manque environ 4 cas de
 plus pour 100 clichés. **Le centre doit dire, avant l'analyse, quelle perte de sensibilité il
 accepte.** Si la limite fixée était, par exemple, 95 % de sensibilité, le seuil local ne
-conviendrait pas ; le seuil d'origine resterait en place.
+conviendrait pas ; le seuil d'origine resterait en place. Le seuil recommandé est le seuil
+d'origine : il manque le moins de cas, au prix de fausses alertes.
 
 ## 6. Limites
 

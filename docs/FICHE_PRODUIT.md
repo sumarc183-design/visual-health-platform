@@ -28,8 +28,8 @@ Aucun score individuel n'est transmis. Le circuit de soins ne change pas.
 | Seuil propre au site, Paraguay, 719 images | Fausses alertes 160 → 23, cas manqués 6 → 37 | Exploratoire, base déjà lue |
 | Calibration du score nettement améliorée par un réglage sur le site | Sur 3 bases sur 5 | Exploratoire |
 
-Avec un seuil propre au site, le gain sur les fausses alertes se paie en cas manqués : c'est au centre de fixer le compromis
-**avant** l'analyse. [Résultats détaillés](RESULTATS.md).
+**Seuil recommandé : le seuil fixé d'avance de K1 (0,0452).** Il est réglé pour manquer le moins de cas possible, au prix de fausses alertes (décision du 30 décembre 2026). Avec un seuil propre au site, le gain sur les fausses alertes se paie en cas manqués : ce seuil n'est pas recommandé ;
+un centre qui le demande fixe le compromis **avant** l'analyse. [Résultats détaillés](RESULTATS.md).
 
 ## Déroulement
 

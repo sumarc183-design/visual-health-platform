@@ -3,7 +3,8 @@
 **Proposition de pilote rétrospectif · 29 décembre 2026 · À discuter avec le site**
 
 Un centre de dépistage du diabète veut savoir si un changement de seuil réduirait la charge
-de relecture et combien de cas supplémentaires pourraient être manqués. L’équipe de recherche
+de relecture et combien de cas supplémentaires pourraient être manqués. **Seuil recommandé : le seuil fixé d'avance de K1 (0,0452).** Il est réglé pour manquer le moins de cas possible, au prix de fausses alertes (décision du 30 décembre 2026). Le seuil propre au
+centre est mesuré à titre de comparaison ; il n'est pas recommandé. L’équipe de recherche
 remet un rapport agrégé au responsable du centre. Le circuit de soins ne change pas.
 
 ## Ce que le centre pourra décider
