@@ -105,8 +105,11 @@ dermoscopie et glaucome (3e indication retenue le 11 décembre, en démonstratio
 [![Occlusion de RETFound et de RETFound-Green comparée aux masques d'experts, sur quatre images tirées au hasard](../results/localization_examples.png)](#localisation-des-lésions)
 
 *Quatre images IDRiD tirées au hasard. De gauche à droite : l'image, les masques
-d'experts (disque optique en cyan), puis les zones dont le masquage fait chuter le
-score de RETFound et de RETFound-Green.*
+d'experts (disque optique en cyan, hémorragies en rouge, exsudats durs en jaune, nodules
+cotonneux en magenta, microanévrismes en vert), puis les zones dont le masquage fait chuter le
+score de RETFound et de RETFound-Green : plus la case est claire, plus la chute est forte (échelle
+propre à chaque image). Planche d'étude (6 novembre) ; la carte servie avec K1 est montrée dans le
+[README](../README.md).*
 
 **Limites** : projet de recherche, sans validation clinique. Les seuils choisis
 sur une base se transfèrent mal à une autre ; les résultats dépendent des

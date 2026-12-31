@@ -107,10 +107,13 @@ sur GPU T4, avec `HF_TOKEN` dans les Secrets Colab.
 
 Options, formats de sortie et entraînement des têtes : [guide d'utilisation](docs/GUIDE.md).
 
-[![Occlusion de RETFound et de RETFound-Green comparée aux masques d'experts, sur quatre images tirées au hasard](results/localization_examples.png)](docs/RESULTATS.md#localisation-des-lésions)
+[![Carte des zones suspectes servie avec K1, comparée aux masques d'experts, sur quatre images de test IDRiD tirées au hasard](docs/images/zones_suspectes_idrid.png)](docs/RESULTATS.md#localisation-des-lésions)
 
-*Quatre images IDRiD tirées au hasard : l'image, les masques d'experts, puis les zones dont le
-masquage fait chuter le score de RETFound et de RETFound-Green.*
+*Quatre images du lot de test IDRiD tirées au hasard : l'image, les masques d'experts (couleurs en
+légende), puis la carte « zones suspectes » servie avec le dépistage K1, en cyan, telle que la démo
+l'affiche. Elle est calculée par RETFound-Green, à part du score de K1 : une aide à la lecture,
+approximative (cases, pas contours). Images : IDRiD, Porwal et al.,
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Script](scripts/figure_zones_suspectes.py).*
 
 **Tous les résultats, avec leurs intervalles de confiance et leurs plans :
 [docs/RESULTATS.md](docs/RESULTATS.md).** <a id="idrid-doublons"></a>IDRiD est compté sur
