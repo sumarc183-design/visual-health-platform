@@ -60,9 +60,7 @@ THRESHOLD_POLICIES = ("f1", "sensitivity")
 BACKBONES = ("retfound", "green", "dinov2", "panderm", "convnext")  # convnext : réseau classique K1
 DISCLAIMER = "Outil de recherche, non validé cliniquement : ces décisions ne sont pas un diagnostic."
 # Audit du 7 déc. 2026 (P1) : la sortie de la tête n'est pas calibrée sur le site qui l'utilise.
-SCORE_NOTE = (
-    "Score du modèle (champ « probability » du JSON), non calibré sur ce site : ce n'est pas un risque individuel."
-)
+SCORE_NOTE = "Score brut du modèle, non calibré sur ce site : ce n'est pas un risque individuel."
 STATUSES = {
     "unreadable": "image non lue : aucun score (ce n'est pas un négatif)",
     "rejected": "qualité insuffisante : image refusée, aucun score (ce n'est pas un négatif)",

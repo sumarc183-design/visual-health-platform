@@ -439,7 +439,7 @@ ptgo.onclick = async () => {
         "<p>" +
         (k === "G" ? "Œil gauche" : "Œil droit") +
         " : score moyen " +
-        e.score.toFixed(3) +
+        num(e.score, 3) +
         " (" +
         e.images +
         " image(s)" +
@@ -448,9 +448,9 @@ ptgo.onclick = async () => {
     if (d.decision != null)
       h +=
         "<p>Toute rétinopathie (grade ≥ 1), patient : " +
-        d.score.toFixed(3) +
+        num(d.score, 3) +
         " (seuil " +
-        d.threshold.toFixed(3) +
+        num(d.threshold, 4) +
         ") → " +
         "<b>" +
         esc(d.decision) +
@@ -462,6 +462,10 @@ ptgo.onclick = async () => {
     ptgo.disabled = false;
   }
 };
+// Nombres au format français (virgule décimale).
+function num(x, digits) {
+  return x.toFixed(digits).replace(".", ",");
+}
 function verdict(d) {
   if (d.rejected) return '<span class="badge none">image refusée</span>';
   if (d.modality && d.modality.agrees === false)
@@ -509,9 +513,9 @@ function render(d, src) {
         "<tr><td>" +
         (n === "DR" ? "Toute rétinopathie" : esc(n)) +
         '</td><td class="num">' +
-        x.probability.toFixed(3) +
+        num(x.probability, 3) +
         '</td><td class="num">' +
-        (x.threshold == null ? "—" : x.threshold.toFixed(3)) +
+        (x.threshold == null ? "—" : num(x.threshold, 4)) +
         "</td><td>" +
         dec +
         "</td></tr>";
@@ -523,10 +527,10 @@ function render(d, src) {
         "<p>Probabilité recalée sur le site (" +
         esc(d.site) +
         ") : <b>" +
-        dr.site_probability.toFixed(3) +
+        num(dr.site_probability, 3) +
         "</b> ; " +
         (dr.threshold_source === "site"
-          ? "décision au seuil du site (seuil servi " + dr.served_threshold.toFixed(3) + ")"
+          ? "décision au seuil du site (seuil servi " + num(dr.served_threshold, 3) + ")"
           : "décision inchangée") +
         "</p>";
     if (dr?.referable && q.usable && d.modality?.agrees) {
@@ -534,12 +538,9 @@ function render(d, src) {
       h +=
         "<p>Grade ≥ 2 par image (exploratoire) · <b>" +
         esc(r.decision) +
-        "</b> (seuil effectif " +
-        r.threshold.toFixed(5) +
-        ", nominal " +
-        r.nominal_threshold.toFixed(5) +
-        ", source " +
-        esc(r.threshold_source) +
+        "</b> (seuil " +
+        num(r.threshold, 4) +
+        (r.threshold !== r.nominal_threshold ? ", seuil d'origine " + num(r.nominal_threshold, 4) : "") +
         ")</p>";
     }
     if (d.score_note) h += '<p class="muted">' + esc(d.score_note) + "</p>";
