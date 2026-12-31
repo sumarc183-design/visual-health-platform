@@ -1,6 +1,6 @@
 # Index des résultats et des têtes
 
-Tri des fichiers suivis dans `results/` et `heads/` (24 nov. 2026). Aucun fichier n'a été
+Tri des fichiers suivis dans `results/` et `heads/` (24 nov. 2026, complété le 31 déc.). Aucun fichier n'a été
 déplacé ni supprimé : les scripts, les tests et la documentation y renvoient par leur nom.
 Le script qui produit chaque fichier est listé dans [scripts/README.md](../scripts/README.md).
 
@@ -16,7 +16,11 @@ identifiants APTOS/EyePACS, `dermatology_isic2019.npz`.
 | Fichier | Rôle |
 |---|---|
 | `heads/rfmid_green_head.pt`, `decision_rfmid_green.json` | Tête rétine par défaut (RETFound-Green, RFMiD) et ses seuils |
-| `heads/dr_screening_green_head.pt`, `decision_dr_screening.json` | Dépistage RD (`--dr-screening`) |
+| `heads/dr_screening_k1_head.pt`, `decision_dr_screening_k1.json` | Dépistage RD (`--dr-screening`), K1, depuis le 29 déc. ; poids du réseau hors dépôt (`third_party/k1/`) |
+| `decision_dr_screening_k1_referable.json` | Repère exploratoire « à adresser » (grade ≥ 2) de K1 |
+| `dr_screening_patient_k1.json` | Règle par patient de K1 (`--patient-eyes`) |
+| `heads/dr_screening_green_head.pt`, `decision_dr_screening.json`, `dr_screening_patient.json` | V, dépistage servi jusqu'au 29 déc., gardé comme comparateur (`--head`) |
+| `heads/glaucoma_retfound_head.pt`, `decision_glaucoma.json` (hors dépôt) | Glaucome (`--glaucoma`), démonstration locale : la tête n'est pas distribuée et se construit sur le poste (`scripts/save_glaucoma_head.py`) |
 | `heads/isic2019_panderm_head.pt`, `decision_isic2019_panderm.json` | Tête peau P (`--skin`) |
 | `heads/modality_router_v2.pt`, `modality_router_v2.json` | Routeur de modalité |
 | `quality_calibration.json`, `skin_quality_calibration.json` | Seuils de flou (fond d'œil, peau) |
@@ -75,3 +79,18 @@ passages uniques utilisent `src/eval/single_run.py`, qui écrit toujours en LF.
 | `occlusion_*.json/.png`, `occlusion_population_odir.json` | actuel (contrôle par occlusion) |
 | `gradcam_*.png` | historique : Grad-CAM écarté au profit de l'occlusion |
 | `predict_check_odir.json`, `predict_check_rfmid_green.json`, `predict_examples_odir.json` | actuel (contrôles de `predict.py`) |
+
+## Ajouts depuis le 24 novembre
+
+Chaque fichier est cité, avec son plan, dans [RESULTATS.md](../docs/RESULTATS.md) ; le plan est
+dans `docs/plans/` sous le même nom ou presque.
+
+| Fichier | Statut |
+|---|---|
+| `k1_depistage.json`, `k1_sustech.json`, `k1_paraguay.json`, `k1_paraguay_seuil_local.json`, `k1_paraguay_apparie.json`, `k1_a_adresser.json`, `k1_calibration.json` | actuel (K1, dépistage servi) |
+| `valeur_ajoutee.json`, `valeur_ajoutee_reglages.json`, `comparaison_existant.json`, `baseline_generalist_retina.json`, `tete_riche.json`, `green_etape1.json`, `green_etape2_mmrdr.json` | actuel (face à l'existant, pistes de réduction des fausses alertes) |
+| `confirmation_fdr26.json`, `adaptation_fdr26.json`, `jichi.json`, `depistage_multi_sites.json`, `doublons_confirmations_retine.json`, `doublons_inter_bases.json`, `recalibration_site.json`, `recalibration_isotonique.json`, `confidence_band.json` | actuel (V : sites externes, doublons, calibration) |
+| `cartes_explain.json`, `cartes_explain_tjdr.json`, `localisation_externe.json`, `occlusion_externe.json`, `carte_lesions_*.json` | actuel (localisation, cartes v1 et v2) |
+| `glaucoma_head.json`, `glaucoma_duplicates.json`, `adaptation_papila.json`, `glaucome_hygd.json`, `glaucome_v2_selection.json`, `glaucome_v2_chaksu.json` | actuel (glaucome) |
+| `valeur_ajoutee_peau.json`, `valeur_ajoutee_peau_kp1.json`, `valeur_ajoutee_peau_isic_inedit.json`, `baseline_skin_profile.json`, `photos_cliniques_pad.json`, `photos_cliniques_ddi.json`, `tete_photo.json`, `tete_photo_multisources.json`, `routeur_photos_peau.json`, `subgroup_performance.json`, `skin_review*.json/.csv` | actuel (peau) |
+| `socle_check.json`, `quality_warning_check.json`, `modality_router_*_stress.json` | actuel (contrôles du socle) |

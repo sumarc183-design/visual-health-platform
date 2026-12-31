@@ -83,3 +83,24 @@ cité dans la doc (`results/`) ; **outil** = données, caches, contrôles.
 | `localization_maps.py`, `localization_analysis.py` | Cartes d'occlusion contre les masques IDRiD | étude |
 | `check_explain_reproduction.py` | `predict.py --explain` redonne les cartes de la mesure | outil |
 | `occlusion_examples.py`, `occlusion_population.py`, `gradcam_examples.py` | Planches d'exemples (Grad-CAM écarté) | étude |
+
+## Ajouts depuis le 24 novembre
+
+Même règle : le plan de chaque analyse est dans sa docstring et dans `docs/plans/`.
+
+| Script | Rôle | Statut |
+|---|---|---|
+| `modele_classique.py` (GPU), `save_k1_head.py`, `save_k1_referable.py` | Entraînement de K1, dernière couche et seuils servis, repère « à adresser » | servi |
+| `k1_depistage.py`, `k1_sustech.py`, `k1_paraguay.py`, `k1_paraguay_seuil_local.py`, `k1_paraguay_apparie.py`, `k1_par_patient.py`, `k1_a_adresser.py`, `k1_calibration.py` | K1 sur bases externes, seuil local (comparaison), règle patient, calibration | étude |
+| `recaler_site.py` | Recalage d'un site (probabilité, seuil en option, non recommandé pour K1) | outil |
+| `dr_screening_patient.py` | Règle par patient de V (seuil patient du comparateur) | servi |
+| `valeur_ajoutee.py`, `comparaison_existant.py`, `baseline_generalist_retina.py`, `tete_riche.py`, `green_adapte.py` (GPU), `green_etape1.py`, `green_etape2.py` | Face à l'existant, pistes de réduction des fausses alertes | étude |
+| `confirmation_fdr26.py`, `adaptation_fdr26.py`, `jichi.py`, `depistage_multi_sites.py`, `doublons_confirmations_retine.py`, `doublons_inter_bases.py`, `brset.py` | Sites externes de V et doublons | étude |
+| `recalibration_site.py`, `recalibration_isotonique.py`, `confidence_band.py` | Calibration et zone « à revoir » | étude |
+| `build_lesion_model.py`, `carte_lesions_v2.py` | Cartes des lésions de `--explain` (v1, v2) | servi |
+| `cartes_explain.py`, `cartes_explain_tjdr.py`, `localisation_externe.py`, `occlusion_externe.py`, `carte_lesions_saines.py`, `carte_lesions_v1_v2_fdr26.py`, `carte_lesions_v2_correction.py` | Mesure des cartes | étude |
+| `figure_zones_suspectes.py` | Figure du README (carte servie avec K1) | outil |
+| `glaucoma_head.py`, `save_glaucoma_head.py` | Tête glaucome et sa version servie sur le poste | servi |
+| `adaptation_papila.py`, `glaucome_hygd.py`, `glaucome_v2.py` | Glaucome sur sites externes | étude |
+| `modele_classique_peau.py` (GPU), `valeur_ajoutee_peau.py`, `valeur_ajoutee_peau_isic_inedit.py`, `baseline_skin_profile.py`, `photos_cliniques.py`, `tete_photo.py`, `tete_photo_multisources.py`, `routeur_photos_peau.py`, `subgroup_performance.py`, `skin_review_sample.py`, `skin_review_results.py` | Peau : face à l'existant, photos, sous-groupes, relecture | étude |
+| `socle_check.py`, `check_quality_warning.py`, `recette_navigateur.py` | Contrôles du socle et recette de la démo | outil |

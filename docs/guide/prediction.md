@@ -305,7 +305,7 @@ contrôle qualité, routeur de modalité, seuils « sensibilité » et avertisse
 le 24 nov. sur une image ISIC 2019 (probabilités identiques à `predict.py`). La page n'écoute
 que sur la machine locale ; l'image est écrite dans un fichier temporaire puis supprimée
 après l'analyse. Premier passage plus lent (13 à 37 s selon l'usage, chargement des poids), puis
-environ 2 s par image sur ce PC ([mesures](installation.md#poste-mesuré--temps-et-mémoire)). Deux cases facultatives
+environ 2 s de calcul par image sur ce PC, et 4 à 7 s de l'envoi à l'affichage dans la page ([mesures](installation.md#poste-mesuré--temps-et-mémoire)). Deux cases facultatives
 (11 déc.) ajoutent les cartes de `predict.py --explain` : les zones suspectes de la rétine
 (quelques secondes) et la carte d'occlusion (environ une minute). Avec
 `--site-calibration "$SITE/actif.json"` (voir plus haut), la page affiche aussi la probabilité

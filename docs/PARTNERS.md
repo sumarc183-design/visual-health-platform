@@ -7,7 +7,7 @@ Panthéon-Sorbonne). No clinical validation or use in patient care.*
 
 How many cases would a screening model miss on your own images, and how many healthy
 examinations would it send for review? We propose a retrospective study with local processing
-and an aggregate report by device. No individual result would guide patient care.
+and an aggregate report, by device where known. No individual result would guide patient care.
 
 ## The approach
 
@@ -123,7 +123,8 @@ one photo source does not carry over to another.
   age band, sex), the clinical interpretation, and the lead on any clinical claim. For skin,
   images must be dermoscopy images, with the dermatoscope model and the patient's skin type
   when available.
-- **Optional site calibration.** Agree on inclusion criteria, sample size, sensitivity and
+- **Optional site calibration, on request.** For retinopathy, the recommended threshold stays K1's
+  fixed threshold; a site threshold is only measured for comparison. Agree on inclusion criteria, sample size, sensitivity and
   limits on false alerts, missed cases and unusable images before seeing the results.
   Separate patients for fitting, validation and final testing. A proposed image threshold
   stays inactive until a different set of patients meets the specified validation criteria.
