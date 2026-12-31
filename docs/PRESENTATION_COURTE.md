@@ -54,3 +54,4 @@ Pas un dispositif médical, pas un diagnostic, pas de validation clinique à ce 
 défavorables sont restitués comme les autres.
 
 **Prochaine étape** : un échange de 20 minutes sur vos appareils, vos volumes et vos annotations.
+Contact : Marc Su, sumarc183@gmail.com.

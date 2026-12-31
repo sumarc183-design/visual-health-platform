@@ -59,6 +59,11 @@ fausses alertes en manquant plus de cas, et il n'est pas recommandé.
 Environ six semaines après autorisations, pour un centre et un appareil. Budget indicatif :
 [pilote K1](PILOTE_K1.md).
 
+## Contact
+
+Marc Su · [sumarc183@gmail.com](mailto:sumarc183@gmail.com). Pour une collaboration de recherche :
+[Marc.Su@etu.univ-paris1.fr](mailto:Marc.Su@etu.univ-paris1.fr) (Université Paris 1 Panthéon-Sorbonne).
+
 ## Limites
 
 Résultats de recherche sans validation clinique. Pas de dispositif médical marqué CE. La

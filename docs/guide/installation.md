@@ -149,7 +149,7 @@ Sources pour retélécharger :
 | RETFound | `scripts/download_retfound_checkpoint.py` (jeton Hugging Face) |
 | RETFound-Green | release v0.1 du [dépôt de l'auteur](https://github.com/justinengelmann/RETFound_Green) (SHA-256 vérifié par les notebooks) |
 | DINOv2, PanDerm | [DINOv2](https://github.com/facebookresearch/dinov2), [PanDerm](https://github.com/SiyuanYan1/PanDerm) ; noms de fichiers attendus dans `third_party/` |
-| K1 (ConvNeXt-Tiny réentraîné) | Non publié : sur demande par une [issue](https://github.com/sumarc183-design/visual-health-platform/issues), copie sauvegardée, ou `scripts/modele_classique.py` puis `scripts/save_k1_head.py` (nouvelle tête et nouveaux seuils si l'empreinte change) |
+| K1 (ConvNeXt-Tiny réentraîné) | Non publié : sur demande à [sumarc183@gmail.com](mailto:sumarc183@gmail.com), copie sauvegardée, ou `scripts/modele_classique.py` puis `scripts/save_k1_head.py` (nouvelle tête et nouveaux seuils si l'empreinte change) |
 
 Les poids DINOv2-B locaux ont l'empreinte `ba7954cb2db99604` : un fichier retéléchargé
 peut en avoir une autre (voir `DERMATOLOGIE.md`). Constaté le 16 novembre : la version

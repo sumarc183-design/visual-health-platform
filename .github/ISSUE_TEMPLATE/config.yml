@@ -3,6 +3,9 @@ contact_links:
   - name: Faille de sécurité ou donnée sensible
     url: https://github.com/sumarc183-design/visual-health-platform/blob/main/SECURITY.md
     about: Ne pas ouvrir de ticket public ; écrire à l'adresse indiquée dans SECURITY.md.
+  - name: Évaluation sur un centre, poids de K1 ou partenariat
+    url: https://github.com/sumarc183-design/visual-health-platform/blob/main/README.md#contact
+    about: Écrire à Marc Su, sumarc183@gmail.com.
   - name: Fiche partenaires (English)
     url: https://github.com/sumarc183-design/visual-health-platform/blob/main/docs/PARTNERS.md
     about: Méthode, résultats, limites et ce qu'une collaboration demande.

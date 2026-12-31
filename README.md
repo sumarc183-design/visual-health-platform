@@ -75,8 +75,8 @@ poids sont installés ; sans aucun, `demo.py` dit lesquels manquent et s'arrête
 
 **Avec les poids des modèles** (non inclus, à placer sous `third_party/` ; les têtes et les seuils
 sont dans Git). RETFound, RETFound-Green et PanDerm s'obtiennent auprès de leurs auteurs. Les poids
-de K1 ne sont pas publiés : ils sont communiqués sur demande, pour une évaluation, en ouvrant une
-[issue](https://github.com/sumarc183-design/visual-health-platform/issues) ([installation](docs/guide/installation.md)) :
+de K1 ne sont pas publiés : ils sont communiqués sur demande, pour une évaluation, en écrivant à
+[sumarc183@gmail.com](mailto:sumarc183@gmail.com) ([installation](docs/guide/installation.md)) :
 
 ```bash
 python predict.py mon_fond_d_oeil.jpg --dr-screening            # dépistage de la rétinopathie (K1)
@@ -188,3 +188,9 @@ RETFound (`src/models/retfound_backbone.py`, `src/models/pos_embed.py`) restent 
 RETFound. Modèles et données de tiers, citations dues : [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md),
 [DROITS_DONNEES.md](docs/DROITS_DONNEES.md). Les poids de base sont à obtenir séparément.
 Pour citer ce travail : [CITATION.cff](CITATION.cff).
+
+## Contact
+
+Évaluation sur un centre, poids de K1, partenariat : Marc Su, [sumarc183@gmail.com](mailto:sumarc183@gmail.com).
+Collaboration de recherche : [Marc.Su@etu.univ-paris1.fr](mailto:Marc.Su@etu.univ-paris1.fr).
+Faille de sécurité ou donnée publiée par erreur : voir [SECURITY.md](SECURITY.md).

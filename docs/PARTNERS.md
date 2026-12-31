@@ -135,6 +135,7 @@ one photo source does not carry over to another.
 ## Contact
 
 Marc Su — Marc.Su@etu.univ-paris1.fr — Université Paris 1 Panthéon-Sorbonne.
+Centre evaluation or K1 weights: sumarc183@gmail.com.
 A French glossary of the terms used here is in [GLOSSAIRE.md](GLOSSAIRE.md).
 The local demo page and the command-line messages are in French. K1 weights are not
 published; they are shared on request for an evaluation.
