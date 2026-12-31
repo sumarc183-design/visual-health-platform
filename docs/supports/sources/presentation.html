@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Visual Health · présentation courte</title>
+<style>
+@page { size: 1280px 720px; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; color: #1d1d1b; }
+.slide { width: 1280px; height: 720px; padding: 64px 80px 56px; position: relative; page-break-after: always; background: #f6f6f3; overflow: hidden; }
+.slide:last-child { page-break-after: auto; }
+.brand { position: absolute; left: 80px; bottom: 34px; display: flex; align-items: center; gap: 10px; font-size: 15px; color: #66665f; }
+.num { position: absolute; right: 80px; bottom: 34px; font-size: 15px; color: #66665f; }
+h1 { font-size: 54px; line-height: 1.12; margin: 0 0 28px; color: #1f5f8b; font-weight: 650; }
+h2 { font-size: 40px; margin: 0 0 30px; color: #1f5f8b; font-weight: 650; }
+p, li { font-size: 27px; line-height: 1.45; margin: 0 0 18px; }
+.lead { font-size: 31px; }
+.muted { color: #66665f; font-size: 21px; }
+ul { padding-left: 30px; margin: 0; }
+table { border-collapse: collapse; font-size: 26px; margin: 6px 0 24px; }
+th, td { padding: 12px 26px; border-bottom: 1px solid #deded8; text-align: right; }
+th:first-child, td:first-child { text-align: left; }
+th { font-size: 20px; color: #66665f; font-weight: 600; }
+.cover { background: #1f5f8b; color: #fff; }
+.cover h1 { color: #fff; font-size: 64px; }
+.cover p { color: #e6eef4; }
+.cover .brand, .cover .num { color: #cfe0ec; }
+.tag { display: inline-block; background: #fdf3e1; color: #8a5a00; border-radius: 8px; padding: 8px 16px; font-size: 21px; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 10px; }
+.step { background: #fff; border: 1px solid #deded8; border-radius: 14px; padding: 22px; font-size: 23px; line-height: 1.35; }
+.step b { display: block; color: #1f5f8b; font-size: 34px; margin-bottom: 8px; }
+</style></head><body>
+
+<section class="slide cover">
+  <svg width="96" height="96" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="#fff" stroke-width="3"/><circle cx="24" cy="24" r="9" fill="#5fd3e6"/><circle cx="24" cy="24" r="3.5" fill="#1f5f8b"/></svg>
+  <h1 style="margin-top:36px">Visual Health</h1>
+  <p class="lead">Combien de cas un modèle de dépistage de la rétinopathie diabétique manquerait-il
+  sur vos clichés, et combien d'examens sains enverrait-il en relecture&nbsp;?</p>
+  <p style="margin-top:40px">Rendez-vous de 10 minutes · responsable de centre de dépistage</p>
+  <div class="brand">Recherche uniquement · pas un dispositif médical</div><div class="num">31 décembre 2026</div>
+</section>
+
+<section class="slide">
+  <h2>1. Votre question</h2>
+  <p class="lead">Un modèle réglé ailleurs ne se comporte pas pareil chez vous&nbsp;: selon vos
+  appareils et votre population, il peut manquer des cas ou multiplier les fausses alertes.</p>
+  <p class="lead">Avant toute étude, il faut savoir ce qu'il ferait sur <b>vos</b> clichés.</p>
+  <div class="brand">Visual Health</div><div class="num">1 / 6</div>
+</section>
+
+<section class="slide">
+  <h2>2. Ce que nous proposons</h2>
+  <ul>
+    <li>Une <b>évaluation rétrospective</b> sur vos clichés déjà annotés.</li>
+    <li>Un <b>rapport agrégé</b>, sans score individuel.</li>
+    <li>Calcul sur place, sur un ordinateur ordinaire&nbsp;: les images ne quittent pas le centre.</li>
+    <li>Votre circuit de soins ne change pas.</li>
+  </ul>
+  <div class="brand">Visual Health</div><div class="num">2 / 6</div>
+</section>
+
+<section class="slide">
+  <h2>3. Ce que l'on mesure</h2>
+  <p>Pour 100 examens, par appareil quand il est connu, avec intervalles de confiance&nbsp;:</p>
+  <ul>
+    <li>alertes et <b>cas manqués</b>&nbsp;;</li>
+    <li>fausses alertes, donc la <b>charge de relecture</b>&nbsp;;</li>
+    <li>examens inexploitables.</li>
+  </ul>
+  <p style="margin-top:26px"><span class="tag">Seuil recommandé&nbsp;: fixé d'avance pour manquer le moins de cas possible, au prix de fausses alertes</span></p>
+  <div class="brand">Visual Health</div><div class="num">3 / 6</div>
+</section>
+
+<section class="slide">
+  <h2>4. Ce que montrent quatre bases publiques</h2>
+  <table>
+    <tr><th>Base</th><th>Cas repérés</th><th>Fausses alertes pour 100</th></tr>
+    <tr><td>MMRDR (Chine)</td><td>96,2 %</td><td>21,8</td></tr>
+    <tr><td>Jichi (Japon)</td><td>90,6 %</td><td>23,3</td></tr>
+    <tr><td>SUSTech-SYSU (Chine)</td><td>99,3 %</td><td>8,9</td></tr>
+    <tr><td>Paraguay</td><td>97,7 %</td><td>21,7</td></tr>
+  </table>
+  <p>Le prix de la sensibilité&nbsp;: jusqu'à près d'une fausse alerte pour quatre examens.
+  Votre rapport dira ce qu'il en est chez vous.</p>
+  <p class="muted">Modèle K1 (réseau ConvNeXt-Tiny réentraîné), seuil 0,0452 fixé sur EyePACS. Bases externes, par image (Jichi&nbsp;: par examen).</p>
+  <div class="brand">Visual Health</div><div class="num">4 / 6</div>
+</section>
+
+<section class="slide">
+  <h2>5. Déroulement</h2>
+  <div class="steps">
+    <div class="step"><b>1</b>Cadre et autorisations&nbsp;: finalité, responsable de traitement, DPO</div>
+    <div class="step"><b>2</b>Protocole figé avant lecture&nbsp;: critères, appareils, limites</div>
+    <div class="step"><b>3</b>Analyse sur place, patients séparés</div>
+    <div class="step"><b>4</b>Restitution du rapport, résultats défavorables compris</div>
+  </div>
+  <p style="margin-top:36px">Environ <b>six semaines</b> après autorisations, pour un centre et un appareil.
+  Budget indicatif&nbsp;: 6&nbsp;132&nbsp;€&nbsp;HT, hors collecte, annotation et hébergement.</p>
+  <div class="brand">Visual Health</div><div class="num">5 / 6</div>
+</section>
+
+<section class="slide">
+  <h2>6. Ce que ce n'est pas</h2>
+  <ul>
+    <li>Pas un dispositif médical, pas un diagnostic, pas de validation clinique à ce jour.</li>
+    <li>Les résultats défavorables sont restitués comme les autres.</li>
+  </ul>
+  <p class="lead" style="margin-top:40px"><b>Prochaine étape</b>&nbsp;: un échange de 20 minutes sur vos
+  appareils, vos volumes et vos annotations.</p>
+  <p class="lead">Marc Su · sumarc183@gmail.com</p>
+  <div class="brand">Visual Health</div><div class="num">6 / 6</div>
+</section>
+</body></html>

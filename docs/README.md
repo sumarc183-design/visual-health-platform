@@ -30,10 +30,11 @@ Retour au [README du projet](../README.md). La documentation est en français ; 
 | [PARTNERS.md](PARTNERS.md) | *In English* : méthode, résultats, limites, ce qu'une collaboration demande |
 | [REPONSE_DEMANDES_23_DEC.md](REPONSE_DEMANDES_23_DEC.md) | Adaptation de RETFound-Green, fausses alertes, valeur ajoutée, validation indépendante, et décisions du 29 décembre |
 | [VALEUR_COMMERCIALE.md](VALEUR_COMMERCIALE.md) | Valeur commerciale du dépistage : face à l'existant, offre possible, manques |
-| [PILOTE_PARTENAIRE.md](PILOTE_PARTENAIRE.md) | Proposition de pilote, budget indicatif, critères de décision |
-| [FICHE_PRODUIT.md](FICHE_PRODUIT.md) | Fiche produit d'une page : évaluation et adaptation locale de K1 |
+| [PILOTE_PARTENAIRE.md](PILOTE_PARTENAIRE.md) | Pilote en second : qualité des clichés, budget indicatif, critères de décision |
+| [FICHE_PRODUIT.md](FICHE_PRODUIT.md) | Fiche produit d'une page : évaluation de K1 au seuil recommandé, cas manqués et charge de relecture ([PDF](supports/fiche_produit.pdf)) |
 | [EXEMPLE_RAPPORT_SITE.md](EXEMPLE_RAPPORT_SITE.md) | Exemple de rapport agrégé remis à un centre (base publique du Paraguay) |
-| [PRESENTATION_COURTE.md](PRESENTATION_COURTE.md) | Présentation de 10 minutes pour un responsable de centre |
+| [PRESENTATION_COURTE.md](PRESENTATION_COURTE.md) | Présentation de 10 minutes pour un responsable de centre ([PDF](supports/presentation_courte.pdf)) |
+| [supports/](supports/README.md) | Supports PDF de rendez-vous et image d'aperçu du dépôt |
 | [ADAPTATION_SITE.md](ADAPTATION_SITE.md) | Adapter l'outil à un nouveau site : seuils, recalage, données à fournir, temps de calcul |
 
 ## Fonctionnement

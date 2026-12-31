@@ -1,7 +1,7 @@
 # Visual Health · présentation courte (6 diapositives)
 
 Support de rendez-vous de 10 minutes avec un responsable de centre de dépistage. 31 décembre 2026.
-Recherche uniquement.
+Recherche uniquement. [Version PDF à projeter](supports/presentation_courte.pdf).
 
 ---
 
@@ -22,7 +22,7 @@ sans score individuel. Votre circuit de soins ne change pas.
 ## 3. Ce que l'on mesure
 
 Pour 100 examens : alertes, cas manqués, fausses alertes, examens inexploitables, avec
-intervalles de confiance, par appareil. Au seuil recommandé, fixé d'avance pour manquer le moins
+intervalles de confiance, par appareil quand il est connu. Au seuil recommandé, fixé d'avance pour manquer le moins
 de cas possible, au prix de fausses alertes.
 
 ---
@@ -36,7 +36,7 @@ de cas possible, au prix de fausses alertes.
 | SUSTech-SYSU (Chine) | 99,3 % | 8,9 |
 | Paraguay | 97,7 % | 21,7 |
 
-Le prix de la sensibilité : jusqu'à environ une fausse alerte pour cinq examens. Votre rapport dira ce
+Le prix de la sensibilité : jusqu'à près d'une fausse alerte pour quatre examens. Votre rapport dira ce
 qu'il en est chez vous. [Rapport d'exemple](EXEMPLE_RAPPORT_SITE.md).
 
 ---

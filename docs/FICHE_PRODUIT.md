@@ -3,6 +3,7 @@
 **Savoir, sur vos propres clichés, combien de cas un modèle de dépistage de la rétinopathie
 diabétique manquerait, et ce que cela coûte en relecture.**
 Offre d'évaluation rétrospective, 31 décembre 2026. Aucun usage pour orienter un patient.
+[Version PDF d'une page](supports/fiche_produit.pdf).
 
 ## Le problème
 
@@ -14,7 +15,7 @@ toute étude, le centre doit savoir ce que le modèle ferait sur ses propres cli
 
 - **Un rapport agrégé** sur les clichés déjà annotés du centre, au seuil recommandé. Pour 100
   examens, il donne les alertes, les cas manqués, les fausses alertes et les examens
-  inexploitables, avec leurs intervalles de confiance, par appareil.
+  inexploitables, avec leurs intervalles de confiance, par appareil quand il est connu.
 - **La charge de relecture chiffrée** : combien d'examens sains partiraient en relecture pour
   ne manquer presque aucun cas.
 - **Une décision motivée** : poursuivre une étude ou arrêter. Les résultats défavorables sont
@@ -44,8 +45,9 @@ fausses alertes en manquant plus de cas, et il n'est pas recommandé.
 
 - **Une méthode vérifiable** : plan et critères fixés avant la lecture, calcul en un seul
   passage, résultats publiés même en échec.
-- **Sur place, sans carte graphique** : environ 0,15 s par image sur un ordinateur ordinaire,
-  préparation comprise. Les images ne quittent pas le centre.
+- **Sur place, sans carte graphique** : environ 0,15 s par image en traitement par lots sur un
+  ordinateur ordinaire, préparation comprise (4 à 7 s pour une image seule dans la démo). Les
+  images ne quittent pas le centre.
 - **Une même chaîne pour d'autres indications** : peau en dermoscopie, glaucome en démonstration.
 
 ## Déroulement
