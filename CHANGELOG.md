@@ -5,10 +5,27 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
-### Version candidate 1.7.0rc1 · 28 et 29 décembre 2026
-
 - Seuil recommandé (30 décembre) : le seuil fixé d'avance de K1, qui manque le moins de cas au prix
   de fausses alertes. Le seuil propre au site reste possible, sans être recommandé.
+- Offre (31 décembre) : fiche produit, présentation courte, exemple de rapport et pilote K1
+  décrivent l'évaluation au seuil recommandé (cas manqués et charge de relecture) ; le seuil propre
+  au centre devient une comparaison facultative.
+- Contact : sumarc183@gmail.com pour une évaluation, les poids de K1 ou un partenariat ; adresse
+  universitaire pour la recherche. Les poids ne se demandent plus par une issue publique.
+- Démo : l'avertissement K1 désigne le seuil servi comme recommandé ; scores et seuils avec une
+  virgule décimale, seuils à quatre décimales ; libellés simplifiés ; nouvelle capture.
+- README : proposition de valeur en tête, résumé anglais réécrit, section Contact.
+- Documents publics : jalons internes retirés des titres et des critères (« critère fixé
+  d'avance »). Les plans d'analyse, les résultats archivés et les scripts qui les produisent
+  restent inchangés.
+- Figure principale du README : carte des zones suspectes servie avec K1 sur quatre images
+  IDRiD de test, à côté des masques d'experts (`scripts/figure_zones_suspectes.py`), avec sa
+  légende ; légende des couleurs et échelle ajoutées à la planche d'étude de RESULTATS.
+
+## [1.7.0rc1] — 2026-12-30 (préversion)
+
+### Version candidate 1.7.0rc1 · 28 et 29 décembre 2026
+
 - K1 retenu le 29 décembre pour le dépistage de la rétinopathie ; V reste disponible par `--head`.
 - Démo : tous les calculs passent par un seul fil. Avant, chaque demande laissait derrière elle
   les fils de calcul de PyTorch ; le test de charge du 29 décembre a fini en `MemoryError` après

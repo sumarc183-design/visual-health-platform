@@ -5,7 +5,7 @@ authors:
   - family-names: Su
     given-names: Marc
 version: 1.7.0rc1
-date-released: 2026-12-29
+date-released: 2026-12-30
 repository-code: "https://github.com/sumarc183-design/visual-health-platform"
 keywords:
   - medical imaging
