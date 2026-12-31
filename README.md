@@ -18,26 +18,32 @@ Chaque analyse suit un plan fixé avant le calcul, et les résultats sont publi�
 K1 a remplacé le modèle de fondation figé (RETFound-Green, noté V dans les résultats) après
 comparaison sur des bases jamais lues ; V reste le comparateur.
 
-**Accès rapide** : [résultats](docs/RESULTATS.md) · [essayer](#essayer) · [guide](docs/GUIDE.md) ·
-[fiche partenaires (EN)](docs/PARTNERS.md) · [valeur commerciale](docs/VALEUR_COMMERCIALE.md)
+**Ce que nous proposons** : mesurer, sur les clichés d'un centre de dépistage, combien de cas K1
+manquerait et ce que cela coûte en relecture. Au seuil recommandé, K1 repère 90,6 % à 99,3 % des
+cas de rétinopathie sur quatre bases externes publiques, avec 8,9 à 23,3 fausses alertes pour 100,
+sur un ordinateur sans carte graphique. [Fiche produit](docs/FICHE_PRODUIT.md).
 
-> *In English:* a research tool for retinal fundus photographs and dermoscopy images, built on
-> a retrained retinal classifier and frozen foundation models. Analysis plans are fixed before
-> computation and results are published even when they fail. Against conventional networks
-> retrained on public images, a foundation model advantage remains unproven. On Japanese data a conventional
-> network ranked patients better (AUROC 0.906 vs 0.803), and on 17,671 unseen ISIC dermoscopy
-> images the difference in false alarms was inconclusive (23.8 vs 24.9 per 100 non-melanomas).
-> The conventional retinal network gives fewer false alarms on three of four sites with a
-> pre-set threshold, and the threshold must be checked on each site. Not a medical device.
+**Accès rapide** : [fiche produit](docs/FICHE_PRODUIT.md) · [résultats](docs/RESULTATS.md) ·
+[essayer](#essayer) · [guide](docs/GUIDE.md) · [fiche partenaires (EN)](docs/PARTNERS.md) ·
+[valeur commerciale](docs/VALEUR_COMMERCIALE.md) · [contact](#contact)
+
+> *In English:* Visual Health measures, on a screening centre's own images, how many cases of
+> diabetic retinopathy its retrained network K1 would miss and how many healthy examinations it
+> would send for review. At the recommended pre-set threshold, K1 detected 90.6% to 99.3% of cases
+> on four external public datasets, with 8.9 to 23.3 false alerts per 100, on an ordinary computer
+> without a graphics card. Analysis plans are fixed before computation and results are published
+> even when they fail: frozen foundation models showed no advantage over this retrained network.
+> Dermoscopy (PanDerm) and glaucoma run on the same pipeline. Research only, not a medical device.
+> [Summary for partners](docs/PARTNERS.md).
 
 ## En bref
 
-Résultats au 29 décembre 2026 · [historique des versions](CHANGELOG.md) ·
+Résultats au 31 décembre 2026 · [historique des versions](CHANGELOG.md) ·
 [protocole d’évaluation pour un site partenaire](docs/PILOTE_K1.md).
 
 | Usage | Ce qui est mesuré | Lecture |
 |---|---|---|
-| **Toute rétinopathie, K1** (`--dr-screening`) | Au seuil de 0,04518, moins de fausses alertes que V sur MMRDR, Jichi et SUSTech-SYSU, davantage au Paraguay | La performance dépend du site et de l’appareil |
+| **Toute rétinopathie, K1** (`--dr-screening`) | Au seuil recommandé (0,0452), sensibilité 0,91 à 0,99 ; moins de fausses alertes que V sur MMRDR, Jichi et SUSTech-SYSU, davantage au Paraguay | La performance dépend du site et de l’appareil |
 | **Règle par patient K1** | DeepDRiD, 332 cas repérés sur 337 et 111 fausses alertes sur 163 patients indemnes | Deux yeux requis. Cohorte inédite encore nécessaire |
 | **Score de K1** (calibration, 29 déc.) | Score brut calibré (erreur ≤ 0,05) sur 3 bases sur 6 ; un recalage par site l'améliore nettement sur 3 bases sur 5 | Affiché comme un score, pas comme une probabilité ([plan et résultat](docs/plans/k1_calibration.md)) |
 | **V, RETFound-Green figé** (comparateur) | Sensibilité 0,621 au Maroc et 0,758 au Japon au seuil initial | Dépistage servi jusqu’à la version 1.6.0 |
