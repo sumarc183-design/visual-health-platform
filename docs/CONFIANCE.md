@@ -1,4 +1,4 @@
-# Score de confiance : choisir un compromis par maladie (J60)
+# Score de confiance : choisir un compromis par maladie
 
 Au 10 novembre 2026, les probabilités sont bien calibrées en interne (ECE ≈ 0,02-0,03,
 rapports `results/decision_*.json`). Reste à choisir, pour chaque maladie, **combien de cas

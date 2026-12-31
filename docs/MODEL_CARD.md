@@ -283,7 +283,7 @@ avec Green. Résultats détaillés :
 (`heads/isic2019_panderm_head.pt`, `predict.py --skin`), PanDerm-Large figé et tête
 linéaire à 8 classes apprise sur ISIC 2019, seuil « sensibilité » de la validation ISIC
 2019. Usage : aide en dermoscopie, pas dépistage. Mélanome : AUROC 0,947 [0,930 ; 0,962]
-sur DERM12345 (externe, critère J90 atteint), sensibilité 0,922 et spécificité 0,803 à ce
+sur DERM12345 (externe, critère fixé d'avance atteint), sensibilité 0,922 et spécificité 0,803 à ce
 seuil ; sur le reste d'ISIC 2020 (dépistage), sensibilité 0,486.
 Détails : [DERMATOLOGIE.md](DERMATOLOGIE.md#tête-peau-servie--panderm-p-20-novembre-2026).
 

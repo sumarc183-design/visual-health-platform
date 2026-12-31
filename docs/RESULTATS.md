@@ -989,7 +989,7 @@ leurs étiquettes ; choix sur la validation, mesure sur le test
 | ISIC 2019 | Dermatologie, seconde indication : tête peau servie depuis le 20 nov. (PanDerm P, `predict.py --skin` ; DINOv2-B avant), seuils et contrôle qualité ; PanDerm − DINOv2-L, AUROC macro +0,037 [+0,030 ; +0,043] sur le test ([résultats](DERMATOLOGIE.md#résultats)) |
 | ISIC 2020 | Validation externe de la tête peau : AUROC mélanome 0,788 [0,765 ; 0,808] (DINOv2-B), 0,811 [0,788 ; 0,829] (PanDerm), critère (≥ 0,80) non atteint |
 | MILK10k | Confirmation externe : PanDerm − tête DINOv2-B, mélanome +0,044 [+0,029 ; +0,058] |
-| DERM12345 | Validation externe de la tête servie P : AUROC mélanome 0,947 [0,930 ; 0,962], critère J90 atteint |
+| DERM12345 | Validation externe de la tête servie P : AUROC mélanome 0,947 [0,930 ; 0,962], critère fixé d'avance atteint |
 | PAD-UFES-20 | Photos de smartphone : la tête peau ne s'y transpose pas, ni DINOv2-B (AUROC macro −0,21) ni PanDerm (AUROC cancer 0,594 contre 0,924 en place, critère non atteint) |
 | DDI | Photos cliniques par phototype : AUROC malin contre bénin 0,570 en V-VI contre 0,543 en I-II, sans écart démontré (+0,028 [−0,110 ; +0,162]) ; images non versionnées |
 | AI-Hub | Dépistage TSA depuis la rétine : piste fermée (30 nov., les auteurs de Yonsei indiquent que les données ne peuvent pas sortir de Corée ; close à J90) |

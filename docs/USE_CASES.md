@@ -16,7 +16,7 @@
 
 Le pipeline construit pour cette indication (contrôle qualité rétine,
 prétraitement fond d'œil commun, explicabilité par occlusion ; localisation
-du disque optique prévue au J60) est directement
+du disque optique prévue en décembre 2026) est directement
 réutilisable pour la piste TSA dès que l'accès aux données AI-Hub sera
 négocié. Investir dans ce socle maintenant ne se perd pas si la piste TSA
 prend plus de temps que prévu à débloquer.

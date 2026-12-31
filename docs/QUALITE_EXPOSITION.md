@@ -1,7 +1,7 @@
 # Contrôle qualité : diagnostic d'exposition
 
 Protocole exploratoire fixé le 9 novembre 2026, avant son premier calcul.
-Objectif J30 : ajouter des mesures descriptives pour préparer l'étude des défauts
+Objectif du socle (1er décembre 2026) : ajouter des mesures descriptives pour préparer l'étude des défauts
 d'exposition, sans modifier le seuil de flou ou les décisions du pipeline.
 
 ## Protocole

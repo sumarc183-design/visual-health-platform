@@ -105,7 +105,7 @@ le tableau ; la redistribution reste exclue) :
 RetinaMNIST) : CC BY 4.0 pour la collection ([Zenodo](https://zenodo.org/records/10519652)) ;
 chaque jeu d'origine garde ses propres conditions, non relues une à une.
 
-## Dermatologie (seconde indication, J60)
+## Dermatologie (seconde indication)
 
 | Jeu ISIC | Images | Tâche | Licence | Patient identifié |
 |---|---|---|---|---|

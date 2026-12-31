@@ -1,4 +1,4 @@
-# Seconde indication : dermatologie (J60)
+# Seconde indication : dermatologie
 
 **État au 29 décembre 2026.** Tête servie : PanDerm P (`--skin --dermoscopie`, depuis le 20 nov.),
 dermoscopie seulement ; mélanome 0,947 sur DERM12345, 0,811 sur ISIC 2020. Face à un réseau classique
@@ -254,7 +254,7 @@ par classe : `results/decision_isic2019_panderm.json`, liés à la tête.
 | **DERM12345 (externe)** | **0,922** | **0,803** |
 | Reste d'ISIC 2020 (dépistage, 1,8 % de mélanomes) | 0,486 | 0,914 |
 
-AUROC du mélanome sur DERM12345 : 0,947 [0,930 ; 0,962] (critère J90 atteint). En
+AUROC du mélanome sur DERM12345 : 0,947 [0,930 ; 0,962] (critère fixé d'avance atteint). En
 dépistage de population, ce seuil ne repère qu'un mélanome sur deux : d'où l'usage limité
 à la dermoscopie. Le routeur de modalité reste DINOv2-B. L'ancienne tête DINOv2-B (ci-dessous)
 reste disponible avec `--head`.
@@ -388,7 +388,7 @@ Plan fixé le 18 nov. avant tout calcul (`scripts/panderm_external.py`, commit `
 après validation au Point du 18-11. Tête P : régression logistique sur PanDerm-Large
 figé, apprise sur ISIC 2019 comme la tête servie A (DINOv2-B), sans réglage sur les bases
 externes. Critère principal : AUROC du mélanome de P sur ISIC 2020, borne basse ≥ 0,80
-(critère de J90). Confirmation : sur MILK10k, écart P − A pour le mélanome, borne basse
+(critère fixé d'avance). Confirmation : sur MILK10k, écart P − A pour le mélanome, borne basse
 > 0. SLICE-3D exclue (ISIC 2024 fait partie du préentraînement de PanDerm). IC par
 bootstrap sur les patients (ISIC 2020) ou les lésions (MILK10k) ; aucun quasi-doublon
 avec ISIC 2019, aucune image exclue. [Résultats](../results/panderm_external.json).
@@ -409,7 +409,7 @@ au seuil F1 fixé sur la validation ISIC 2019, la sensibilité au mélanome n'es
 prévalence d'ISIC 2020 (1,8 % de mélanomes).
 
 La tête A reste servie : PanDerm (CC BY-NC-ND) demande un second modèle d'embedding et ne
-passe pas non plus le critère de J90.
+passe pas non plus le critère fixé d'avance.
 
 ## Tête PanDerm + ISIC 2020 sur DERM12345 (19 novembre 2026)
 
@@ -419,7 +419,7 @@ apprise sur ISIC 2019 + 80 % des patients d'ISIC 2020 (lésions sans diagnostic 
 comptées négatives pour les huit classes) ; les 20 % de patients restants (6 877 images,
 113 mélanomes) servent à fixer les seuils (option C). Base externe : DERM12345 (Turquie,
 CC BY, 12 345 dermoscopies, 1 627 patients, 400 mélanomes), absente de l'article PanDerm
-et des deux bases ISIC. Critère principal (J90) : AUROC du mélanome de Q, borne basse
+et des deux bases ISIC. Critère principal : AUROC du mélanome de Q, borne basse
 ≥ 0,80. Aucun quasi-doublon avec l'entraînement. [Résultats](../results/panderm_derm12345.json).
 
 | AUROC [IC 95 %] | Q (ISIC 2019 + 2020) | P (ISIC 2019) | Q − P |

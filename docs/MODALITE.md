@@ -1,4 +1,4 @@
-# Routeur de modalité (J30)
+# Routeur de modalité
 
 Résultat du 9 novembre 2026 : le routeur reconnaît 499 fonds d'œil sur 500 et 499
 dermoscopies sur 500 sur des sources qu'il n'a pas vues pendant l'entraînement, et
