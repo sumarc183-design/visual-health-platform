@@ -50,7 +50,8 @@ l'ouverture de la page. Le glaucome a dépassé 9 Go de mémoire ; les autres us
    lancer `vh-check` sur les profils utilisés. Ne passer en service qu'après ce contrôle.
 3. **Revenir en arrière**, selon le problème :
    - autre version du logiciel : réactiver l'ancien environnement, ou réinstaller la wheel
-     précédente (`visual-health-platform==1.6.0` pour le dépistage V), puis `vh-check` ;
+     précédente, jointe à sa [version publiée](https://github.com/sumarc183-design/visual-health-platform/releases/tag/v1.6.0)
+     (`pip install visual_health_platform-1.6.0-py3-none-any.whl` pour le dépistage V), puis `vh-check` ;
    - dépistage seulement, sans changer de logiciel : V reste disponible dans 1.7.0rc1 avec
      `--head heads/dr_screening_green_head.pt --checkpoint third_party/retfound_green/retfoundgreen_statedict.pth
      --thresholds results/decision_dr_screening.json --policy sensitivity` (vérifié le 29 déc.) ;

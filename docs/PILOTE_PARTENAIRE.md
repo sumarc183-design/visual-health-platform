@@ -3,7 +3,7 @@
 > **Option qualité des clichés, en second.** Le [pilote rétrospectif K1](PILOTE_K1.md), qui porte
 > sur les alertes et les omissions, est retenu en premier le 29 décembre.
 
-30 novembre 2026 · Proposition interne. Les coûts, volumes et critères ci-dessous sont des hypothèses de travail à valider avec le site. Voir la [fiche partenaire](PARTNERS.md) et le [contexte marché](CONTEXTE.md).
+30 novembre 2026 · Proposition de pilote, en second. Les coûts, volumes et critères ci-dessous sont des hypothèses de travail à valider avec le site. Voir la [fiche partenaire](PARTNERS.md) et le [contexte marché](CONTEXTE.md).
 
 ## Le premier produit à tester
 
@@ -65,4 +65,4 @@ Je travaille sur Visual Health, un projet de recherche en analyse d’images mé
 Auriez-vous 20 minutes pour en parler ? Si la question est pertinente pour votre service, je pourrai vous proposer un protocole rétrospectif comparant un détecteur expérimental à votre contrôle habituel. Pour ce premier échange, votre retour sur l’organisation suffit, sans partage de données.
 
 Bien cordialement,
-Marc Su
+Marc Su · sumarc183@gmail.com

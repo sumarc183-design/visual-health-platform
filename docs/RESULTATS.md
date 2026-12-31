@@ -1,6 +1,6 @@
 # Résultats détaillés
 
-**Lecture au 29 décembre 2026.** Les mesures historiques du dépistage « servi » et de sa
+**Lecture au 31 décembre 2026.** Les mesures historiques du dépistage « servi » et de sa
 calibration concernent V (RETFound-Green), sauf mention explicite de K1. La version candidate
 1.7.0rc1 sert K1 par défaut pour `--dr-screening`. La [carte du modèle](MODEL_CARD.md)
 distingue les résultats par patient, par examen et par image.
@@ -9,11 +9,21 @@ Le résumé d'une page est dans le [README](../README.md).
 
 ## Synthèse détaillée
 
-Mise à jour le 29 décembre 2026 (version candidate 1.7.0rc1).
+Mise à jour le 31 décembre 2026 (version candidate 1.7.0rc1).
 
 Trois maladies passent par le même socle : rétinopathie diabétique, lésions de la peau en
 dermoscopie et glaucome (3e indication retenue le 11 décembre, en démonstration de modularité).
 
+- **K1, dépistage servi, au seuil fixé sur EyePACS (0,0452, seuil recommandé depuis le
+  30 décembre, qui manque le moins de cas).** Sensibilité 0,962 sur MMRDR, 0,906 sur Jichi (par
+  examen), 0,993 sur SUSTech-SYSU et 0,977 au Paraguay ; fausses alertes 21,8, 23,3, 8,9 et 21,7
+  pour 100. Par rapport à V, les fausses alertes diminuent sur
+  [MMRDR, Jichi et SUSTech-SYSU](plans/k1_depistage.md). Au [Paraguay](plans/k1_paraguay.md)
+  elles augmentent de 17,4 à 21,7 pour 100 images, avec une sensibilité de 0,977 contre 0,908.
+  Sur les 719 images réservées après réglage sur 718 autres, le seuil local de K1 réduit
+  les fausses alertes de 160 à 23 et augmente les omissions de 6 à 37 par rapport au seuil
+  fixe de K1. [Analyse exploratoire appariée](../results/k1_paraguay_apparie.json) par image,
+  sur une base déjà lue. La sensibilité passe de 0,983 à 0,898 : ce seuil local n'est pas recommandé.
 - **Dépistage de la rétinopathie diabétique, référence V** (Green figé, servi par `--dr-screening`
   jusqu'au passage à K1 le 29 décembre). Sur trois bases
   externes, il repère 83 % (Messidor-2), 95 % (IDRiD, sans les 43 images communes avec
@@ -39,13 +49,6 @@ dermoscopie et glaucome (3e indication retenue le 11 décembre, en démonstratio
   ([plan et résultat](plans/valeur_ajoutee.md)).
 - **RETFound-Green entièrement adapté (G, 23-24 décembre)** : mieux que V (étape 1 : +0,035 d'AUROC en moyenne sur cinq bases déjà lues), mais sur MMRDR, base jamais lue, les deux critères ne sont pas atteints : spécificité +0,095 au lieu de +0,10, et AUROC sous le modèle classique (0,906 contre 0,954). G n'est pas servi ([plan et résultats](plans/adaptation_green.md)).
 - **Peau, face à un modèle classique (24 décembre, DERM12345, passage unique)** : PanDerm figé (tête servie) 0,947 d'AUROC du mélanome, ConvNeXt-Tiny réentraîné sur ISIC 2019 (KP1) 0,929, DINOv2-B figé 0,947 ; aucun écart démontré (P − KP1 +0,017 [−0,007 ; +0,043]). À sensibilité 0,90, PanDerm donne 13,8 fausses alertes pour 100 lésions non mélaniques contre 22,3 pour KP1 (sans verdict) ([plan et résultat](plans/valeur_ajoutee_peau.md)). **Sur 17 671 dermoscopies ISIC jamais lues (1 876 mélanomes, 24 décembre, passage unique), l'hypothèse née de DERM12345 n'est pas confirmée** : à sensibilité 0,90, 23,8 fausses alertes pour 100 non-mélanomes pour PanDerm contre 24,9 pour KP1 (−1,0 [−4,0 ; +1,9]) ; AUROC du mélanome 0,915 contre 0,918 (−0,002 [−0,010 ; +0,006]) : **aucune valeur ajoutée démontrée face au modèle classique**, qui classe mieux l'ensemble des classes (AUROC macro 0,916 contre 0,896, sans verdict) ([plan et résultat](plans/valeur_ajoutee_peau_isic_inedit.md)).
-- **K1 au seuil fixé sur EyePACS.** Par rapport à V, les fausses alertes diminuent sur
-  [MMRDR, Jichi et SUSTech-SYSU](plans/k1_depistage.md). Au [Paraguay](plans/k1_paraguay.md)
-  elles augmentent de 17,4 à 21,7 pour 100 images, avec une sensibilité de 0,977 contre 0,908.
-  Sur les 719 images réservées après réglage sur 718 autres, le seuil local de K1 réduit
-  les fausses alertes de 160 à 23 et augmente les omissions de 6 à 37 par rapport au seuil
-  fixe de K1. [Analyse exploratoire appariée](../results/k1_paraguay_apparie.json) par image,
-  sur une base déjà lue. La sensibilité passe de 0,983 à 0,898.
 - **Green ou RETFound** : Green est meilleur sur trois bases sur quatre, les trois indépendantes
   (Messidor-2 **+0,080 [+0,048 ; +0,111]**, DeepDRiD **+0,035 [+0,017 ; +0,056]**, FDR26
   **+0,073 [+0,046 ; +0,101]** d'AUROC)

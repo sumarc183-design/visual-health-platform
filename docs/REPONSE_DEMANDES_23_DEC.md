@@ -19,8 +19,8 @@ J'ai réentraîné tous les poids de RETFound-Green (G), avec les mêmes images 
 
 - Sur cinq bases déjà lues, G gagne +0,035 d'AUROC sur V : l'étape suivante était autorisée.
 - Sur MMRDR (Chine, 11 118 images, jamais lue) : AUROC 0,906 pour G, 0,866 pour V, **0,954 pour
-  K1**. G réduit les fausses alertes d'environ un quart, sous le seuil fixé d'avance (+0,095 de
-  spécificité au lieu de +0,10). Les deux critères ne sont pas atteints : G n'est pas retenu.
+  K1**. G réduit les fausses alertes d'environ un cinquième (27,1 → 21,4 pour 100 images à
+  sensibilité 0,90), sous le seuil fixé d'avance (+0,095 de spécificité au lieu de +0,10). Les deux critères ne sont pas atteints : G n'est pas retenu.
 
 [Plan et résultats](plans/adaptation_green.md)
 
@@ -76,7 +76,7 @@ mesure. Limite : aucune ne donne d'identifiant patient, la mesure est donc faite
 
 ## État de la version candidate
 
-- K1 utilise un seuil de 0,04518 pour toute rétinopathie. Un seuil local proposé reste inactif
+- K1 utilise un seuil de 0,0452 pour toute rétinopathie, le seuil recommandé (30 décembre). Un seuil local proposé reste inactif
   sans validation séparée et objectifs explicites. Le seuil patient est indépendant du seuil image.
 - Le repère de grade ≥ 2 par image utilise le maximum entre le seuil de dépistage appliqué
   et 0,12929. La carte Green ne décrit pas le calcul de K1.
