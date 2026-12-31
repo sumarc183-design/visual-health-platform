@@ -1,12 +1,12 @@
 # Visual Health — summary for research partners
 
-*Research proposal updated on 29 December 2026 by Marc Su (M2 MMMEF, Université Paris 1
+*Research proposal updated on 31 December 2026 by Marc Su (M2 MMMEF, Université Paris 1
 Panthéon-Sorbonne). No clinical validation or use in patient care.*
 
 ## Proposed collaboration
 
-Would changing the decision threshold reduce unnecessary reviews at your centre, and how
-many more cases would be missed? We propose a retrospective study with local processing
+How many cases would a screening model miss on your own images, and how many healthy
+examinations would it send for review? We propose a retrospective study with local processing
 and an aggregate report by device. No individual result would guide patient care.
 
 ## The approach

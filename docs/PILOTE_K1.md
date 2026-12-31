@@ -1,15 +1,15 @@
 # Évaluer K1 sur les clichés d’un centre de dépistage
 
-**Proposition de pilote rétrospectif · 29 décembre 2026 · À discuter avec le site**
+**Proposition de pilote rétrospectif · 31 décembre 2026 · À discuter avec le site**
 
-Un centre de dépistage du diabète veut savoir si un changement de seuil réduirait la charge
-de relecture et combien de cas supplémentaires pourraient être manqués. **Seuil recommandé : le seuil fixé d'avance de K1 (0,0452).** Il est réglé pour manquer le moins de cas possible, au prix de fausses alertes (décision du 30 décembre 2026). Le seuil propre au
-centre est mesuré à titre de comparaison ; il n'est pas recommandé. L’équipe de recherche
+Un centre de dépistage du diabète veut savoir combien de cas K1 manquerait sur ses clichés, et
+combien d'examens sains il enverrait en relecture. **Seuil recommandé : le seuil fixé d'avance de K1 (0,0452).** Il est réglé pour manquer le moins de cas possible, au prix de fausses alertes (décision du 30 décembre 2026). Un seuil propre au
+centre peut être mesuré en comparaison, à sa demande ; il n'est pas recommandé. L’équipe de recherche
 remet un rapport agrégé au responsable du centre. Le circuit de soins ne change pas.
 
 ## Ce que le centre pourra décider
 
-Poursuivre une étude de K1, conserver le comparateur ou arrêter. Le rapport donne, pour
+Poursuivre une étude de K1 au seuil recommandé, ou arrêter. Le rapport donne, pour
 100 examens, les alertes, les fausses alertes, les cas manqués et les examens inexploitables.
 Il précise les effectifs et les intervalles de confiance par appareil. Pour estimer le temps
 de relecture, le centre renseigne la durée réellement observée et le traitement des refus.
@@ -21,11 +21,11 @@ images**, dont 363 positives, pour toute rétinopathie. Chaque ligne utilise les
 
 | Seuil | Sensibilité | Spécificité | Fausses alertes | Cas manqués |
 |---|---:|---:|---:|---:|
-| Fixé sur EyePACS à 0,04518 | 98,35 % | 55,06 % | 160 | 6 |
+| Recommandé, fixé sur EyePACS à 0,0452 | 98,35 % | 55,06 % | 160 | 6 |
 | Réglé localement à 0,38964 | 89,81 % | 93,54 % | 23 | 37 |
 
-Pour 100 images, cela représente 19,05 fausses alertes évitées (IC à 95 % de 16,27 à 21,97)
-et 4,31 omissions supplémentaires (2,92 à 5,84). Le centre doit définir avant l’analyse
+Au seuil recommandé, K1 manque 6 cas sur 363. Le seuil local éviterait 19,05 fausses alertes
+pour 100 images (IC à 95 % de 16,27 à 21,97), mais ajouterait 4,31 omissions (2,92 à 5,84). Le centre doit définir avant l’analyse
 quelle perte il juge acceptable. [Calcul exploratoire](../results/k1_paraguay_apparie.json)
 sur une base déjà examinée, sans identifiant patient. Aucune extrapolation au centre.
 
@@ -54,13 +54,13 @@ sur une base déjà examinée, sans identifiant patient. Aucune extrapolation au
 ## Budget indicatif à discuter
 
 Pour un centre et un appareil, en supposant les données déjà annotées et disponibles sur place,
-prévoir six semaines après autorisations. Hypothèse interne de chiffrage en euros hors taxes.
+prévoir six semaines après autorisations. Montants indicatifs en euros hors taxes.
 
 | Poste | Hypothèse | Montant |
 |---|---|---:|
-| Préparation, contrôles et analyse | 7 jours à 450 € | 3 150 € |
+| Préparation, contrôles et analyse | 7 jours à 450 € (tarif d'analyse) | 3 150 € |
 | Revue clinique | 8 heures à 120 € | 960 € |
-| Restitution et documentation | 2 jours à 500 € | 1 000 € |
+| Restitution et documentation | 2 jours à 500 € (tarif de restitution, rendez-vous compris) | 1 000 € |
 | Réserve pour reprises techniques | 20 % du sous-total | 1 022 € |
 | **Total estimatif** | **Hors collecte, annotation et hébergement** | **6 132 €** |
 

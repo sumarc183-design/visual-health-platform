@@ -1,15 +1,16 @@
 # Exemple de rapport agrégé remis à un centre
 
 **Exemple construit sur une base publique (Paraguay), pas sur les données d'un centre.**
-29 décembre 2026. Les chiffres viennent de [`results/k1_paraguay_apparie.json`](../results/k1_paraguay_apparie.json)
+31 décembre 2026. Les chiffres viennent de [`results/k1_paraguay_apparie.json`](../results/k1_paraguay_apparie.json)
 et de [`results/k1_calibration.json`](../results/k1_calibration.json). Analyse exploratoire, par
 image, sur une base déjà lue par le projet. Un vrai rapport suivrait un protocole fixé avec le
 centre avant toute lecture ([pilote](PILOTE_K1.md)).
 
 ## 1. Question du centre
 
-« Si nous changions le seuil du modèle, combien de fausses alertes éviterions-nous, et combien de
-cas supplémentaires manquerions-nous ? »
+« Au seuil recommandé, combien de cas le modèle manquerait-il sur nos clichés, et combien
+d'examens sains enverrait-il en relecture ? » En comparaison, à la demande du centre : « Et avec
+un seuil réglé chez nous ? »
 
 ## 2. Données
 
@@ -38,11 +39,11 @@ recalage sur le site ne l'améliore pas. Le score reste présenté comme un scor
 
 ## 5. Décision à prendre par le centre
 
-Le seuil propre au centre réduit fortement la charge de relecture, mais manque environ 4 cas de
-plus pour 100 clichés. **Le centre doit dire, avant l'analyse, quelle perte de sensibilité il
-accepte.** Si la limite fixée était, par exemple, 95 % de sensibilité, le seuil local ne
-conviendrait pas ; le seuil d'origine resterait en place. Le seuil recommandé est le seuil
-d'origine : il manque le moins de cas, au prix de fausses alertes.
+**Au seuil recommandé**, le modèle repère 98,3 % des cas : 6 cas manqués sur 363, au prix de
+22,3 fausses alertes pour 100 clichés. Le centre dit, avant l'analyse, si cette charge de
+relecture lui convient. Le seuil propre au centre, mesuré en comparaison, réduit fortement la
+relecture mais manque environ 4 cas de plus pour 100 clichés : avec une limite de 95 % de
+sensibilité, par exemple, il ne conviendrait pas. Il n'est pas recommandé.
 
 ## 6. Limites
 

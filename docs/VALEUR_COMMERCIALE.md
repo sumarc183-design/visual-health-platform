@@ -1,8 +1,8 @@
 # Valeur commerciale du dépistage de la rétinopathie : où on en est
 
-**29 décembre 2026 · Proposition de recherche.** La prestation envisageable est une
-[évaluation rétrospective sur site](PILOTE_K1.md). Elle chiffre à la fois les alertes et les
-omissions. Le projet n’a démontré ni une diminution générale de la charge de lecture ni une
+**31 décembre 2026 · Proposition de recherche.** La prestation envisageable est une
+[évaluation rétrospective sur site](PILOTE_K1.md), au seuil recommandé : elle chiffre les cas
+manqués et la charge de relecture. Le projet n’a démontré ni une diminution générale de la charge de lecture ni une
 aptitude à orienter des patients.
 
 ## Le compromis observé
@@ -65,8 +65,11 @@ soutenu, pour la peau comme pour la rétine.
 
 - **Une évaluation honnête sur les images d'un site** : plans fixés avant calcul, passage unique,
   intervalles de confiance, contrôle des doublons.
-- **Une étude du seuil local**, à la demande du centre, avec validation sur des patients distincts.
-  Le seuil recommandé reste le seuil fixé d'avance, qui manque le moins de cas. Avec 100 images
+- **Un seuil réglé pour manquer peu de cas** : à seuil fixé d'avance, K1 repère 90,6 % à 99,3 %
+  des cas sur les quatre bases, avec 8,9 à 23,3 fausses alertes pour 100.
+- **En option, une étude du seuil local**, à la demande du centre, avec validation sur des
+  patients distincts. Elle n'est pas recommandée : elle réduit les fausses alertes en manquant
+  plus de cas. Avec 100 images
   de réglage, seuls 84,5 % des tirages au Paraguay atteignent une sensibilité de 0,85.
   Le nombre d’images requis dépend du site et de la précision visée.
 - **Un coût de calcul faible** : tout tourne sur un ordinateur sans carte graphique. Mesuré le
@@ -84,7 +87,7 @@ soutenu, pour la peau comme pour la rétine.
 |---|---|---|
 | Comparaison sur le critère des produits | Fait le 24 décembre (repère) : valeurs dans la plage publiée sur une base sur quatre ; à confirmer sur une base jamais lue, par patient | Données à trouver |
 | Décision par patient sur base indépendante | Une base jamais lue avec identifiant patient | Données à trouver |
-| Spécificité au niveau des produits | Plus de données d'apprentissage, ou réglage par site | Plusieurs semaines |
+| Spécificité au niveau des produits, sans perdre de sensibilité | Plus de données d'apprentissage | Plusieurs semaines |
 | Cadre réglementaire | Qualifier la destination, déterminer les exigences applicables et réunir les preuves cliniques | Hors de la recette J90 |
 
 ## Décisions
