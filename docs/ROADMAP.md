@@ -71,7 +71,7 @@ une probabilité sur un nouveau site.
   [Plan et résultat](plans/valeur_ajoutee.md), [systèmes autorisés](plans/comparaison_existant.md),
   [peau](plans/valeur_ajoutee_peau_isic_inedit.md)
 - [x] **Calibration de K1** (29 déc., passage unique) : score brut sous 0,05 d'ECE sur trois bases sur
-  six ; un recalage sur le site ramène les cinq bases testées sous 0,05. Le score reste affiché comme un
+  six ; après un recalage sur le site, les cinq bases testées sont sous 0,05, avec un gain établi sur trois. Le score reste affiché comme un
   score. [Plan et résultat](plans/k1_calibration.md)
 - [x] **Outil de recalage par site** disponible. Seuil candidat inactif par défaut,
   validation sur d’autres patients et sauvegarde de la version précédente. Seuil recommandé

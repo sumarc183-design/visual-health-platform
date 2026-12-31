@@ -56,10 +56,10 @@ Dépistage de la rétinopathie diabétique : `--dr-screening` charge le réseau 
 dépôt, dernière couche `heads/dr_screening_k1_head.pt`) et son seuil choisi sur la validation
 EyePACS (politique `sensitivity`, 0,0452). Au seuil fixé : sensibilité 0,962 et spécificité 0,632 sur
 MMRDR (11 118 images), 0,906 et 0,634 sur Jichi (1 370 patients), 0,993 et 0,827 sur SUSTech-SYSU ;
-au Paraguay 0,977 mais spécificité 0,561 : le seuil se vérifie sur chaque site
-(docs/plans/k1_depistage.md, k1_paraguay_seuil_local.md). Le dépistage précédent (Green figé,
-`heads/dr_screening_green_head.pt`) reste disponible par `--head`. Avec K1, la carte des zones
-(`--explain`) est faite par RETFound-Green, chargé à part sur la même image.
+au Paraguay 0,977 et 0,561. C'est le seuil recommandé : il manque le moins de cas ; la charge de
+relecture se vérifie sur chaque site (docs/plans/k1_depistage.md, k1_paraguay_seuil_local.md).
+Le dépistage précédent (Green figé, `heads/dr_screening_green_head.pt`) reste disponible par `--head`.
+Avec K1, la carte des zones (`--explain`) est faite par RETFound-Green, chargé à part sur la même image.
 
 Décision par patient (`--patient-eyes G D ...`, avec `--dr-screening`, désactivée par
 défaut, ajoutée le 26 nov.) : toutes les images sont celles d'un même

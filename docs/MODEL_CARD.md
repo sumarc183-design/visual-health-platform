@@ -219,7 +219,8 @@ avec Green. Résultats détaillés :
   Sur les 719 images réservées après réglage sur 718 autres, le seuil local de K1 réduit
   les fausses alertes de 160 à 23 et augmente les omissions de 6 à 37 par rapport au seuil
   fixe de K1. [Analyse exploratoire appariée](../results/k1_paraguay_apparie.json) par image,
-  sur une base déjà lue. La sensibilité passe de 0,983 à 0,898.
+  sur une base déjà lue. La sensibilité passe de 0,983 à 0,898 : ce seuil local n'est donc pas
+  recommandé, le seuil fixé d'avance reste celui qui manque le moins de cas.
 - **Recalage hors site.** Le [guide](guide/prediction.md#probabilité-et-seuil-recalés-sur-un-site)
   décrit l’estimation puis l’activation après validation séparée. Le score n’exprime pas un
   risque individuel. Les mesures historiques d’erreur de calibration (ECE sous 0,05 sur

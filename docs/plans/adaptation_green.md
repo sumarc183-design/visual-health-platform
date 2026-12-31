@@ -116,3 +116,41 @@ les étiquettes. Ce qui est fixé maintenant :
 - **Ordre** : commit de cet ajout, puis lecture du README et contrôle de la structure (colonnes,
   effectifs par stade), puis script de l'étape 2 et tests commités avant le calcul, puis passage
   unique si la règle de l'étape 1 est remplie. Le rapport n'est jamais réécrit.
+
+## Résultats des étapes 1 et 2 (23 et 24 décembre 2026, passage unique)
+
+Section ajoutée le 31 décembre 2026 : les chiffres étaient publiés dans les fichiers de résultats et
+dans [RESULTATS](../RESULTATS.md), pas encore ici. Ils sont recopiés tels quels, sans nouveau calcul.
+G : empreinte `aaf81eae62d31047` ; K1 : `3ba3997dfb046538` ; calcul au commit `5627069`.
+
+**Étape 1, bases déjà lues (exploratoire)** ([`results/green_etape1.json`](../../results/green_etape1.json)).
+AUROC par image ; fausses alertes pour 100 images à sensibilité 0,90.
+
+| Base | Images | AUROC V / K1 / G | Fausses alertes V / K1 / G |
+|---|---:|---|---|
+| Messidor-2 | 1 744 | 0,752 / 0,880 / 0,844 | 43,5 / 25,1 / 33,7 |
+| DeepDRiD | 2 000 | 0,889 / 0,901 / 0,901 | 16,2 / 12,2 / 14,4 |
+| IDRiD | 516 | 0,934 / 0,975 / 0,962 | 6,4 / 0,8 / 1,6 |
+| FDR26 | 2 999 | 0,785 / 0,819 / 0,792 | 11,2 / 12,0 / 12,1 |
+| Jichi, moitié « test » | 2 697 | 0,802 / 0,887 / 0,838 | 43,3 / 31,1 / 43,6 |
+
+Gain moyen d'AUROC G − V : **+0,035**, règle de +0,02 remplie, passage à l'étape 2. Écart moyen
+G − K1 : −0,025.
+
+**Étape 2, MMRDR, base jamais lue** ([`results/green_etape2_mmrdr.json`](../../results/green_etape2_mmrdr.json)).
+11 118 photos couleur, dont 4 539 avec une rétinopathie ; unité : image (pas d'identifiant patient) ;
+aucun doublon exact retiré. IC à 95 % par bootstrap apparié.
+
+| Mesure | V | K1 | G | Écart |
+|---|---|---|---|---|
+| AUROC | 0,866 | 0,954 | 0,906 | G − K1 : −0,048 [−0,053 ; −0,042] |
+| Spécificité à sensibilité 0,90 | 0,543 | 0,886 | 0,638 | G − V : +0,095 [+0,054 ; +0,135] |
+| Fausses alertes pour 100 images, à sensibilité 0,90 | 27,1 | 6,8 | 21,4 | |
+
+- Critère 1 (G − V ≥ +0,10, borne basse > 0) : **non atteint** (+0,095).
+- Critère 2 (G − K1, borne basse > 0) : **non atteint**.
+- Condition d'usage : atteinte (sensibilité de G au seuil EyePACS 0,925 [0,917 ; 0,932]).
+
+Verdict du plan : « pas de réduction démontrée des fausses alertes » ; G n'est pas servi. Le choix
+de K1 pour le dépistage a été fait ensuite, le 29 décembre
+([décisions](../REPONSE_DEMANDES_23_DEC.md)).

@@ -42,7 +42,7 @@ dermoscopie et glaucome (3e indication retenue le 11 décembre, en démonstratio
   sensibilité à 0,904 par patient, avec plus de fausses alertes ; le recalage des probabilités, lui, fonctionne
   (ECE 0,103 → 0,032, [plan et résultat](plans/jichi.md)).
 - **Face à un modèle classique, sur Jichi (20 décembre) : pas de supériorité, le contraire.**
-  Un ConvNeXt-Tiny réentraîné sur EyePACS classe mieux que V (AUROC 0,906 contre
+  Un ConvNeXt-Tiny réentraîné sur RFMiD et EyePACS (K1) classe mieux que V (AUROC 0,906 contre
   0,803, écart −0,103 [−0,127 ; −0,081]), et mieux encore une fois adapté avec 50 à tous les
   patients du centre (0,905 à 0,922). À sensibilité 0,90, il donne 22 fausses alertes pour 100
   examens, contre 38. Aucun écart démontré face à DINOv2-B figé (0,810)
@@ -173,7 +173,7 @@ servi depuis le 29 décembre (tableau suivant).
 
 | Comparaison | Données | V (Green figé) | Existant | Lecture |
 |---|---|---|---|---|
-| Modèle classique réentraîné (ConvNeXt-Tiny, EyePACS), passage unique du 20 déc. | Jichi, 1 370 patients, même moitié « test » | AUROC 0,803 [0,777 ; 0,829] ; 37,9 fausses alertes pour 100 examens à sensibilité 0,90 | AUROC 0,906 [0,888 ; 0,924] ; 22,2 fausses alertes | **Inférieur** : écart −0,103 [−0,127 ; −0,081] |
+| Modèle classique réentraîné (K1 : ConvNeXt-Tiny, RFMiD et EyePACS), passage unique du 20 déc. | Jichi, 1 370 patients, même moitié « test » | AUROC 0,803 [0,777 ; 0,829] ; 37,9 fausses alertes pour 100 examens à sensibilité 0,90 | AUROC 0,906 [0,888 ; 0,924] ; 22,2 fausses alertes | **Inférieur** : écart −0,103 [−0,127 ; −0,081] |
 | Même modèle adapté au centre (50 à tous les patients de la moitié « réglage ») | Jichi, idem | idem | AUROC 0,905 à 0,922 ; 16,1 à 21,7 fausses alertes | **Inférieur** dès 50 patients |
 | Grand modèle généraliste figé (DINOv2-B, tête linéaire) | Jichi, idem | idem | AUROC 0,810 [0,782 ; 0,835] | Aucun écart démontré (−0,006 [−0,026 ; +0,012]) |
 | Systèmes autorisés (IDx-DR, EyeArt, Medios), sur leur critère, rétinopathie à adresser, exploratoire | Messidor-2, DeepDRiD, FDR26, Jichi, contre leurs études publiées | Sensibilité 0,94 à 0,98 (0,79 au Maroc) ; spécificité 0,43 à 0,62 | Sensibilité 0,87 à 1,0 ; spécificité 0,85 à 0,91 | Sensibilité du même ordre, **spécificité loin derrière** ; pas une comparaison directe (autres patients) |
@@ -474,7 +474,7 @@ l'ensemble modèle et résolution, pas à la seule résolution.
 Limites : le pré-entraînement de Green inclut ODIR, d'où l'absence de cette base.
 
 **Choix du modèle** (décision du 12 novembre) : **Green par défaut**, confirmé
-sur DDR ; RETFound est gardé tant qu'il reste meilleur quelque part (DMLA, tête ODIR),
+sur DDR (pour le dépistage de la rétinopathie, K1 le remplace depuis le 29 décembre) ; RETFound est gardé tant qu'il reste meilleur quelque part (DMLA, tête ODIR),
 et sera retiré quand Green fera au moins aussi bien partout. Aux seuils de validation, les deux se valent en moyenne sur le test RFMiD
 (F1 0,54 contre 0,50 ; [seuils Green](../results/decision_rfmid_green.json)).
 
@@ -647,7 +647,8 @@ Limites : 81 images d'un seul centre, toutes malades et choisies pour leurs
 lésions ; une case compte comme positive dès un pixel de lésion, ce qui gonfle les
 petites lésions ; la référence « autres images » reste estimée sur le même ensemble ;
 une AP par case ne se compare pas aux scores au pixel du
-challenge IDRiD. Pas de segmentation dans `predict.py`.
+challenge IDRiD. Pas de segmentation dans `predict.py` à cette date ; depuis le 4 décembre,
+`--explain` en donne une seconde planche (voir plus bas).
 
 **Validation externe (DDR, 2 décembre 2026)** : la même segmentation, apprise sur
 IDRiD et appliquée sans réapprentissage à 757 images de DDR (Chine, second centre),
@@ -859,8 +860,8 @@ d'origine ([`scripts/external_validation.py`](../scripts/external_validation.py)
   figés) n'est pas établie. Le 0,995 d'APTOS est, lui, gonflé par le lien
   format/diagnostic.
 - **Les seuils ne se transposent pas** : le seuil réglé pour 90 % de
-  sensibilité sur la validation RFMiD n'en donne que 51 % sur APTOS. Un
-  déploiement demanderait de recalibrer les seuils sur des images du site.
+  sensibilité sur la validation RFMiD n'en donne que 51 % sur APTOS (tête RFMiD de
+  novembre ; le dépistage servi par K1 garde son seuil fixé d'avance, recommandé le 30 décembre).
 - La tête multi-source (contrôle 4) fait **moins bien** que la tête RFMiD
   seule sur APTOS : ajouter ODIR, dont les étiquettes de rétinopathie se
   transposent mal, dégrade la généralisation. Le choix « multi-source »
@@ -990,8 +991,8 @@ leurs étiquettes ; choix sur la validation, mesure sur le test
 | MMRDR | Base jamais lue au départ (Chine, 11 118 photos couleur, 23 déc.) : G contre V et K1 ([plan et résultats](plans/adaptation_green.md)), puis K1 au seuil fixe ([résultat](plans/k1_depistage.md)) et calibration de K1 |
 | SUSTech-SYSU | Base jamais lue au départ (Chine, 1 219 images, 24 déc.), *externe indépendant* : K1 contre V au seuil fixe ([résultat](plans/k1_depistage.md)) et calibration de K1 |
 | Paraguay | Base jamais lue au départ (Asunción, 1 437 photos, 24 déc.), *externe indépendant* : contre-exemple de K1 au seuil fixe ([résultat](plans/k1_paraguay.md)), puis seuil local sur 718 images ([résultat](plans/k1_paraguay_seuil_local.md)) |
-| DDR | Rétinopathie diabétique (12 522 images) et réglage `--dr-screening` : *externe exposé* pour Green (dans son pré-entraînement), ne compte pas comme confirmation indépendante ; localisation (757 images avec masques) |
-| TJDR | Localisation : seconde planche de `--explain` (113 images de test, Tongji, Shanghai), *externe indépendant* |
+| DDR | Rétinopathie diabétique (12 522 images) et mesure du réglage `--dr-screening` (seuil choisi sur EyePACS) : *externe exposé* pour Green (dans son pré-entraînement), ne compte pas comme confirmation indépendante ; localisation (757 images avec masques) |
+| TJDR | Localisation : seconde planche de `--explain` (113 images de test, dont 104 avec lésions, Tongji, Shanghai), *externe indépendant* |
 | ISIC 2019 | Dermatologie, seconde indication : tête peau servie depuis le 20 nov. (PanDerm P, `predict.py --skin` ; DINOv2-B avant), seuils et contrôle qualité ; PanDerm − DINOv2-L, AUROC macro +0,037 [+0,030 ; +0,043] sur le test ([résultats](DERMATOLOGIE.md#résultats)) |
 | ISIC 2020 | Validation externe de la tête peau : AUROC mélanome 0,788 [0,765 ; 0,808] (DINOv2-B), 0,811 [0,788 ; 0,829] (PanDerm), critère (≥ 0,80) non atteint |
 | MILK10k | Confirmation externe : PanDerm − tête DINOv2-B, mélanome +0,044 [+0,029 ; +0,058] |

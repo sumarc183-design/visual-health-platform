@@ -26,7 +26,7 @@ un seuil réglé chez nous ? »
 
 | Seuil | Sensibilité | Spécificité | Fausses alertes pour 100 | Cas manqués pour 100 |
 |---|---:|---:|---:|---:|
-| D'origine (0,0452, fixé sur EyePACS) | 98,3 % | 55,1 % | 22,3 | 0,8 |
+| **Recommandé** (0,0452, fixé sur EyePACS) | 98,3 % | 55,1 % | 22,3 | 0,8 |
 | Propre au centre (0,3896, réglé sur 718 clichés) | 89,8 % | 93,5 % | 3,2 | 5,1 |
 | **Écart** [IC à 95 %] | −8,5 points [−11,6 ; −5,9] | +38,5 points [+33,5 ; +43,6] | **−19,1** [−22,0 ; −16,3] | **+4,3** [+2,9 ; +5,8] |
 

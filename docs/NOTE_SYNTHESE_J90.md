@@ -1,6 +1,6 @@
 # Visual Health : note de synthèse, jalon J90 (30 janvier 2027)
 
-**Préparation du 29 décembre 2026.** Les chiffres historiques du dépistage servi
+**Préparation du 29 décembre 2026, mise à jour le 31.** Les chiffres historiques du dépistage servi
 concernent V (Green figé). K1 est retenu le 29 décembre pour la version de recherche.
 [Décisions du 29 décembre](REPONSE_DEMANDES_23_DEC.md#huit-décisions-du-29-décembre). Recherche sans usage clinique.
 J30, J60 et J90 sont les trois jalons du projet ([feuille de route](ROADMAP.md)).
@@ -9,6 +9,10 @@ J30, J60 et J90 sont les trois jalons du projet ([feuille de route](ROADMAP.md))
 
 - **La modularité est démontrée sur le plan technique** : trois maladies passent par le même
   socle, et la troisième (glaucome) a été ajoutée sans toucher au code d'inférence.
+- **K1 au seuil recommandé** (0,0452, fixé d'avance sur EyePACS) : 91 % à 99 % des cas de
+  rétinopathie repérés sur quatre bases externes (MMRDR, Jichi, SUSTech-SYSU, Paraguay), avec
+  8,9 à 23,3 fausses alertes pour 100. Bases publiques, sans essai prospectif.
+  [Résultats](RESULTATS.md).
 - **K1 par patient** signale 443 patients sur 500 sur DeepDRiD, dont 111 à tort.
   Sur Messidor-2, il manque 29 cas sur 423. Une confirmation sur une cohorte inédite reste
   à obtenir. [Résultats et limites](MODEL_CARD.md).
@@ -29,11 +33,11 @@ J30, socle (1er décembre) ; J60, localisation des zones suspectes et score de c
 
 ## 2. Fonctions de la version candidate 1.7.0rc1
 
-| Usage de `predict.py` | Modèle figé | Statut | Ce que l'option sert |
+| Usage de `predict.py` | Modèle | Statut | Ce que l'option sert |
 |---|---|---|---|
-| `--dr-screening` | K1 | servi (version de recherche) | toute rétinopathie, grade ≥ 2 exploratoire par image, option patient sur deux yeux |
-| `--skin --dermoscopie` | PanDerm | servi | lésions de la peau en dermoscopie (8 classes), seuil figé |
-| `--glaucoma` | RETFound | démonstration locale | glaucome, tête apprise sur AIROGS, non distribuée |
+| `--dr-screening` | K1 (réentraîné en entier) | servi (version de recherche) | toute rétinopathie, grade ≥ 2 exploratoire par image, option patient sur deux yeux |
+| `--skin --dermoscopie` | PanDerm (figé) | servi | lésions de la peau en dermoscopie (8 classes), seuil figé |
+| `--glaucoma` | RETFound (figé) | démonstration locale | glaucome, tête apprise sur AIROGS, non distribuée |
 | `--explain` | selon la tête | servi | carte d'occlusion ; avec Green, seconde carte des lésions probables (v2 depuis le 10 déc.) |
 
 Les trois indications passent par le même chemin : une entrée du registre des têtes
@@ -188,6 +192,8 @@ fausses alertes ; il avertit, ne bloque pas.
 
 - **Les seuils** : FDR26 et Jichi (dépistage), PAPILA (glaucome), ISIC 2020 (mélanome). D'où la
   procédure d'adaptation au site, mesurée sur FDR26, PAPILA et HYGD ([ADAPTATION_SITE.md](ADAPTATION_SITE.md)).
+  Pour la rétinopathie avec K1, on a décidé le 30 décembre de garder le seuil fixé d'avance : le site
+  vérifie la charge de relecture, sans recaler le seuil.
 - **Le classement lui-même, pour le glaucome** : l'AUROC va de 0,849 (ODIR) à 0,650 (Chákṣu).
   Recaler le seuil ne corrige pas cela, et apprendre sur plus de bases n'a pas suffi.
 - **La calibration** : un score n'est pas une probabilité sur un nouveau site.
@@ -241,8 +247,8 @@ registre.
   fausses alertes viennent des représentations figées, pas de la tête. RETFound-Green adapté (23-24
   décembre) ne passe pas les critères sur MMRDR ; le modèle classique K1, à seuil fixé d'avance,
   réduit les fausses alertes sur trois bases dont une jamais lue, mais pas sur une quatrième (Paraguay,
-  plus d'alertes, meilleure détection) : **K1 est retenu le 29 décembre, avec un seuil vérifié sur
-  chaque site** ([K1](plans/k1_depistage.md), [Paraguay](plans/k1_paraguay.md)).
+  plus d'alertes, meilleure détection) : **K1 est retenu le 29 décembre, au seuil fixé d'avance, avec une charge de
+  relecture vérifiée sur chaque site** ([K1](plans/k1_depistage.md), [Paraguay](plans/k1_paraguay.md)).
 - [Pilote rétrospectif K1](PILOTE_K1.md) à convenir avec un site partenaire. Distinguer
   les patients de réglage, de validation et de test. Rapporter aussi les refus.
 - **Une indication différenciante** si une collaboration aboutit, par le même chemin que le
@@ -251,7 +257,7 @@ registre.
 
 ## 7. Ce que la note ne revendique pas
 
-Aucun usage clinique, aucun diagnostic, aucun seuil universel ; aucune performance du glaucome
+Aucun usage clinique, aucun diagnostic, aucun seuil garanti sur tous les sites ; aucune performance du glaucome
 garantie sur un nouveau site, aucune tête glaucome distribuée ; aucune évaluation de la dermoscopie sur peau très foncée.
 
 ## 8. Validations impossibles avant J90

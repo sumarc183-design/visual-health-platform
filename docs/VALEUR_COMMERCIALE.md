@@ -79,6 +79,7 @@ soutenu, pour la peau comme pour la rétine.
   le contrôle de modalité et le rendu de la démo. Le 29 décembre, à machine libre, la démo K1
   a demandé 1,7 s en médiane par image (2,5 s avec la carte) ; la première analyse, qui charge les
   modèles, passe de 17 s à 1,8 s avec `--precharger` ([mesures](guide/installation.md#poste-mesuré--temps-et-mémoire)).
+  Dans la page, de l'envoi de l'image à l'affichage, il faut compter 4 à 7 s (31 décembre).
 - **Plusieurs indications sur une même chaîne** (rétine, peau, glaucome en démonstration).
 
 ## Ce qui manque pour un produit de dépistage

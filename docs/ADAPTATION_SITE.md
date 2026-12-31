@@ -109,8 +109,9 @@ données, le calcul peut être fait chez lui, sur un ordinateur portable ordinai
 
 ## Ce que le site obtient
 
-- Le seuil vérifié (ou recalé) pour ses appareils, avec la sensibilité et la spécificité
-  mesurées sur ses propres images et leurs IC.
+- Le seuil recommandé vérifié sur ses appareils, avec la sensibilité et la spécificité
+  mesurées sur ses propres images et leurs IC ; un seuil recalé seulement en comparaison, à sa
+  demande.
 - La liste des limites constatées : sous-groupes moins bien classés, images inexploitables,
   cas où le seuil ne tient pas.
 - Un rapport écrit, partagé avant toute présentation.

@@ -41,6 +41,11 @@ La première analyse paie le chargement des poids ; `demo.py --precharger` le fa
 l'ouverture de la page. Le glaucome a dépassé 9 Go de mémoire ; les autres usages sont restés sous
 3 Go. Ces chiffres valent pour ce poste : les mesurer de nouveau sur le poste du site.
 
+Dans la page, le temps vu par l'utilisateur est plus long : le 31 décembre, avec les quatre
+modèles préchargés (`demo.py --precharger`, 2 min 18 s disque à froid), il a fallu de 4 à 7 s
+entre l'envoi de l'image et l'affichage du résultat, sur les sept images de la démonstration
+(0,4 à 5 millions de pixels, carte des zones comprise pour la rétine ; Edge, deux passages).
+
 ### Mise à jour et retour à la version précédente
 
 1. **Avant la mise à jour**, garder l'environnement Python en place (ou sa liste figée), les poids,
@@ -118,7 +123,7 @@ copier au moins ce qui coûte cher à refaire :
 | `embeddings/`, `embeddings_derm/` (caches) | 0,3 Go | Recalcul : plusieurs heures CPU, ou Kaggle pour APTOS/EyePACS |
 | Résultats ignorés : `results/*.npz` listés dans `.gitignore`, `results/finetune*/`, `results/localization/localization_*.npz` | 0,4 Go | Relancer les scripts ou notebooks correspondants |
 | `third_party/` (DINOv2-B, PanDerm, RETFound-Green) | 1,7 Go | Retélécharger (ci-dessous) |
-| `third_party/k1/k1_convnext_tiny.pt` (réseau classique K1, dépistage servi) | 0,1 Go | **À sauvegarder** : produit par `scripts/modele_classique.py` (GPU), pas publié (communiqué sur demande, par une [issue](https://github.com/sumarc183-design/visual-health-platform/issues)) ; un réentraînement ne redonne pas forcément les mêmes poids (empreinte `3ba3997dfb046538` exigée). Copie aussi dans `embeddings/k1_k3/` |
+| `third_party/k1/k1_convnext_tiny.pt` (réseau classique K1, dépistage servi) | 0,1 Go | **À sauvegarder** : produit par `scripts/modele_classique.py` (GPU), pas publié (communiqué sur demande, par courriel : voir [Contact](../../README.md#contact)) ; un réentraînement ne redonne pas forcément les mêmes poids (empreinte `3ba3997dfb046538` exigée). Copie aussi dans `embeddings/k1_k3/` |
 | `data/raw/` | 35 Go | Retélécharger (ci-dessous) |
 
 Sources pour retélécharger :

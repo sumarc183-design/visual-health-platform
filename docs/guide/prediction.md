@@ -52,8 +52,8 @@ corps est `third_party/k1/k1_convnext_tiny.pt` (hors dépôt, empreinte `3ba3997
 dernière couche `heads/dr_screening_k1_head.pt`, son seuil `results/decision_dr_screening_k1.json`
 (sensibilité 0,90 sur la validation EyePACS, 0,0452). `save_k1_head.py` vérifie que corps puis tête
 redonnent exactement la sortie de K1 ; le Predictor servi redonne ses scores publiés sur cinq bases
-(écart ≤ 1,2·10⁻⁷, vérifié le 27 décembre). Le seuil se vérifie sur chaque site : au Paraguay, il
-donne plus de fausses alertes que le dépistage précédent tant qu'il n'est pas recalé.
+(écart ≤ 1,2·10⁻⁷, vérifié le 27 décembre). C'est le seuil recommandé ; sa charge de relecture se vérifie sur chaque site : au Paraguay, il
+repère plus de cas que le dépistage précédent, au prix de plus de fausses alertes.
 
 ```bash
 python scripts/save_k1_head.py --checkpoint third_party/k1/k1_convnext_tiny.pt

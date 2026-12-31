@@ -123,7 +123,7 @@ sauf mention ; les résultats agrégés vont dans `results/`, les scores par ima
 | FDR26 (Maroc) : validation externe de V, puis seuil recalé sur une moitié des patients | `confirmation_fdr26.py`, `adaptation_fdr26.py` | [fdr26](../plans/fdr26.md), [adaptation](../plans/adaptation_fdr26.md) | `results/confirmation_fdr26.json` |
 | Jichi (Japon) : généralisation, seuil et calibration locaux | `jichi.py` | [jichi](../plans/jichi.md) | `results/jichi.json` |
 | Entraînement de K1 (GPU, Kaggle) | `notebooks/kaggle_modele_classique.ipynb`, `modele_classique.py`, puis `save_k1_head.py` | [valeur ajoutée](../plans/valeur_ajoutee.md) | `third_party/k1/` (hors dépôt), `heads/dr_screening_k1_head.pt` |
-| G, RETFound-Green entièrement adapté (GPU, Kaggle) | `notebooks/kaggle_green_adapte.ipynb`, `green_adapte.py` | [adaptation Green](../plans/adaptation_green.md) | dans le plan |
+| G, RETFound-Green entièrement adapté (GPU, Kaggle) | `notebooks/kaggle_green_adapte.ipynb`, `green_adapte.py` | [adaptation Green](../plans/adaptation_green.md) | `results/green_etape1.json`, `results/green_etape2_mmrdr.json` |
 | K1 comme dépistage sur MMRDR et Jichi | `k1_depistage.py` | [K1 dépistage](../plans/k1_depistage.md) | `results/k1_depistage.json` |
 | SUSTech-SYSU, jamais lue | `k1_sustech.py` | ajout du 24 déc. au plan K1 | `results/k1_sustech.json` |
 | Paraguay, jamais lue ; seuils recalés ; comparaison appariée | `k1_paraguay.py`, `k1_paraguay_seuil_local.py`, `k1_paraguay_apparie.py` | [Paraguay](../plans/k1_paraguay.md), [seuil local](../plans/k1_paraguay_seuil_local.md) | `results/k1_paraguay*.json` |

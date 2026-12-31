@@ -12,7 +12,8 @@ Visual Health analyse des photos de fond d’œil et des dermoscopies sur un mê
 - **rétinopathie diabétique** : K1, un réseau classique (ConvNeXt-Tiny) entièrement réentraîné,
   avec une carte des lésions probables calculée par RETFound-Green ;
 - **peau** : PanDerm, en dermoscopie seulement ;
-- **glaucome** : troisième indication, branchée sans réentraînement pour montrer la modularité.
+- **glaucome** : troisième indication, une tête apprise sur AIROGS et branchée sur le même socle
+  sans toucher au code d'inférence, pour montrer la modularité.
 
 Chaque analyse suit un plan fixé avant le calcul, et les résultats sont publiés même en échec.
 K1 a remplacé le modèle de fondation figé (RETFound-Green, noté V dans les résultats) après
@@ -47,7 +48,7 @@ Résultats au 31 décembre 2026 · [historique des versions](CHANGELOG.md) ·
 | **Règle par patient K1** | DeepDRiD, 332 cas repérés sur 337 et 111 fausses alertes sur 163 patients indemnes | Deux yeux requis. Cohorte inédite encore nécessaire |
 | **Score de K1** (calibration, 29 déc.) | Score brut calibré (erreur ≤ 0,05) sur 3 bases sur 6 ; un recalage par site l'améliore nettement sur 3 bases sur 5 | Affiché comme un score, pas comme une probabilité ([plan et résultat](docs/plans/k1_calibration.md)) |
 | **V, RETFound-Green figé** (comparateur) | Sensibilité 0,621 au Maroc et 0,758 au Japon au seuil initial | Dépistage servi jusqu’à la version 1.6.0 |
-| **Peau, aide en dermoscopie** (`--skin`) | AUROC du mélanome 0,947 sur DERM12345 (Turquie) ; 0,811 sur ISIC 2020, sous le critère | Dermoscopie seulement : sur photos de smartphone, 0,594 |
+| **Peau, aide en dermoscopie** (`--skin`) | AUROC du mélanome 0,947 sur DERM12345 (Turquie) ; 0,811 sur ISIC 2020, sous le critère | Dermoscopie seulement : sur photos de smartphone, AUROC « cancer » 0,594 |
 | **Glaucome** (`--glaucoma`, tête locale non distribuée) | AUROC 0,849 sur ODIR (critère atteint) ; 0,764 sur HYGD et 0,650 sur Chákṣu | Ne se transpose pas d'un site à l'autre |
 | Multi-pathologies (RFMiD, ODIR) | AUROC macro 0,846 et 0,848 | Test interne (même cohorte) |
 
@@ -71,7 +72,8 @@ ni supériorité ni équivalence des modèles de fondation. Chaque ligne suit un
 
 **Coût du recalage.** Sur les [mêmes 719 images du Paraguay](results/k1_paraguay_apparie.json),
 K1 passe de 160 à 23 fausses alertes et de 6 à 37 cas manqués. Analyse exploratoire par image
-sur une base déjà lue. Un seuil proposé reste inactif sans vérification sur un autre lot.
+sur une base déjà lue. Ce seuil local n'est pas recommandé : le seuil fixé d'avance manque le moins
+de cas. Un seuil proposé reste inactif sans vérification sur un autre lot.
 
 ## Essayer
 
@@ -126,7 +128,7 @@ approximative (cases, pas contours). Images : IDRiD, Porwal et al.,
 - Les seuils choisis sur une base se transfèrent mal à une autre, et le score n'est pas une
   probabilité sur un nouveau site sans recalage.
 - Trop de fausses alertes pour un usage de dépistage en l'état.
-- Peau : usage limité à la dermoscopie ; mélanome moins bien classé chez les moins de 40 ans et
+- Peau : usage limité à la dermoscopie ; mélanome moins bien classé chez les 40 ans ou moins et
   sur peau plus foncée ([sous-groupes](docs/plans/sous_groupes_phototypes.md)).
 - La carte des lésions de `--explain` est approximative (cases, pas contours) : une carte sans
   couleur ne veut pas dire œil sain.

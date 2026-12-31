@@ -5,6 +5,11 @@ rapports `results/decision_*.json`). Reste à choisir, pour chaque maladie, **co
 manqués et de fausses alertes on accepte** : c'est une décision d'usage, pas de modèle.
 Cette page donne les compromis possibles pour aider ce choix.
 
+**Rétinopathie diabétique, dépistage servi (K1) : décidé le 30 décembre 2026.** Le seuil
+recommandé est le seuil fixé d'avance sur EyePACS (0,0452) : il manque le moins de cas, au prix
+de fausses alertes ; un seuil propre au site n'est pas recommandé
+([résultats](RESULTATS.md)). Le reste de la page date du 10 novembre.
+
 Méthode (`scripts/operating_points.py`, plan fixé avant le calcul, commit `ee9c3b6`) :
 seuil choisi sur la validation pour viser une sensibilité de 80, 90 ou 95 %, appliqué au
 test ; résultats ramenés à **1 000 images (yeux)**, avec la proportion de malades du test.
