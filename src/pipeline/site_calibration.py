@@ -8,7 +8,9 @@ que 91 % des tirages y soient. D'où le minimum et la recommandation ci-dessous.
 Seuil du site (schéma v3) : choisi sur les images annotées du site pour une sensibilité de 0,90, la
 règle mesurée au Paraguay (`docs/plans/k1_paraguay_seuil_local.md`). Seuil recalé sur une moitié et
 mesuré sur l'autre : K1 3,2 fausses alertes pour 100 images (V : 13,6), à sensibilité 0,898 ; au
-seuil fixé d'avance, K1 en faisait 21,7 sur toute la base. Tirages de 100 images : 84,5 % tiennent
+seuil fixé d'avance, K1 en faisait 21,7 sur toute la base. Sur les mêmes 719 images, il manque 37 cas
+au lieu de 6 (sensibilité 0,898 contre 0,983) : depuis le 30 décembre 2026, le seuil recommandé reste
+celui fixé d'avance, et un seuil du site ne sert qu'à la demande du site. Tirages de 100 images : 84,5 % tiennent
 une sensibilité d'au moins 0,85 ; 90 % avec 200 images. D'où le minimum et la recommandation
 ci-dessous. Ce n'est pas une preuve : base déjà lue.
 

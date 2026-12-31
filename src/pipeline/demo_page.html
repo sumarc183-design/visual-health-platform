@@ -530,7 +530,7 @@ function render(d, src) {
         num(dr.site_probability, 3) +
         "</b> ; " +
         (dr.threshold_source === "site"
-          ? "décision au seuil du site (seuil servi " + num(dr.served_threshold, 3) + ")"
+          ? "décision au seuil du site (seuil servi " + num(dr.served_threshold, 4) + ")"
           : "décision inchangée") +
         "</p>";
     if (dr?.referable && q.usable && d.modality?.agrees) {
@@ -541,6 +541,8 @@ function render(d, src) {
         "</b> (seuil " +
         num(r.threshold, 4) +
         (r.threshold !== r.nominal_threshold ? ", seuil d'origine " + num(r.nominal_threshold, 4) : "") +
+        ", origine " +
+        esc(r.threshold_source) +
         ")</p>";
     }
     if (d.score_note) h += '<p class="muted">' + esc(d.score_note) + "</p>";

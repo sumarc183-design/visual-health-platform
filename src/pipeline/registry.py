@@ -54,7 +54,8 @@ DR_SCREENING_K1_WARNING = (
     "manquer de cas : sur quatre bases externes, sensibilité par image ou par examen 0,91 à 0,99 et "
     "spécificité 0,56 à 0,83. Le seuil ne se transpose pas à tous les sites (au Paraguay, plus de fausses "
     "alertes que le modèle précédent) : le vérifier sur place. Seuil recommandé : celui-ci, qui manque le "
-    "moins de cas. Un seuil propre au site réduit les fausses alertes mais manque plus de cas."
+    "moins de cas. Un seuil propre au site réduit les fausses alertes mais manque plus de cas ; s'il est "
+    "demandé, le valider avant activation sur d'autres patients du site (scripts/recaler_site.py)."
 )
 
 DR_SCREENING_WARNING = (
@@ -91,8 +92,9 @@ REGISTRY: dict[str, ServedHead] = {
             summary="Dépistage de la rétinopathie diabétique (réseau classique K1, RFMiD + EyePACS)",
             decided=(
                 "docs/REPONSE_DEMANDES_23_DEC.md, décision 1 : K1 à seuil fixé réduit les fausses alertes "
-                "sur MMRDR, Jichi et SUSTech-SYSU (docs/plans/k1_depistage.md), pas au Paraguay sans "
-                "seuil recalé (docs/plans/k1_paraguay_seuil_local.md)"
+                "sur MMRDR, Jichi et SUSTech-SYSU (docs/plans/k1_depistage.md), pas au Paraguay, où il "
+                "repère plus de cas (docs/plans/k1_paraguay.md) ; seuil fixé d'avance recommandé le "
+                "30 décembre 2026"
             ),
         ),
         ServedHead(
